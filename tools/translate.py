@@ -1,7 +1,8 @@
 """Translation kit. Pages are named as below src/app/pages/guide, without .md (store/actions, signals/index).
 python3 tools/translate.py prep              work/<page>.en.md: the English page without its code blocks (⟦CODE n⟧)
 python3 tools/translate.py draft <dir> [page …]  starts work/<page>.ar.md from a draft <dir>/<page>.md; keeps files that exist
-python3 tools/translate.py check [page …]    compares work/<page>.ar.md with the English page
+python3 tools/translate.py check [page …]    compares work/<page>.ar.md with the English page;
+                                             'hint' lines (named pages only): a first use in a section that may lack its brackets
 python3 tools/translate.py join [page …]     writes the checked pages, with code and English heading ids, into the site
 The English pages are read from the git commit in .baseline (the unchanged website sources)."""
 import re, os, sys, html, subprocess, collections
@@ -73,7 +74,7 @@ P = r'(?<![\u0600-\u06ff])(?:و|ف)?(?:ال|لل|بال|كال|ب|ل)?'
 WRONG = [(P + ar + r'(?![\u0600-\u06ff])', en) for ar, en in (
     ('(?:مُ?خف[ّ]?ضات|مُ?خف[ّ]?ض)', 'reducer'), ('(?:مُ?كو[ّ]?نات|مُ?كو[ّ]?ن)', 'component'), ('(?:قالب|قوالب)', 'template'),
     ('(?:مُ?وج[ّ]?هات|مُ?وج[ّ]?ه)', 'directive / router'), ('(?:مُ?حد[ّ]?ِ?دات)', 'selectors'), ('(?:إشارة|إشارات)', 'signal'),
-    ('(?:مزخرِ?ف|مزخرِ?فات)', 'decorator'), ('(?:حاقن|حقن)', 'injector / injection'), ('(?:خط[ّ]?اف|خطافات)', 'hook'),
+    ('(?:مزخرِ?ف|مزخرِ?فات)', 'decorator'), ('(?:حاقن|حقن (?:ال)?(?:اعتماديات|تبعيات))', 'injector / dependency injection'), ('(?:خط[ّ]?اف|خطافات)', 'hook'),
     ('(?:كيان|كيانات)', 'entity'), ('(?:تأثيرات جانبية|تأثير جانبي|التأثيرات الجانبية|آثار جانبية|الآثار الجانبية)', 'side effect'))]
 def terms(a):
     a, w = re.sub(r'`[^`\n]*`|<[^>]*>|\]\([^)]*\)|⟦[^⟧]*⟧', '', a), []
@@ -84,6 +85,26 @@ def terms(a):
         twice = [k for k, n in collections.Counter(x.lower() for x in re.findall(r'[\u0600-\u06ff] \(([A-Za-z][a-z -]+)\)', part)).items() if n > 1]
         if twice: w.append(f'brackets twice in the section "{part.strip()[:30]}": {twice[:4]}')
     return w
+
+# First uses that probably lack the English word in brackets: hints to look at, not problems.
+FIRST = (('(?:حالة|حالات)', 'state'), ('(?:دالة|دوال)(?! الصنف)', 'function'), ('(?:دالة|دوال) الصنف', 'method'), ('(?:كائن|كائنات|كائنًا)', 'object'),
+    ('(?:خاصية|خصائص|خاصيتين|خاصيتان)', 'property'), ('(?:حدث|أحداث|حدثًا)', 'event'), ('(?:واجهة|واجهات)', 'interface'), ('(?:صنف|أصناف|صنفًا)', 'class'),
+    ('(?:مصفوفة|مصفوفات)', 'array'), ('(?:وسيط|وسائط|وسيطًا)', 'argument'), ('(?:معامل|معاملات|معاملًا)', 'parameter'))
+def hints(p):
+    a, out = re.sub(r'<[^>]*>|\]\([^)]*\)|⟦[^⟧]*⟧|(?m:^[ \t]*\|.*$)', '', rd(f'{W}{p}.ar.md')), []
+    for part in re.split(r'(?m)^#{1,6} ', a):
+        head, _, body = part.partition('\n')
+        for ar, en in FIRST:
+            rx = P.replace('|ب|', '|ب|ك|') + ar + r'(?![\u0600-\u06ff])'
+            for m in re.finditer(rx, body):
+                if re.match(r'[^\n(.،]{0,30}\([A-Za-z]', body[m.end():]): break
+                if body[m.end():].startswith(' `'): continue   # right before a name it may be left out
+                if en == 'state' and re.search(r'(?:هذه|تلك|أي|إدارة) $', body[:m.start()]): continue   # "in this case", state management
+                if en == 'function' and re.search(r'(?:دالة|دوال) $', body[:m.start()]): continue
+                if en == 'class' and re.search(r'(?:دالة|دوال) $', body[:m.start()]): continue
+                out.append(f'"{head.strip()[:25]}": {en}: …{body[max(0, m.start() - 15):m.end() + 20].strip()}…'.replace('\n', ' '))
+                break
+    return out
 
 VISIBLE = r'\b(alt|title|aria-label)="[^"]*"'
 def problems(p):
@@ -145,6 +166,8 @@ if __name__ == '__main__':
             w = problems(p)
             if w: bad += 1; print(p, '|', ' ; '.join(w))
             elif c == 'join': join(p)
+            if c == 'check' and len(sys.argv) > 2:
+                for h in hints(p): print('hint', p, '|', h)
         print('pages', len(todo), 'missing', len(miss), miss[:5], 'with problems', bad)
         sys.exit(1 if bad or (miss and sys.argv[2:]) else 0)
     else: print(__doc__)
