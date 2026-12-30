@@ -1,14 +1,14 @@
-# Actions
+# الـ actions {#actions}
 
-Actions are one of the main building blocks in NgRx. Actions express _unique events_ that happen throughout your application. From user interaction with the page, external interaction through network requests, and direct interaction with device APIs, these and more events are described with actions.
+الـ actions من اللبنات الأساسية في NgRx. فهي تعبّر عن _أحداث (events) فريدة_ تقع في أنحاء تطبيقك. من تفاعل المستخدم مع الصفحة، إلى التفاعل الخارجي عبر طلبات الشبكة، إلى التفاعل المباشر مع device APIs، تُوصف هذه الأحداث وغيرها بواسطة الـ actions.
 
-## Introduction
+## مقدمة {#introduction}
 
-Actions are used in many areas of NgRx. Actions are the inputs and outputs of many systems in NgRx. Actions help you to understand how events are handled in your application. This guide provides general rules and examples for writing actions in your application.
+تُستخدم الـ actions في مجالات كثيرة من NgRx، فهي مدخلات ومخرجات للعديد من الأنظمة فيه. وهي تساعدك على فهم كيفية معالجة الأحداث (events) في تطبيقك. يقدّم هذا الدليل قواعد عامة وأمثلة لكتابة الـ actions في تطبيقك.
 
-## The Action interface
+## واجهة Action {#the-action-interface}
 
-An `Action` in NgRx is made up of a simple interface:
+يتكوّن `Action` في NgRx من واجهة (interface) بسيطة:
 
 <ngrx-code-example header="Action Interface">
 
@@ -20,9 +20,9 @@ interface Action {
 
 </ngrx-code-example>
 
-The interface has a single property, the `type`, represented as a string. The `type` property is for describing the action that will be dispatched in your application. The value of the type comes in the form of `[Source] Event` and is used to provide a context of what category of action it is, and where an action was dispatched from. You add properties to an action to provide additional context or metadata for an action.
+للواجهة خاصية (property) واحدة فقط هي `type`، وتُمثَّل بسلسلة نصية (string). تُستخدم الخاصية `type` لوصف الـ action الذي سيُرسَل (dispatch) في تطبيقك. وتأتي قيمة هذه الخاصية بصيغة `[Source] Event`، وتُستخدم لتوضيح فئة الـ action والمكان الذي أُرسل منه. وتضيف خصائص إلى الـ action لتوفير سياق إضافي أو metadata له.
 
-Listed below are examples of actions written as plain old JavaScript objects (POJOs):
+فيما يلي أمثلة على actions مكتوبة ككائنات (objects) JavaScript عادية (POJOs):
 
 ```json
 {
@@ -30,7 +30,7 @@ Listed below are examples of actions written as plain old JavaScript objects (PO
 }
 ```
 
-This action describes an event triggered by a successful authentication after interacting with a backend API.
+يصف هذا الـ action حدثًا (event) يُطلَق عند نجاح المصادقة بعد التفاعل مع API في الـ backend.
 
 ```json
 {
@@ -40,21 +40,21 @@ This action describes an event triggered by a successful authentication after in
 }
 ```
 
-This action describes an event triggered by a user clicking a login button from the login page to attempt to authenticate a user. The username and password are defined as additional metadata provided from the login page.
+يصف هذا الـ action حدثًا يُطلَق عندما ينقر المستخدم زر تسجيل الدخول في صفحة تسجيل الدخول لمحاولة مصادقته. ويُعرَّف اسم المستخدم وكلمة المرور كـ metadata إضافي يأتي من صفحة تسجيل الدخول.
 
-## Writing actions
+## كتابة الـ actions {#writing-actions}
 
-There are a few rules to writing good actions within your application.
+هناك بضع قواعد لكتابة actions جيدة في تطبيقك.
 
-- Upfront - write actions before developing features to understand and gain a shared knowledge of the feature being implemented.
-- Divide - categorize actions based on the event source.
-- Many - actions are inexpensive to write, so the more actions you write, the better you express flows in your application.
-- Event-Driven - capture _events_ **not** _commands_ as you are separating the description of an event and the handling of that event.
-- Descriptive - provide context that are targeted to a unique event with more detailed information you can use to aid in debugging with the developer tools.
+- مسبقًا: اكتب الـ actions قبل تطوير الميزات، لتفهم الميزة التي تُنفَّذ وتكوّن معرفة مشتركة بها.
+- التقسيم: صنّف الـ actions بحسب مصدر الحدث (event).
+- الكثرة: كتابة الـ actions قليلة التكلفة، وكلما كتبت منها أكثر عبّرت عن التدفقات في تطبيقك بصورة أفضل.
+- الاعتماد على الأحداث: التقط _الأحداث_ **لا** _الأوامر_، لأنك تفصل بين وصف الحدث ومعالجته.
+- الوصفية: قدّم سياقًا مخصصًا لحدث فريد مع معلومات أكثر تفصيلًا، يمكنك الاستفادة منها في تصحيح الأخطاء باستخدام أدوات المطوّر.
 
-Following these guidelines helps you follow how these actions flow throughout your application.
+اتباع هذه الإرشادات يساعدك على تتبّع كيفية تدفق هذه الـ actions في تطبيقك.
 
-Let's look at an example action of initiating a login request.
+لنلقِ نظرة على مثال لـ action يبدأ طلب (request) تسجيل الدخول.
 
 <ngrx-code-example header="login-page.actions.ts">
 
@@ -69,9 +69,9 @@ export const login = createAction(
 
 </ngrx-code-example>
 
-The `createAction` function returns a function, that when called returns an object in the shape of the `Action` interface. The `props` method is used to define any additional metadata needed for the handling of the action. Action creators provide a consistent, type-safe way to construct an action that is being dispatched.
+تُرجع الدالة `createAction` دالة (function) تُرجع عند استدعائها كائنًا (object) له شكل الواجهة (interface) `Action`. وتُستخدم الدالة `props` لتعريف أي metadata إضافي يلزم لمعالجة الـ action. وتوفّر الـ action creators طريقة متسقة وآمنة الأنواع (type-safe) لبناء الـ action الذي سيُرسَل.
 
-Use the action creator to return the `Action` when dispatching.
+استخدم الـ action creator لإرجاع `Action` عند الإرسال.
 
 <ngrx-code-example header="login-page.component.ts">
 
@@ -83,23 +83,23 @@ onSubmit(username: string, password: string) {
 
 </ngrx-code-example>
 
-The `login` action creator receives an object of `username` and `password` and returns a plain JavaScript object with a `type` property of `[Login Page] Login`, with `username` and `password` as additional properties.
+يستقبل الـ action creator المسمّى `login` كائنًا يحتوي على `username` و`password`، ويُرجع كائن JavaScript عاديًا فيه خاصية `type` قيمتها `[Login Page] Login`، مع `username` و`password` كخاصيتين (properties) إضافيتين.
 
-The returned action has very specific context about where the action came from and what event happened.
+يحمل الـ action المُرجَع سياقًا دقيقًا جدًا عن مصدره والحدث الذي وقع.
 
-- The category of the action is captured within the square brackets `[]`.
-- The category is used to group actions for a particular area, whether it be a component page, backend API, or browser API.
-- The `Login` text after the category is a description about what event occurred from this action. In this case, the user clicked a login button from the login page to attempt to authenticate with a username and password.
+- تُحدَّد فئة الـ action داخل الأقواس المربعة `[]`.
+- تُستخدم الفئة لتجميع الـ actions الخاصة بمجال معين، سواء كان صفحة component أو API في الـ backend أو API في المتصفح.
+- يصف النص `Login` الذي يلي الفئة الحدث الذي وقع بهذا الـ action. وفي هذه الحالة نقر المستخدم زر تسجيل الدخول في صفحة تسجيل الدخول لمحاولة المصادقة باسم المستخدم وكلمة المرور.
 
 <ngrx-docs-alert type="inform">
 
-**Note:** You can also write actions using class-based action creators, which was the previously defined way before action creators were introduced in NgRx. If you are looking for examples of class-based action creators, visit the documentation for [versions 7.x and prior](https://v7.ngrx.io/guide/store/actions).
+**ملاحظة:** يمكنك أيضًا كتابة الـ actions باستخدام action creators قائمة على الأصناف (classes)، وهي الطريقة التي كانت معتمدة قبل ظهور الـ action creators في NgRx. وإذا كنت تبحث عن أمثلة لـ action creators من هذا النوع، فزر التوثيق الخاص بـ [الإصدارات 7.x وما قبلها](https://v7.ngrx.io/guide/store/actions).
 
 </ngrx-docs-alert>
 
-## Dispatching actions on signal changes
+## إرسال الـ actions عند تغيّر الـ signals {#dispatching-actions-on-signal-changes}
 
-You can also dispatch functions that return actions, with property values derived from signals:
+يمكنك أيضًا إرسال (dispatch) دوال (functions) تُرجع actions، وتُشتق قيم خصائصها (properties) من الـ signals:
 
 <ngrx-code-example header="book.component.ts">
 
@@ -115,9 +115,9 @@ class BookComponent {
 
 </ngrx-code-example>
 
-`dispatch` executes initially and every time the `bookId` changes. If `dispatch` is called within an injection context, the signal is tracked until the context is destroyed. In the example above, that would be when `BookComponent` is destroyed.
+يُنفَّذ `dispatch` في البداية وفي كل مرة تتغيّر فيها `bookId`. وإذا استُدعي `dispatch` داخل injection context، فإن الـ signal يُتتبَّع حتى يُدمَّر الـ injection context. وفي المثال أعلاه يحدث ذلك عند تدمير `BookComponent`.
 
-When `dispatch` is called outside a component's injection context, the signal is tracked globally throughout the application's lifecycle. To ensure proper cleanup in such a case, provide the component's injector to the `dispatch` method:
+وعند استدعاء `dispatch` خارج injection context الخاص بالـ component، يُتتبَّع الـ signal على مستوى التطبيق طوال دورة حياته (lifecycle). ولضمان التنظيف الصحيح في هذه الحالة، مرّر الـ injector الخاص بالـ component إلى دالة الصنف (method) `dispatch`:
 
 <ngrx-code-example header="book.component.ts">
 
@@ -138,7 +138,7 @@ class BookComponent {
 
 </ngrx-code-example>
 
-When passing a function to the `dispatch` method, it returns an `EffectRef`. For manual cleanup, call the `destroy` method on the `EffectRef`:
+عند تمرير دالة إلى دالة الصنف `dispatch`، فإنها تُرجع `EffectRef`. وللتنظيف اليدوي، استدعِ دالة الصنف `destroy` على الـ `EffectRef`:
 
 <ngrx-code-example header="book.component.ts">
 
@@ -166,9 +166,9 @@ class BookComponent {
 
 </ngrx-code-example>
 
-## Next Steps
+## الخطوات التالية {#next-steps}
 
-Action's only responsibilities are to express unique events and intents. Learn how they are handled in the guides below.
+مسؤولية الـ actions الوحيدة هي التعبير عن الأحداث (events) والنوايا الفريدة. تعرّف على كيفية معالجتها في الأدلة أدناه.
 
-- [Reducers](guide/store/reducers)
-- [Effects](guide/effects)
+- [الـ reducers](guide/store/reducers)
+- [الـ effects](guide/effects)

@@ -1,89 +1,89 @@
-# @ngrx/store
+# @ngrx/store {#ngrx-store}
 
-Store is RxJS powered global state management for Angular applications, inspired by Redux. Store is a controlled state container designed to help write performant, consistent applications on top of Angular.
+يوفّر Store إدارة للحالة (state) العامة في تطبيقات Angular، مبنية على RxJS ومستوحاة من Redux. وهو حاوية منضبطة للحالة، صُمّمت لتساعدك على كتابة تطبيقات عالية الأداء ومتسقة فوق Angular.
 
-## Key concepts
+## المفاهيم الأساسية {#key-concepts}
 
-- [Actions](guide/store/actions) describe unique events that are dispatched from components and services.
-- State changes are handled by pure functions called [reducers](guide/store/reducers) that take the current state and the latest action to compute a new state.
-- [Selectors](guide/store/selectors) are pure functions used to select, derive and compose pieces of state.
-- State is accessed with the `Store`, an observable of state and an observer of actions.
+- تصف [الـ actions](guide/store/actions) أحداثًا (events) فريدة تُرسَل (dispatch) من الـ components والـ services.
+- تتولى معالجة تغييرات الحالة (state) دوال نقية (pure functions) تسمى [reducers](guide/store/reducers)، وهي تأخذ الحالة الحالية وآخر action لتحسب حالة جديدة.
+- [الـ selectors](guide/store/selectors) دوال نقية تُستخدم لاختيار أجزاء الحالة واشتقاقها وتركيبها.
+- يكون الوصول إلى الحالة عبر `Store`، وهو يعمل كـ observable للحالة وكـ observer للـ actions.
 
-## Local state management
+## إدارة الحالة المحلية {#local-state-management}
 
-NgRx Store is mainly for managing global state across an entire application. In cases where you need to manage temporary or local component state, consider using [NgRx Signals](guide/signals).
+يُستخدم NgRx Store في المقام الأول لإدارة الحالة (state) العامة في التطبيق كله. وإذا احتجت إلى إدارة حالة مؤقتة أو حالة محلية خاصة بـ component، ففكّر في استخدام [NgRx Signals](guide/signals).
 
-## Installation
+## التثبيت {#installation}
 
-Detailed installation instructions can be found on the [Installation](guide/store/install) page.
+تجد تعليمات التثبيت المفصلة في صفحة [التثبيت](guide/store/install).
 
-## Diagram
+## المخطط {#diagram}
 
-The following diagram represents the overall general flow of application state in NgRx.
+يمثّل المخطط التالي التدفق العام لحالة (state) التطبيق في NgRx.
 
 <figure>
-  <img src="images/guide/store/state-management-lifecycle.png" alt="NgRx State Management Lifecycle Diagram" width="100%" height="100%" />
+  <img src="images/guide/store/state-management-lifecycle.png" alt="مخطط دورة حياة إدارة الحالة في NgRx" width="100%" height="100%" />
 </figure>
 
 <ngrx-docs-alert type="inform">
 
-**Note:** All `Actions` that are dispatched within an application state are always first processed by the `Reducers` before being handled by the `Effects` of the application state.
+**ملاحظة:** كل `Actions` تُرسَل داخل حالة التطبيق تعالجها `Reducers` أولًا دائمًا، قبل أن تتعامل معها `Effects` الخاصة بحالة التطبيق.
 
 </ngrx-docs-alert>
 
-## Tutorial
+## الدرس التطبيقي {#tutorial}
 
-The following tutorial shows you how to manage the state of a counter, and how to select and display it within an Angular component.
+يوضح لك الدرس التالي كيف تدير حالة (state) عدّاد، وكيف تختارها وتعرضها داخل component في Angular.
 
 <ngrx-docs-stackblitz name="store" embedded></ngrx-docs-stackblitz>
 
-1.  Generate a new project using the <ngrx-docs-stackblitz name="ngrx-start"></ngrx-docs-stackblitz>.
+1.  أنشئ مشروعًا جديدًا باستخدام <ngrx-docs-stackblitz name="ngrx-start"></ngrx-docs-stackblitz>.
 
-2.  Right click on the `src` folder in StackBlitz and create a new file named `counter.actions.ts` to describe the counter actions to increment, decrement, and reset its value.
+2.  انقر بزر الفأرة الأيمن على المجلد `src` في StackBlitz وأنشئ ملفًا جديدًا باسم `counter.actions.ts` لوصف الـ actions الخاصة بالعدّاد: زيادة قيمته ونقصانها وإعادة ضبطها.
 
 <ngrx-code-example header="src/counter.actions.ts" path="store/src/counter.actions.ts">
 
 </ngrx-code-example>
 
-3.  Define a reducer function to handle changes in the counter value based on the provided actions.
+3.  عرّف دالة (function) reducer تعالج التغييرات في قيمة العدّاد بناءً على الـ actions المُعطاة.
 
 <ngrx-code-example header="src/counter.reducer.ts" path="store/src/counter.reducer.ts">
 
 </ngrx-code-example>
 
-4.  Add the `provideStore` function in the `providers` array of your `ApplicationConfig` (within `app.config.ts`) with an object containing the `count` and the `counterReducer` that manages the state of the counter. The `provideStore` method registers the global providers needed to access the `Store` throughout your application.
+4.  أضف الدالة `provideStore` إلى مصفوفة (array) `providers` في `ApplicationConfig` (داخل `app.config.ts`) مع كائن (object) يحتوي على `count` و`counterReducer` اللذين يديران حالة العدّاد. تسجّل الدالة `provideStore` الـ providers العامة اللازمة للوصول إلى `Store` في أنحاء تطبيقك كله.
 
 <ngrx-code-example header="src/app.config.ts" path="store/src/app.config.ts">
 
 </ngrx-code-example>
 
-5.  Create a new file called `my-counter.component.ts` in a folder named `my-counter` within the `app` folder that defines a new component called `MyCounterComponent`. This component renders buttons that allow the user to change the count state. Also add the component's HTML template to the component using the `template` property. If you prefer to use an external HTML file for the template, create a file named `my-counter.component.html` in the same folder and move the template code there, then update the `templateUrl` property of the component accordingly.
+5.  أنشئ ملفًا جديدًا باسم `my-counter.component.ts` داخل مجلد باسم `my-counter` في المجلد `app`، يعرّف component جديدًا باسم `MyCounterComponent`. يعرض هذا الـ component أزرارًا تتيح للمستخدم تغيير حالة `count`. أضف أيضًا الـ template بصيغة HTML إلى الـ component باستخدام الخاصية (property) `template`. وإذا فضّلت استخدام ملف HTML خارجي للـ template، فأنشئ ملفًا باسم `my-counter.component.html` في المجلد نفسه وانقل شيفرة الـ template إليه، ثم عدّل الخاصية `templateUrl` في الـ component وفقًا لذلك.
 
 <ngrx-code-example header="src/my-counter/my-counter.component.todo.ts" path="store/src/my-counter/my-counter.component.todo.ts">
 
 </ngrx-code-example>
 
-6.  Add the new component to your AppComponent's imports and declare it in the template:
+6.  أضف الـ component الجديد إلى مصفوفة imports في AppComponent وضعه في الـ template:
 
 <ngrx-code-example header="src/app.component.ts" path="store/src/app.component.ts">
 
 </ngrx-code-example>
 
-7.  Inject the store into `MyCounterComponent` and connect the `count$` stream to the store's `count` state. Implement the `increment`, `decrement`, and `reset` methods by dispatching actions to the store.
+7.  احقن الـ store في `MyCounterComponent` واربط الـ stream المسمّى `count$` بحالة `count` في الـ store. ثم نفّذ دوال الصنف (method) `increment` و`decrement` و`reset` بإرسال (dispatch) actions إلى الـ store.
 
 <ngrx-code-example header="src/my-counter/my-counter.component.ts" path="store/src/my-counter/my-counter.component.ts">
 
 </ngrx-code-example>
 
-And that's it! Click the increment, decrement, and reset buttons to change the state of the counter.
+وهذا كل شيء! انقر أزرار الزيادة والنقصان وإعادة الضبط لتغيير حالة العدّاد.
 
-Let's cover what you did:
+دعنا نراجع ما فعلته:
 
-- Defined actions to express events.
-- Defined a reducer function to manage the state of the counter.
-- Registered the global state container that is available throughout your application.
-- Injected the `Store` service to dispatch actions and select the current state of the counter.
+- عرّفت actions للتعبير عن الأحداث (events).
+- عرّفت دالة reducer لإدارة حالة العدّاد.
+- سجّلت حاوية الحالة العامة، لتكون متاحة في أنحاء تطبيقك كله.
+- حقنت الـ service المسمّاة `Store` لإرسال الـ actions واختيار الحالة الحالية للعدّاد.
 
-## Next Steps
+## الخطوات التالية {#next-steps}
 
-Learn about the architecture of an NgRx application through [actions](guide/store/actions), [reducers](guide/store/reducers), and [selectors](guide/store/selectors).
+تعرّف على بنية تطبيق NgRx من خلال [الـ actions](guide/store/actions) و[الـ reducers](guide/store/reducers) و[الـ selectors](guide/store/selectors).

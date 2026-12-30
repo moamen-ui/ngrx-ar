@@ -1,16 +1,16 @@
-# Selectors
+# الـ selectors {#selectors}
 
-Selectors are pure functions used for obtaining slices of store state. @ngrx/store provides a few helper functions for optimizing this selection. Selectors provide many features when selecting slices of state:
+الـ selectors دوال نقية (pure functions) تُستخدم للحصول على state slices من حالة (state) الـ store. ويوفّر @ngrx/store عدة دوال مساعدة لتحسين هذا الاختيار. وتقدّم الـ selectors مزايا كثيرة عند اختيار الـ state slices:
 
-- Portability
-- Memoization
-- Composition
-- Testability
-- Type Safety
+- قابلية النقل
+- الـ memoization
+- التركيب
+- قابلية الاختبار
+- أمان الأنواع
 
-When using the `createSelector` and `createFeatureSelector` functions @ngrx/store keeps track of the latest arguments in which your selector function was invoked. Because selectors are [pure functions](https://en.wikipedia.org/wiki/Pure_function), the last result can be returned when the arguments match without reinvoking your selector function. This can provide performance benefits, particularly with selectors that perform expensive computation. This practice is known as [memoization](https://en.wikipedia.org/wiki/Memoization).
+عند استخدام الدالتين `createSelector` و`createFeatureSelector`، يتتبّع @ngrx/store آخر الوسائط (arguments) التي استُدعيت بها دالة الـ selector. ولأن الـ selectors [دوال نقية](https://en.wikipedia.org/wiki/Pure_function)، يمكن إرجاع آخر نتيجة عندما تتطابق الوسائط دون إعادة استدعاء دالة الـ selector. وقد يحسّن هذا الأداء، خصوصًا مع الـ selectors التي تُجري حسابات مكلفة. وتُعرف هذه الممارسة بـ [memoization](https://en.wikipedia.org/wiki/Memoization).
 
-### Using a selector for one piece of state
+### استخدام selector لجزء واحد من الحالة {#using-a-selector-for-one-piece-of-state}
 
 <ngrx-code-example header="index.ts">
 
@@ -35,19 +35,19 @@ export const selectFeatureCount = createSelector(
 
 </ngrx-code-example>
 
-### Using selectors for multiple pieces of state
+### استخدام selectors لعدة أجزاء من الحالة {#using-selectors-for-multiple-pieces-of-state}
 
-The `createSelector` can be used to select some data from the state based on several slices of the same state.
+يمكن استخدام `createSelector` لاختيار بعض البيانات من الحالة (state) بناءً على عدة state slices من الحالة نفسها.
 
-The `createSelector` function can take up to 8 selector functions for more complete state selections.
+يمكن أن تأخذ الدالة `createSelector` حتى 8 دوال (functions) selector لاختيارات أكثر اكتمالًا للحالة.
 
-For example, imagine you have a `selectedUser` object in the state. You also have an `allBooks` array of book objects.
+على سبيل المثال، تخيّل أن لديك كائنًا (object) `selectedUser` في الحالة. ولديك أيضًا مصفوفة (array) `allBooks` من كائنات الكتب.
 
-And you want to show all books for the current user.
+وتريد عرض كل الكتب الخاصة بالمستخدم الحالي.
 
-You can use `createSelector` to achieve just that. Your visible books will always be up to date even if you update them in `allBooks`. They will always show the books that belong to your user if there is one selected and will show all the books when there is no user selected.
+يمكنك استخدام `createSelector` لتحقيق ذلك تمامًا. وستظل الكتب المرئية محدّثة دائمًا حتى لو حدّثتها في `allBooks`. وستعرض دائمًا الكتب التي تخص المستخدم إذا كان هناك مستخدم محدد، وستعرض كل الكتب إذا لم يكن هناك مستخدم محدد.
 
-The result will be just some of your state filtered by another section of the state. And it will be always up to date.
+ستكون النتيجة جزءًا من حالتك مُصفّى بحسب جزء آخر من الحالة، وستكون محدّثة دائمًا.
 
 <ngrx-code-example header="index.ts">
 
@@ -90,8 +90,8 @@ export const selectVisibleBooks = createSelector(
 
 </ngrx-code-example>
 
-The `createSelector` function also provides the ability to pass a dictionary of selectors without a projector.
-In this case, `createSelector` will generate a projector function that maps the results of the input selectors to a dictionary.
+تتيح الدالة `createSelector` أيضًا تمرير قاموس (dictionary) من الـ selectors دون projector.
+وفي هذه الحالة، ستولّد `createSelector` دالة projector تحوّل نتائج الـ selectors المُدخلة إلى قاموس.
 
 ```ts
 // result type - { books: Book[]; query: string }
@@ -101,20 +101,20 @@ const selectBooksPageViewModel = createSelector({
 });
 ```
 
-### Using selectors with props
+### استخدام الـ selectors مع props {#using-selectors-with-props}
 
 <ngrx-docs-alert type="error">
 
-Selectors with props are [deprecated](https://github.com/ngrx/platform/issues/2980) and will be removed in v23.
+الـ selectors التي تستخدم props [مهملة (deprecated)](https://github.com/ngrx/platform/issues/2980) وستُزال في الإصدار v23.
 
 </ngrx-docs-alert>
 
-To select a piece of state based on data that isn't available in the store you can pass `props` to the selector function. These `props` gets passed through every selector and the projector function.
-To do so we must specify these `props` when we use the selector inside our component.
+لاختيار جزء من الحالة (state) بناءً على بيانات غير متوفرة في الـ store، يمكنك تمرير `props` إلى دالة (function) الـ selector. وتُمرَّر هذه الـ `props` عبر كل selector ودالة الـ projector.
+ولفعل ذلك يجب أن نحدد هذه الـ `props` عندما نستخدم الـ selector داخل الـ component.
 
-For example if we have a counter and we want to multiply its value, we can add the multiply factor as a `prop`:
+فعلى سبيل المثال، إذا كان لدينا عدّاد ونريد ضرب قيمته، يمكننا إضافة عامل الضرب كـ `prop`:
 
-The last argument of a selector or a projector is the `props` argument, for our example it looks as follows:
+آخر وسيط (argument) في الـ selector أو الـ projector هو وسيط `props`، ويبدو في مثالنا كما يلي:
 
 <ngrx-code-example header="index.ts">
 
@@ -127,7 +127,7 @@ export const selectCount = createSelector(
 
 </ngrx-code-example>
 
-Inside the component we can define the `props`:
+داخل الـ component يمكننا تعريف الـ `props`:
 
 <ngrx-code-example header="app.component.ts">
 
@@ -139,9 +139,9 @@ ngOnInit() {
 
 </ngrx-code-example>
 
-Keep in mind that a selector only keeps the previous input arguments in its cache. If you reuse this selector with another multiply factor, the selector would always have to re-evaluate its value. This is because it's receiving both of the multiply factors (e.g. one time `2`, the other time `4`). In order to correctly memoize the selector, wrap the selector inside a factory function to create different instances of the selector.
+ضع في اعتبارك أن الـ selector لا يحتفظ في الـ cache الخاص به إلا بآخر وسائط مُدخلة. فإذا أعدت استخدام هذا الـ selector مع عامل ضرب آخر، فسيضطر دائمًا إلى إعادة حساب قيمته، لأنه يستقبل عاملَي الضرب معًا (مثلًا `2` مرة و`4` مرة أخرى). ولكي يعمل الـ memoization للـ selector بشكل صحيح، غلّف الـ selector داخل دالة factory لإنشاء نسخ مختلفة من الـ selector.
 
-The following is an example of using multiple counters differentiated by `id`.
+فيما يلي مثال على استخدام عدة عدّادات يتميّز كل منها بـ `id`.
 
 <ngrx-code-example header="index.ts">
 
@@ -155,7 +155,7 @@ export const selectCount = () =>
 
 </ngrx-code-example>
 
-The component's selectors are now calling the factory function to create different selector instances:
+تستدعي الـ selectors الخاصة بالـ component الآن دالة الـ factory لإنشاء نسخ مختلفة من الـ selector:
 
 <ngrx-code-example header="app.component.ts">
 
@@ -169,9 +169,9 @@ ngOnInit() {
 
 </ngrx-code-example>
 
-## Selecting Feature States
+## اختيار الـ feature states {#selecting-feature-states}
 
-The `createFeatureSelector` is a convenience method for returning a top level feature state. It returns a typed selector function for a feature slice of state.
+الدالة `createFeatureSelector` دالة (function) مساعدة تُرجع feature state من المستوى الأعلى. وتُرجع دالة selector محددة الأنواع لـ feature slice من الحالة (state).
 
 <ngrx-code-example header="index.ts">
 
@@ -197,13 +197,13 @@ export const selectFeatureCount = createSelector(
 
 <ngrx-docs-alert type="inform">
 
-Using a [Feature Creator](guide/store/feature-creators) generates the top-level selector and child selectors for each feature state property.
+عند استخدام [Feature Creator](guide/store/feature-creators) يُولَّد الـ selector ذو المستوى الأعلى والـ selectors الفرعية لكل خاصية (property) من خصائص الـ feature state.
 
 </ngrx-docs-alert>
 
-## Resetting Memoized Selectors
+## إعادة ضبط الـ memoized selectors {#resetting-memoized-selectors}
 
-The selector function returned by calling `createSelector` or `createFeatureSelector` initially has a memoized value of `null`. After a selector is invoked the first time its memoized value is stored in memory. If the selector is subsequently invoked with the same arguments it will return the memoized value. If the selector is then invoked with different arguments it will recompute and update its memoized value. Consider the following:
+يبدأ الـ memoized value لدالة (function) الـ selector التي يُرجعها استدعاء `createSelector` أو `createFeatureSelector` بالقيمة `null`. وبعد استدعاء الـ selector أول مرة يُخزَّن الـ memoized value في الذاكرة. وإذا استُدعي الـ selector لاحقًا بالوسائط (arguments) نفسها فسيُرجع الـ memoized value. وإذا استُدعي بعد ذلك بوسائط مختلفة فسيعيد حسابه ويحدّث الـ memoized value. تأمّل ما يلي:
 
 <ngrx-code-example header="example.ts">
 
@@ -235,7 +235,7 @@ selectTotal(state); // computes the sum of 3 & 5, returning 8. selectTotal now h
 
 </ngrx-code-example>
 
-A selector's memoized value stays in memory indefinitely. If the memoized value is, for example, a large dataset that is no longer needed it's possible to reset the memoized value to null so that the large dataset can be removed from memory. This can be accomplished by invoking the `release` method on the selector.
+يبقى الـ memoized value الخاص بالـ selector في الذاكرة إلى أجل غير محدد. فإذا كان الـ memoized value مثلًا مجموعة بيانات كبيرة لم تعد مطلوبة، يمكن إعادة ضبطه إلى null لكي تُزال مجموعة البيانات الكبيرة من الذاكرة. ويتحقق ذلك باستدعاء دالة الصنف (method) `release` على الـ selector.
 
 <ngrx-code-example header="example.ts">
 
@@ -246,7 +246,7 @@ selectTotal.release(); // memoized value of selectTotal is now null
 
 </ngrx-code-example>
 
-Releasing a selector also recursively releases any ancestor selectors. Consider the following:
+ويؤدي تحرير الـ selector أيضًا إلى تحرير كل الـ selectors التي بُني عليها، بشكل تعاودي. تأمّل ما يلي:
 
 <ngrx-code-example header="index.ts">
 
@@ -294,19 +294,19 @@ selectTotal.release();
 
 </ngrx-code-example>
 
-## Using Store Without Type Generic
+## استخدام Store دون generic للنوع {#using-store-without-type-generic}
 
-The most common way to select information from the store is to use a selector function defined with `createSelector`. TypeScript is able to automatically infer types from `createSelector`, which reduces the need to provide the shape of the state to `Store` via a generic argument.
+الطريقة الأكثر شيوعًا لاختيار المعلومات من الـ store هي استخدام دالة (function) selector معرّفة بـ `createSelector`. ويستطيع TypeScript استنتاج الأنواع (type inference) من `createSelector` تلقائيًا، مما يقلل الحاجة إلى تزويد `Store` بشكل الحالة (state) عبر وسيط (argument) generic.
 
-So, when injecting `Store` into components and other injectables, the generic type can be omitted. If injected without the generic, the default generic applied is `Store<T = object>`.
+لذلك، عند تزويد الـ components وغيرها من الـ injectables بـ `Store`، يمكن حذف الـ generic. وإذا استُخدم `Store` دون generic فإن الـ generic الافتراضي المُطبَّق هو `Store<T = object>`.
 
 <ngrx-docs-alert type="inform">
 
-It is important to continue to provide a Store type generic if you are using the string version of selectors as types cannot be inferred automatically in those instances.
+من المهم الاستمرار في تزويد Store بنوع generic إذا كنت تستخدم الـ selectors بصيغة السلسلة النصية (string)، لأنه لا يمكن استنتاج الأنواع تلقائيًا في تلك الحالات.
 
 </ngrx-docs-alert>
 
-The follow example demonstrates the use of `Store` without providing a generic:
+يوضح المثال التالي استخدام `Store` دون تزويده بـ generic:
 
 <ngrx-code-example header="app.component.ts">
 
@@ -320,9 +320,9 @@ export class AppComponent {
 
 </ngrx-code-example>
 
-When using strict mode, the `select` method will expect to be passed a selector whose base selects from an `object`.
+عند استخدام strict mode، تتوقع دالة الصنف `select` أن يُمرَّر إليها selector يختار في الأساس من `object`.
 
-This is the default behavior of `createFeatureSelector` when providing only one generic argument:
+وهذا هو السلوك الافتراضي للدالة `createFeatureSelector` عند تزويدها بوسيط generic واحد فقط:
 
 <ngrx-code-example header="index.ts">
 
@@ -348,11 +348,11 @@ export const selectFeatureCount = createSelector(
 
 </ngrx-code-example>
 
-## Using Signal Selector
+## استخدام signal selector {#using-signal-selector}
 
-The `selectSignal` method expects a selector as an input argument and returns a signal of the selected state slice. It has a similar signature to the `select` method, but unlike `select`, `selectSignal` returns a signal instead of an observable.
+تتوقع دالة الصنف (method) `selectSignal` الحصول على selector كوسيط (argument) إدخال، وتُرجع signal للـ state slice المختار. ولها توقيع مشابه لدالة الصنف `select`، لكن على عكس `select`، تُرجع `selectSignal` signal بدلًا من observable.
 
-### Example Usage in Components
+### مثال على الاستخدام في الـ components {#example-usage-in-components}
 
 ```typescript
 import { Component, inject } from '@angular/core';
@@ -381,25 +381,25 @@ export class UsersComponent {
 }
 ```
 
-### Selecting with Equality Function
+### الاختيار مع دالة المساواة {#selecting-with-equality-function}
 
-Similar to the `computed` function, the `selectSignal` method also accepts the equality function to stop the recomputation of the deeper dependency chain if two values are determined to be equal.
+على غرار الدالة `computed`، تقبل دالة الصنف `selectSignal` أيضًا دالة المساواة (equality function) لإيقاف إعادة حساب سلسلة الاعتماديات (dependencies) الأعمق إذا تبيّن أن قيمتين متساويتان.
 
-## Advanced Usage
+## الاستخدام المتقدم {#advanced-usage}
 
-Selectors empower you to compose a [read model for your application state](https://docs.microsoft.com/en-us/azure/architecture/patterns/cqrs#solution).
-In terms of the CQRS architectural pattern, NgRx separates the read model (selectors) from the write model (reducers).
-An advanced technique is to combine selectors with [RxJS pipeable operators](https://rxjs.dev/guide/operators#what-are-operators).
+تمكّنك الـ selectors من تركيب [نموذج قراءة (read model) لحالة (state) تطبيقك](https://docs.microsoft.com/en-us/azure/architecture/patterns/cqrs#solution).
+ومن منظور النمط المعماري CQRS، يفصل NgRx نموذج القراءة (الـ selectors) عن نموذج الكتابة (الـ reducers).
+ومن التقنيات المتقدمة الجمع بين الـ selectors و[الـ pipeable operators في RxJS](https://rxjs.dev/guide/operators#what-are-operators).
 
-This section covers some basics of how selectors compare to pipeable operators and demonstrates how `createSelector` and `scan` are utilized to display a history of state transitions.
+يغطي هذا القسم بعض أساسيات مقارنة الـ selectors بالـ pipeable operators، ويوضح كيف تُستخدم `createSelector` و`scan` لعرض سجل لانتقالات الحالة.
 
-### Breaking Down the Basics
+### تفصيل الأساسيات {#breaking-down-the-basics}
 
-#### Select a non-empty state using pipeable operators
+#### اختيار حالة غير فارغة باستخدام pipeable operators {#select-a-non-empty-state-using-pipeable-operators}
 
-Let's pretend we have a selector called `selectValues` and the component for displaying the data is only interested in defined values, i.e., it should not display empty states.
+لنفترض أن لدينا selector باسم `selectValues`، وأن الـ component الذي يعرض البيانات لا يهتم إلا بالقيم المعرّفة، أي أنه لا ينبغي أن يعرض حالات (states) فارغة.
 
-We can achieve this behaviour by using only RxJS pipeable operators:
+يمكننا تحقيق هذا السلوك باستخدام RxJS pipeable operators فقط:
 
 <ngrx-code-example header="app.component.ts">
 
@@ -416,7 +416,7 @@ store
 
 </ngrx-code-example>
 
-The above can be further rewritten to use the `select()` utility function from NgRx:
+ويمكن إعادة كتابة ما سبق ليستخدم دالة `select()` المساعدة من NgRx:
 
 <ngrx-code-example header="app.component.ts">
 
@@ -434,9 +434,9 @@ store
 
 </ngrx-code-example>
 
-#### Solution: Extracting a pipeable operator
+#### الحل: استخراج pipeable operator {#solution-extracting-a-pipeable-operator}
 
-To make the `select()` and `filter()` behaviour a reusable piece of code, we extract a [pipeable operator](https://rxjs.dev/guide/operators) using the RxJS `pipe()` utility function:
+لجعل سلوك `select()` و`filter()` جزءًا من الشيفرة يمكن إعادة استخدامه، نستخرج [pipeable operator](https://rxjs.dev/guide/operators) باستخدام دالة `pipe()` المساعدة من RxJS:
 
 <ngrx-code-example header="app.component.ts">
 
@@ -455,13 +455,13 @@ store.pipe(selectFilteredValues).subscribe(/* .. */);
 
 </ngrx-code-example>
 
-### Advanced Example: Select the last {n} state transitions
+### مثال متقدم: اختيار آخر {n} من انتقالات الحالة {#advanced-example-select-the-last-{n}-state-transitions}
 
-Let's examine the technique of combining NgRx selectors and RxJS operators in an advanced example.
+لنفحص تقنية الجمع بين الـ selectors في NgRx والـ operators في RxJS من خلال مثال متقدم.
 
-In this example, we will write a selector function that projects values from two different slices of the application state.
-The projected state will emit a value when both slices of state have a value.
-Otherwise, the selector will emit an `undefined` value.
+في هذا المثال سنكتب دالة (function) selector تُسقط قيمًا من اثنتين مختلفتين من الـ state slices في حالة (state) التطبيق.
+وستُصدر الحالة المُسقطة قيمة عندما يكون لكلتا الـ state slices قيمة.
+وإلا فسيُصدر الـ selector القيمة `undefined`.
 
 <ngrx-code-example header="index.ts">
 
@@ -481,9 +481,9 @@ export const selectProjectedValues = createSelector(
 
 </ngrx-code-example>
 
-Then, the component should visualize the history of state transitions.
-We are not only interested in the current state but rather like to display the last `n` pieces of state.
-Meaning that we will map a stream of state values (`1`, `2`, `3`) to an array of state values (`[1, 2, 3]`).
+بعد ذلك، يجب أن يعرض الـ component سجل انتقالات الحالة.
+لا نهتم بالحالة الحالية فقط، بل نريد عرض آخر `n` من أجزاء الحالة.
+أي أننا سنحوّل stream من قيم الحالة (`1` و`2` و`3`) إلى مصفوفة (array) من قيم الحالة (`[1, 2, 3]`).
 
 <ngrx-code-example header="select-last-state-transition.ts">
 
@@ -508,7 +508,7 @@ export const selectLastStateTransitions = (count: number) => {
 
 </ngrx-code-example>
 
-Finally, the component will subscribe to the store, telling the number of state transitions it wishes to display:
+وأخيرًا، سيشترك (subscribe) الـ component في الـ store، محددًا عدد انتقالات الحالة التي يريد عرضها:
 
 <ngrx-code-example header="app.component.ts">
 

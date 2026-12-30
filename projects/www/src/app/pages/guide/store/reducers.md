@@ -1,23 +1,23 @@
-# Reducers
+# الـ reducers {#reducers}
 
-Reducers in NgRx are responsible for handling transitions from one state to the next state in your application. Reducer functions handle these transitions by determining which [actions](guide/store/actions) to handle based on the action's type.
+الـ reducers في NgRx مسؤولة عن معالجة الانتقال من حالة (state) إلى الحالة التالية في تطبيقك. وتعالج دوال (functions) الـ reducer هذه الانتقالات بتحديد أي [الـ actions](guide/store/actions) ستعالجها، بناءً على نوع الـ action.
 
-## Introduction
+## مقدمة {#introduction}
 
-Reducers are pure functions in that they produce the same output for a given input. They are without side effects and handle each state transition synchronously. Each reducer function takes the latest `Action` dispatched, the current state, and determines whether to return a newly modified state or the original state. This guide shows you how to write reducer functions, register them in your `Store`, and compose feature states.
+الـ reducers دوال نقية (pure functions)، أي أنها تُنتج المخرجات نفسها للمدخلات نفسها. وهي بلا side effects، وتعالج كل انتقال في الحالة (state) بشكل متزامن (synchronous). تأخذ كل دالة reducer آخر `Action` أُرسل والحالة الحالية، وتحدد هل تُرجع حالة جديدة معدّلة أم الحالة الأصلية. يوضح لك هذا الدليل كيف تكتب دوال الـ reducer وتسجّلها في `Store` وتركّب الـ feature states.
 
-## The reducer function
+## دالة الـ reducer {#the-reducer-function}
 
-There are a few consistent parts of every piece of state managed by a reducer.
+هناك بضعة أجزاء ثابتة في كل جزء من الحالة (state) تديره دالة (function) reducer.
 
-- An interface or type that defines the shape of the state.
-- The arguments including the initial state or current state and the current action.
-- The functions that handle state changes for their associated action(s).
+- واجهة (interface) أو نوع (type) يحدد شكل الحالة.
+- الوسائط (arguments)، وتشمل الحالة الابتدائية أو الحالة الحالية، والـ action الحالي.
+- الدوال التي تعالج تغييرات الحالة للـ action أو الـ actions المرتبطة بها.
 
-Below is an example of a set of actions to handle the state of a scoreboard,
-and the associated reducer function.
+فيما يلي مثال على مجموعة من الـ actions لمعالجة حالة لوحة النتائج،
+ودالة الـ reducer المرتبطة بها.
 
-First, define some actions for interacting with a piece of state.
+أولًا، عرّف بعض الـ actions للتفاعل مع جزء من الحالة.
 
 <ngrx-code-example header="scoreboard-page.actions.ts">
 
@@ -37,12 +37,12 @@ export const setScores = createAction(
 
 </ngrx-code-example>
 
-Next, create a reducer file that imports the actions and define
-a shape for the piece of state.
+بعد ذلك، أنشئ ملف reducer يستورد الـ actions، وعرّف
+شكلًا لجزء الحالة.
 
-### Defining the state shape
+### تحديد شكل الحالة {#defining-the-state-shape}
 
-Each reducer function is a listener of actions. The scoreboard actions defined above describe the possible transitions handled by the reducer. Import multiple sets of actions to handle additional state transitions within a reducer.
+كل دالة reducer مستمع (listener) للـ actions. وتصف الـ actions الخاصة بلوحة النتائج المعرّفة أعلاه الانتقالات الممكنة التي يعالجها الـ reducer. استورد عدة مجموعات من الـ actions لمعالجة انتقالات حالة (state) إضافية داخل الـ reducer.
 
 <ngrx-code-example header="scoreboard.reducer.ts">
 
@@ -58,14 +58,14 @@ export interface State {
 
 </ngrx-code-example>
 
-You define the shape of the state according to what you are capturing, whether it be a single type such as a number, or a more complex object with multiple properties.
+تحدد شكل الحالة بحسب ما تريد حفظه، سواء كان نوعًا (type) واحدًا مثل رقم، أو كائنًا (object) أكثر تعقيدًا بخصائص (properties) متعددة.
 
-### Setting the initial state
+### تحديد الحالة الابتدائية {#setting-the-initial-state}
 
-The initial state gives the state an initial value, or provides a value if the current state is `undefined`. You set the initial state with defaults for your required state properties.
+تمنح الحالة الابتدائية (initial state) الحالة قيمة أولية، أو توفّر قيمة إذا كانت الحالة الحالية `undefined`. وتحدد الحالة الابتدائية بقيم افتراضية لخصائص (properties) الحالة المطلوبة.
 
-Create and export a variable to capture the initial state with one or
-more default values.
+أنشئ متغيرًا (variable) وصدّره لحفظ الحالة الابتدائية بقيمة افتراضية واحدة أو
+أكثر.
 
 <ngrx-code-example header="scoreboard.reducer.ts">
 
@@ -78,11 +78,11 @@ export const initialState: State = {
 
 </ngrx-code-example>
 
-The initial values for the `home` and `away` properties of the state are 0.
+القيمتان الابتدائيتان للخاصيتين `home` و`away` في الحالة هما 0.
 
-### Creating the reducer function
+### إنشاء دالة الـ reducer {#creating-the-reducer-function}
 
-The reducer function's responsibility is to handle the state transitions in an immutable way. Create a reducer function that handles the actions for managing the state of the scoreboard using the `createReducer` function.
+مسؤولية دالة (function) الـ reducer هي معالجة انتقالات الحالة (state) دون تعديل القيمة نفسها (immutable). أنشئ دالة reducer تعالج الـ actions الخاصة بإدارة حالة لوحة النتائج باستخدام الدالة `createReducer`.
 
 <ngrx-code-example header="scoreboard.reducer.ts">
 
@@ -110,25 +110,25 @@ export const scoreboardReducer = createReducer(
 
 </ngrx-code-example>
 
-In the example above, the reducer is handling 4 actions: `[Scoreboard Page] Home Score`, `[Scoreboard Page] Away Score`, `[Scoreboard Page] Score Reset` and `[Scoreboard Page] Set Scores`. Each action is strongly-typed. Each action handles the state transition immutably. This means that the state transitions are not modifying the original state, but are returning a new state object using the spread operator. The spread syntax copies the properties from the current state into the object, creating a new reference. This ensures that a new state is produced with each change, preserving the purity of the change. This also promotes referential integrity, guaranteeing that the old reference was discarded when a state change occurred.
+في المثال أعلاه يعالج الـ reducer أربعة actions هي: `[Scoreboard Page] Home Score` و`[Scoreboard Page] Away Score` و`[Scoreboard Page] Score Reset` و`[Scoreboard Page] Set Scores`. وكل action محدد الأنواع (strongly typed). وكل action يعالج انتقال الحالة دون تعديل القيمة نفسها، أي أن انتقالات الحالة لا تعدّل الحالة الأصلية، بل تُرجع كائن (object) حالة جديدًا باستخدام عامل الانتشار (spread operator). وتنسخ صيغة الانتشار الخصائص (properties) من الحالة الحالية إلى الكائن، فتنشئ مرجعًا (reference) جديدًا. وهذا يضمن إنتاج حالة جديدة مع كل تغيير، مع الحفاظ على نقاء التغيير. كما يعزز سلامة المراجع، إذ يضمن التخلص من المرجع القديم عند حدوث تغيير في الحالة.
 
 <ngrx-docs-alert type="inform">
 
-**Note:** The [spread operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) only does shallow copying and does not handle deeply nested objects. You need to copy each level in the object to ensure immutability. There are libraries that handle deep copying including [lodash](https://lodash.com) and [immer](https://github.com/mweststrate/immer).
+**ملاحظة:** لا ينسخ [عامل الانتشار](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) إلا نسخًا سطحيًا (shallow copy)، ولا يتعامل مع الكائنات المتداخلة بعمق. عليك نسخ كل مستوى في الكائن لضمان ثبات البيانات (immutability). وهناك مكتبات تتولى النسخ العميق، منها [lodash](https://lodash.com) و[immer](https://github.com/mweststrate/immer).
 
 </ngrx-docs-alert>
 
-When an action is dispatched, _all registered reducers_ receive the action. Whether they handle the action is determined by the `on` functions that associate one or more actions with a given state change.
+عندما يُرسَل (dispatch) action، تستقبله _كل الـ reducers المسجّلة_. ويتحدد ما إذا كانت ستعالجه بحسب الدوال `on` التي تربط action واحدًا أو أكثر بتغيير معين في الحالة.
 
 <ngrx-docs-alert type="inform">
 
-**Note:** You can also write reducers using switch statements, which was the previously defined way before reducer creators were introduced in NgRx. If you are looking for examples of reducers using switch statements, visit the documentation for [versions 7.x and prior](https://v7.ngrx.io/guide/store/reducers).
+**ملاحظة:** يمكنك أيضًا كتابة الـ reducers باستخدام عبارات switch، وهي الطريقة التي كانت معتمدة قبل ظهور reducer creators في NgRx. وإذا كنت تبحث عن أمثلة لـ reducers تستخدم عبارات switch، فزر التوثيق الخاص بـ [الإصدارات 7.x وما قبلها](https://v7.ngrx.io/guide/store/reducers).
 
 </ngrx-docs-alert>
 
-## Registering root state
+## تسجيل حالة الـ root {#registering-root-state}
 
-The state of your application is defined as one large object. Registering reducer functions to manage parts of your state only defines keys with associated values in the object. To register the global `Store` within your application, use the `StoreModule.forRoot()` method with a map of key/value pairs that define your state. The `StoreModule.forRoot()` registers the global providers for your application, including the `Store` service you inject into your components and services to dispatch actions and select pieces of state.
+تُعرَّف حالة تطبيقك ككائن (object) واحد كبير. وتسجيل دوال (functions) الـ reducer لإدارة أجزاء من الحالة (state) لا يفعل أكثر من تعريف مفاتيح لها قيم مرتبطة داخل هذا الكائن. ولتسجيل الـ `Store` العام في تطبيقك، استخدم دالة الصنف (method) `StoreModule.forRoot()` مع خريطة من أزواج المفتاح/القيمة التي تحدد حالتك. وتسجّل `StoreModule.forRoot()` الـ providers العامة لتطبيقك، ومنها الـ service `Store` الذي تحقنه في الـ components والـ services لإرسال الـ actions واختيار أجزاء من الحالة.
 
 <ngrx-code-example header="app.module.ts">
 
@@ -145,11 +145,11 @@ export class AppModule {}
 
 </ngrx-code-example>
 
-Registering states with `StoreModule.forRoot()` ensures that the states are defined upon application startup. In general, you register root states that always need to be available to all areas of your application immediately.
+يضمن تسجيل الحالات باستخدام `StoreModule.forRoot()` أن تكون الحالات معرّفة عند بدء التطبيق. وبوجه عام، تسجّل حالات الـ root التي يجب أن تكون متاحة فورًا ودائمًا لكل أجزاء تطبيقك.
 
-### Using the Standalone API
+### استخدام الـ Standalone API {#using-the-standalone-api}
 
-Registering the root store and state can also be done using the standalone APIs if you are bootstrapping an Angular application using standalone features.
+يمكنك أيضًا تسجيل الـ root store والحالة (state) باستخدام standalone APIs إذا كنت تشغّل تطبيق Angular باستخدام ميزات standalone.
 
 <ngrx-code-example header="main.ts">
 
@@ -172,15 +172,15 @@ bootstrapApplication(AppComponent, {
 
 <ngrx-docs-alert type="inform">
 
-**Note:** Although you can register reducers in the `provideStore()` function, we recommend keeping `provideStore()` empty and using the `provideState()` function to register feature states in the root `providers` array.
+**ملاحظة:** رغم أنه يمكنك تسجيل الـ reducers في الدالة `provideStore()`، فإننا نوصي بترك `provideStore()` فارغة واستخدام الدالة `provideState()` لتسجيل الـ feature states في مصفوفة (array) `providers` على مستوى الـ root.
 
 </ngrx-docs-alert>
 
-## Registering feature state
+## تسجيل الـ feature state {#registering-feature-state}
 
-Feature states behave in the same way root states do, but allow you to define them with specific feature areas in your application. Your state is one large object, and feature states register additional keys and values in that object.
+تعمل الـ feature states بالطريقة نفسها التي تعمل بها حالات (states) الـ root، لكنها تتيح لك تعريفها ضمن مجالات الميزات المحددة في تطبيقك. فحالتك كائن (object) واحد كبير، وتسجّل الـ feature states مفاتيح وقيمًا إضافية في هذا الكائن.
 
-Looking at an example state object, you see how a feature state allows your state to be built up incrementally. Let's start with an empty state object.
+بالنظر إلى مثال لكائن حالة، ترى كيف تتيح الـ feature state بناء حالتك تدريجيًا. لنبدأ بكائن حالة فارغ.
 
 <ngrx-code-example header="app.module.ts">
 
@@ -196,7 +196,7 @@ export class AppModule {}
 
 </ngrx-code-example>
 
-Using the Standalone API:
+باستخدام الـ Standalone API:
 
 <ngrx-code-example header="main.ts">
 
@@ -213,13 +213,13 @@ bootstrapApplication(AppComponent, {
 
 </ngrx-code-example>
 
-This registers your application with an empty object for the root state.
+يسجّل هذا تطبيقك بكائن فارغ كحالة الـ root.
 
 ```json
 {}
 ```
 
-Now use the `scoreboard` reducer with a feature `NgModule` named `ScoreboardModule` to register additional state.
+استخدم الآن الـ reducer المسمّى `scoreboard` مع `NgModule` خاص بالـ feature باسم `ScoreboardModule` لتسجيل حالة إضافية.
 
 <ngrx-code-example header="scoreboard.reducer.ts">
 
@@ -249,9 +249,9 @@ export class ScoreboardModule {}
 
 </ngrx-code-example>
 
-### Using the Standalone API
+### استخدام الـ Standalone API {#using-the-standalone-api}
 
-Feature states are registered in the `providers` array of the route config.
+تُسجَّل الـ feature states في مصفوفة (array) `providers` ضمن إعدادات الـ route.
 
 <ngrx-code-example header="game-routes.ts">
 
@@ -281,11 +281,11 @@ export const routes: Route[] = [
 
 <ngrx-docs-alert type="inform">
 
-**Note:** It is recommended to abstract a feature key string to prevent hardcoding strings when registering feature state and calling `createFeatureSelector`. Alternatively, you can use a [Feature Creator](guide/store/feature-creators) which automatically generates selectors for your feature state.
+**ملاحظة:** يُوصى بوضع مفتاح الـ feature في ثابت (constant) لتجنب كتابة السلاسل النصية (strings) مباشرة عند تسجيل الـ feature state واستدعاء `createFeatureSelector`. وبدلًا من ذلك، يمكنك استخدام [Feature Creator](guide/store/feature-creators) الذي يولّد تلقائيًا الـ selectors الخاصة بالـ feature state.
 
 </ngrx-docs-alert>
 
-Add the `ScoreboardModule` to the `AppModule` to load the state eagerly.
+أضف `ScoreboardModule` إلى `AppModule` لتحميل الحالة (state) بشكل eager.
 
 <ngrx-code-example header="app.module.ts">
 
@@ -302,7 +302,7 @@ export class AppModule {}
 
 </ngrx-code-example>
 
-Using the Standalone API, register the feature state on application bootstrap:
+وباستخدام الـ Standalone API، سجّل الـ feature state عند تشغيل التطبيق:
 
 <ngrx-code-example header="main.ts">
 
@@ -325,7 +325,7 @@ bootstrapApplication(AppComponent, {
 
 </ngrx-code-example>
 
-After the feature is loaded, the `game` key becomes a property in the object and is now managed in the state.
+بعد تحميل الـ feature، يصبح المفتاح `game` خاصية (property) في الكائن (object) ويُدار الآن في الحالة.
 
 ```json
 {
@@ -333,13 +333,13 @@ After the feature is loaded, the `game` key becomes a property in the object and
 }
 ```
 
-Whether your feature states are loaded eagerly or lazily depends on the needs of your application. You use feature states to build up your state object over time and through different feature areas.
+يعتمد تحميل الـ feature states بشكل eager أو lazy على احتياجات تطبيقك. وتستخدم الـ feature states لبناء كائن الحالة بمرور الوقت وعبر مجالات الميزات المختلفة.
 
-## Standalone API in module-based apps
+## الـ Standalone API في التطبيقات القائمة على الـ modules {#standalone-api-in-module-based-apps}
 
-If you have a module-based Angular application, you can still use standalone components. NgRx standalone APIs support this workflow as well.
+إذا كان تطبيق Angular الذي لديك قائمًا على الـ modules، فلا يزال بإمكانك استخدام الـ standalone components. وتدعم standalone APIs في NgRx أسلوب العمل هذا أيضًا.
 
-For module-based apps, you have the `StoreModule.forRoot({...})` included in the `imports` array of your `AppModule`, which registers the root store for dependency injection. Standalone components look for a different injection token that can only be provided by the `provideStore({...})` function detailed above. In order to use NgRx in a standalone component, you must first add the `provideStore({...})` function to the `providers` array in your `AppModule` with the same configuration you have inside of your `forRoot({...})`. For module-based apps with standalone components, you will simply have both.
+في التطبيقات القائمة على الـ modules، يكون `StoreModule.forRoot({...})` مُدرجًا في مصفوفة (array) `imports` في `AppModule`، وهو يسجّل الـ root store من أجل dependency injection. أما الـ standalone components فتبحث عن injection token مختلف لا يمكن توفيره إلا بالدالة `provideStore({...})` الموضحة أعلاه. ولاستخدام NgRx في standalone component، يجب أولًا إضافة الدالة `provideStore({...})` إلى مصفوفة `providers` في `AppModule` بالإعدادات نفسها الموجودة داخل `forRoot({...})`. وفي التطبيقات القائمة على الـ modules التي تستخدم standalone components، سيكون لديك الاثنان معًا.
 
 <ngrx-code-example header="app.module.ts">
 
@@ -357,10 +357,10 @@ export class AppModule {}
 
 </ngrx-code-example>
 
-Note: Similarly, if you are using effects, you will need to register both `EffectsModule.forRoot([...])` and `provideEffects([...])`. For more info, see [Effects](guide/effects).
+ملاحظة: وبالمثل، إذا كنت تستخدم effects، فستحتاج إلى تسجيل كل من `EffectsModule.forRoot([...])` و`provideEffects([...])`. للمزيد، انظر [Effects](guide/effects).
 
-## Next Steps
+## الخطوات التالية {#next-steps}
 
-Reducers are only responsible for deciding which state transitions need to occur for a given action.
+الـ reducers مسؤولة فقط عن تحديد انتقالات الحالة (state) التي يجب أن تحدث لـ action معين.
 
-In an application there is also a need to handle impure actions, such as AJAX requests, in NgRx we call them [Effects](guide/effects).
+وتحتاج التطبيقات أيضًا إلى معالجة actions غير نقية، مثل طلبات (requests) AJAX، ونسمّيها في NgRx [Effects](guide/effects).
