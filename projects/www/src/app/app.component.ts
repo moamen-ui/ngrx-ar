@@ -3,8 +3,6 @@ import {
   inject,
   Injector,
   PLATFORM_ID,
-  signal,
-  effect,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
@@ -16,14 +14,14 @@ import { CodeTabsComponent } from './components/docs/code-tabs.component';
 import { StackblitzComponent } from './components/docs/stackblitz.component';
 import { InstallInstructionsComponent } from './components/docs/install-instructions.component';
 import { FooterComponent } from './components/footer.component';
-import { TopBannerComponent } from './components/top-banner.component';
+import { TranslationStripComponent } from './components/translation-strip.component';
 
 @Component({
   selector: 'ngrx-root',
   imports: [
     RouterOutlet,
     MenuComponent,
-    TopBannerComponent,
+    TranslationStripComponent,
     MarkdownSymbolLinkComponent,
     AlertComponent,
     CodeExampleComponent,
@@ -32,9 +30,7 @@ import { TopBannerComponent } from './components/top-banner.component';
     FooterComponent,
   ],
   template: `
-    @if (isTopBannerVisible()) {
-      <ngrx-top-banner (dismiss)="isTopBannerVisible.set(false)" />
-    }
+    <ngrx-translation-strip />
     <ngrx-menu />
     <div class="content">
       <main>
@@ -47,64 +43,42 @@ import { TopBannerComponent } from './components/top-banner.component';
     `
       :host {
         display: block;
-      }
+        --top-banner-height: 40px;
 
-      :host.top-banner-visible {
-        --top-banner-height: 44px;
-
-        @media only screen and (max-width: 1280px) {
-          --top-banner-height: 70px;
+        @media only screen and (max-width: 600px) {
+          --top-banner-height: 56px;
         }
       }
 
       ngrx-menu {
         position: fixed;
-        left: 0;
+        inset-inline-start: 0;
         top: 0;
       }
 
       .content {
         position: relative;
         width: calc(100% - 270px);
-        left: 270px;
+        inset-inline-start: 270px;
 
         @media only screen and (max-width: 1280px) {
           width: 100%;
-          left: 0;
+          inset-inline-start: 0;
           padding-top: var(--top-banner-height, 0px);
         }
       }
     `,
   ],
-  host: {
-    '[class.top-banner-visible]': 'isTopBannerVisible()',
-  },
 })
 export class AppComponent {
   readonly #injector = inject(Injector);
   readonly #platformId = inject(PLATFORM_ID);
 
-  readonly isTopBannerVisible = signal(false);
-
   constructor() {
     if (isPlatformBrowser(this.#platformId)) {
-      // this.initTopBanner();
       this.installCustomElements();
     }
   }
-
-  // initTopBanner(): void {
-  //   if (localStorage.getItem(TOP_BANNER_DISMISSED_STORAGE_KEY) !== 'true') {
-  //     this.isTopBannerVisible.set(true);
-  //   }
-  //
-  //   effect(() => {
-  //     localStorage.setItem(
-  //       TOP_BANNER_DISMISSED_STORAGE_KEY,
-  //       `${!this.isTopBannerVisible()}`
-  //     );
-  //   });
-  // }
 
   async installCustomElements(): Promise<void> {
     const { createCustomElement } = await import('@angular/elements');

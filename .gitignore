@@ -4,3 +4,4 @@ upstream
 __pycache__
 projects/www/src/app/reference/**/*.json
 projects/www/src/app/examples/**/*.txt
+/work/

@@ -18,10 +18,10 @@ export type AlertType = 'inform' | 'warn' | 'error' | 'help';
         display: block;
         padding: 0px 16px 16px;
         margin: 14px 0;
-        border-left: 8px solid;
+        border-inline-start: 8px solid;
         border-top: 1px solid;
         border-bottom: 1px solid;
-        border-right: 1px solid;
+        border-inline-end: 1px solid;
         border-color: var(--ngrx-border-color);
       }
 

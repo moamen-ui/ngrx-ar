@@ -4,6 +4,27 @@
 @use './theme.scss' as theme;
 @use './code_theme.scss';
 
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyah/thmanyahsans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyah/thmanyahsans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyah/thmanyahsans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 html {
   color-scheme: dark;
   /* Prevent font size inflation */
@@ -13,7 +34,7 @@ html {
   @include mat.theme(
     (
       color: mat.$violet-palette,
-      typography: Roboto,
+      typography: '"Thmanyah Sans", sans-serif',
       density: 0,
     )
   );
@@ -52,7 +73,7 @@ ol[role='list'] {
 /* Set core body defaults */
 body {
   min-height: 100vh;
-  line-height: 1.5;
+  line-height: 1.75;
 }
 
 /* Set shorter line heights on headings and interactive elements */
@@ -63,7 +84,7 @@ h4,
 button,
 input,
 label {
-  line-height: 1.1;
+  line-height: 1.4;
 }
 
 /* Balance text wrapping on headings */
@@ -106,7 +127,7 @@ body {
 }
 body.mat-app-background {
   margin: 0;
-  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-family: 'Thmanyah Sans', 'Helvetica Neue', sans-serif;
   background-color: var(--ngrx-bg);
   color: var(--ngrx-text);
   transition:
@@ -117,6 +138,39 @@ body.mat-app-background {
 code {
   font-family: 'Space Mono', monospace;
   font-variant-ligatures: none;
+}
+
+// Code always reads from left to right inside the Arabic page.
+pre,
+code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+pre {
+  text-align: left;
+  overflow-x: auto;
+}
+
+// Long names and addresses do not push the page sideways on a phone.
+article {
+  min-width: 0;
+
+  h1,
+  h2,
+  h3,
+  a,
+  code:not(pre code, td code) {
+    overflow-wrap: anywhere;
+  }
+}
+
+// Letter spacing breaks the joins between Arabic letters.
+.mat-typography,
+.mat-mdc-button-base,
+.mat-mdc-tab,
+.mat-mdc-tooltip {
+  letter-spacing: normal !important;
 }
 
 a {
@@ -226,13 +280,13 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Oxanium', sans-serif;
+  font-family: 'Thmanyah Sans', 'Oxanium', sans-serif;
 }
 
 @keyframes entrance {
   0% {
     opacity: 0;
-    transform: translateX(-20px);
+    transform: translateX(20px);
   }
   100% {
     opacity: 1;
@@ -247,7 +301,7 @@ h6 {
   }
   100% {
     opacity: 0;
-    transform: translateX(-20px);
+    transform: translateX(20px);
   }
 }
 

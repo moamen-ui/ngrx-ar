@@ -22,6 +22,7 @@ import {
         align-items: center;
         text-decoration: none;
         cursor: pointer;
+        overflow-wrap: anywhere;
         color: var(--ngrx-text-secondary);
         transition: color 0.2s;
       }
@@ -32,9 +33,11 @@ import {
 
       span {
         display: inline-block;
+        flex: none;
         width: 1.5em;
         text-align: center;
-        margin: 0 0.5em 0 0;
+        margin-block: 0;
+        margin-inline: 0 0.5em;
         border-radius: 2px;
         font-weight: bold;
         font-size: 12px;

@@ -35,7 +35,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         aria-label="Open navigation menu"
         [attr.aria-expanded]="isMenuOpen()"
       >
-        <img src="/ngrx-logo-pink.svg" alt="" />
+        <img src="ngrx-logo-pink.svg" alt="" />
         <mat-icon>menu</mat-icon>
       </button>
     </div>
@@ -54,7 +54,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
       </button>
       <div class="sidebar-header">
         <a routerLink="" class="logoLink" (click)="closeMenu()">
-          <img src="/ngrx-logo-pink.svg" alt="ngrx logo" />
+          <img src="ngrx-logo-pink.svg" alt="ngrx logo" />
           NgRx
         </a>
         <ngrx-theme-toggle />
@@ -124,7 +124,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
 
           img {
             width: 30px;
-            margin-right: 8px;
+            margin-inline-end: 8px;
           }
         }
 
@@ -138,13 +138,13 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         flex-direction: column;
         gap: 16px;
         padding: 32px 24px;
-        border-right: 1px solid var(--ngrx-border-color);
+        border-inline-end: 1px solid var(--ngrx-border-color);
         @media only screen and (max-width: 1280px) {
           background-color: var(--ngrx-bg-surface);
           position: fixed;
           top: 0;
-          left: -270px;
-          transition: left 0.3s ease-in-out;
+          inset-inline-start: -270px;
+          transition: inset-inline-start 0.3s ease-in-out;
           width: 270px;
           height: 100lvh;
           overflow-y: scroll;
@@ -153,7 +153,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         &.open {
           @media only screen and (max-width: 1280px) {
             display: flex;
-            left: 0;
+            inset-inline-start: 0;
           }
         }
 
@@ -206,9 +206,9 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         height: 100lvh;
         background-color: var(--ngrx-bg-surface);
         overflow-y: scroll;
-        border-right: 1px solid var(--ngrx-border-color);
+        border-inline-end: 1px solid var(--ngrx-border-color);
         @media only screen and (max-width: 1280px) {
-          border-right: none;
+          border-inline-end: none;
           width: 0px;
           padding: 0px;
         }
@@ -221,7 +221,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         gap: 12px;
         text-decoration: none;
         color: var(--ngrx-text-muted);
-        font-family: 'Oxanium', sans-serif;
+        font-family: 'Thmanyah Sans', 'Oxanium', sans-serif;
         font-size: 14px;
         transition: color 0.2s;
       }
@@ -253,7 +253,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         font-size: 12px;
         font-weight: 700;
         text-transform: uppercase;
-        padding: 0 0 0 8px;
+        padding-inline-start: 8px;
         margin: -8px;
         color: var(--ngrx-text-muted);
       }

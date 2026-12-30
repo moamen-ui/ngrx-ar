@@ -11,7 +11,7 @@ import { Component } from '@angular/core';
       <a href="https://nx.dev" target="_blank" title="Nx">
         <img
           class="nx"
-          src="/images/sponsors/nx.png"
+          src="images/sponsors/nx.png"
           alt="Nx logo"
           width="175"
           height="109"
@@ -20,7 +20,7 @@ import { Component } from '@angular/core';
       <a href="https://coderabbit.link/ngrx" target="_blank" title="CodeRabbit">
         <img
           class="coderabbit"
-          src="/images/sponsors/coderabbit-light-bg.png"
+          src="images/sponsors/coderabbit-light-bg.png"
           alt="CodeRabbit logo"
           width="320"
           height="47"
@@ -40,7 +40,7 @@ import { Component } from '@angular/core';
 
     h2 {
       font-weight: 500;
-      font-family: 'Oxanium', sans-serif;
+      font-family: 'Thmanyah Sans', 'Oxanium', sans-serif;
     }
 
     p {

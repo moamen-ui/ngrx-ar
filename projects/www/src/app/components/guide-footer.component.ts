@@ -14,7 +14,7 @@ import { FlattenedLink } from '../services/guide-menu.service';
           [routerLink]="previousLink.url"
           [attr.aria-label]="'Previous page: ' + previousLink.text"
         >
-          <mat-icon>chevron_left</mat-icon>
+          <mat-icon>chevron_right</mat-icon>
           <div class="parents" aria-hidden="true">
             @for (parent of previousLink.parents; track $index) {
               <span>{{ parent }}</span>
@@ -44,7 +44,7 @@ import { FlattenedLink } from '../services/guide-menu.service';
             }
           </div>
           <span class="linkText" aria-hidden="true">{{ nextLink.text }}</span>
-          <mat-icon>chevron_right</mat-icon>
+          <mat-icon>chevron_left</mat-icon>
         </a>
       }
     </div>
@@ -95,7 +95,7 @@ import { FlattenedLink } from '../services/guide-menu.service';
           'parents icon'
           'linkText icon';
         grid-template-columns: 1fr 32px;
-        text-align: right;
+        text-align: end;
       }
 
       .parents {
@@ -103,6 +103,11 @@ import { FlattenedLink } from '../services/guide-menu.service';
         color: var(--ngrx-text-faint);
         font-weight: 600;
         font-size: 12px;
+      }
+
+      .parents span {
+        display: inline-block;
+        margin-inline-end: 4px;
       }
 
       mat-icon {

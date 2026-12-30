@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <div class="logo-and-copyright">
       <a routerLink="/" class="logo">
-        <img src="/ngrx-logo.svg" alt="NGRX Logo" />
+        <img src="ngrx-logo.svg" alt="NGRX Logo" />
       </a>
       <span>&copy; {{ currentYear }} NgRx</span>
       <span>Released under the MIT License</span>
@@ -56,6 +56,17 @@ import { RouterLink } from '@angular/router';
         >Discord</a
       >
     </nav>
+
+    <p class="translation-note">
+      هذا الموقع ترجمة عربية غير رسمية من المجتمع، وليس تابعًا لفريق NgRx ولا
+      معتمدًا منه. الأصل على <a href="https://ngrx.io">ngrx.io</a> من إعداد
+      فريق NgRx والمساهمين فيه، وهو مرخّص بموجب
+      <a href="https://github.com/ngrx/platform/blob/main/LICENSE">رخصة MIT</a
+      >. التغييرات: تُرجم المحتوى إلى العربية بمساعدة أدوات الذكاء الاصطناعي،
+      وعُدّل الموقع ليناسب الكتابة من اليمين إلى اليسار. أُنجزت الترجمة ضمن
+      مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. نعدّ
+      الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.
+    </p>
   `,
   host: {
     role: 'contentinfo',
@@ -80,6 +91,14 @@ import { RouterLink } from '@angular/router';
 
       span {
         opacity: 0.64;
+      }
+
+      .translation-note {
+        grid-column: 1 / -1;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.8;
+        color: var(--ngrx-text-muted);
       }
 
       .logo-and-copyright,

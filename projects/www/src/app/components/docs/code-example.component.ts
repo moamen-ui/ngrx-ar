@@ -58,6 +58,7 @@ import { ExamplesService } from '@ngrx-io/app/examples/examples.service';
       :host {
         display: flex;
         flex-direction: column;
+        direction: ltr;
         border: 1px solid var(--ngrx-border-color);
         margin: 14px 0 24px;
       }
@@ -73,6 +74,7 @@ import { ExamplesService } from '@ngrx-io/app/examples/examples.service';
         border-bottom: 1px solid var(--ngrx-border-color);
         font-size: 12px;
         font-weight: 500;
+        unicode-bidi: plaintext;
       }
 
       .body {

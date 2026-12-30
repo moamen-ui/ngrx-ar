@@ -35,7 +35,7 @@ import { MinimizedApiMemberSummary } from '@ngrx-io/shared';
     </div>
 
     @for (pkg of filteredPackages(); track pkg.packageName) {
-      <h3>{{ pkg.packageName }}</h3>
+      <h3><bdi dir="ltr">{{ pkg.packageName }}</bdi></h3>
       <div class="packageSymbols">
         @for (symbol of pkg.symbols; track symbol.canonicalReference) {
           <ngrx-symbol-chip [symbol]="symbol" />
@@ -82,7 +82,7 @@ import { MinimizedApiMemberSummary } from '@ngrx-io/shared';
       .filter mat-icon {
         position: absolute;
         top: 6px;
-        left: 6px;
+        right: 6px;
         bottom: 0;
         display: flex;
         align-items: center;
@@ -94,7 +94,8 @@ import { MinimizedApiMemberSummary } from '@ngrx-io/shared';
         border: none;
         color: var(--ngrx-text);
         font-size: 16px;
-        padding: 8px 0 8px 38px;
+        padding-block: 8px;
+        padding-inline: 38px 8px;
         width: 100%;
         border: 1px solid var(--ngrx-border-color);
         border-radius: 4px;
@@ -106,12 +107,12 @@ import { MinimizedApiMemberSummary } from '@ngrx-io/shared';
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 16px;
-        border-left: 1px solid var(--ngrx-border-color);
+        border-inline-start: 1px solid var(--ngrx-border-color);
         @media only screen and (max-width: 1280px) {
           grid-template-columns: repeat(2, 1fr);
         }
         @media only screen and (max-width: 700px) {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
       }
     `,

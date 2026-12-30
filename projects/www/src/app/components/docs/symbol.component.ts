@@ -1,5 +1,7 @@
 import { AsyncPipe, JsonPipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, DestroyRef, effect, inject, input } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { SITE_TITLE } from '../../site-title';
 import { ApiMemberSummary } from '@ngrx-io/shared';
 import { SymbolApiComponent } from './symbol-api.component';
 import { SymbolCodeLinkComponent } from './symbol-code-link.component';
@@ -15,6 +17,7 @@ import { SymbolUsageNotesComponent } from './symbol-usage-notes.component';
 @Component({
   selector: 'ngrx-symbol',
   standalone: true,
+  host: { dir: 'ltr' },
   template: `
     <div class="header">
       <h1>{{ summary().name }}</h1>
@@ -92,4 +95,10 @@ import { SymbolUsageNotesComponent } from './symbol-usage-notes.component';
 })
 export class SymbolComponent {
   summary = input.required<ApiMemberSummary>();
+
+  constructor() {
+    const title = inject(Title);
+    effect(() => title.setTitle(`${this.summary().name} • ${SITE_TITLE}`));
+    inject(DestroyRef).onDestroy(() => title.setTitle(SITE_TITLE));
+  }
 }

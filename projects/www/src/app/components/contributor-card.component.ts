@@ -7,7 +7,7 @@ import { Contributor } from '../services/contributors.service';
     <div class="contributor">
       <div class="contributor-photo">
         <img
-          [src]="'/images/bios/' + contributor().picture"
+          [src]="'images/bios/' + contributor().picture"
           alt="{{ contributor().name }}"
         />
       </div>
@@ -23,7 +23,7 @@ import { Contributor } from '../services/contributors.service';
               rel="noopener noreferrer"
             >
               <img
-                src="/images/bios/card-icons/twitter.svg"
+                src="images/bios/card-icons/twitter.svg"
                 [alt]="contributor().name + ' on Twitter'"
               />
             </a>
@@ -35,7 +35,7 @@ import { Contributor } from '../services/contributors.service';
               rel="noopener noreferrer"
             >
               <img
-                src="/images/bios/card-icons/link.svg"
+                src="images/bios/card-icons/link.svg"
                 [alt]="'Website of ' + contributor().name"
               />
             </a>
@@ -129,7 +129,7 @@ import { Contributor } from '../services/contributors.service';
       .contributor-bio-preview {
         position: absolute;
         top: 0;
-        right: 0;
+        inset-inline-end: 0;
         width: 100%;
         height: 100%;
         background: var(--ngrx-bg-overlay);
@@ -139,14 +139,14 @@ import { Contributor } from '../services/contributors.service';
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        transform: translateX(100%);
+        transform: translateX(-100%);
         transition: transform 0.3s ease-in-out;
         pointer-events: none;
         z-index: 2;
         cursor: pointer;
-        background-image: url('/images/bios/card-icons/back.svg');
+        background-image: url('/ngrx-ar/images/bios/card-icons/back.svg');
         background-repeat: no-repeat;
-        background-position: right 12px bottom 12px;
+        background-position: left 12px bottom 12px;
       }
       .contributor-bio-preview.show {
         transform: translateX(0);

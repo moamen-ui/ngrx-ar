@@ -19,7 +19,7 @@ import { SponsorsComponent } from '../components/sponsors.component';
   template: `
     <div class="banner">
       <ngrx-banner-animation></ngrx-banner-animation>
-      <img src="/ngrx-logo.svg" alt="ngrx logo" width="260" />
+      <img src="ngrx-logo.svg" alt="ngrx logo" width="260" />
       <h1 class="mat-display-large">Reactive State for Angular</h1>
       <div class="cta-container">
         <a routerLink="/guide/store/walkthrough" mat-flat-button class="cta"
@@ -96,9 +96,9 @@ import { SponsorsComponent } from '../components/sponsors.component';
       }
 
       h1 {
-        font-weight: 200;
+        font-weight: 400;
         font-size: 32px;
-        font-family: 'Oxanium', sans-serif;
+        font-family: 'Thmanyah Sans', 'Oxanium', sans-serif;
         margin-bottom: 24px;
         text-align: center;
       }
@@ -118,8 +118,8 @@ import { SponsorsComponent } from '../components/sponsors.component';
       ngrx-banner-animation {
         position: absolute;
         top: 0;
-        left: 0;
-        right: 0;
+        inset-inline-start: 0;
+        inset-inline-end: 0;
         bottom: 0;
         z-index: 0;
       }
@@ -160,7 +160,7 @@ import { SponsorsComponent } from '../components/sponsors.component';
       ngrx-styled-box h2 {
         font-weight: 500;
         font-size: 24px;
-        font-family: 'Oxanium', sans-serif;
+        font-family: 'Thmanyah Sans', 'Oxanium', sans-serif;
         margin: 0;
       }
 

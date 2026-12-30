@@ -12,6 +12,7 @@ export const SYMBOl_POPOVER_REF = new InjectionToken<ApiMemberSummary>(
   selector: 'ngrx-symbol-popover',
   standalone: true,
   imports: [SymbolHeaderComponent, SymbolApiComponent, SymbolSummaryComponent],
+  host: { dir: 'ltr' },
   template: `
     <div class="popover">
       <ngrx-symbol-header [symbol]="symbol" />

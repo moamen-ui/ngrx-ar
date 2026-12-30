@@ -8,11 +8,17 @@ import { ngrxTheme, ngrxThemeLight } from './src/shared/ngrx-shiki-theme';
 import { configDefaults } from 'vitest/config';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { arabicMarkdown } from './src/tools/arabic-markdown';
+
+// The site is published below this path (GitHub Pages).
+const BASE_PATH = '/ngrx-ar/';
+process.env['NITRO_APP_BASE_URL'] = BASE_PATH;
 
 const wwwRoot = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({ mode }) => ({
   root: wwwRoot,
+  base: BASE_PATH,
   cacheDir: '../../node_modules/.vite/www',
 
   resolve: {
@@ -48,7 +54,10 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     analog({
       static: true,
+      // "/api" is the API reference here, not Analog's server routes.
+      apiPrefix: 'server-api',
       content: {
+        markedOptions: { extensions: [arabicMarkdown] },
         highlighter: 'shiki',
         shikiOptions: {
           highlight: {

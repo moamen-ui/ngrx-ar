@@ -9,9 +9,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
+import { Location } from '@angular/common';
+import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
+import { SITE_TITLE } from '../../site-title';
 
-type Heading = { level: number; text: string; id: string; url: string };
+type Heading = { level: number; text: string; ltr: boolean; id: string; url: string };
 
 @Component({
   selector: 'ngrx-markdown-article',
@@ -40,11 +43,11 @@ type Heading = { level: number; text: string; id: string; url: string };
         @for (heading of headings(); track $index) {
           <a
             [href]="heading.url"
-            [style]="{ paddingLeft: 24 + (heading.level - 2) * 8 + 'px' }"
+            [style]="{ paddingInlineStart: 24 + (heading.level - 2) * 8 + 'px' }"
             [class.active]="activeHeadingId() === heading.id"
             (click)="navigateToHeading($event, heading)"
           >
-            {{ heading.text }}
+            <bdi [attr.dir]="heading.ltr ? 'ltr' : null">{{ heading.text }}</bdi>
           </a>
         }
       </div>
@@ -56,10 +59,10 @@ type Heading = { level: number; text: string; id: string; url: string };
         display: block;
         width: 100%;
         position: relative;
-        padding-right: 240px;
+        padding-inline-end: 240px;
         @media only screen and (max-width: 1280px) {
           padding-top: 40px;
-          padding-right: 0px;
+          padding-inline-end: 0px;
           display: flex;
           flex-direction: column-reverse;
         }
@@ -72,23 +75,23 @@ type Heading = { level: number; text: string; id: string; url: string };
         gap: 6px;
         position: fixed;
         top: calc(var(--top-banner-height, 0px) + 24px);
-        right: 24px;
+        inset-inline-end: 24px;
         margin: 0;
         padding: 0;
-        border-left: 1px solid var(--ngrx-border-color);
+        border-inline-start: 1px solid var(--ngrx-border-color);
         @media only screen and (max-width: 1280px) {
           position: relative;
           top: 0;
           width: 100%;
           padding: 24px 24px 0;
-          right: 0px;
+          inset-inline-end: 0px;
         }
       }
 
       .page-menu a {
         color: var(--ngrx-text-muted);
         font-size: 13px;
-        border-left: 2px solid transparent;
+        border-inline-start: 2px solid transparent;
       }
 
       .page-menu a:hover {
@@ -165,8 +168,8 @@ type Heading = { level: number; text: string; id: string; url: string };
       article ::ng-deep table {
         border-collapse: collapse;
         border-top: 1px solid var(--ngrx-border-color);
-        border-left: 1px solid var(--ngrx-border-color);
-        border-right: 1px solid var(--ngrx-border-color);
+        border-inline-start: 1px solid var(--ngrx-border-color);
+        border-inline-end: 1px solid var(--ngrx-border-color);
         margin: 14px 0;
         @media only screen and (max-width: 1280px) {
           display: block;
@@ -176,7 +179,7 @@ type Heading = { level: number; text: string; id: string; url: string };
 
       article ::ng-deep table thead {
         background-color: var(--ngrx-table-header-bg);
-        font-family: 'Oxanium', sans-serif;
+        font-family: 'Thmanyah Sans', 'Oxanium', sans-serif;
       }
 
       article ::ng-deep table tr {
@@ -186,7 +189,7 @@ type Heading = { level: number; text: string; id: string; url: string };
       article ::ng-deep table th,
       article ::ng-deep table td {
         padding: 16px;
-        text-align: left;
+        text-align: start;
       }
 
       article ::ng-deep table td code {
@@ -201,6 +204,8 @@ type Heading = { level: number; text: string; id: string; url: string };
 })
 export class MarkdownArticleComponent implements OnDestroy {
   router = inject(Router);
+  location = inject(Location);
+  title = inject(Title);
   articleRef: Signal<ElementRef<HTMLElement>> = viewChild.required('article');
   headings = signal<Heading[]>([]);
   activeHeadingId = signal<string | null>(null);
@@ -223,6 +228,7 @@ export class MarkdownArticleComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.title.setTitle(SITE_TITLE);
     this.mutationObserver?.disconnect();
     this.intersectionObserver?.disconnect();
   }
@@ -245,7 +251,9 @@ export class MarkdownArticleComponent implements OnDestroy {
 
   private collectHeadings() {
     const article = this.articleRef().nativeElement;
-    const currentUrlWithoutHash = this.router.url.split('#')[0];
+    const currentUrlWithoutHash = this.location.prepareExternalUrl(
+      this.router.url.split('#')[0]
+    );
     const fragmentLinks =
       article.querySelectorAll<HTMLAnchorElement>('a[href^="#"]');
 
@@ -261,12 +269,15 @@ export class MarkdownArticleComponent implements OnDestroy {
 
     for (const heading of Array.from(headingElements)) {
       const textContent = heading.textContent ?? '';
-      const id = textContent
-        .toLowerCase()
-        .replaceAll(' ', '-')
-        .replaceAll(':', '')
-        .replaceAll('@', '')
-        .replaceAll('/', '-');
+      // Translated headings carry the id of the English heading.
+      const id =
+        heading.getAttribute('data-id') ??
+        textContent
+          .toLowerCase()
+          .replaceAll(' ', '-')
+          .replaceAll(':', '')
+          .replaceAll('@', '')
+          .replaceAll('/', '-');
       heading.id = id;
 
       const url = `${currentUrlWithoutHash}#${id}`;
@@ -274,12 +285,15 @@ export class MarkdownArticleComponent implements OnDestroy {
       headings.push({
         level: parseInt(heading.tagName[1]),
         text: textContent,
+        ltr: !/[\u0600-\u06ff]/.test(textContent),
         id,
         url,
       });
     }
 
     this.headings.set(headings);
+    const pageTitle = article.querySelector('h1')?.textContent?.trim();
+    this.title.setTitle(pageTitle ? `${pageTitle} • ${SITE_TITLE}` : SITE_TITLE);
     this.watchHeadings();
   }
 

@@ -3,7 +3,17 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Marked } from 'marked';
 import { markedHighlight } from 'marked-highlight';
 import hljs from 'highlight.js/lib/core';
+import bash from 'highlight.js/lib/languages/bash';
+import plaintext from 'highlight.js/lib/languages/plaintext';
+import typescript from 'highlight.js/lib/languages/typescript';
+import xml from 'highlight.js/lib/languages/xml';
 import { CanonicalReference, ParsedCanonicalReference } from '@ngrx-io/shared';
+
+// Without these, a symbol with a code sample in its notes stops rendering.
+hljs.registerLanguage('bash', bash);
+hljs.registerLanguage('plaintext', plaintext);
+hljs.registerLanguage('typescript', typescript);
+hljs.registerLanguage('xml', xml);
 
 export const CanonicalReferenceExtension = {
   name: 'canonicalReference',

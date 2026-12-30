@@ -16,7 +16,7 @@ import { Section } from '../services/guide-menu.service';
       @if (collapsible()) {
         <header>
           <button (click)="toggleSection()" [attr.aria-expanded]="isOpen()">
-            <mat-icon>chevron_right</mat-icon>
+            <mat-icon>chevron_left</mat-icon>
             <span>{{ section().title }}</span>
           </button>
         </header>
@@ -53,13 +53,13 @@ import { Section } from '../services/guide-menu.service';
       }
 
       :host(.collapsible) .section-content {
-        border-left: 1px solid var(--ngrx-border-color);
+        border-inline-start: 1px solid var(--ngrx-border-color);
         padding: 4px 16px;
-        margin-left: 12px;
+        margin-inline-start: 12px;
       }
 
       :host(.open) > section > header mat-icon {
-        transform: rotate(90deg);
+        transform: rotate(-90deg);
       }
 
       :host(.hasActiveUrl) > section > .section-content {
@@ -67,7 +67,7 @@ import { Section } from '../services/guide-menu.service';
       }
 
       section header button {
-        font-family: 'Oxanium', sans-serif;
+        font-family: 'Thmanyah Sans', 'Oxanium', sans-serif;
         font-weight: 600;
         margin: 6px 0 3px;
         font-size: 16px;

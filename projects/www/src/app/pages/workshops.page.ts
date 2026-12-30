@@ -235,7 +235,7 @@ import { StyledBoxComponent } from '../components/styled-box.component';
       <div class="team">
         <div class="member">
           <div class="member-photo">
-            <img src="/images/bios/alex-okrushko.jpg" alt="Alex Okrushko" />
+            <img src="images/bios/alex-okrushko.jpg" alt="Alex Okrushko" />
           </div>
           <div class="member-info">
             <h3>Alex Okrushko</h3>
@@ -271,7 +271,7 @@ import { StyledBoxComponent } from '../components/styled-box.component';
 
         <div class="member">
           <div class="member-photo">
-            <img src="/images/bios/marko.jpg" alt="Marko Stanimirović" />
+            <img src="images/bios/marko.jpg" alt="Marko Stanimirović" />
           </div>
           <div class="member-info">
             <h3>Marko Stanimirović</h3>
@@ -301,7 +301,7 @@ import { StyledBoxComponent } from '../components/styled-box.component';
 
         <div class="member">
           <div class="member-photo">
-            <img src="/images/bios/rainer.jpg" alt="Rainer Hahnekamp" />
+            <img src="images/bios/rainer.jpg" alt="Rainer Hahnekamp" />
           </div>
           <div class="member-info">
             <h3>Rainer Hahnekamp</h3>
@@ -394,22 +394,22 @@ import { StyledBoxComponent } from '../components/styled-box.component';
         gap: 0 32px;
         padding: 24px 28px;
         border-radius: 8px;
-        border-left: 4px solid rgba(170, 27, 182, 0.5);
+        border-inline-start: 4px solid rgba(170, 27, 182, 0.5);
       }
 
       .agenda .day:nth-child(1) {
         background-color: rgba(170, 27, 182, 0.06);
-        border-left-color: rgba(170, 27, 182, 0.3);
+        border-inline-start-color: rgba(170, 27, 182, 0.3);
       }
 
       .agenda .day:nth-child(2) {
         background-color: rgba(170, 27, 182, 0.12);
-        border-left-color: rgba(170, 27, 182, 0.5);
+        border-inline-start-color: rgba(170, 27, 182, 0.5);
       }
 
       .agenda .day:nth-child(3) {
         background-color: rgba(170, 27, 182, 0.2);
-        border-left-color: rgba(170, 27, 182, 0.7);
+        border-inline-start-color: rgba(170, 27, 182, 0.7);
       }
 
       .agenda .day-header {
@@ -417,8 +417,8 @@ import { StyledBoxComponent } from '../components/styled-box.component';
         flex-direction: column;
         justify-content: flex-start;
         padding-top: 4px;
-        border-right: 1px solid rgba(170, 27, 182, 0.2);
-        padding-right: 32px;
+        border-inline-end: 1px solid rgba(170, 27, 182, 0.2);
+        padding-inline-end: 32px;
       }
 
       .agenda h4 {
@@ -447,9 +447,9 @@ import { StyledBoxComponent } from '../components/styled-box.component';
         }
 
         .agenda .day-header {
-          border-right: none;
+          border-inline-end: none;
           border-bottom: 1px solid rgba(170, 27, 182, 0.2);
-          padding-right: 0;
+          padding-inline-end: 0;
           padding-bottom: 12px;
           margin-bottom: 12px;
         }
@@ -469,7 +469,7 @@ import { StyledBoxComponent } from '../components/styled-box.component';
         gap: 24px;
         padding: 20px 28px;
         border-radius: 8px;
-        border-left: 4px solid rgba(170, 27, 182, 0.5);
+        border-inline-start: 4px solid rgba(170, 27, 182, 0.5);
         background-color: rgba(170, 27, 182, 0.06);
       }
 
@@ -542,7 +542,7 @@ import { StyledBoxComponent } from '../components/styled-box.component';
         padding: 28px;
         border-radius: 8px;
         background-color: rgba(170, 27, 182, 0.06);
-        border-left: 4px solid rgba(170, 27, 182, 0.35);
+        border-inline-start: 4px solid rgba(170, 27, 182, 0.35);
       }
 
       .member-photo {

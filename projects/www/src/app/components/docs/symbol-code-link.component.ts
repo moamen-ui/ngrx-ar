@@ -17,6 +17,12 @@ import { MatIconModule } from '@angular/material/icon';
       View Source on Github
     </a>
   `,
+  // The reference reads left to right; Material mirrors the icon margins.
+  styles: `
+    a > mat-icon {
+      margin-inline: -4px 8px !important;
+    }
+  `,
 })
 export class SymbolCodeLinkComponent {
   fileUrlPath = input.required<string>();
