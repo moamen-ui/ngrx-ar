@@ -4,7 +4,7 @@
 
 ## مقدمة {#introduction}
 
-الـ reducers دوال نقية (pure functions)، أي أنها تُنتج المخرجات نفسها للمدخلات نفسها. وهي بلا side effects، وتعالج كل انتقال في الحالة (state) بشكل متزامن (synchronous). تأخذ كل دالة reducer آخر `Action` أُرسل والحالة الحالية، وتحدد هل تُرجع حالة جديدة معدّلة أم الحالة الأصلية. يوضح لك هذا الدليل كيف تكتب دوال الـ reducer وتسجّلها في `Store` وتركّب الـ feature states.
+الـ reducers دوال نقية (pure functions)، أي أنها تُنتج المخرجات نفسها للمدخلات نفسها. وهي بلا side effects، وتعالج كل انتقال في الحالة (state) بشكل متزامن (synchronous). تأخذ كل دالة reducer آخر `Action` عُمل له dispatch والحالة الحالية، وتحدد هل تُرجع حالة جديدة معدّلة أم الحالة الأصلية. يوضح لك هذا الدليل كيف تكتب دوال الـ reducer وتسجّلها في `Store` وتركّب الـ feature states.
 
 ## دالة الـ reducer {#the-reducer-function}
 
@@ -82,7 +82,7 @@ export const initialState: State = {
 
 ### إنشاء دالة الـ reducer {#creating-the-reducer-function}
 
-مسؤولية دالة (function) الـ reducer هي معالجة انتقالات الحالة (state) دون تعديل القيمة نفسها (immutable). أنشئ دالة reducer تعالج الـ actions الخاصة بإدارة حالة لوحة النتائج باستخدام الدالة `createReducer`.
+مسؤولية دالة (function) الـ reducer هي معالجة انتقالات الحالة (state) بطريقة immutable. أنشئ دالة reducer تعالج الـ actions الخاصة بإدارة حالة لوحة النتائج باستخدام الدالة `createReducer`.
 
 <ngrx-code-example header="scoreboard.reducer.ts">
 
@@ -110,15 +110,15 @@ export const scoreboardReducer = createReducer(
 
 </ngrx-code-example>
 
-في المثال أعلاه يعالج الـ reducer أربعة actions هي: `[Scoreboard Page] Home Score` و`[Scoreboard Page] Away Score` و`[Scoreboard Page] Score Reset` و`[Scoreboard Page] Set Scores`. وكل action محدد الأنواع (strongly typed). وكل action يعالج انتقال الحالة دون تعديل القيمة نفسها، أي أن انتقالات الحالة لا تعدّل الحالة الأصلية، بل تُرجع كائن (object) حالة جديدًا باستخدام عامل الانتشار (spread operator). وتنسخ صيغة الانتشار الخصائص (properties) من الحالة الحالية إلى الكائن، فتنشئ مرجعًا (reference) جديدًا. وهذا يضمن إنتاج حالة جديدة مع كل تغيير، مع الحفاظ على نقاء التغيير. كما يعزز سلامة المراجع، إذ يضمن التخلص من المرجع القديم عند حدوث تغيير في الحالة.
+في المثال أعلاه يعالج الـ reducer أربعة actions هي: `[Scoreboard Page] Home Score` و`[Scoreboard Page] Away Score` و`[Scoreboard Page] Score Reset` و`[Scoreboard Page] Set Scores`. وكل action محدد الأنواع (strongly typed). وكل action يعالج انتقال الحالة بطريقة immutable، أي أن انتقالات الحالة لا تعدّل الحالة الأصلية، بل تُرجع كائن (object) حالة جديدًا باستخدام عامل الانتشار (spread operator). وتنسخ صيغة الانتشار الخصائص (properties) من الحالة الحالية إلى الكائن، فتنشئ مرجعًا (reference) جديدًا. وهذا يضمن إنتاج حالة جديدة مع كل تغيير، مع الحفاظ على نقاء التغيير. كما يعزز سلامة المراجع، إذ يضمن التخلص من المرجع القديم عند حدوث تغيير في الحالة.
 
 <ngrx-docs-alert type="inform">
 
-**ملاحظة:** لا ينسخ [عامل الانتشار](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) إلا نسخًا سطحيًا (shallow copy)، ولا يتعامل مع الكائنات المتداخلة بعمق. عليك نسخ كل مستوى في الكائن لضمان ثبات البيانات (immutability). وهناك مكتبات تتولى النسخ العميق، منها [lodash](https://lodash.com) و[immer](https://github.com/mweststrate/immer).
+**ملاحظة:** لا ينسخ [عامل الانتشار](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) إلا نسخًا سطحيًا (shallow copy)، ولا يتعامل مع الكائنات المتداخلة بعمق. عليك نسخ كل مستوى في الكائن لضمان الـ immutability. وهناك مكتبات تتولى النسخ العميق، منها [lodash](https://lodash.com) و[immer](https://github.com/mweststrate/immer).
 
 </ngrx-docs-alert>
 
-عندما يُرسَل (dispatch) action، تستقبله _كل الـ reducers المسجّلة_. ويتحدد ما إذا كانت ستعالجه بحسب الدوال `on` التي تربط action واحدًا أو أكثر بتغيير معين في الحالة.
+عند عمل dispatch لـ action، تستقبله _كل الـ reducers المسجّلة_. ويتحدد ما إذا كانت ستعالجه بحسب الدوال `on` التي تربط action واحدًا أو أكثر بتغيير معين في الحالة.
 
 <ngrx-docs-alert type="inform">
 
@@ -128,7 +128,7 @@ export const scoreboardReducer = createReducer(
 
 ## تسجيل حالة الـ root {#registering-root-state}
 
-تُعرَّف حالة تطبيقك ككائن (object) واحد كبير. وتسجيل دوال (functions) الـ reducer لإدارة أجزاء من الحالة (state) لا يفعل أكثر من تعريف مفاتيح لها قيم مرتبطة داخل هذا الكائن. ولتسجيل الـ `Store` العام في تطبيقك، استخدم دالة الصنف (method) `StoreModule.forRoot()` مع خريطة من أزواج المفتاح/القيمة التي تحدد حالتك. وتسجّل `StoreModule.forRoot()` الـ providers العامة لتطبيقك، ومنها الـ service `Store` الذي تحقنه في الـ components والـ services لإرسال الـ actions واختيار أجزاء من الحالة.
+تُعرَّف حالة تطبيقك ككائن (object) واحد كبير. وتسجيل دوال (functions) الـ reducer لإدارة أجزاء من الحالة (state) لا يفعل أكثر من تعريف مفاتيح لها قيم مرتبطة داخل هذا الكائن. ولتسجيل الـ `Store` العام في تطبيقك، استخدم `StoreModule.forRoot()` مع خريطة من أزواج المفتاح/القيمة التي تحدد حالتك. ويسجّل `StoreModule.forRoot()` الـ providers العامة لتطبيقك، ومنها الـ service `Store` الذي تحقنه في الـ components والـ services لعمل dispatch للـ actions واختيار أجزاء من الحالة.
 
 <ngrx-code-example header="app.module.ts">
 

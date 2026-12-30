@@ -235,7 +235,7 @@ selectTotal(state); // computes the sum of 3 & 5, returning 8. selectTotal now h
 
 </ngrx-code-example>
 
-يبقى الـ memoized value الخاص بالـ selector في الذاكرة إلى أجل غير محدد. فإذا كان الـ memoized value مثلًا مجموعة بيانات كبيرة لم تعد مطلوبة، يمكن إعادة ضبطه إلى null لكي تُزال مجموعة البيانات الكبيرة من الذاكرة. ويتحقق ذلك باستدعاء دالة الصنف (method) `release` على الـ selector.
+يبقى الـ memoized value الخاص بالـ selector في الذاكرة إلى أجل غير محدد. فإذا كان الـ memoized value مثلًا مجموعة بيانات كبيرة لم تعد مطلوبة، يمكن إعادة ضبطه إلى null لكي تُزال مجموعة البيانات الكبيرة من الذاكرة. ويتحقق ذلك باستدعاء `release` على الـ selector.
 
 <ngrx-code-example header="example.ts">
 
@@ -320,7 +320,7 @@ export class AppComponent {
 
 </ngrx-code-example>
 
-عند استخدام strict mode، تتوقع دالة الصنف `select` أن يُمرَّر إليها selector يختار في الأساس من `object`.
+عند استخدام strict mode، يتوقع `select` أن يُمرَّر إليه selector يختار في الأساس من `object`.
 
 وهذا هو السلوك الافتراضي للدالة `createFeatureSelector` عند تزويدها بوسيط generic واحد فقط:
 
@@ -350,7 +350,7 @@ export const selectFeatureCount = createSelector(
 
 ## استخدام signal selector {#using-signal-selector}
 
-تتوقع دالة الصنف (method) `selectSignal` الحصول على selector كوسيط (argument) إدخال، وتُرجع signal للـ state slice المختار. ولها توقيع مشابه لدالة الصنف `select`، لكن على عكس `select`، تُرجع `selectSignal` signal بدلًا من observable.
+يتوقع `selectSignal` الحصول على selector كوسيط (argument) إدخال، ويُرجع signal للـ state slice المختار. وتوقيعه مشابه لتوقيع `select`، لكنه على عكس `select` يُرجع signal بدلًا من observable.
 
 ### مثال على الاستخدام في الـ components {#example-usage-in-components}
 
@@ -383,7 +383,7 @@ export class UsersComponent {
 
 ### الاختيار مع دالة المساواة {#selecting-with-equality-function}
 
-على غرار الدالة `computed`، تقبل دالة الصنف `selectSignal` أيضًا دالة المساواة (equality function) لإيقاف إعادة حساب سلسلة الاعتماديات (dependencies) الأعمق إذا تبيّن أن قيمتين متساويتان.
+على غرار الدالة `computed`، يقبل `selectSignal` أيضًا دالة المساواة (equality function) لإيقاف إعادة حساب سلسلة الـ dependencies الأعمق إذا تبيّن أن قيمتين متساويتان.
 
 ## الاستخدام المتقدم {#advanced-usage}
 
@@ -508,7 +508,7 @@ export const selectLastStateTransitions = (count: number) => {
 
 </ngrx-code-example>
 
-وأخيرًا، سيشترك (subscribe) الـ component في الـ store، محددًا عدد انتقالات الحالة التي يريد عرضها:
+وأخيرًا، سيعمل الـ component subscribe في الـ store، محددًا عدد انتقالات الحالة التي يريد عرضها:
 
 <ngrx-code-example header="app.component.ts">
 

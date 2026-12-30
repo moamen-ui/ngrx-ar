@@ -4,7 +4,7 @@
 
 ## المفاهيم الأساسية {#key-concepts}
 
-- تصف [الـ actions](guide/store/actions) أحداثًا (events) فريدة تُرسَل (dispatch) من الـ components والـ services.
+- تصف [الـ actions](guide/store/actions) أحداثًا (events) فريدة، ويأتي الـ dispatch من الـ components والـ services.
 - تتولى معالجة تغييرات الحالة (state) دوال نقية (pure functions) تسمى [reducers](guide/store/reducers)، وهي تأخذ الحالة الحالية وآخر action لتحسب حالة جديدة.
 - [الـ selectors](guide/store/selectors) دوال نقية تُستخدم لاختيار أجزاء الحالة واشتقاقها وتركيبها.
 - يكون الوصول إلى الحالة عبر `Store`، وهو يعمل كـ observable للحالة وكـ observer للـ actions.
@@ -27,7 +27,7 @@
 
 <ngrx-docs-alert type="inform">
 
-**ملاحظة:** كل `Actions` تُرسَل داخل حالة التطبيق تعالجها `Reducers` أولًا دائمًا، قبل أن تتعامل معها `Effects` الخاصة بحالة التطبيق.
+**ملاحظة:** كل `Actions` يُعمل لها dispatch داخل حالة التطبيق تعالجها `Reducers` أولًا دائمًا، قبل أن تتعامل معها `Effects` الخاصة بحالة التطبيق.
 
 </ngrx-docs-alert>
 
@@ -69,7 +69,7 @@
 
 </ngrx-code-example>
 
-7.  احقن الـ store في `MyCounterComponent` واربط الـ stream المسمّى `count$` بحالة `count` في الـ store. ثم نفّذ دوال الصنف (method) `increment` و`decrement` و`reset` بإرسال (dispatch) actions إلى الـ store.
+7.  احقن الـ store في `MyCounterComponent` واربط الـ stream المسمّى `count$` بحالة `count` في الـ store. ثم اكتب محتوى `increment` و`decrement` و`reset`، بحيث تعمل كل منها dispatch لـ action إلى الـ store.
 
 <ngrx-code-example header="src/my-counter/my-counter.component.ts" path="store/src/my-counter/my-counter.component.ts">
 
@@ -82,7 +82,7 @@
 - عرّفت actions للتعبير عن الأحداث (events).
 - عرّفت دالة reducer لإدارة حالة العدّاد.
 - سجّلت حاوية الحالة العامة، لتكون متاحة في أنحاء تطبيقك كله.
-- حقنت الـ service المسمّاة `Store` لإرسال الـ actions واختيار الحالة الحالية للعدّاد.
+- حقنت الـ service المسمّى `Store` لعمل dispatch للـ actions واختيار الحالة الحالية للعدّاد.
 
 ## الخطوات التالية {#next-steps}
 

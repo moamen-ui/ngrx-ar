@@ -20,7 +20,7 @@ interface Action {
 
 </ngrx-code-example>
 
-للواجهة خاصية (property) واحدة فقط هي `type`، وتُمثَّل بسلسلة نصية (string). تُستخدم الخاصية `type` لوصف الـ action الذي سيُرسَل (dispatch) في تطبيقك. وتأتي قيمة هذه الخاصية بصيغة `[Source] Event`، وتُستخدم لتوضيح فئة الـ action والمكان الذي أُرسل منه. وتضيف خصائص إلى الـ action لتوفير سياق إضافي أو metadata له.
+للواجهة خاصية (property) واحدة فقط هي `type`، وتُمثَّل بسلسلة نصية (string). تُستخدم الخاصية `type` لوصف الـ action الذي ستعمل له dispatch في تطبيقك. وتأتي قيمة هذه الخاصية بصيغة `[Source] Event`، وتُستخدم لتوضيح فئة الـ action والمكان الذي جاء منه الـ dispatch. وتضيف خصائص إلى الـ action لتوفير سياق إضافي أو metadata له.
 
 فيما يلي أمثلة على actions مكتوبة ككائنات (objects) JavaScript عادية (POJOs):
 
@@ -69,9 +69,9 @@ export const login = createAction(
 
 </ngrx-code-example>
 
-تُرجع الدالة `createAction` دالة (function) تُرجع عند استدعائها كائنًا (object) له شكل الواجهة (interface) `Action`. وتُستخدم الدالة `props` لتعريف أي metadata إضافي يلزم لمعالجة الـ action. وتوفّر الـ action creators طريقة متسقة وآمنة الأنواع (type-safe) لبناء الـ action الذي سيُرسَل.
+تُرجع الدالة `createAction` دالة (function) تُرجع عند استدعائها كائنًا (object) له شكل الواجهة (interface) `Action`. وتُستخدم الدالة `props` لتعريف أي metadata إضافي يلزم لمعالجة الـ action. وتوفّر الـ action creators طريقة متسقة وآمنة الأنواع (type-safe) لبناء الـ action الذي ستعمل له dispatch.
 
-استخدم الـ action creator لإرجاع `Action` عند الإرسال.
+استخدم الـ action creator لإرجاع `Action` عند الـ dispatch.
 
 <ngrx-code-example header="login-page.component.ts">
 
@@ -97,9 +97,9 @@ onSubmit(username: string, password: string) {
 
 </ngrx-docs-alert>
 
-## إرسال الـ actions عند تغيّر الـ signals {#dispatching-actions-on-signal-changes}
+## عمل dispatch للـ actions عند تغيّر الـ signals {#dispatching-actions-on-signal-changes}
 
-يمكنك أيضًا إرسال (dispatch) دوال (functions) تُرجع actions، وتُشتق قيم خصائصها (properties) من الـ signals:
+يمكنك أيضًا عمل dispatch لدوال (functions) تُرجع actions، وتُشتق قيم خصائصها (properties) من الـ signals:
 
 <ngrx-code-example header="book.component.ts">
 
@@ -117,7 +117,7 @@ class BookComponent {
 
 يُنفَّذ `dispatch` في البداية وفي كل مرة تتغيّر فيها `bookId`. وإذا استُدعي `dispatch` داخل injection context، فإن الـ signal يُتتبَّع حتى يُدمَّر الـ injection context. وفي المثال أعلاه يحدث ذلك عند تدمير `BookComponent`.
 
-وعند استدعاء `dispatch` خارج injection context الخاص بالـ component، يُتتبَّع الـ signal على مستوى التطبيق طوال دورة حياته (lifecycle). ولضمان التنظيف الصحيح في هذه الحالة، مرّر الـ injector الخاص بالـ component إلى دالة الصنف (method) `dispatch`:
+وعند استدعاء `dispatch` خارج injection context الخاص بالـ component، يُتتبَّع الـ signal على مستوى التطبيق طوال دورة حياته (lifecycle). ولضمان التنظيف الصحيح في هذه الحالة، مرّر الـ injector الخاص بالـ component إلى `dispatch`:
 
 <ngrx-code-example header="book.component.ts">
 
@@ -138,7 +138,7 @@ class BookComponent {
 
 </ngrx-code-example>
 
-عند تمرير دالة إلى دالة الصنف `dispatch`، فإنها تُرجع `EffectRef`. وللتنظيف اليدوي، استدعِ دالة الصنف `destroy` على الـ `EffectRef`:
+عند تمرير دالة إلى `dispatch`، يُرجع الاستدعاء `EffectRef`. وللتنظيف اليدوي، استدعِ `destroy` على الـ `EffectRef`:
 
 <ngrx-code-example header="book.component.ts">
 

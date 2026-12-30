@@ -75,12 +75,19 @@ WRONG = [(P + ar + r'(?![\u0600-\u06ff])', en) for ar, en in (
     ('(?:مُ?خف[ّ]?ضات|مُ?خف[ّ]?ض)', 'reducer'), ('(?:مُ?كو[ّ]?نات|مُ?كو[ّ]?ن)', 'component'), ('(?:قالب|قوالب)', 'template'),
     ('(?:مُ?وج[ّ]?هات|مُ?وج[ّ]?ه)', 'directive / router'), ('(?:مُ?حد[ّ]?ِ?دات)', 'selectors'), ('(?:إشارة|إشارات)', 'signal'),
     ('(?:مزخرِ?ف|مزخرِ?فات)', 'decorator'), ('(?:حاقن|حقن (?:ال)?(?:اعتماديات|تبعيات))', 'injector / dependency injection'), ('(?:خط[ّ]?اف|خطافات)', 'hook'),
-    ('(?:كيان|كيانات)', 'entity'), ('(?:تأثيرات جانبية|تأثير جانبي|التأثيرات الجانبية|آثار جانبية|الآثار الجانبية)', 'side effect'))]
+    ('(?:كيان|كيانات)', 'entity'), ('(?:تأثيرات جانبية|تأثير جانبي|التأثيرات الجانبية|آثار جانبية|الآثار الجانبية)', 'side effect'),
+    ('(?:ترحيل|ترحيلات)', 'migration'), ('(?:اعتمادية|اعتماديات|تبعية|تبعيات)', 'dependency'), ('(?:[يتن]شترك|اشترك|اشتراك|اشتراكات)', 'subscribe / subscription'),
+    ('(?:تسلسل(?! الهرمي)|قابلة? للتسلسل)', 'serialization / serializable'), ('(?:غير قابلة? للتغيير|ثبات البيانات)', 'immutable / immutability'),
+    ('(?:[أيتن]?ُ?رسَ?لت?|إرسال|مُ?رسَ?لة?)(?= (?:(?:ال|لل|لـ|كل|هذا|هذه|أي)ـ? ?){0,2}actions?\\b)', 'dispatch'))]
+# English only, so never as an explanation in brackets.
+ONLY = r'[\u0600-\u06ff] \((?:dispatch|dispatched|dispatching|subscribe|subscribes|subscription|subscriptions|immutable|immutability|serializable|serialization|migration|migrations|dependency|dependencies)\)'
 def terms(a):
     a, w = re.sub(r'`[^`\n]*`|<[^>]*>|\]\([^)]*\)|⟦[^⟧]*⟧', '', a), []
     for rx, en in WRONG:
         m = re.search(rx, a)
         if m: w.append(f'"{m[0]}": write {en} in English')
+    m = re.search(ONLY, a)
+    if m: w.append(f'"{m[0]}": English only, without Arabic and brackets')
     for part in re.split(r'(?m)^#{1,6} ', a):
         twice = [k for k, n in collections.Counter(x.lower() for x in re.findall(r'[\u0600-\u06ff] \(([A-Za-z][a-z -]+)\)', part)).items() if n > 1]
         if twice: w.append(f'brackets twice in the section "{part.strip()[:30]}": {twice[:4]}')
