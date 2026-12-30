@@ -14,7 +14,7 @@ import { map, shareReplay, startWith } from 'rxjs';
   imports: [ContributorNavigationComponent, ContributorListComponent],
   template: `
     <div class="page">
-      <h1>NgRx Team</h1>
+      <h1>فريق NgRx</h1>
 
       <ngrx-contributor-navigation
         [groupNames]="groupNames()"

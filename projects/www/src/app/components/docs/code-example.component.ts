@@ -28,9 +28,9 @@ import { ExamplesService } from '@ngrx-io/app/examples/examples.service';
         [class.copied]="copied()"
         (click)="copyCode()"
         (animationend)="onAnimationEnd($event)"
-        [title]="copied() ? 'Copied!' : 'Copy code'"
+        [title]="copied() ? 'تم النسخ' : 'نسخ الشيفرة'"
         [attr.aria-label]="
-          copied() ? 'Code copied to clipboard' : 'Copy code to clipboard'
+          copied() ? 'نُسخت الشيفرة إلى الحافظة' : 'نسخ الشيفرة إلى الحافظة'
         "
       >
         @if (copied()) {
@@ -40,7 +40,7 @@ import { ExamplesService } from '@ngrx-io/app/examples/examples.service';
         }
       </button>
       <span class="visually-hidden" role="status">
-        {{ copied() ? 'Code copied to clipboard' : '' }}
+        {{ copied() ? 'نُسخت الشيفرة إلى الحافظة' : '' }}
       </span>
       <div #codeBody>
         @if (snippet() || path()) {

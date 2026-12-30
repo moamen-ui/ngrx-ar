@@ -14,13 +14,13 @@ import { ThemeService } from '../services/theme.service';
       (click)="themeService.toggle()"
       [title]="
         themeService.theme() === 'dark'
-          ? 'Switch to light mode'
-          : 'Switch to dark mode'
+          ? 'التبديل إلى الوضع الفاتح'
+          : 'التبديل إلى الوضع الداكن'
       "
       [attr.aria-label]="
         themeService.theme() === 'dark'
-          ? 'Switch to light mode'
-          : 'Switch to dark mode'
+          ? 'التبديل إلى الوضع الفاتح'
+          : 'التبديل إلى الوضع الداكن'
       "
     >
       <mat-icon>

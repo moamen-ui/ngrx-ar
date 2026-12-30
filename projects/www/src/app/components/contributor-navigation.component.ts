@@ -1,6 +1,11 @@
 import { Component, input, output } from '@angular/core';
 import { GroupNav } from '../services/contributors.service';
 
+const GROUP_LABELS: Record<string, string> = {
+  Core: 'الفريق الأساسي',
+  Alumni: 'الأعضاء السابقون',
+};
+
 @Component({
   selector: 'ngrx-contributor-navigation',
   template: `
@@ -12,7 +17,7 @@ import { GroupNav } from '../services/contributors.service';
           [class.selected]="selectedGroup() === group.name"
           [attr.aria-pressed]="selectedGroup() === group.name"
         >
-          {{ group.name }}
+          {{ groupLabel(group.name) }}
         </button>
       }
     </div>
@@ -50,6 +55,10 @@ export class ContributorNavigationComponent {
   groupNames = input<GroupNav[]>();
   selectedGroup = input<string>();
   groupSelected = output<string>();
+
+  groupLabel(name: string): string {
+    return GROUP_LABELS[name] ?? name;
+  }
 
   selectGroup(name: string) {
     this.groupSelected.emit(name);

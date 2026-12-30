@@ -32,7 +32,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         class="menu-toggle"
         #toggleBtnRef
         (click)="toggleMenu()"
-        aria-label="Open navigation menu"
+        aria-label="فتح قائمة التنقل"
         [attr.aria-expanded]="isMenuOpen()"
       >
         <img src="ngrx-logo-pink.svg" alt="" />
@@ -43,18 +43,18 @@ import { ThemeToggleComponent } from './theme-toggle.component';
       class="sidebar"
       #sidebarRef
       [class.open]="isMenuOpen()"
-      aria-label="Main"
+      aria-label="الرئيسية"
     >
       <button
         class="close-menu"
         (click)="closeMenu()"
-        aria-label="Close navigation menu"
+        aria-label="إغلاق قائمة التنقل"
       >
         <mat-icon class="close-menu-icon">close</mat-icon>
       </button>
       <div class="sidebar-header">
         <a routerLink="" class="logoLink" (click)="closeMenu()">
-          <img src="ngrx-logo-pink.svg" alt="ngrx logo" />
+          <img src="ngrx-logo-pink.svg" alt="شعار NgRx" />
           NgRx
         </a>
         <ngrx-theme-toggle />
@@ -68,7 +68,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         (click)="closeMenu()"
       >
         <mat-icon>description</mat-icon>
-        API Reference
+        مرجع الـ API
       </a>
       <a
         routerLink="/workshops"
@@ -77,7 +77,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         (click)="closeMenu()"
       >
         <mat-icon>co_present</mat-icon>
-        Workshops
+        ورش العمل
       </a>
       <a
         href="https://github.com/sponsors/ngrx"
@@ -86,7 +86,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         class="menu-link"
       >
         <mat-icon>volunteer_activism</mat-icon>
-        Sponsor
+        الرعاية
       </a>
       <a
         href="https://github.com/ngrx/platform"
@@ -98,7 +98,7 @@ import { ThemeToggleComponent } from './theme-toggle.component';
         GitHub
       </a>
       <hr />
-      <h2 class="guideHeader">Guide</h2>
+      <h2 class="guideHeader">الدليل</h2>
       <ngrx-guide-section
         [section]="guideMenu.getMenu()"
         [collapsible]="false"

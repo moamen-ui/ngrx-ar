@@ -19,7 +19,7 @@ import { MinimizedApiMemberSummary } from '@ngrx-io/shared';
   ],
   template: `
     <div class="controls">
-      <h2>API Reference</h2>
+      <h2>مرجع الـ API</h2>
       <!--<div class="deprecated">
         <mat-slide-toggle>Hide Deprecated</mat-slide-toggle>
       </div>-->
@@ -27,7 +27,7 @@ import { MinimizedApiMemberSummary } from '@ngrx-io/shared';
         <mat-icon matPrefix>search</mat-icon>
         <input
           matInput
-          placeholder="Search"
+          placeholder="بحث"
           [value]="searchTerm()"
           (input)="onSearch($event)"
         />

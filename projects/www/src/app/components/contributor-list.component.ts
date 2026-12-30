@@ -15,7 +15,7 @@ import { Contributor } from '../services/contributors.service';
         }
       </div>
     } @else {
-      <p>No contributors found</p>
+      <p>لا يوجد مساهمون</p>
     }
   `,
   styles: [

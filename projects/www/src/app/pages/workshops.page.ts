@@ -7,19 +7,17 @@ import { StyledBoxComponent } from '../components/styled-box.component';
   imports: [StyledBoxComponent, RouterLink],
   template: `
     <div class="article-width">
-      <h1>Workshops</h1>
+      <h1>ورش العمل</h1>
 
       <p>
-        Are you struggling to maintain and enhance your existing Angular
-        applications? Do you want to harness the power of NgRx for state
-        management and explore the cutting-edge features in Angular? Join us for
-        in-depth workshops that will empower you to architect and modernize your
-        apps with confidence!
+        هل تواجه صعوبة في صيانة تطبيقات Angular الحالية وتطويرها؟ هل تريد
+        الاستفادة من NgRx في إدارة الحالة واستكشاف أحدث ميزات Angular؟ يقدّم
+        فريق NgRx ورش عمل معمّقة تساعدك على تصميم تطبيقاتك وتحديثها بثقة.
       </p>
 
       <p>
-        Take your Angular knowledge to the next level with
-        <a routerLink="." fragment="team">participating NgRx team members</a>.
+        ارفع مستوى معرفتك بـ Angular مع
+        <a routerLink="." fragment="team">أعضاء فريق NgRx المشاركين</a>.
       </p>
 
       <!--      <a routerLink="." fragment="upcoming" class="cta-button">-->
@@ -27,170 +25,163 @@ import { StyledBoxComponent } from '../components/styled-box.component';
       <!--      </a>-->
 
       <h2>
-        Enterprise Angular Architectures with NgRx, Signals, and AI Assistants
+        معماريات Angular للمؤسسات باستخدام NgRx وSignals ومساعدي الذكاء
+        الاصطناعي
       </h2>
 
       <p>
-        In the ever-evolving world of web development, staying ahead is crucial.
-        This workshop offers a hands-on approach to mastering architecture and
-        state management in Angular applications using both traditional NgRx
-        patterns and the modern Signal-based approach. It is designed for
-        developers, architects, and teams who want to revamp their existing
-        Angular applications, leverage the latest advancements in Angular and
-        NgRx ecosystems, and learn how to collaborate effectively with AI
-        assistants to implement predictable state management logic.
+        في عالم تطوير الويب سريع التغيّر، تُعدّ مواكبة الجديد أمرًا ضروريًا.
+        تقدّم هذه الورشة أسلوبًا عمليًا لإتقان البنية وإدارة الحالة في تطبيقات
+        Angular، باستخدام أنماط NgRx التقليدية والأسلوب الحديث القائم على
+        الـ signals. وهي مصممة للمطورين والمعماريين والفرق التي تريد تحديث
+        تطبيقات Angular الحالية، والاستفادة من أحدث ما في منظومتي Angular وNgRx،
+        وتعلّم التعاون الفعّال مع مساعدي الذكاء الاصطناعي لكتابة منطق إدارة حالة
+        يمكن التنبؤ بسلوكه.
       </p>
 
-      <h2>Workshop Highlights</h2>
+      <h2>أبرز محاور الورشة</h2>
 
       <div class="features">
         <ngrx-styled-box>
-          <h3>Architectural Excellence</h3>
+          <h3>التميّز المعماري</h3>
           <p>
-            Learn how to design scalable and maintainable Angular applications
-            using proven architectural patterns. We will explore how to
-            structure applications, organize state management logic, and make
-            architectural decisions that support long-term sustainability.
+            تعلّم كيف تصمم تطبيقات Angular قابلة للتوسع والصيانة باستخدام أنماط
+            معمارية مجرّبة. تستكشف الورشة كيفية هيكلة التطبيقات وتنظيم منطق إدارة
+            الحالة واتخاذ قرارات معمارية تدعم الاستدامة على المدى الطويل.
           </p>
         </ngrx-styled-box>
         <ngrx-styled-box>
-          <h3>Global NgRx Store</h3>
+          <h3>الـ Global Store في NgRx</h3>
           <p>
-            Master the powerful state management solution for complex Angular
-            applications. Learn how actions, reducers, effects, and selectors
-            work together to create a robust global state architecture that
-            scales with your application needs.
+            أتقن حل إدارة الحالة القوي للتطبيقات المعقدة في Angular. تعلّم كيف
+            تعمل الـ actions والـ reducers والـ effects والـ selectors معًا لبناء
+            بنية حالة عامة متينة تنمو مع احتياجات تطبيقك.
           </p>
         </ngrx-styled-box>
         <ngrx-styled-box>
-          <h3>Angular Signals</h3>
+          <h3>الـ Signals في Angular</h3>
           <p>
-            Gain an in-depth understanding of Angular's powerful reactivity
-            system. Learn how to leverage Signals to create efficient
-            applications while maintaining clean, readable code and optimal
-            performance.
+            اكتسب فهمًا معمّقًا لنظام التفاعلية القوي في Angular. تعلّم كيف
+            تستفيد من الـ signals لبناء تطبيقات فعّالة مع الحفاظ على شيفرة نظيفة
+            وسهلة القراءة وأداء مثالي.
           </p>
         </ngrx-styled-box>
         <ngrx-styled-box>
           <h3>NgRx SignalStore</h3>
           <p>
-            Explore the fastest-growing state management solution in the Angular
-            ecosystem. From foundational concepts to advanced techniques, learn
-            how to leverage SignalStore's robust and extensible design to
-            efficiently manage application state.
+            استكشف حل إدارة الحالة الأسرع نموًا في منظومة Angular. من المفاهيم
+            الأساسية إلى التقنيات المتقدمة، تعلّم كيف تستفيد من تصميم SignalStore
+            المتين والقابل للتوسعة لإدارة حالة التطبيق بكفاءة.
           </p>
         </ngrx-styled-box>
         <ngrx-styled-box>
-          <h3>State Management Patterns</h3>
+          <h3>أنماط إدارة الحالة</h3>
           <p>
-            Understand when and how to apply local and global state management
-            strategies. Learn how to clearly separate responsibilities between
-            different layers of application state to build maintainable
-            architectures.
+            افهم متى وكيف تطبّق استراتيجيات إدارة الحالة المحلية والعامة. تعلّم
+            كيف تفصل المسؤوليات بوضوح بين طبقات حالة التطبيق المختلفة لبناء بنى
+            قابلة للصيانة.
           </p>
         </ngrx-styled-box>
         <ngrx-styled-box>
-          <h3>AI-Assisted Development</h3>
+          <h3>التطوير بمساعدة الذكاء الاصطناعي</h3>
           <p>
-            Discover how to collaborate effectively with modern AI assistants to
-            accelerate development without sacrificing architectural clarity.
-            Through practical examples, learn how structured prompts and
-            reusable AI skills can help generate predictable and maintainable
-            state management logic.
+            اكتشف كيف تتعاون بفعالية مع مساعدي الذكاء الاصطناعي الحديثين لتسريع
+            التطوير دون التضحية بوضوح البنية. من خلال أمثلة عملية، تعلّم كيف
+            تساعد المطالبات (prompts) المنظّمة والمهارات (skills) القابلة لإعادة
+            الاستخدام في توليد منطق إدارة حالة يمكن التنبؤ بسلوكه وصيانته.
           </p>
         </ngrx-styled-box>
       </div>
 
-      <h2>Agenda</h2>
+      <h2>جدول الورشة</h2>
 
       <div class="agenda">
         <div class="day">
           <div class="day-header">
-            <h4>Day 1</h4>
-            <h3>Global Store Foundation</h3>
+            <h4>اليوم 1</h4>
+            <h3>أساسيات الـ Global Store</h3>
           </div>
           <ul>
-            <li>Introduction to State Management and Redux Architecture</li>
-            <li>Building Blocks: Actions, Reducers, and Selectors</li>
-            <li>Modern Store Features: Action Group and Feature Creators</li>
-            <li>Effects Management: Functional and Class-Based Approach</li>
+            <li>مقدمة في إدارة الحالة وبنية Redux</li>
+            <li>لبنات البناء: الـ actions والـ reducers والـ selectors</li>
+            <li>ميزات Store الحديثة: الـ Action Group والـ Feature Creators</li>
+            <li>إدارة الـ effects: الأسلوب الوظيفي والأسلوب القائم على الأصناف</li>
             <li>
-              Enhancing DX: Leveraging Devtools, Router Store, and Entities
+              تحسين تجربة المطور: الاستفادة من الـ Devtools والـ Router Store
+              والـ Entities
             </li>
-            <li>Store Testing: Validating Predictable Application Behavior</li>
+            <li>اختبار الـ Store: التحقق من سلوك التطبيق المتوقع</li>
           </ul>
         </div>
         <div class="day">
           <div class="day-header">
-            <h4>Day 2</h4>
-            <h3>Signals and SignalStore</h3>
+            <h4>اليوم 2</h4>
+            <h3>الـ Signals والـ SignalStore</h3>
           </div>
           <ul>
-            <li>Angular Signals: Core Concepts and Benefits</li>
+            <li>الـ Signals في Angular: المفاهيم الأساسية والفوائد</li>
             <li>
-              Signal Extensions: Deep Signals, SignalState, and SignalMethod
+              امتدادات الـ signals: الـ Deep Signals والـ SignalState والـ
+              SignalMethod
             </li>
-            <li>State Manipulation: Building Custom Updaters</li>
-            <li>Bridging Worlds: RxJS Integration with Signals</li>
-            <li>SignalStore: Core Concepts and Architecture</li>
-            <li>
-              State Management Patterns: Local and Global State Strategies
-            </li>
+            <li>التعامل مع الحالة: بناء updaters مخصصة</li>
+            <li>الربط بين عالمين: تكامل RxJS مع الـ signals</li>
+            <li>SignalStore: المفاهيم الأساسية والبنية</li>
+            <li>أنماط إدارة الحالة: استراتيجيات الحالة المحلية والعامة</li>
           </ul>
         </div>
         <div class="day">
           <div class="day-header">
-            <h4>Day 3</h4>
-            <h3>Advanced SignalStore and AI Assistants</h3>
+            <h4>اليوم 3</h4>
+            <h3>الجوانب المتقدمة من SignalStore ومساعدو الذكاء الاصطناعي</h3>
           </div>
           <ul>
-            <li>SignalStore Extensibility: Building Custom Store Features</li>
+            <li>قابلية توسعة SignalStore: بناء store features مخصصة</li>
             <li>
-              Entity Management: Working with Collections Using the Entities
+              إدارة الـ entities: العمل مع المجموعات باستخدام الـ Entities
               Plugin
             </li>
             <li>
-              Resource Integration: Managing Data Fetching with Angular
-              Resources
+              التكامل مع الـ Resource: إدارة جلب البيانات باستخدام الـ resources
+              في Angular
             </li>
             <li>
-              Event-Based Workflows: Coordinating Complex Logic with the Events
-              Plugin
+              سير العمل القائم على الأحداث: تنسيق المنطق المعقد باستخدام الـ
+              Events Plugin
             </li>
             <li>
-              Testing SignalStore: Best Practices for Reliable Store Logic
+              اختبار SignalStore: أفضل الممارسات لمنطق Store موثوق
             </li>
             <li>
-              AI-Assisted Development: Using Skills to Generate Predictable
-              State Management Logic
+              التطوير بمساعدة الذكاء الاصطناعي: استخدام الـ skills لتوليد منطق
+              إدارة حالة يمكن التنبؤ بسلوكه
             </li>
           </ul>
         </div>
       </div>
 
-      <h2>Flexible Attendance Options</h2>
+      <h2>خيارات حضور مرنة</h2>
 
-      <p>Choose the workshop option that best fits your team's needs:</p>
+      <p>اختر خيار الورشة الأنسب لاحتياجات فريقك:</p>
 
       <ul>
         <li>
-          <strong>Full NgRx Experience:</strong> Attend all three days to learn
-          NgRx from basics to the most advanced topics!
+          <strong>التجربة الكاملة لـ NgRx:</strong> احضر الأيام الثلاثة لتتعلم
+          NgRx من الأساسيات حتى أكثر المواضيع تقدمًا.
         </li>
         <li>
-          <strong>Traditional NgRx:</strong> Day 1 focuses on the proven
-          patterns of global state management with NgRx Store.
+          <strong>NgRx التقليدي:</strong> يركّز اليوم الأول على الأنماط المجرّبة
+          لإدارة الحالة العامة باستخدام NgRx Store.
         </li>
         <li>
-          <strong>SignalStore Bundle:</strong> Days 2 and 3 explore the exciting
-          world of Signal-based state management and AI-assisted development.
+          <strong>حزمة SignalStore:</strong> يستكشف اليومان الثاني والثالث عالم
+          إدارة الحالة القائمة على الـ signals والتطوير بمساعدة الذكاء الاصطناعي.
         </li>
       </ul>
 
       <p>
-        All days are designed to be independent and can be attended separately,
-        although the complete three-day workshop provides the most comprehensive
-        learning experience.
+        صُممت كل الأيام لتكون مستقلة ويمكن حضورها منفصلة، مع أن الورشة الكاملة
+        ذات الأيام الثلاثة تقدّم تجربة التعلّم الأشمل.
       </p>
 
       <!--      <h2 id="upcoming">Upcoming Workshops</h2>-->
@@ -230,7 +221,7 @@ import { StyledBoxComponent } from '../components/styled-box.component';
       <!--        </div>-->
       <!--      </div>-->
 
-      <h2 id="team">Participating NgRx Team Members</h2>
+      <h2 id="team">أعضاء فريق NgRx المشاركون</h2>
 
       <div class="team">
         <div class="member">
@@ -240,30 +231,29 @@ import { StyledBoxComponent } from '../components/styled-box.component';
           <div class="member-info">
             <h3>Alex Okrushko</h3>
             <div class="member-bio">
-              Alex Okrushko is a core member of the NgRx team, a Google
-              Developer Expert in Angular, an AngularToronto organizer, and a
-              co-organizer of the official
+              عضو أساسي في فريق NgRx، وعضو في برنامج Google Developer Experts
+              لـ Angular، ومن منظمي مجموعة AngularToronto، ومن المنظمين
+              المشاركين لخادم
               <a href="https://discord.gg/angular" target="_blank"
                 >Angular Discord</a
-              >.
+              >
+              الرسمي.
               <p>
-                Alex has been contributing to NgRx since 2018. Among his
-                contributions are creator factories (such as
-                <code>createAction()</code> and <code>createReducer()</code>),
-                the overall type strictness of the NgRx code and the
-                introduction of the <code>&#64;ngrx/component-store</code>
-                library.
+                المساهمة في NgRx منذ عام 2018. ومن المساهمات: دوال الإنشاء
+                (creator factories) مثل <code>createAction()</code> و
+                <code>createReducer()</code>، وتشديد الأنواع (type strictness) في
+                شيفرة NgRx عمومًا، وإضافة مكتبة
+                <code>&#64;ngrx/component-store</code>.
               </p>
               <p>
-                Over the last 17 years Alex worked at companies such as Google,
-                Cisco and Snowflake where he built modern web apps, processes
-                and teams.
+                خبرة تمتد 17 عامًا في شركات مثل Google وCisco وSnowflake، شملت بناء
+                تطبيقات ويب حديثة وعمليات وفرق عمل.
               </p>
               <p>
-                In his free time, he loves to learn and share the knowledge,
-                provides NgRx workshops, and helps with
+                في وقت الفراغ: التعلّم ومشاركة المعرفة، وتقديم ورش عمل عن NgRx،
+                والمساهمة في
                 <a href="https://ts.dev/style" target="_blank">ts.dev/style</a>
-                - the popular TypeScript style guide.
+                - دليل الأسلوب الشائع للغة TypeScript.
               </p>
             </div>
           </div>
@@ -276,24 +266,23 @@ import { StyledBoxComponent } from '../components/styled-box.component';
           <div class="member-info">
             <h3>Marko Stanimirović</h3>
             <div class="member-bio">
-              Marko Stanimirović is a core member of the NgRx team (contributing
-              since 2020), a Google Developer Expert in Angular, and a
-              co-organizer of the NG Belgrade conference.
+              عضو أساسي في فريق NgRx (المساهمة منذ عام 2020)، وعضو في برنامج Google
+              Developer Experts لـ Angular، ومن المنظمين المشاركين لمؤتمر NG
+              Belgrade.
               <p>
-                Marko's contributions include <code>createFeature()</code>,
-                <code>createActionGroup()</code>, functional effects, an
-                overhaul of the <code>&#64;ngrx/component</code> library, and
-                continuous maintenance of the NgRx platform. He is also a lead
-                author of the <code>&#64;ngrx/signals</code> library.
+                تشمل مساهمات Marko Stanimirović الدالة <code>createFeature()</code>،
+                والدالة <code>createActionGroup()</code>، والـ effects الوظيفية،
+                وإعادة بناء مكتبة <code>&#64;ngrx/component</code>، والصيانة
+                المستمرة لمنصة NgRx. ومن المؤلفين الرئيسيين لمكتبة
+                <code>&#64;ngrx/signals</code>.
               </p>
               <p>
-                He enjoys contributing to open-source software, sharing
-                knowledge through technical articles and talks, and playing
-                guitar.
+                من الاهتمامات: المساهمة في البرمجيات مفتوحة المصدر، ومشاركة المعرفة عبر المقالات التقنية والمحاضرات، وعزف
+                الغيتار.
               </p>
               <p>
-                Marko holds a Master of Science in Software Engineering from the
-                University of Belgrade.
+                الشهادات: ماجستير في هندسة البرمجيات من جامعة
+                بلغراد.
               </p>
             </div>
           </div>
@@ -306,29 +295,27 @@ import { StyledBoxComponent } from '../components/styled-box.component';
           <div class="member-info">
             <h3>Rainer Hahnekamp</h3>
             <div class="member-bio">
-              Rainer Hahnekamp is a core member of the NgRx team (contributing
-              since 2023), a Google Developer Expert in Angular, a trainer and
-              consultant in the Angular Architects expert network, and the
-              author of ng-news, a weekly Angular newsletter.
+              عضو أساسي في فريق NgRx (المساهمة منذ عام 2023)، وعضو في برنامج Google
+              Developer Experts لـ Angular، وعضو في شبكة خبراء Angular Architects
+              للتدريب والاستشارات، مع نشرة أسبوعية عن Angular باسم ng-news.
               <p>
-                His work on the <code>&#64;ngrx/signals</code> package spans
-                several key features, including <code>signalMethod()</code>,
-                <code>withLinkedState()</code>, and <code>withFeature()</code>,
-                alongside continuous maintenance of the NgRx platform. Rainer
-                also maintains NgRx Toolkit, a community-driven collection of
-                plugins for NgRx SignalStore.
+                يشمل عمل Rainer Hahnekamp على الـ package <code>&#64;ngrx/signals</code>
+                عدة ميزات رئيسية، منها <code>signalMethod()</code> و
+                <code>withLinkedState()</code> و <code>withFeature()</code>،
+                إلى جانب الصيانة المستمرة لمنصة NgRx. ومن مهام الصيانة أيضًا NgRx
+                Toolkit، وهي مجموعة من الـ plugins يقودها المجتمع لـ NgRx
+                SignalStore.
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      <h2>Contact Us</h2>
+      <h2>التواصل</h2>
 
       <p>
-        Are you interested in a dedicated in-person or online workshop for your
-        team? Any questions about the workshops? Please reach out to us directly
-        at
+        هل تهتم بورشة مخصصة لفريقك، حضورية أو عبر الإنترنت؟ هل لديك أسئلة عن
+        ورش العمل؟ يمكنك التواصل مباشرة مع فريق NgRx على
         <a href="mailto:marko@ngrx.io">marko&#64;ngrx.io</a>
       </p>
     </div>

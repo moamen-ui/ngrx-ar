@@ -19,30 +19,30 @@ import { SponsorsComponent } from '../components/sponsors.component';
   template: `
     <div class="banner">
       <ngrx-banner-animation></ngrx-banner-animation>
-      <img src="ngrx-logo.svg" alt="ngrx logo" width="260" />
-      <h1 class="mat-display-large">Reactive State for Angular</h1>
+      <img src="ngrx-logo.svg" alt="شعار NgRx" width="260" />
+      <h1 class="mat-display-large">الحالة التفاعلية لـ Angular</h1>
       <div class="cta-container">
         <a routerLink="/guide/store/walkthrough" mat-flat-button class="cta"
-          >Learn Global Store</a
+          >تعلّم Global Store</a
         >
         <a routerLink="/guide/signals/signal-store" mat-flat-button class="cta"
-          >Learn SignalStore</a
+          >تعلّم SignalStore</a
         >
       </div>
     </div>
     <div class="content">
       <ngrx-styled-box>
         <mat-icon inline>school</mat-icon>
-        <h2>Learn</h2>
+        <h2>تعلّم</h2>
         <p>
-          Dive into NgRx with our getting started guide. You will learn how to
-          think reactively and architect your Angular apps for success.
+          ابدأ مع NgRx من دليل البدء. ستتعلم كيف تفكر بطريقة تفاعلية وكيف تصمم
+          تطبيقات Angular بنجاح.
         </p>
         <a routerLink="/guide/store/walkthrough" mat-flat-button
-          >Learn Global Store</a
+          >تعلّم Global Store</a
         >
         <a routerLink="/guide/signals/signal-store" mat-flat-button
-          >Learn SignalStore</a
+          >تعلّم SignalStore</a
         >
       </ngrx-styled-box>
       <!--      <ngrx-styled-box>-->
@@ -57,14 +57,14 @@ import { SponsorsComponent } from '../components/sponsors.component';
       <!--      </ngrx-styled-box>-->
       <ngrx-styled-box>
         <mat-icon inline>volunteer_activism</mat-icon>
-        <h2>Support the team</h2>
-        <p>Support the development of NgRx by sponsoring us.</p>
+        <h2>دعم الفريق</h2>
+        <p>ادعم تطوير NgRx برعاية فريقه.</p>
         <a
           href="https://github.com/sponsors/ngrx"
           target="_blank"
           rel="noopener noreferrer"
           mat-flat-button
-          >Sponsor</a
+          >رعاية الفريق</a
         >
       </ngrx-styled-box>
     </div>

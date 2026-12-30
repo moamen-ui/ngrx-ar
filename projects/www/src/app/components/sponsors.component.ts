@@ -3,16 +3,16 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'ngrx-sponsors',
   template: `
-    <h2>Gold Sponsors</h2>
+    <h2>الرعاة الذهبيون</h2>
     <p>
-      Sponsorships aid in the continued development and maintenance of NgRx.
+      تساهم الرعايات في استمرار تطوير NgRx وصيانته.
     </p>
     <div class="logos">
       <a href="https://nx.dev" target="_blank" title="Nx">
         <img
           class="nx"
           src="images/sponsors/nx.png"
-          alt="Nx logo"
+          alt="شعار Nx"
           width="175"
           height="109"
         />
@@ -21,7 +21,7 @@ import { Component } from '@angular/core';
         <img
           class="coderabbit"
           src="images/sponsors/coderabbit-light-bg.png"
-          alt="CodeRabbit logo"
+          alt="شعار CodeRabbit"
           width="320"
           height="47"
         />

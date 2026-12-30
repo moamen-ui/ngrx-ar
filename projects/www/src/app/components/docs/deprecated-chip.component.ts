@@ -5,7 +5,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   selector: 'ngrx-deprecated-chip',
   standalone: true,
   imports: [MatTooltipModule],
-  template: ` <span [matTooltip]="reason()">Deprecated</span> `,
+  template: ` <span [matTooltip]="reason()">مهمل</span> `,
   styles: [
     `
       :host {

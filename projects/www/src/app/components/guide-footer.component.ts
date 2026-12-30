@@ -12,7 +12,7 @@ import { FlattenedLink } from '../services/guide-menu.service';
       @if (previousLink(); as previousLink) {
         <a
           [routerLink]="previousLink.url"
-          [attr.aria-label]="'Previous page: ' + previousLink.text"
+          [attr.aria-label]="'الصفحة السابقة: ' + previousLink.text"
         >
           <mat-icon>chevron_right</mat-icon>
           <div class="parents" aria-hidden="true">
@@ -33,7 +33,7 @@ import { FlattenedLink } from '../services/guide-menu.service';
       @if (nextLink(); as nextLink) {
         <a
           [routerLink]="nextLink.url"
-          [attr.aria-label]="'Next page: ' + nextLink.text"
+          [attr.aria-label]="'الصفحة التالية: ' + nextLink.text"
         >
           <div class="parents" aria-hidden="true">
             @for (parent of nextLink.parents; track $index) {
@@ -51,7 +51,7 @@ import { FlattenedLink } from '../services/guide-menu.service';
   `,
   host: {
     role: 'navigation',
-    'aria-label': 'Previous and next pages',
+    'aria-label': 'الصفحة السابقة والتالية',
   },
   styles: [
     `

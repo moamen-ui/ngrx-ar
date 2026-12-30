@@ -8,37 +8,37 @@ import { RouterLink } from '@angular/router';
   template: `
     <div class="logo-and-copyright">
       <a routerLink="/" class="logo">
-        <img src="ngrx-logo.svg" alt="NGRX Logo" />
+        <img src="ngrx-logo.svg" alt="شعار NgRx" />
       </a>
       <span>&copy; {{ currentYear }} NgRx</span>
-      <span>Released under the MIT License</span>
+      <span>مرخّص بموجب رخصة MIT</span>
     </div>
 
-    <nav class="learn-ngrx" aria-label="Learn NgRx">
-      <h4>Learn NgRx</h4>
+    <nav class="learn-ngrx" aria-label="تعلّم NgRx">
+      <h4>تعلّم NgRx</h4>
       <!--      <a routerLink="/workshops">Workshops</a>-->
-      <a routerLink="/api">API Reference</a>
+      <a routerLink="/api">مرجع الـ API</a>
       <a
         href="https://github.com/sponsors/ngrx"
         target="_blank"
         rel="noopener noreferrer"
-        >Sponsor</a
+        >الرعاية</a
       >
-      <a routerLink="/about">About</a>
+      <a routerLink="/about">نبذة</a>
     </nav>
 
-    <nav class="packages" aria-label="Packages">
-      <h4>Packages</h4>
+    <nav class="packages" aria-label="المكتبات">
+      <h4>المكتبات</h4>
       <a routerLink="/guide/store">Store</a>
       <a routerLink="/guide/effects">Effects</a>
       <a routerLink="/guide/signals">Signals</a>
       <a routerLink="/guide/operators">Operators</a>
     </nav>
 
-    <nav class="community" aria-label="Community">
-      <h4>Community</h4>
+    <nav class="community" aria-label="المجتمع">
+      <h4>المجتمع</h4>
       <a href="https://dev.to/ngrx" target="_blank" rel="noopener noreferrer"
-        >Blog</a
+        >المدونة</a
       >
       <a
         href="https://github.com/ngrx/platform"

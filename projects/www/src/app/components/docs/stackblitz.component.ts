@@ -25,7 +25,7 @@ import { ExamplesService } from '@ngrx-io/app/examples/examples.service';
         (click)="openStackblitz()"
         [attr.title]="name()"
       >
-        <ng-content>StackBlitz example</ng-content>
+        <ng-content>مثال StackBlitz</ng-content>
       </button>
     }
   `,

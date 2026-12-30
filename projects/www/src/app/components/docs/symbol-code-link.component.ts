@@ -14,7 +14,7 @@ import { MatIconModule } from '@angular/material/icon';
       rel="noopener noreferrer"
     >
       <mat-icon>code</mat-icon>
-      View Source on Github
+      عرض الشيفرة المصدرية على GitHub
     </a>
   `,
   // The reference reads left to right; Material mirrors the icon margins.

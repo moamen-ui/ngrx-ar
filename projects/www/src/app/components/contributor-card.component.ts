@@ -24,7 +24,7 @@ import { Contributor } from '../services/contributors.service';
             >
               <img
                 src="images/bios/card-icons/twitter.svg"
-                [alt]="contributor().name + ' on Twitter'"
+                [alt]="contributor().name + ' على Twitter'"
               />
             </a>
           }
@@ -36,7 +36,7 @@ import { Contributor } from '../services/contributors.service';
             >
               <img
                 src="images/bios/card-icons/link.svg"
-                [alt]="'Website of ' + contributor().name"
+                [alt]="'الموقع الشخصي لـ ' + contributor().name"
               />
             </a>
           }
@@ -47,9 +47,9 @@ import { Contributor } from '../services/contributors.service';
           (click)="toggleBio()"
           class="view-bio"
           [attr.aria-expanded]="bioVisible()"
-          [attr.aria-label]="'View bio of ' + contributor().name"
+          [attr.aria-label]="'عرض النبذة التعريفية لـ ' + contributor().name"
         >
-          View Bio
+          عرض النبذة
         </button>
       </div>
 

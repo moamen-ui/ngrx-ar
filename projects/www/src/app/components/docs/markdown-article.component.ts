@@ -24,12 +24,12 @@ type Heading = { level: number; text: string; ltr: boolean; id: string; url: str
     <article #article>
       <ng-content></ng-content>
     </article>
-    <nav class="page-menu" aria-label="On this page">
+    <nav class="page-menu" aria-label="في هذه الصفحة">
       <button
         type="button"
         class="content-menu"
         (click)="isMenuOpen.set(!isMenuOpen())"
-        aria-label="Table of contents"
+        aria-label="فهرس المحتويات"
         [attr.aria-expanded]="isMenuOpen()"
       >
         <mat-icon>library_books</mat-icon>

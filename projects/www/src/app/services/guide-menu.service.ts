@@ -24,199 +24,199 @@ export const section = (
 });
 export const lineBreak = (): LineBreak => ({ kind: 'break' });
 
-const MORE_PACKAGES = 'More Packages';
+const MORE_PACKAGES = 'مكتبات أخرى';
 
 @Injectable({ providedIn: 'root' })
 export class GuideMenuService {
-  private readonly links = section('NgRx Guide', [
+  private readonly links = section('دليل NgRx', [
     section('Store', [
-      link('Why use Store?', '/guide/store/why'),
-      link('Getting Started', '/guide/store'),
-      link('Walkthrough', '/guide/store/walkthrough'),
-      link('Installation', '/guide/store/install'),
-      section('Architecture', [
-        link('Actions', '/guide/store/actions'),
-        link('Reducers', '/guide/store/reducers'),
-        link('Selectors', '/guide/store/selectors'),
+      link('لماذا نستخدم Store؟', '/guide/store/why'),
+      link('البدء', '/guide/store'),
+      link('الدليل التفصيلي', '/guide/store/walkthrough'),
+      link('التثبيت', '/guide/store/install'),
+      section('البنية', [
+        link('الـ actions', '/guide/store/actions'),
+        link('الـ reducers', '/guide/store/reducers'),
+        link('الـ selectors', '/guide/store/selectors'),
       ]),
-      section('Advanced', [
-        link('Meta-Reducers', '/guide/store/metareducers'),
-        link('Feature Creators', '/guide/store/feature-creators'),
-        link('Action Groups', '/guide/store/action-groups'),
+      section('مواضيع متقدمة', [
+        link('الـ meta-reducers', '/guide/store/metareducers'),
+        link('الـ Feature Creators', '/guide/store/feature-creators'),
+        link('الـ Action Groups', '/guide/store/action-groups'),
       ]),
-      section('Recipes', [
-        link('Injecting Reducers', '/guide/store/recipes/injecting'),
-        link('Downgrade for AngularJS', '/guide/store/recipes/downgrade'),
+      section('وصفات', [
+        link('استخدام الـ Dependency Injection', '/guide/store/recipes/injecting'),
+        link('استخدام Store في AngularJS', '/guide/store/recipes/downgrade'),
       ]),
       section('Devtools', [
-        link('Overview', '/guide/store-devtools'),
-        link('Installation', '/guide/store-devtools/install'),
-        link('Configuration', '/guide/store-devtools/config'),
-        section('Recipes', [
+        link('نظرة عامة', '/guide/store-devtools'),
+        link('التثبيت', '/guide/store-devtools/install'),
+        link('الإعدادات', '/guide/store-devtools/config'),
+        section('وصفات', [
           link(
-            'Exclude from Production',
+            'الاستبعاد من بيئة الإنتاج',
             '/guide/store-devtools/recipes/exclude'
           ),
         ]),
       ]),
-      link('Runtime Checks', '/guide/store/configuration/runtime-checks'),
-      link('Testing', '/guide/store/testing'),
+      link('الـ runtime checks', '/guide/store/configuration/runtime-checks'),
+      link('الاختبار', '/guide/store/testing'),
     ]),
     section('Effects', [
-      link('Overview', '/guide/effects'),
-      link('Installation', '/guide/effects/install'),
-      link('Testing', '/guide/effects/testing'),
-      link('Lifecycle', '/guide/effects/lifecycle'),
-      link('Operators', '/guide/effects/operators'),
+      link('نظرة عامة', '/guide/effects'),
+      link('التثبيت', '/guide/effects/install'),
+      link('الاختبار', '/guide/effects/testing'),
+      link('دورة الحياة', '/guide/effects/lifecycle'),
+      link('الـ operators', '/guide/effects/operators'),
     ]),
     section('Signals', [
-      link('Overview', '/guide/signals'),
-      link('Installation', '/guide/signals/install'),
+      link('نظرة عامة', '/guide/signals'),
+      link('التثبيت', '/guide/signals/install'),
       section('SignalStore', [
-        link('Core Concepts', '/guide/signals/signal-store'),
-        link('Lifecycle Hooks', '/guide/signals/signal-store/lifecycle-hooks'),
+        link('المفاهيم الأساسية', '/guide/signals/signal-store'),
+        link('الـ lifecycle hooks', '/guide/signals/signal-store/lifecycle-hooks'),
         link(
-          'Custom Store Properties',
+          'الخصائص المخصصة للـ store',
           '/guide/signals/signal-store/custom-store-properties'
         ),
-        link('Linked State', '/guide/signals/signal-store/linked-state'),
-        link('State Tracking', '/guide/signals/signal-store/state-tracking'),
+        link('الحالة المرتبطة', '/guide/signals/signal-store/linked-state'),
+        link('تتبّع الحالة', '/guide/signals/signal-store/state-tracking'),
         link(
-          'Private Store Members',
+          'أعضاء الـ store الخاصة',
           '/guide/signals/signal-store/private-store-members'
         ),
         link(
-          'Custom Store Features',
+          'الـ features المخصصة للـ store',
           '/guide/signals/signal-store/custom-store-features'
         ),
         link(
-          'Entity Management',
+          'إدارة الـ entities',
           '/guide/signals/signal-store/entity-management'
         ),
-        link('Events', '/guide/signals/signal-store/events'),
-        link('Testing', '/guide/signals/signal-store/testing'),
+        link('الأحداث', '/guide/signals/signal-store/events'),
+        link('الاختبار', '/guide/signals/signal-store/testing'),
       ]),
       link('SignalState', '/guide/signals/signal-state'),
       link('DeepComputed', '/guide/signals/deep-computed'),
       link('SignalMethod', '/guide/signals/signal-method'),
-      link('RxJS Integration', '/guide/signals/rxjs-integration'),
-      link('Resource Extensions', '/guide/signals/resource-extensions'),
-      link('FAQ', '/guide/signals/faq'),
+      link('تكامل RxJS', '/guide/signals/rxjs-integration'),
+      link('إضافات الـ Resource', '/guide/signals/resource-extensions'),
+      link('الأسئلة الشائعة', '/guide/signals/faq'),
     ]),
     section('Entity', [
-      link('Overview', '/guide/entity'),
-      link('Installation', '/guide/entity/install'),
-      link('Entity Interfaces', '/guide/entity/interfaces'),
-      link('Entity Adapter', '/guide/entity/adapter'),
-      section('Recipes', [
+      link('نظرة عامة', '/guide/entity'),
+      link('التثبيت', '/guide/entity/install'),
+      link('واجهات Entity', '/guide/entity/interfaces'),
+      link('الـ Entity Adapter', '/guide/entity/adapter'),
+      section('وصفات', [
         link(
-          'Additional State Properties',
+          'خصائص الحالة الإضافية',
           '/guide/entity/recipes/additional-state-properties'
         ),
         link(
-          'Entity Adapter with Feature Creator',
+          'استخدام Entity Adapter مع Feature Creator',
           '/guide/entity/recipes/entity-adapter-with-feature-creator'
         ),
       ]),
     ]),
     section('Router Store', [
-      link('Overview', '/guide/router-store'),
-      link('Installation', '/guide/router-store/install'),
-      link('Actions', '/guide/router-store/actions'),
-      link('Selectors', '/guide/router-store/selectors'),
-      link('Configuration', '/guide/router-store/configuration'),
+      link('نظرة عامة', '/guide/router-store'),
+      link('التثبيت', '/guide/router-store/install'),
+      link('الـ actions', '/guide/router-store/actions'),
+      link('الـ selectors', '/guide/router-store/selectors'),
+      link('الإعدادات', '/guide/router-store/configuration'),
     ]),
     section('Operators', [
-      link('Overview', '/guide/operators'),
-      link('Installation', '/guide/operators/install'),
-      link('Operators', '/guide/operators/operators'),
+      link('نظرة عامة', '/guide/operators'),
+      link('التثبيت', '/guide/operators/install'),
+      link('الـ Operators', '/guide/operators/operators'),
     ]),
     section(MORE_PACKAGES, [
       section('Component Store', [
-        link('Overview', '/guide/component-store'),
-        link('Installation', '/guide/component-store/install'),
-        section('Architecture', [
-          link('Initialization', '/guide/component-store/initialization'),
-          link('Read', '/guide/component-store/read'),
-          link('Write', '/guide/component-store/write'),
-          link('Effects', '/guide/component-store/effect'),
+        link('نظرة عامة', '/guide/component-store'),
+        link('التثبيت', '/guide/component-store/install'),
+        section('البنية', [
+          link('التهيئة', '/guide/component-store/initialization'),
+          link('القراءة', '/guide/component-store/read'),
+          link('الكتابة', '/guide/component-store/write'),
+          link('الـ Effects', '/guide/component-store/effect'),
         ]),
-        link('Lifecycle', '/guide/component-store/lifecycle'),
-        link('ComponentStore vs Store', '/guide/component-store/comparison'),
-        link('Usage', '/guide/component-store/usage'),
+        link('دورة الحياة', '/guide/component-store/lifecycle'),
+        link('مقارنة بين ComponentStore وStore', '/guide/component-store/comparison'),
+        link('الاستخدام', '/guide/component-store/usage'),
       ]),
       section('Component', [
-        link('Overview', '/guide/component'),
-        link('Installation', '/guide/component/install'),
-        link('Let Directive', '/guide/component/let'),
-        link('Push Pipe', '/guide/component/push'),
+        link('نظرة عامة', '/guide/component'),
+        link('التثبيت', '/guide/component/install'),
+        link('الـ Let Directive', '/guide/component/let'),
+        link('الـ Push Pipe', '/guide/component/push'),
       ]),
       section('Data', [
-        link('Overview', '/guide/data'),
-        link('Installation', '/guide/data/install'),
-        section('Architecture', [
-          link('Overview', '/guide/data/architecture-overview'),
-          link('Entity Metadata', '/guide/data/entity-metadata'),
-          link('Entity Actions', '/guide/data/entity-actions'),
-          link('Entity Collection', '/guide/data/entity-collection'),
+        link('نظرة عامة', '/guide/data'),
+        link('التثبيت', '/guide/data/install'),
+        section('البنية', [
+          link('نظرة عامة', '/guide/data/architecture-overview'),
+          link('الـ Entity Metadata', '/guide/data/entity-metadata'),
+          link('الـ Entity Actions', '/guide/data/entity-actions'),
+          link('الـ Entity Collection', '/guide/data/entity-collection'),
           link(
-            'Entity Collection Service',
+            'الـ EntityCollectionService',
             '/guide/data/entity-collection-service'
           ),
-          link('Entity Dataservice', '/guide/data/entity-dataservice'),
-          link('Entity Effects', '/guide/data/entity-effects'),
-          link('Entity Reducer', '/guide/data/entity-reducer'),
-          link('Entity Services', '/guide/data/entity-services'),
+          link('الـ Entity DataService', '/guide/data/entity-dataservice'),
+          link('الـ Entity Effects', '/guide/data/entity-effects'),
+          link('الـ Entity Reducer', '/guide/data/entity-reducer'),
+          link('الـ EntityServices', '/guide/data/entity-services'),
         ]),
-        section('Advanced', [
-          link('Save Multiple Entities', '/guide/data/save-entities'),
-          link('Entity Change Tracking', '/guide/data/entity-change-tracker'),
-          link('Extension Points', '/guide/data/extension-points'),
+        section('مواضيع متقدمة', [
+          link('حفظ عدة entities', '/guide/data/save-entities'),
+          link('الـ EntityChangeTracker', '/guide/data/entity-change-tracker'),
+          link('نقاط الامتداد', '/guide/data/extension-points'),
         ]),
-        link('FAQ', '/guide/data/faq'),
-        link('Limitations', '/guide/data/limitations'),
+        link('الأسئلة الشائعة', '/guide/data/faq'),
+        link('القيود', '/guide/data/limitations'),
       ]),
     ]),
     lineBreak(),
     section('Schematics', [
-      link('Overview', '/guide/schematics'),
-      link('Installation', '/guide/schematics/install'),
-      section('Collection', [
-        link('Store', '/guide/schematics/store'),
-        link('Action', '/guide/schematics/action'),
-        link('Reducer', '/guide/schematics/reducer'),
-        link('Selector', '/guide/schematics/selector'),
-        link('Container', '/guide/schematics/container'),
-        link('Effect', '/guide/schematics/effect'),
-        link('Entity', '/guide/schematics/entity'),
-        link('Feature', '/guide/schematics/feature'),
+      link('نظرة عامة', '/guide/schematics'),
+      link('التثبيت', '/guide/schematics/install'),
+      section('المجموعة', [
+        link('الـ store', '/guide/schematics/store'),
+        link('الـ action', '/guide/schematics/action'),
+        link('الـ reducer', '/guide/schematics/reducer'),
+        link('الـ selector', '/guide/schematics/selector'),
+        link('الـ container', '/guide/schematics/container'),
+        link('الـ effect', '/guide/schematics/effect'),
+        link('الـ entity', '/guide/schematics/entity'),
+        link('الـ feature', '/guide/schematics/feature'),
       ]),
     ]),
     section('ESLint Plugin', [
-      link('Overview', '/guide/eslint-plugin'),
-      link('Installation', '/guide/eslint-plugin/install'),
+      link('نظرة عامة', '/guide/eslint-plugin'),
+      link('التثبيت', '/guide/eslint-plugin/install'),
     ]),
     lineBreak(),
-    section('Developer Resources', [
+    section('موارد المطورين', [
       link('المصطلحات', '/guide/glossary'),
-      section('Migrations', [
-        link('V22', '/guide/migration/v22'),
-        link('V21', '/guide/migration/v21'),
-        link('V20', '/guide/migration/v20'),
-        link('V19', '/guide/migration/v19'),
-        link('V18', '/guide/migration/v18'),
-        link('V17', '/guide/migration/v17'),
-        link('V16', '/guide/migration/v16'),
-        link('V15', '/guide/migration/v15'),
-        link('V14', '/guide/migration/v14'),
-        link('V13', '/guide/migration/v13'),
-        link('V12', '/guide/migration/v12'),
-        link('V11', '/guide/migration/v11'),
-        link('V10', '/guide/migration/v10'),
-        link('V9', '/guide/migration/v9'),
-        link('V8', '/guide/migration/v8'),
-        link('V7', '/guide/migration/v7'),
-        link('V4', '/guide/migration/v4'),
+      section('الـ migrations', [
+        link('الإصدار V22', '/guide/migration/v22'),
+        link('الإصدار V21', '/guide/migration/v21'),
+        link('الإصدار V20', '/guide/migration/v20'),
+        link('الإصدار V19', '/guide/migration/v19'),
+        link('الإصدار V18', '/guide/migration/v18'),
+        link('الإصدار V17', '/guide/migration/v17'),
+        link('الإصدار V16', '/guide/migration/v16'),
+        link('الإصدار V15', '/guide/migration/v15'),
+        link('الإصدار V14', '/guide/migration/v14'),
+        link('الإصدار V13', '/guide/migration/v13'),
+        link('الإصدار V12', '/guide/migration/v12'),
+        link('الإصدار V11', '/guide/migration/v11'),
+        link('الإصدار V10', '/guide/migration/v10'),
+        link('الإصدار V9', '/guide/migration/v9'),
+        link('الإصدار V8', '/guide/migration/v8'),
+        link('الإصدار V7', '/guide/migration/v7'),
+        link('الإصدار V4', '/guide/migration/v4'),
       ]),
     ]),
   ]);

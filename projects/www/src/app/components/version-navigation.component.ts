@@ -12,7 +12,7 @@ import { VersionInfoService } from '../services/versionInfo.service';
           type="button"
           [attr.aria-expanded]="isDropdownVisible()"
           [attr.aria-label]="
-            'NgRx version v' + currentVersion + ', show other versions'
+            'إصدار NgRx v' + currentVersion + '، عرض الإصدارات الأخرى'
           "
         >
           <span>v{{ currentVersion }}</span>
