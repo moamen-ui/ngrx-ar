@@ -18,13 +18,13 @@
 تأخذ دالة (function) الـ reducer هذه حالة (state) `EntityCache` وaction من نوع `EntityAction`،
 وتُرجع حالة `EntityCache`.
 
-يستجيب الـ reducer إما لـ [action على مستوى الـ EntityCache](#entity-cache-actions) (وهذا نادر)
+يستجيب الـ reducer إما لـ [action على مستوى EntityCache](#entity-cache-actions) (وهذا نادر)
 أو لـ `EntityAction` يستهدف entity collection (وهذا هو المعتاد).
 أما بقية أنواع `Action` فتُتجاهل، ويُرجع الـ reducer الحالة المعطاة كما هي.
 
 <ngrx-docs-alert type="help">
 
-يفلتر الـ reducer تحديدًا بحسب خاصية (property) `entityType` في الـ action.
+يصفّي الـ reducer الـ actions تحديدًا بحسب خاصية (property) `entityType` في الـ action.
 ويعامل أي action له خاصية `entityType` على أنه `EntityAction`.
 
 </ngrx-docs-alert>
@@ -72,7 +72,7 @@
 الـ _entity collection_ كما هو.
 
 فبعض العمليات الخاصة بالحفظ، مثلًا،
-مقصود بها أن يعالجها [الـ effect المسمى `persist$`](guide/data/entity-effects) في NgRx Data.
+مقصود بها أن يعالجها [الـ effect المسمّى `persist$`](guide/data/entity-effects) في NgRx Data.
 وهي لا تحدّث بيانات الـ collection (إلا ربما لتبديل العلامة `loading`).
 
 وبعضها الآخر يضيف الـ entities إلى الـ collection أو يحدّثها أو يزيلها منها.
@@ -122,7 +122,7 @@
 
 <a name="entity-cache-actions"></a>
 
-## الـ actions على مستوى الـ EntityCache {#entitycache-level-actions}
+## الـ actions على مستوى EntityCache {#entitycache-level-actions}
 
 بضعة actions تستهدف الـ entity cache ككل.
 
@@ -141,7 +141,7 @@
 
 قد تكون هذه الـ actions جزءًا من خطتك لدعم سيناريوهات العمل دون اتصال، أو للتراجع عن التغييرات في عدة collections في الوقت نفسه.
 
-فمثلًا، يمكنك عمل subscribe في الـ selector المسمى `EntityServices.entityCache$`.
+فمثلًا، يمكنك عمل subscribe في الـ selector المسمّى `EntityServices.entityCache$`.
 وعندما يتغير الـ cache، يمكنك
 عمل serialization للـ cache وحفظه في local storage في المتصفح.
 وربما تريد استخدام _debounce_ لعدة ثوانٍ لتقليل كثرة التحديثات.
@@ -251,7 +251,7 @@ _entity collection reducer_ جديدًا.
 أنشئ واحدًا أو أكثر من _entity collection MetaReducers_
 وأضفها إلى مصفوفة (array).
 
-وفّر هذه المصفوفة باستخدام الـ injection token المسمى `ENTITY_COLLECTION_META_REDUCERS`
+وفّر هذه المصفوفة باستخدام الـ injection token المسمّى `ENTITY_COLLECTION_META_REDUCERS`
 في المكان الذي تستورد فيه `NgRxDataModule`.
 
 يحقنها `EntityCollectionReducerRegistry` ويركّب

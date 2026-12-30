@@ -3,20 +3,20 @@
 **<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
 يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
-ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
+ومع أن ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
 # التهيئة {#initialization}
 
-يمكن تهيئة الـ ComponentStore بطريقتين:
+يمكن تهيئة ComponentStore بطريقتين:
 
 - عبر الـ constructor: فتكون له الحالة الابتدائية (initial state).
 - باستدعاء `setState` وتمرير كائن (object) يطابق واجهة (interface) الحالة.
 
 ## التهيئة عبر الـ constructor {#initialization-through-the-constructor}
 
-تجعل التهيئة عبر الـ constructor الحالة (state) متاحة فورًا لمن يستخدمون الـ ComponentStore.
+تجعل التهيئة عبر الـ constructor الحالة (state) متاحة فورًا لمن يستخدمون ComponentStore.
 
 <ngrx-code-example header="movies.store.ts">
 
@@ -37,7 +37,7 @@ export class MoviesStore extends ComponentStore<MoviesState> {
 
 ## التهيئة الكسولة {#lazy-initialization}
 
-في بعض الحالات لا يريد المطورون أن تُرجع الـ selectors أي حالة (state) حتى تتوفر بيانات ذات معنى في الـ ComponentStore. والحل أن تُهيَّأ الحالة بشكل كسول (lazy) باستدعاء [`setState`](guide/component-store/write#setstate-method) وتمرير الحالة الكاملة إليه. ويمكن اتباع الطريقة نفسها لإعادة ضبط الحالة.
+في بعض الحالات لا يريد المطورون أن تُرجع الـ selectors أي حالة (state) حتى تتوفر بيانات ذات معنى في ComponentStore. والحل أن تُهيَّأ الحالة بشكل كسول (lazy) باستدعاء [`setState`](guide/component-store/write#setstate-method) وتمرير الحالة الكاملة إليه. ويمكن اتباع الطريقة نفسها لإعادة ضبط الحالة.
 
 <ngrx-docs-alert type="inform">
 

@@ -1,11 +1,11 @@
 # إدارة الـ entities {#entity-management}
 
-يوفّر الـ plugin المسمى `@ngrx/signals/entities` طريقة بسيطة وفعّالة لإدارة الـ entity collections في NgRx SignalStore.
-ويقدّم هذا الـ plugin الميزة `withEntities` ومجموعة من الـ entity updaters.
+يوفّر الـ plugin المسمّى `@ngrx/signals/entities` طريقة بسيطة وفعّالة لإدارة الـ entity collections في NgRx SignalStore.
+ويقدّم هذا الـ plugin الـ feature المسمّى `withEntities` ومجموعة من الـ entity updaters.
 
-## ميزة `withEntities` {#withentities-feature}
+## الـ feature المسمّى `withEntities` {#withentities-feature}
 
-تدمج الميزة `withEntities` حالة (state) الـ entities في الـ store.
+يدمج الـ feature المسمّى `withEntities` حالة (state) الـ entities في الـ store.
 افتراضيًا، تشترط `withEntities` أن تكون للـ entity خاصية (property) `id`، تُستخدم معرّفًا فريدًا ويجب أن يكون نوعها (type) `EntityId`، أي `string` أو `number`.
 
 <ngrx-code-example header="todos-store.ts">
@@ -26,7 +26,7 @@ export const TodosStore = signalStore(withEntities<Todo>());
 
 </ngrx-code-example>
 
-تضيف الميزة `withEntities` الـ signals الآتية إلى `TodosStore`:
+يضيف الـ feature المسمّى `withEntities` الـ signals الآتية إلى `TodosStore`:
 
 - `ids: Signal&lt;EntityId[]&gt;`: مصفوفة (array) بمعرّفات جميع الـ entities.
 - `entityMap: Signal&lt;EntityMap&lt;Todo&gt;&gt;`: خريطة (map) للـ entities، يكون فيها كل مفتاح معرّفًا.
@@ -36,7 +36,7 @@ export const TodosStore = signalStore(withEntities<Todo>());
 
 ## الـ entity updaters {#entity-updaters}
 
-يوفّر الـ plugin المسمى `entities` مجموعة من الـ entity updaters المستقلة.
+يوفّر الـ plugin المسمّى `entities` مجموعة من الـ entity updaters المستقلة.
 ويمكن استخدام هذه الدوال (functions) مع `patchState` لتسهيل تحديث الـ entity collections.
 
 <ngrx-code-example header="todos-store.ts">
@@ -312,9 +312,9 @@ export const TodosStore = signalStore(
 
 أما updaters الحذف `remove*` فتختار المعرّف الصحيح تلقائيًا، ولذلك لا حاجة إلى تمرير ID selector مخصص.
 
-## الـ entity collections المسماة {#named-entity-collections}
+## الـ entity collections المسمّاة {#named-entity-collections}
 
-تتيح الميزة `withEntities` تحديد بادئة مخصصة لخصائص (properties) الـ entities، وذلك بتمرير اسم الـ collection وسيطًا (argument) للإدخال.
+يتيح الـ feature المسمّى `withEntities` تحديد بادئة مخصصة لخصائص (properties) الـ entities، وذلك بتمرير اسم الـ collection وسيطًا (argument) للإدخال.
 
 <ngrx-code-example header="todos-store.ts">
 
@@ -338,7 +338,7 @@ export const TodosStore = signalStore(
 
 تتغيّر أسماء الخصائص في `TodosStore` من `ids` و`entityMap` و`entities` إلى `todoIds` و`todoEntityMap` و`todoEntities`.
 
-وتتطلب جميع الـ updaters التي تعمل على entity collections مسماة اسمًا للـ collection.
+وتتطلب جميع الـ updaters التي تعمل على entity collections مسمّاة اسمًا للـ collection.
 
 <ngrx-code-example header="todos-store.ts">
 
@@ -376,7 +376,7 @@ export const TodosStore = signalStore(
 
 <ngrx-docs-alert type="help">
 
-تتيح الـ entity collections المسماة إدارة عدة collections في store واحد، باستخدام الميزة `withEntities` أكثر من مرة.
+تتيح الـ entity collections المسمّاة إدارة عدة collections في store واحد، باستخدام الـ feature المسمّى `withEntities` أكثر من مرة.
 
 ```ts
 export const LibraryStore = signalStore(

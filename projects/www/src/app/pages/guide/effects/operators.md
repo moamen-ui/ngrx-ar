@@ -5,7 +5,7 @@
 
 ## `ofType` {#oftype}
 
-يرشّح الـ operator `ofType` الـ stream الخاص بالـ actions بحسب قيم نصية
+يصفّي الـ operator `ofType` الـ stream الخاص بالـ actions بحسب قيم نصية
 (تمثّل `type` الخاص بالـ actions) أو بحسب الـ action creators.
 
 يجب تحديد الـ generic الخاص بـ `Actions<TypeUnion>` حتى يعمل استنتاج الأنواع (type inference)

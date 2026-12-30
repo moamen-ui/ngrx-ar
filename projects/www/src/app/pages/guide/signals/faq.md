@@ -1,7 +1,7 @@
 # الأسئلة الشائعة {#frequently-asked-questions}
 
 <details>
-  <summary><b>#1</b> كيف أربط الـ SignalStore (أو عدة SignalStores) مع Redux DevTools؟</summary>
+  <summary><b>#1</b> كيف أربط SignalStore (أو عدة SignalStores) مع Redux DevTools؟</summary>
 
 لا يوجد ربط رسمي بين `@ngrx/signals` وRedux Devtools.
 نتوقع أن توفّر Angular Devtools قريبًا دعمًا للـ signals، يمكن استخدامه لتتبع الحالة (state).
@@ -10,19 +10,19 @@
 </details>
 
 <details>
-  <summary><b>#2</b> هل يمكنني استخدام نمط Flux/Redux مع الـ SignalStore؟</summary>
+  <summary><b>#2</b> هل يمكنني استخدام نمط Flux/Redux مع SignalStore؟</summary>
 
-نعم. بدءًا من الإصدار 19.2 من NgRx، يضيف الـ Events plugin دعمًا لإدارة الحالة بأسلوب Flux مع الـ SignalStore.
+نعم. بدءًا من الإصدار 19.2 من NgRx، يضيف الـ plugin المسمّى Events دعمًا لإدارة الحالة بأسلوب Flux مع SignalStore.
 فهو يتيح تعريف الأحداث (events) وعمل dispatch لها، ومعالجتها عبر الـ reducers والـ effects، والحفاظ على تدفق بيانات أحادي الاتجاه يشبه نمط Redux التقليدي.
-للمزيد، انظر توثيق الـ Events Plugin.
+للمزيد، انظر توثيق الـ plugin المسمّى Events.
 
 </details>
 
 <details>
-  <summary><b>#3</b> هل يمكنني تعريف الـ SignalStore كصنف؟</summary>
+  <summary><b>#3</b> هل يمكنني تعريف SignalStore كصنف؟</summary>
 
-نعم، يمكن تعريف الـ SignalStore بأسلوب قائم على الأصناف (classes).
-لكن فريق NgRx يوصي باستخدام الأسلوب الوظيفي (functional) لتعريف الـ SignalStores.
+نعم، يمكن تعريف SignalStore بأسلوب قائم على الأصناف (classes).
+لكن فريق NgRx يوصي باستخدام الأسلوب الوظيفي (functional) لتعريف SignalStores.
 
 لتعريف SignalStore قائم على صنف، أنشئ صنفًا جديدًا ووسّعه من `signalStore`.
 
@@ -47,9 +47,9 @@ export class CounterStore extends signalStore(
 </details>
 
 <details>
-  <summary><b>#4</b> كيف أحصل على نوع الـ SignalStore؟</summary>
+  <summary><b>#4</b> كيف أحصل على نوع SignalStore؟</summary>
 
-للحصول على نوع (type) الـ SignalStore، استخدم النوع المساعد `InstanceType`.
+للحصول على نوع (type) SignalStore، استخدم النوع المساعد `InstanceType`.
 
 ```ts
 const CounterStore = signalStore(withState({ count: 0 }));
@@ -64,9 +64,9 @@ function logCount(store: CounterStore): void {
 </details>
 
 <details>
-  <summary><b>#5</b> هل يمكنني حقن الـ SignalStore عبر الـ constructor؟</summary>
+  <summary><b>#5</b> هل يمكنني حقن SignalStore عبر الـ constructor؟</summary>
 
-نعم. لحقن الـ SignalStore عبر الـ constructor، عرّف نوعه وصدّره بالاسم نفسه.
+نعم. لحقن SignalStore عبر الـ constructor، عرّف نوعه وصدّره بالاسم نفسه.
 
 ```ts
 // counter-store.ts

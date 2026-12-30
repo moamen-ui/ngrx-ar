@@ -1,6 +1,6 @@
 # تحديث خصائص الحالة الإضافية في الـ entity {#additional-entity-state-properties-update}
 
-يمكن إضافة خصائص (properties) إضافية إلى `State` الذي يمتد من `EntityState`. ويجب تحديث هذه الخصائص يدويًا. وكما في الحالة (state) غير الخاصة بالـ entities، يمكننا تحديث الخصائص المضافة داخل الـ reducer. ويمكن فعل ذلك مع استخدام الدوال (functions) المساعدة في `@ngrx/entity` أو بدونها.
+يمكن إضافة خصائص (properties) إضافية إلى `State` الذي يمتد من `EntityState`. ويجب تحديث هذه الخصائص يدويًا. وكما في الحالة (state) غير الخاصة بالـ entities، يمكننا تحديث الخصائص المضافة داخل الـ reducer. ويمكن فعل ذلك مع استخدام دوال (functions) helper في `@ngrx/entity` أو بدونها.
 
 توضح الخطوات أدناه كيفية توسيع مثال [Entity Adapter](guide/entity/adapter).
 

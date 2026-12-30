@@ -124,9 +124,9 @@ const map = {
 
 رأينا أن هذا السيناريو الشائع يستحق أن يُبنى داخل مكتبة NgRx Data. لذلك يمكن أن تكون لكل entity دالة (function) تصفية _اختيارية_.
 
-يطبّق الـ selector المسمى `filteredEntities` في كل collection دالة التصفية على الـ collection، بناءً على معايير التصفية التي يحددها المستخدم، والمحفوظة في الخاصية (property) `filter` في الـ entity collection المخزّن.
+يطبّق الـ selector المسمّى `filteredEntities` في كل collection دالة التصفية على الـ collection، بناءً على معايير التصفية التي يحددها المستخدم، والمحفوظة في الخاصية (property) `filter` في الـ entity collection المخزّن.
 
-وإذا لم توجد دالة تصفية، فإن `filteredEntities` يطابق الـ selector المسمى `selectAll`، الذي يُرجع كل الـ entities في الـ collection.
+وإذا لم توجد دالة تصفية، فإن `filteredEntities` يطابق الـ selector المسمّى `selectAll`، الذي يُرجع كل الـ entities في الـ collection.
 
 تأخذ دالة التصفية (انظر `EntityFilterFn`) entity collection ومعايير التصفية التي يحددها المستخدم (_نمط_ التصفية)، وتُرجع مصفوفة (array) بالـ entities المختارة.
 
@@ -211,7 +211,7 @@ export function sortByName(
 
 شغّل التطبيق التجريبي وجرّب تغيير أسماء الـ heroes الحاليين أو إضافة heroes جدد.
 
-يمكن لتطبيقك استدعاء الـ selector المسمى `selectKey` لرؤية خاصية (property) `ids` في الـ collection، التي تُرجع مصفوفة (array) بقيم المفاتيح الأساسية للـ collection مرتبةً.
+يمكن لتطبيقك استدعاء الـ selector المسمّى `selectKey` لرؤية خاصية (property) `ids` في الـ collection، التي تُرجع مصفوفة (array) بقيم المفاتيح الأساسية للـ collection مرتبةً.
 
 ### _entityDispatcherOptions_ {#entitydispatcheroptions}
 
@@ -354,7 +354,7 @@ export class AdditionalEntityCollectionReducerMethodsFactory {
 
 وبحسب الاصطلاح أيضًا، يحتوي طلب HTTP الذي يستهدف عدة entities على صيغة _الجمع_ بأحرف صغيرة من اسم نوع الـ entity. فيجب أن يكون URL طلب GET الذي يجلب كل الـ heroes شيئًا مثل `'api/heroes'`.
 
-لا يستطيع `HttpUrlGenerator` صياغة جمع اسم نوع الـ entity بنفسه. بل يفوّض ذلك إلى صنف (class) محقون لصياغة الجمع، يسمى `Pluralizer`.
+لا يستطيع `HttpUrlGenerator` صياغة جمع اسم نوع الـ entity بنفسه. بل يفوّض ذلك إلى صنف (class) محقون لصياغة الجمع، المسمّى `Pluralizer`.
 
 للصنف `Pluralizer` الدالة (function) _pluralize()_ التي تأخذ سلسلة نصية (string) بصيغة المفرد وتُرجع سلسلة نصية بصيغة الجمع.
 

@@ -8,10 +8,10 @@
 ng add @ngrx/signals@latest
 ```
 
-سيُنفّذ هذا الأمر الخطوات التالية تلقائيًا:
+يؤتمت هذا الأمر الخطوات التالية:
 
 1. تحديث `package.json` &gt; `dependencies` بإضافة `@ngrx/signals`.
-2. تشغيل مدير الـ packages لتثبيت الـ dependency المضافة.
+2. تشغيل مدير الـ packages لتثبيت الـ dependency المضاف.
 
 ## التثبيت اليدوي {#manual-installation}
 

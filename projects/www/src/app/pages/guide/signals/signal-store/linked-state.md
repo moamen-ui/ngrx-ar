@@ -1,7 +1,7 @@
 # الحالة المرتبطة {#linked-state}
 
-تتيح الميزة `withLinkedState` إنشاء state slices تعتمد على signals أخرى.
-تقبل هذه الميزة دالة (function) factory وسيطًا (argument)، وتُنفَّذ داخل الـ injection context.
+يتيح الـ feature المسمّى `withLinkedState` إنشاء state slices تعتمد على signals أخرى.
+يقبل هذا الـ feature دالة (function) factory وسيطًا (argument)، وتُنفَّذ داخل الـ injection context.
 ينبغي أن تُرجع الـ factory كائنًا (object) يحتوي على الـ state slices المرتبطة، وتُعرَّف كل منها إما دالة حساب (computation) وإما نسخة `WritableSignal`.
 تصبح هذه الـ state slices المرتبطة جزءًا أصيلًا من حالة (state) SignalStore، وتُعامل كالـ state slices العادية: يُنشأ `DeepSignal` لكل منها، ويمكن تحديثها بالدالة `patchState`.
 
@@ -71,7 +71,7 @@ export class OptionList {
 
 ## الربط الصريح {#explicit-linking}
 
-تدعم الميزة `withLinkedState` أيضًا تمرير نسخ `WritableSignal` على أنها state slices مرتبطة.
+يدعم الـ feature المسمّى `withLinkedState` أيضًا تمرير نسخ `WritableSignal` على أنها state slices مرتبطة.
 ويشمل ذلك الـ signals المنشأة بالدالة `linkedSignal()` مع الخيارين `source` و`computation`، وأي نسخة `WritableSignal` أخرى.
 وفي الحالتين يبقى SignalStore والـ signal الأصلي متزامنين تمامًا: فأي تحديث لأحدهما ينعكس فورًا على الآخر.
 

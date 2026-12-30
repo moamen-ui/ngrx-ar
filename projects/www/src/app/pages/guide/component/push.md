@@ -1,7 +1,7 @@
 <ngrx-docs-alert type="error">
 
 الـ package `@ngrx/component` في <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">وضع الصيانة</a>.
-والتغييرات على هذا الـ package مقتصرة على إصلاح الأخطاء الحرجة.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
@@ -69,7 +69,7 @@ export class MyStandaloneComponent {}
 </code>
 ```
 
-## الميزات المضمّنة {#included-features}
+## الميزات المتضمنة {#included-features}
 
 - يأخذ observables أو promises، ويستخرج قيمها، ويمرّرها إلى الـ template.
 - يتيح دمج عدة observables داخل الـ template.

@@ -8,10 +8,10 @@ NgRx SignalStore حل متكامل لإدارة الحالة يوفّر طريق
 
 يُنشأ SignalStore باستخدام الدالة `signalStore`، وهي تقبل سلسلة من الـ store features.
 وبدمج هذه الـ store features، يكتسب SignalStore حالة (state) وخصائص (properties) ودوال، ما يتيح بناء store مرنًا وقابلًا للتوسعة.
-وبحسب الميزات المستخدمة، تُرجع الدالة `signalStore` service من نوع injectable يمكن توفيره وحقنه حيثما لزم.
+وبحسب الـ features المستخدمة، تُرجع الدالة `signalStore` service من نوع injectable يمكن توفيره وحقنه حيثما لزم.
 
-تُستخدم الميزة `withState` لإضافة الـ state slices إلى SignalStore.
-تقبل هذه الميزة الحالة الابتدائية وسيطًا (argument). وكما في `signalState`، يجب أن يكون نوع (type) الحالة سجلًّا/كائنًا حرفيًا (object literal).
+يُستخدم الـ feature المسمّى `withState` لإضافة الـ state slices إلى SignalStore.
+يقبل هذا الـ feature الحالة الابتدائية وسيطًا (argument). وكما في `signalState`، يجب أن يكون نوع (type) الحالة سجلًّا/كائنًا حرفيًا (object literal).
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -83,7 +83,7 @@ if ('message' in store.status) {
 
 <ngrx-docs-alert type="help">
 
-للميزة `withState` صيغة أخرى تقبل دالة (function) factory للحالة الابتدائية وسيطًا.
+للـ feature المسمّى `withState` صيغة أخرى تقبل دالة (function) factory للحالة الابتدائية وسيطًا.
 تُنفَّذ الـ factory داخل الـ injection context، ما يتيح الحصول على الحالة الابتدائية من service أو من injection token.
 
 ```ts
@@ -186,8 +186,8 @@ export class BookSearch {
 
 ## تعريف خصائص الـ store {#defining-store-properties}
 
-يمكن إضافة computed signals إلى الـ store باستخدام الميزة `withComputed`.
-تقبل هذه الميزة دالة (function) factory وسيطًا (argument)، وتُنفَّذ داخل الـ injection context.
+يمكن إضافة computed signals إلى الـ store باستخدام الـ feature المسمّى `withComputed`.
+يقبل هذا الـ feature دالة (function) factory وسيطًا (argument)، وتُنفَّذ داخل الـ injection context.
 ينبغي أن تُرجع الـ factory كائنًا (object) يحتوي على computed signals، أو على دوال تُرجع قيمًا (تُغلَّف تلقائيًا في computed signals)، مستفيدةً من الـ state signals والخصائص (properties) والدوال المعرَّفة سابقًا، وهي متاحة عبر وسيط الـ factory.
 
 <ngrx-code-example header="book-search-store.ts">
@@ -226,15 +226,15 @@ export const BookSearchStore = signalStore(
 
 <ngrx-docs-alert type="help">
 
-يمكن استخدام الميزة `withProps` لإضافة خصائص ثابتة، وobservables، والـ dependencies، وأي خصائص مخصصة أخرى إلى SignalStore.
-وللمزيد من التفاصيل، انظر دليل [خصائص الـ store المخصصة](/guide/signals/signal-store/custom-store-properties).
+يمكن استخدام الـ feature المسمّى `withProps` لإضافة خصائص ثابتة، وobservables، والـ dependencies، وأي خصائص مخصصة أخرى إلى SignalStore.
+وللمزيد من التفاصيل، انظر دليل [الخصائص المخصصة للـ store](/guide/signals/signal-store/custom-store-properties).
 
 </ngrx-docs-alert>
 
 ## تعريف دوال الـ store {#defining-store-methods}
 
-يمكن إضافة دوال (functions) إلى الـ store باستخدام الميزة `withMethods`.
-تأخذ هذه الميزة دالة factory وسيطًا (argument) وتُرجع كائنًا (object) يحتوي على الدوال.
+يمكن إضافة دوال (functions) إلى الـ store باستخدام الـ feature المسمّى `withMethods`.
+يأخذ هذا الـ feature دالة factory وسيطًا (argument) ويُرجع كائنًا (object) يحتوي على الدوال.
 وكما في `withComputed`، تُنفَّذ الـ factory الخاصة بـ `withMethods` أيضًا داخل الـ injection context.
 وتتاح نسخة الـ store، بما فيها الـ state signals والخصائص (properties) والدوال المعرَّفة سابقًا، عبر وسيط الـ factory.
 
@@ -318,7 +318,7 @@ export class BookSearch {
 
 </ngrx-docs-alert>
 
-بالإضافة إلى دوال تحديث الحالة، يمكن استخدام الميزة `withMethods` أيضًا لإنشاء دوال تنفّذ side effects.
+بالإضافة إلى دوال تحديث الحالة، يمكن استخدام الـ feature المسمّى `withMethods` أيضًا لإنشاء دوال تنفّذ side effects.
 ويمكن تنفيذ الـ side effects غير المتزامنة (asynchronous) باستخدام الـ APIs المبنية على Promise، كما يوضح المثال الآتي.
 
 <ngrx-code-example header="book-search-store.ts">
@@ -359,7 +359,7 @@ export const BookSearchStore = signalStore(
 ### دوال الـ store التفاعلية {#reactive-store-methods}
 
 في السيناريوهات الأكثر تعقيدًا، يُفضَّل استخدام RxJS للتعامل مع الـ side effects غير المتزامنة (asynchronous).
-ولإنشاء دالة تفاعلية (reactive) في SignalStore تستفيد من RxJS APIs، استخدم الدالة `rxMethod` من الـ plugin المسمى `rxjs-interop`.
+ولإنشاء دالة تفاعلية (reactive method) في SignalStore تستفيد من RxJS APIs، استخدم الدالة `rxMethod` من الـ plugin المسمّى `rxjs-interop`.
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -419,7 +419,7 @@ export const BookSearchStore = signalStore(
 
 <ngrx-docs-alert type="help">
 
-لمعرفة المزيد عن الدالة `rxMethod`، زر صفحة [التكامل مع RxJS](/guide/signals/rxjs-integration).
+لمعرفة المزيد عن الدالة `rxMethod`، زر صفحة [تكامل RxJS](/guide/signals/rxjs-integration).
 
 </ngrx-docs-alert>
 
@@ -525,12 +525,12 @@ export const BookSearchStore = signalStore(
 
 <ngrx-docs-alert type="help">
 
-يمكن تحسين تنفيذ `BookSearchStore` أكثر باستخدام الـ plugin المسمى `entities` وإنشاء ميزات SignalStore مخصصة.
-وللمزيد من التفاصيل، راجع دليلي [إدارة الـ entities](guide/signals/signal-store/entity-management) و[ميزات الـ store المخصصة](guide/signals/signal-store/custom-store-features).
+يمكن تحسين تنفيذ `BookSearchStore` أكثر باستخدام الـ plugin المسمّى `entities` وإنشاء features مخصصة لـ SignalStore.
+وللمزيد من التفاصيل، راجع دليلي [إدارة الـ entities](guide/signals/signal-store/entity-management) و[الـ features المخصصة للـ store](guide/signals/signal-store/custom-store-features).
 
 </ngrx-docs-alert>
 
-يمكن للـ component المسمى `BookSearch` استخدام `BookSearchStore` لإدارة الحالة، كما يوضح المثال الآتي.
+يمكن للـ component المسمّى `BookSearch` استخدام `BookSearchStore` لإدارة الحالة، كما يوضح المثال الآتي.
 
 <ngrx-code-example header="book-search.ts">
 

@@ -10,7 +10,7 @@
 
 - تعزل الـ effects الـ side effects عن الـ components، فتصبح الـ components _نقية_ أكثر، تكتفي باختيار الحالة (state) وعمل dispatch للـ actions.
 - الـ effects هي services طويلة الأمد تستمع إلى observable يضم _كل_ action يُعمل له dispatch من [Store](guide/store).
-- ترشّح الـ effects هذه الـ actions بحسب نوع الـ action الذي تهتم به، وذلك باستخدام operator.
+- تصفّي الـ effects هذه الـ actions بحسب نوع الـ action الذي تهتم به، وذلك باستخدام operator.
 - تنفّذ الـ effects مهامّ متزامنة (synchronous) أو غير متزامنة (asynchronous)، وتُرجع action جديدًا.
 
 ## التثبيت {#installation}
@@ -165,7 +165,7 @@ export class MoviesEffects {
 
 </ngrx-code-example>
 
-يستمع الـ effect المسمى `loadMovies$` إلى كل الـ actions التي يُعمل لها dispatch عبر الـ stream المسمى `Actions`، لكنه لا يهتم إلا بالحدث `[Movies Page] Load Movies` باستخدام الـ operator `ofType`. ثم يُسطَّح الـ stream الخاص بالـ actions ويُحوَّل إلى observable جديد باستخدام الـ operator `exhaustMap`. وتُرجع `MoviesService#getAll()` observable يحوّل الأفلام إلى action جديد عند النجاح، ويُرجع حاليًا observable فارغًا عند حدوث خطأ. ثم يُعمل dispatch للـ action في `Store`، حيث يمكن للـ reducers معالجته عند الحاجة إلى تغيير الحالة. ومن المهم أيضًا [معالجة الأخطاء](#handling-errors) عند التعامل مع الـ observable streams حتى تواصل الـ effects عملها.
+يستمع الـ effect المسمّى `loadMovies$` إلى كل الـ actions التي يُعمل لها dispatch عبر الـ stream المسمّى `Actions`، لكنه لا يهتم إلا بالحدث `[Movies Page] Load Movies` باستخدام الـ operator `ofType`. ثم يُسطَّح الـ stream الخاص بالـ actions ويُحوَّل إلى observable جديد باستخدام الـ operator `exhaustMap`. وتُرجع `MoviesService#getAll()` observable يحوّل الأفلام إلى action جديد عند النجاح، ويُرجع حاليًا observable فارغًا عند حدوث خطأ. ثم يُعمل dispatch للـ action في `Store`، حيث يمكن للـ reducers معالجته عند الحاجة إلى تغيير الحالة. ومن المهم أيضًا [معالجة الأخطاء](#handling-errors) عند التعامل مع الـ observable streams حتى تواصل الـ effects عملها.
 
 <ngrx-docs-alert type="inform">
 
@@ -175,7 +175,7 @@ export class MoviesEffects {
 
 ## معالجة الأخطاء {#handling-errors}
 
-الـ effects مبنية على observable streams توفّرها RxJS. وهي مستمعات (listeners) إلى observable streams تستمر إلى أن يحدث خطأ أو اكتمال. ولكي تواصل الـ effects عملها عند حدوث خطأ في الـ observable أو اكتمال الـ observable stream، يجب أن تكون متداخلة (nested) داخل operator من نوع "التسطيح" (flattening)، مثل `mergeMap` و`concatMap` و`exhaustMap` و`switchMap`. يوضح المثال التالي كيف يعالج الـ effect المسمى `loadMovies$` الأخطاء عند جلب الأفلام.
+الـ effects مبنية على observable streams توفّرها RxJS. وهي مستمعات (listeners) إلى observable streams تستمر إلى أن يحدث خطأ أو اكتمال. ولكي تواصل الـ effects عملها عند حدوث خطأ في الـ observable أو اكتمال الـ observable stream، يجب أن تكون متداخلة (nested) داخل operator من نوع "التسطيح" (flattening)، مثل `mergeMap` و`concatMap` و`exhaustMap` و`switchMap`. يوضح المثال التالي كيف يعالج الـ effect المسمّى `loadMovies$` الأخطاء عند جلب الأفلام.
 
 <ngrx-code-example header="movies.effects.ts">
 
@@ -212,7 +212,7 @@ export class MoviesEffects {
 
 </ngrx-code-example>
 
-يُرجع الـ effect المسمى `loadMovies$` observable جديدًا في حال حدوث خطأ أثناء جلب الأفلام. ويعالج الـ observable الداخلي أي أخطاء أو اكتمال، ويُرجع observable جديدًا حتى لا يموت الـ stream الخارجي. وما زلت تستخدم الـ operator `catchError` لمعالجة أحداث (events) الخطأ، لكنك تُرجع observable لـ action جديد يُعمل له dispatch إلى `Store`.
+يُرجع الـ effect المسمّى `loadMovies$` observable جديدًا في حال حدوث خطأ أثناء جلب الأفلام. ويعالج الـ observable الداخلي أي أخطاء أو اكتمال، ويُرجع observable جديدًا حتى لا يموت الـ stream الخارجي. وما زلت تستخدم الـ operator `catchError` لمعالجة أحداث (events) الخطأ، لكنك تُرجع observable لـ action جديد يُعمل له dispatch إلى `Store`.
 
 ## الـ functional effects {#functional-effects}
 
@@ -285,7 +285,7 @@ export const displayErrorAlert = createEffect(
 <ngrx-docs-alert type="inform">
 
 تبدأ الـ effects عملها **فور** إنشاء نسختها، لتضمن أنها تستمع إلى كل الـ actions ذات الصلة في أبكر وقت ممكن.
-ويُنصح **بعدم** استخدام الـ services المستخدمة في الـ effects على مستوى الـ root مع الـ services المستخدمة مع الـ token المسمى `APP_INITIALIZER`.
+ويُنصح **بعدم** استخدام الـ services المستخدمة في الـ effects على مستوى الـ root مع الـ services المستخدمة مع الـ token المسمّى `APP_INITIALIZER`.
 
 </ngrx-docs-alert>
 
@@ -340,7 +340,7 @@ export const routes: Route[] = [
 
 ### طريقة بديلة لتسجيل الـ effects {#alternative-way-of-registering-effects}
 
-يمكنك توفير الـ effects على مستوى الـ root أو الـ feature باستخدام الـ provider المسمى `USER_PROVIDED_EFFECTS`.
+يمكنك توفير الـ effects على مستوى الـ root أو الـ feature باستخدام الـ provider المسمّى `USER_PROVIDED_EFFECTS`.
 
 <ngrx-code-example>
 
@@ -411,11 +411,11 @@ export class AuthEffects {
 
 </ngrx-code-example>
 
-للـ action المسمى `login` metadata إضافية هي `credentials`، تُمرَّر إلى service لتسجيل دخول المستخدم المعني إلى التطبيق.
+للـ action المسمّى `login` metadata إضافية هي `credentials`، تُمرَّر إلى service لتسجيل دخول المستخدم المعني إلى التطبيق.
 
-لكن قد توجد حالات لا تتوفر فيها الـ metadata المطلوبة إلا من الحالة (state). وعند الحاجة إليها من الحالة، يمكن استخدام الـ operator المسمى `withLatestFrom` من RxJS أو `concatLatestFrom` من @ngrx/operators لتوفيرها.
+لكن قد توجد حالات لا تتوفر فيها الـ metadata المطلوبة إلا من الحالة (state). وعند الحاجة إليها من الحالة، يمكن استخدام الـ operator المسمّى `withLatestFrom` من RxJS أو `concatLatestFrom` من @ngrx/operators لتوفيرها.
 
-يوضح المثال التالي الـ effect المسمى `addBookToCollectionSuccess$` وهو يعرض تنبيهًا مختلفًا بحسب عدد الكتب في حالة المجموعة (collection).
+يوضح المثال التالي الـ effect المسمّى `addBookToCollectionSuccess$` وهو يعرض تنبيهًا مختلفًا بحسب عدد الكتب في حالة المجموعة (collection).
 
 <ngrx-code-example header="collection.effects.ts">
 
@@ -464,7 +464,7 @@ export class CollectionEffects {
 
 </ngrx-docs-alert>
 
-لمعرفة كيفية اختبار الـ effects التي تستعين بالحالة، انظر قسم [effect يستخدم الحالة](guide/effects/testing#effect-that-uses-state) في دليل الاختبار.
+لمعرفة كيفية اختبار الـ effects التي تستعين بالحالة، انظر قسم [الـ effect الذي يستخدم الحالة](guide/effects/testing#effect-that-uses-state) في دليل الاختبار.
 
 ## استخدام مصادر observable أخرى للـ effects {#using-other-observable-sources-for-effects}
 

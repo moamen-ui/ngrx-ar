@@ -3,7 +3,7 @@
 **<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
 يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
-ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
+ومع أن ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
@@ -112,7 +112,7 @@ private readonly vm$ = this.select({
 الـ selectors متزامنة (synchronous) افتراضيًا، أي أنها تُصدر القيمة فور عمل subscribe لها، ومع كل تغيّر في الحالة (state).
 وأحيانًا يكون السلوك المفضّل هو الانتظار (أو عمل debounce) حتى "تستقر" الحالة، أي حتى تقع كل التغييرات داخل الـ microtask الحالي،
 ثم تُصدر القيمة النهائية فقط.
-وفي حالات كثيرة يكون هذا أفضل أسلوب من حيث الأداء لقراءة البيانات من الـ ComponentStore، لكن سلوكه قد يكون مفاجئًا أحيانًا لأنه لا يُصدر القيمة إلا لاحقًا.
+وفي حالات كثيرة يكون هذا أفضل أسلوب من حيث الأداء لقراءة البيانات من ComponentStore، لكن سلوكه قد يكون مفاجئًا أحيانًا لأنه لا يُصدر القيمة إلا لاحقًا.
 وهذا يجعل اختبار هذه الـ selectors أصعب.
 
 يُضاف الـ debounce إلى الـ selector بتمرير `{debounce: true}` وسيطًا (argument) أخيرًا.
@@ -210,7 +210,7 @@ export class MoviesStore extends ComponentStore<MoviesState> {
 
 ## الاختيار من `@ngrx/store` العام {#selecting-from-global-ngrx-store}
 
-الـ ComponentStore مكتبة مستقلة، لكنها تستطيع بسهولة استهلاك البيانات من `@ngrx/store` أو من أي مكتبة أخرى لإدارة الحالة (state) العامة.
+تُعد مكتبة ComponentStore مستقلة، لكنها تستطيع بسهولة استهلاك البيانات من `@ngrx/store` أو من أي مكتبة أخرى لإدارة الحالة (state) العامة.
 
 <ngrx-code-example header="movies.store.ts">
 
@@ -227,7 +227,7 @@ private readonly fetchMoviesData$ = this.select(
 
 ## الدالة `selectSignal` {#selectsignal-method}
 
-يوفّر الـ ComponentStore أيضًا الدالة `selectSignal`، ولها صيغتان (signatures).
+يوفّر ComponentStore أيضًا الدالة `selectSignal`، ولها صيغتان (signatures).
 تنشئ الصيغة الأولى signal من دالة (function) projector للحالة (state) التي تُمرَّر إليها.
 وتنشئ الصيغة الثانية signal بدمج الـ signals المُمرَّرة، وهذا يشبه الدالة `select` التي تدمج الـ observables المُمرَّرة.
 
@@ -262,7 +262,7 @@ export class UsersStore extends ComponentStore<UsersState> {
 
 ## الـ signal المسمّى `state` {#state-signal}
 
-يُرجع الـ signal المسمّى `state` الحالة (state) الكاملة للـ ComponentStore.
+يُرجع الـ signal المسمّى `state` الحالة (state) الكاملة لـ ComponentStore.
 
 استخدم الـ signal المسمّى `state` لإنشاء computed signals تشتق قيمتها من الحالة.
 
@@ -291,11 +291,11 @@ export class UsersStore extends ComponentStore<UsersState> {
 
 ## الدالة `get` {#get-method}
 
-يوفّر الـ selector طريقة تفاعلية (reactive) لقراءة الحالة (state) من الـ ComponentStore عبر observable، لكن الحاجة تدعو أحيانًا إلى قراءة أمرية (imperative).
+يوفّر الـ selector طريقة تفاعلية (reactive) لقراءة الحالة (state) من ComponentStore عبر observable، لكن الحاجة تدعو أحيانًا إلى قراءة أمرية (imperative).
 ومن ذلك الوصول إلى الحالة داخل `effect`، وهنا يمكن استخدام الدالة `get`.
 
 <ngrx-docs-alert type="error">
 
-الدالة `get` خاصة (private) بالـ ComponentStore، أي أنها متاحة داخله فقط. وقد صُمّمت هكذا لتثبيط القراءات الأمرية المتكررة من الحالة، لأن فريق NgRx متفق على أن هذه القراءات تشجّع على قرارات معمارية أخرى قد تكون ضارة.
+الدالة `get` خاصة (private) بـ ComponentStore، أي أنها متاحة داخله فقط. وقد صُمّمت هكذا لتثبيط القراءات الأمرية المتكررة من الحالة، لأن فريق NgRx متفق على أن هذه القراءات تشجّع على قرارات معمارية أخرى قد تكون ضارة.
 
 </ngrx-docs-alert>

@@ -1,6 +1,6 @@
 # الاختبار {#testing}
 
-## دوال الاختبار المساعدة {#test-helpers}
+## دوال مساعدة للاختبار {#test-helpers}
 
 ### `provideMockActions` {#providemockactions}
 
@@ -245,7 +245,7 @@ effects.getAll$.subscribe(action => {
 
 ## أمثلة {#examples}
 
-### effect لا يعمل dispatch {#a-non-dispatching-effect}
+### الـ effect الذي لا يعمل dispatch {#a-non-dispatching-effect}
 
 لم نرَ حتى الآن إلا effects تعمل dispatch لـ action، وتحققنا من الـ action الذي عُمل له dispatch.
 أما الـ effect الذي لا يعمل dispatch لـ action، فلا يمكننا التحقق من الـ stream الخاص به.
@@ -275,7 +275,7 @@ it('should navigate to the customers detail page', () => {
 
 </ngrx-code-example>
 
-### effect يستخدم الحالة {#effect-that-uses-state}
+### الـ effect الذي يستخدم الحالة {#effect-that-uses-state}
 
 استفد من [`MockStore`](/guide/store/testing#using-a-mock-store) و[`MockSelectors`](/guide/store/testing#using-mock-selectors) لاختبار الـ effects التي تختار الـ slices من الحالة (state).
 
@@ -427,6 +427,6 @@ it('loads actors successfully', (done) => {
 
 <ngrx-docs-alert type="help">
 
-يمكنك الاطلاع على تنفيذ الـ effect المسمى `loadActors` [هنا](guide/effects#functional-effects).
+يمكنك الاطلاع على تنفيذ الـ effect المسمّى `loadActors` [هنا](guide/effects#functional-effects).
 
 </ngrx-docs-alert>

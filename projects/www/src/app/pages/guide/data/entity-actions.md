@@ -1,7 +1,7 @@
 <ngrx-docs-alert type="error">
 
 الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
-التغييرات على هذا الـ package مقتصرة على إصلاح الأخطاء الحرجة.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 

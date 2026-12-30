@@ -1,7 +1,7 @@
 <ngrx-docs-alert type="error">
 
 الـ package `@ngrx/component` في <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">وضع الصيانة</a>.
-تقتصر التغييرات عليه على إصلاح الأخطاء الحرجة.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
@@ -17,7 +17,7 @@ ng add @ngrx/component@latest
 
 يؤتمت هذا الأمر الخطوات التالية:
 
-1. تحديث `dependencies` في `package.json` بإضافة `@ngrx/component`.
+1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/component`.
 2. تشغيل مدير الـ packages لتثبيت الـ dependency المضاف.
 
 ## التثبيت اليدوي {#manual-installation}

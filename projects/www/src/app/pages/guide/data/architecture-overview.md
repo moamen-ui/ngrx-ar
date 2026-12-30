@@ -1,7 +1,7 @@
 <ngrx-docs-alert type="error">
 
 الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
-التغييرات على هذا الـ package مقتصرة على إصلاح الأخطاء الحرجة.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
@@ -15,13 +15,13 @@
 
 NgRx Data هو في حقيقته NgRx من الداخل، وتتدفق البيانات فيه على الطريقة المعتادة في NgRx.
 يوضح المخطط التالي رحلة `EntityAction` خاص بالحفظ (persistence)،
-مثل `QUERY_ALL` لنوع الـ entity المسمى `Hero`.
+مثل `QUERY_ALL` لنوع الـ entity المسمّى `Hero`.
 
 <figure>
   <img src="images/guide/data/action-flow.png" alt="مخطط التدفق">
 </figure>
 
-1.  يستدعي الـ view/الـ component الدالة [`EntityCollectionService.getAll()`](guide/data/entity-services)، التي تعمل dispatch للـ [EntityAction](guide/data/entity-actions) المسمى `QUERY_ALL` الخاص بالـ hero إلى الـ store.
+1.  يستدعي الـ view/الـ component الدالة [`EntityCollectionService.getAll()`](guide/data/entity-services)، التي تعمل dispatch للـ [EntityAction](guide/data/entity-actions) المسمّى `QUERY_ALL` الخاص بالـ hero إلى الـ store.
 
 2.  يبدأ NgRx عمله ...
     1.  يقرأ [EntityReducer](guide/data/entity-reducer) في NgRx Data الخاصية `entityName` في الـ action (وهي `Hero` في هذا المثال)، ثم

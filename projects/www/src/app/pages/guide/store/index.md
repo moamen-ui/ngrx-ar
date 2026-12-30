@@ -5,7 +5,7 @@
 ## المفاهيم الأساسية {#key-concepts}
 
 - تصف [الـ actions](guide/store/actions) أحداثًا (events) فريدة، ويأتي الـ dispatch من الـ components والـ services.
-- تتولى معالجة تغييرات الحالة (state) دوال نقية (pure functions) تسمى [reducers](guide/store/reducers)، وهي تأخذ الحالة الحالية وآخر action لتحسب حالة جديدة.
+- تتولى معالجة تغييرات الحالة (state) دوال نقية (pure functions) تسمى [الـ reducers](guide/store/reducers)، وهي تأخذ الحالة الحالية وآخر action لتحسب حالة جديدة.
 - [الـ selectors](guide/store/selectors) دوال نقية تُستخدم لاختيار أجزاء الحالة واشتقاقها وتركيبها.
 - يكون الوصول إلى الحالة عبر `Store`، وهو يعمل كـ observable للحالة وكـ observer للـ actions.
 

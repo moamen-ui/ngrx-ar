@@ -1,6 +1,6 @@
 # use-effects-lifecycle-interface {#use-effects-lifecycle-interface}
 
-تتأكد من أن الأصناف (classes) تطبّق واجهات دورة الحياة (lifecycle) المقابلة لدوال (functions) دورة الحياة المصرّح عنها.
+تضمن أن تطبّق الأصناف (classes) واجهات دورة الحياة (lifecycle) المقابلة لدوال (functions) دورة الحياة المصرّح عنها.
 
 - **النوع**: suggestion
 - **قابلة للإصلاح التلقائي**: نعم

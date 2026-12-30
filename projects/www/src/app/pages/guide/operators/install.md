@@ -10,7 +10,7 @@ ng add @ngrx/operators@latest
 
 يؤتمت هذا الأمر الخطوات التالية:
 
-1. تحديث `dependencies` في `package.json` بإضافة `@ngrx/operators`.
+1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/operators`.
 2. تشغيل مدير الـ packages لتثبيت الـ dependency المضاف.
 
 ## التثبيت اليدوي {#manual-installation}

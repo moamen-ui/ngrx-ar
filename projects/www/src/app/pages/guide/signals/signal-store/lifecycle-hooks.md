@@ -1,9 +1,9 @@
 # الـ lifecycle hooks {#lifecycle-hooks}
 
-توفّر الـ package `@ngrx/signals` الميزة `withHooks` لإضافة الـ lifecycle hooks إلى SignalStore.
-وتتيح هذه الميزة تنفيذ منطق إضافي عند تهيئة الـ store أو إتلافه.
+يوفّر الـ package `@ngrx/signals` الـ feature المسمّى `withHooks` لإضافة الـ lifecycle hooks إلى SignalStore.
+ويتيح هذا الـ feature تنفيذ منطق إضافي عند تهيئة الـ store أو إتلافه.
 
-للميزة `withHooks` صيغتان.
+للـ feature المسمّى `withHooks` صيغتان.
 تتوقع الصيغة الأولى كائنًا (object) فيه الدالتان `onInit` و/أو `onDestroy`.
 وتستقبل كلتا الدالتين نسخة الـ store وسيطًا (argument).
 
@@ -45,10 +45,10 @@ export const CounterStore = signalStore(
 
 </ngrx-code-example>
 
-يُنفَّذ الـ hook المسمى `onInit` داخل الـ injection context، ما يتيح حقن الـ dependencies أو استخدام الدوال (functions) التي يجب استدعاؤها داخل الـ injection context، مثل `takeUntilDestroyed`.
+يُنفَّذ الـ hook المسمّى `onInit` داخل الـ injection context، ما يتيح حقن الـ dependencies أو استخدام الدوال (functions) التي يجب استدعاؤها داخل الـ injection context، مثل `takeUntilDestroyed`.
 
-إذا احتجت إلى مشاركة الشيفرة بين الـ lifecycle hooks، أو إلى استخدام الـ dependencies المحقونة داخل الـ hook المسمى `onDestroy`، فاستخدم الصيغة الثانية.
-وكما في الميزتين `withMethods` و`withComputed`، تتوقع الصيغة الثانية من `withHooks` دالة factory.
+إذا احتجت إلى مشاركة الشيفرة بين الـ lifecycle hooks، أو إلى استخدام الـ dependencies المحقونة داخل الـ hook المسمّى `onDestroy`، فاستخدم الصيغة الثانية.
+وكما في الـ features المسمّاة `withMethods` و`withComputed`، تتوقع الصيغة الثانية من `withHooks` دالة factory.
 تستقبل هذه الدالة نسخة الـ store وسيطًا، وتُرجع كائنًا فيه الدالتان `onInit` و/أو `onDestroy`، وتُنفَّذ داخل الـ injection context.
 
 <ngrx-code-example header="counter-store.ts">

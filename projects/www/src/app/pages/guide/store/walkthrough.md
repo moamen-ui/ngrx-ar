@@ -6,7 +6,7 @@
 
 <ngrx-docs-stackblitz name="store-walkthrough" embedded="true"></ngrx-docs-stackblitz>
 
-## الشرح {#tutorial}
+## الدرس التطبيقي {#tutorial}
 
 1. أنشئ مشروعًا جديدًا باستخدام <ngrx-docs-stackblitz name="ngrx-start"></ngrx-docs-stackblitz> وأنشئ مجلدًا باسم `book-list` داخل المجلد `src`. سيحتوي هذا المجلد على component قائمة الكتب لاحقًا في الشرح. وفي الوقت الحالي نبدأ بإضافة ملف باسم `book.ts` يصف الجوانب المختلفة للكتاب في قائمة الكتب.
 
@@ -33,7 +33,7 @@
 <ngrx-code-example header="src/app.config.ts" path="store-walkthrough/src/app.config.ts">
 </ngrx-code-example>
 
-6. أنشئ الـ selectors الخاصة بقائمة الكتب والمجموعة لنضمن الحصول على المعلومات الصحيحة من الـ store. وكما ترى، يجمع الـ selector المسمى `selectBookCollection` بين اثنين من الـ selectors الأخرى لبناء القيمة التي يُرجعها.
+6. أنشئ الـ selectors الخاصة بقائمة الكتب والمجموعة لنضمن الحصول على المعلومات الصحيحة من الـ store. وكما ترى، يجمع الـ selector المسمّى `selectBookCollection` بين اثنين من الـ selectors الأخرى لبناء القيمة التي يُرجعها.
 
 <ngrx-code-example header="src/state/books.selectors.ts" path="store-walkthrough/src/state/books.selectors.ts">
 </ngrx-code-example>
@@ -43,7 +43,7 @@
 <ngrx-code-example header="src/book-list/books-service.ts" path="store-walkthrough/src/book-list/books-service.ts">
 </ngrx-code-example>
 
-8. أضف الـ module المسمى `HttpClient` باستخدام الـ provider المسمى `provideHttpClient` في الملف `app.config.ts` لتتمكن من إرسال طلبات (requests) HTTP باستخدام `HttpClient`.
+8. أضف الـ module المسمّى `HttpClient` باستخدام الـ provider المسمّى `provideHttpClient` في الملف `app.config.ts` لتتمكن من إرسال طلبات (requests) HTTP باستخدام `HttpClient`.
 
 <ngrx-code-example header="src/app.config.ts" path="store-walkthrough/src/app.config.ts">
 </ngrx-code-example>

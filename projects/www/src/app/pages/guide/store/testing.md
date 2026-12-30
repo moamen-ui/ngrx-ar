@@ -7,7 +7,7 @@
 
 <ngrx-docs-alert type="help">
 
-**ملاحظة:** كل الـ actions التي يُعمل لها dispatch لا تؤثر في الحالة، لكن يمكنك رؤيتها في الـ stream المسمى `scannedActions$`.
+**ملاحظة:** كل الـ actions التي يُعمل لها dispatch لا تؤثر في الحالة، لكن يمكنك رؤيتها في الـ stream المسمّى `scannedActions$`.
 
 </ngrx-docs-alert>
 
@@ -84,9 +84,9 @@ describe('Auth Guard', () => {
 
 </ngrx-code-example>
 
-في هذا المثال المبني على [الدليل التفصيلي](guide/store/walkthrough)، نعمل mock للـ selector المسمى `selectBooks` باستخدام `overrideSelector`، ونمرر إليها الـ selector `selectBooks` مع قيمة mock افتراضية مُرجَعة هي مصفوفة (array) من الكتب. وبالمثل نعمل mock للـ selector `selectBookCollection` ونمرره مع مصفوفة أخرى. وفي الاختبار نستخدم `setResult()` لتحديث الـ mock selectors كي تُرجع مصفوفات جديدة، ثم نستخدم `MockStore.refreshState()` لجعل الـ selectors `selectBooks` و`selectBookCollection` تصدر قيمة من جديد.
+في هذا المثال المبني على [الدليل التفصيلي](guide/store/walkthrough)، نعمل mock للـ selector المسمّى `selectBooks` باستخدام `overrideSelector`، ونمرر إليها الـ selector `selectBooks` مع قيمة mock افتراضية مُرجَعة هي مصفوفة (array) من الكتب. وبالمثل نعمل mock للـ selector `selectBookCollection` ونمرره مع مصفوفة أخرى. وفي الاختبار نستخدم `setResult()` لتحديث الـ mock selectors كي تُرجع مصفوفات جديدة، ثم نستخدم `MockStore.refreshState()` لجعل الـ selectors `selectBooks` و`selectBookCollection` تصدر قيمة من جديد.
 
-يمكنك إعادة ضبط الـ selectors باستدعاء `MockStore.resetSelectors()` في الـ hook المسمى `afterEach()`.
+يمكنك إعادة ضبط الـ selectors باستدعاء `MockStore.resetSelectors()` في الـ hook المسمّى `afterEach()`.
 
 <ngrx-code-example header="src/app/app.component.spec.ts (Reset Mock Selector)" path="testing-store/src/app/app.component.spec.ts" region="resetMockSelector">
 
@@ -100,7 +100,7 @@ describe('Auth Guard', () => {
 
 </ngrx-code-example>
 
-يجهّز اختبار التكامل الـ `Store` المطلوب باستيراد `StoreModule`. وفي هذا الجزء من المثال نتحقق من أن النقر على الزر `add` يعمل dispatch للـ action المقابل، وأن الـ selector المسمى `collection` يُصدر القيمة الصحيحة.
+يجهّز اختبار التكامل الـ `Store` المطلوب باستيراد `StoreModule`. وفي هذا الجزء من المثال نتحقق من أن النقر على الزر `add` يعمل dispatch للـ action المقابل، وأن الـ selector المسمّى `collection` يُصدر القيمة الصحيحة.
 
 <ngrx-code-example header="src/app/tests/integration.spec.ts (addButton Test)" path="testing-store/src/app/integration.spec.ts" region="addTest">
 
@@ -108,7 +108,7 @@ describe('Auth Guard', () => {
 
 ### اختبار الـ selectors {#testing-selectors}
 
-يمكنك استخدام دالة (function) الـ projector التي يستخدمها الـ selector بالوصول إلى الخاصية (property) `.projector`. يختبر المثال التالي الـ selector المسمى `books` من [الدليل التفصيلي](guide/store/walkthrough).
+يمكنك استخدام دالة (function) الـ projector التي يستخدمها الـ selector بالوصول إلى الخاصية (property) `.projector`. يختبر المثال التالي الـ selector المسمّى `books` من [الدليل التفصيلي](guide/store/walkthrough).
 
 <ngrx-code-example header="src/app/state/books.selectors.spec.ts" path="testing-store/src/app/state/books.selectors.spec.ts">
 
@@ -116,7 +116,7 @@ describe('Auth Guard', () => {
 
 ### اختبار الـ reducers {#testing-reducers}
 
-يختبر المثال التالي الـ reducer المسمى `booksReducer` من [الدليل التفصيلي](guide/store/walkthrough). في الاختبار الأول نتحقق من أن الحالة (state) تُرجع المرجع نفسه عندما لا يفترض أن يعالج الـ reducer الـ action (action غير معروف). ويتحقق الاختبار الثاني من أن الـ action المسمى `retrievedBookList` يحدّث الحالة ويُرجع نسخة جديدة منها.
+يختبر المثال التالي الـ reducer المسمّى `booksReducer` من [الدليل التفصيلي](guide/store/walkthrough). في الاختبار الأول نتحقق من أن الحالة (state) تُرجع المرجع نفسه عندما لا يفترض أن يعالج الـ reducer الـ action (action غير معروف). ويتحقق الاختبار الثاني من أن الـ action المسمّى `retrievedBookList` يحدّث الحالة ويُرجع نسخة جديدة منها.
 
 <ngrx-code-example header="src/app/state/books.reducer.spec.ts" path="testing-store/src/app/state/books.reducer.spec.ts">
 

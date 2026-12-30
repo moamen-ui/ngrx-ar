@@ -281,7 +281,7 @@ export const routes: Route[] = [
 
 <ngrx-docs-alert type="inform">
 
-**ملاحظة:** يُوصى بوضع مفتاح الـ feature في ثابت (constant) لتجنب كتابة السلاسل النصية (strings) مباشرة عند تسجيل الـ feature state واستدعاء `createFeatureSelector`. وبدلًا من ذلك، يمكنك استخدام [Feature Creator](guide/store/feature-creators) الذي يولّد تلقائيًا الـ selectors الخاصة بالـ feature state.
+**ملاحظة:** يُوصى بوضع مفتاح الـ feature في ثابت (constant) لتجنب كتابة السلاسل النصية (strings) مباشرة عند تسجيل الـ feature state واستدعاء `createFeatureSelector`. وبدلًا من ذلك، يمكنك استخدام [Feature Creators](guide/store/feature-creators) التي تولّد تلقائيًا الـ selectors الخاصة بالـ feature state.
 
 </ngrx-docs-alert>
 

@@ -5,7 +5,7 @@
 
 </ngrx-docs-alert>
 
-# الـ entity effects {#entity-effects}
+# الـ Entity Effects {#entity-effects}
 
 **قيد الإنشاء**
 

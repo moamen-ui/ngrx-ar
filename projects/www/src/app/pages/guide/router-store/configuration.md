@@ -14,11 +14,11 @@ interface StoreRouterConfig {
 </ngrx-code-example>
 
 - `stateKey`: اسم مفتاح (key) الـ reducer، وقيمته الافتراضية `router`. ويمكن أيضًا تمرير دالة (function) selector.
-- `serializer`: طريقة عمل serialization للقطة (snapshot) الـ router. القيمة الافتراضية `MinimalRouterStateSerializer`. انظر [Serializer مخصص لحالة الـ router](#custom-router-state-serializer) لمزيد من المعلومات.
+- `serializer`: طريقة عمل serialization للقطة (snapshot) الـ router. القيمة الافتراضية `MinimalRouterStateSerializer`. انظر [تخصيص الـ serializer لحالة الـ router](#custom-router-state-serializer) لمزيد من المعلومات.
 - `navigationActionTiming`: وقت عمل dispatch للـ `ROUTER_NAVIGATION`. القيمة الافتراضية `NavigationActionTiming.PreActivation`. انظر [توقيت الـ action الخاص بالتنقل](#navigation-action-timing) لمزيد من المعلومات.
 - `routerState`: اضبط هذه الخاصية (property) لتحديد الـ serializer الذي يُستخدم عند عدم تمرير واحد، ولتحديد الـ metadata الموجودة في الـ action الذي يُعمل له dispatch.
 
-## Serializer مخصص لحالة الـ router {#custom-router-state-serializer}
+## تخصيص الـ serializer لحالة الـ router {#custom-router-state-serializer}
 
 في كل دورة تنقل، يُعمل dispatch لـ `RouterNavigationAction` ومعه لقطة (snapshot) من الحالة (state) في الـ payload الخاص به، وهي `RouterStateSnapshot`. و`RouterStateSnapshot` بنية كبيرة ومعقدة، تحتوي على معلومات كثيرة عن الحالة الحالية وعمّا يعرضه الـ router. وقد يسبب ذلك مشكلات في الأداء عند استخدامها مع Store Devtools. وفي معظم الحالات قد تحتاج إلى جزء واحد فقط من المعلومات الموجودة في `RouterStateSnapshot`. ولتقليص `RouterStateSnapshot` الذي يُمرَّر أثناء التنقل، توفّر serializer مخصصًا للقطة بحيث يُرجع فقط ما تحتاجه ليُضاف إلى الـ payload وإلى الـ store.
 

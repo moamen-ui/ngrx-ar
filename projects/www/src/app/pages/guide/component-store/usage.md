@@ -1,9 +1,9 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> هي الخيار الافتراضي الجديد.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
 يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة (state) المحلية في Angular.
-ورغم أن ComponentStore لا يزال مدعومًا، نشجّعك على استخدام `@ngrx/signals` في المشاريع الجديدة، وعلى التفكير في الـ migration للمشاريع القائمة.
+ومع أن ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
@@ -11,15 +11,15 @@
 
 ## أنواع الحالة {#types-of-state}
 
-توجد في التطبيق أنواع متعددة من الحالة (state)، وتساعد مكتبات إدارة الحالة على إدارتها ومزامنتها وتحديثها. أما اختيار المناسب منها، أي ComponentStore أو الـ store العام، أو استخدام الاثنين معًا، فموضحٌ في قسم [ComponentStore مقابل Store](guide/component-store/comparison).
+توجد في التطبيق أنواع متعددة من الحالة (state)، وتساعد مكتبات إدارة الحالة على إدارتها ومزامنتها وتحديثها. أما اختيار المناسب منها، أي ComponentStore أو الـ store العام، أو استخدام الاثنين معًا، فموضحٌ في قسم [مقارنة بين ComponentStore وStore](guide/component-store/comparison).
 
 أنواع الحالة التي يتعامل معها المطوّرون عادةً في التطبيقات هي:
 
 - **حالة الخادم أو الـ backend**. وهي المصدر النهائي الموثوق لكل البيانات.
-- **الحالة المحفوظة (Persisted State)**. هي "لقطات" من بيانات الـ backend تنتقل _إلى_ التطبيق و_منه_. مثل بيانات الأفلام التي تصل على هيئة استجابة (response) JSON، أو تقييم المستخدم لفيلم معين الذي يُرسَل في طلب (request) تحديث.
+- **الحالة المحفوظة (Persisted State)**. هي "لقطات" (snapshots) من بيانات الـ backend تنتقل _إلى_ التطبيق و_منه_. مثل بيانات الأفلام التي تصل على هيئة استجابة (response) JSON، أو تقييم المستخدم لفيلم معين الذي يُرسَل في طلب (request) تحديث.
 - **حالة الـ URL**. وهي حالة الـ URL نفسه. بحسب الـ URL الذي ينتقل إليه المستخدم، يفتح التطبيق صفحات معينة، وقد يطلب لذلك _الحالة المحفوظة_.
 - **حالة العميل (Client State)**. وهي الحالة داخل التطبيق التي لا تُحفظ في الـ backend. مثل المعلومة عن أي تبويب مفتوح في التطبيق.
-- **حالة الواجهة المحلية (Local UI State)**. وهي الحالة داخل الـ component نفسه. مثل حالة التبديل `isEnabled` في Toggle Component.
+- **حالة واجهة المستخدم المحلية (Local UI State)**. وهي الحالة داخل الـ component نفسه. مثل حالة التبديل `isEnabled` في Toggle Component.
 
 <figure>
   <img src="images/guide/component-store/types-of-state.png" alt="أنواع الحالة في تطبيق SPA نموذجي" width="100%" height="100%" />
@@ -38,8 +38,8 @@
 1. يفتح المستخدم الصفحة على URL محدد، "https://www.TheBestMoviesOfAllTimeEver.com/favorites". وهذا يغيّر **_حالة الـ URL_**.
 1. يحتوي الـ URL على مسار لتبويب معين، "favorites". ويصبح هذا الاختيار جزءًا من **_حالة العميل_**.
 1. ينتج عن ذلك استدعاءات API إلى الـ backend لجلب بيانات الأفلام التي وضع لها المستخدم علامة "favorites". فنستقبل لقطة من **_الحالة المحفوظة_**.
-1. يُفعَّل الـ Toggle Component الموجود بجانب النص _"is favorite"_. وتُشتق حالة "ON" من البيانات التي استقبلها التطبيق ومرّرها إلى الـ Toggle Component عبر `@Input() isEnabled: boolean`. والـ component نفسه لا يعرف شيئًا عن _الحالة المحفوظة_، ولا عن معنى أن يكون في حالة ON ضمن بقية التطبيق. كل ما يعرفه أن عليه أن يظهر بصريًا في حالة ON. وحالة `isEnabled` هي **_حالة الواجهة المحلية_**.
-1. قد يقرر المستخدم أن هذا الفيلم لم يعد من مفضلاته، فينقر زر الـ Toggle لإيقافه. عندها تتغير _حالة الواجهة المحلية_ للـ component، ويُطلَق الحدث `@Output() changed` ويلتقطه container component يستدعي بدوره الـ backend لتحديث _الحالة المحفوظة_.
+1. يُفعَّل الـ Toggle Component الموجود بجانب النص _"is favorite"_. وتُشتق حالة "ON" من البيانات التي استقبلها التطبيق ومرّرها إلى الـ Toggle Component عبر `@Input() isEnabled: boolean`. والـ component نفسه لا يعرف شيئًا عن _الحالة المحفوظة_، ولا عن معنى أن يكون في حالة ON ضمن بقية التطبيق. كل ما يعرفه أن عليه أن يظهر بصريًا في حالة ON. وحالة `isEnabled` هي **_حالة واجهة المستخدم المحلية_**.
+1. قد يقرر المستخدم أن هذا الفيلم لم يعد من مفضلاته، فينقر زر الـ Toggle لإيقافه. عندها تتغير _حالة واجهة المستخدم المحلية_ للـ component، ويُطلَق الحدث `@Output() changed` ويلتقطه container component يستدعي بدوره الـ backend لتحديث _الحالة المحفوظة_.
 
 كان هذا مثالًا بسيطًا جدًا. وعادةً ما يواجه المطوّرون مشكلات كثيرة أشد ترابطًا. ماذا لو لم يكن المستخدم مسجّل الدخول؟ وهل ننتظر حتى تُحفظ حالة المفضلة الجديدة في الـ backend ثم نعرض الحالة المعطّلة، أم نفعل ذلك بتفاؤل (optimistically)؟ وهكذا.
 
@@ -49,32 +49,32 @@
 
 </ngrx-docs-alert>
 
-## حالة الاستخدام 1: حالة الواجهة المحلية {#use-case-1-local-ui-state}
+## حالة الاستخدام 1: حالة واجهة المستخدم المحلية {#use-case-1-local-ui-state}
 
 ### المثال 1: ComponentStore كجزء من الـ component {#example-1-componentstore-as-part-of-the-component}
 
-أبسط مثال على استخدام `ComponentStore` هو **حالة الواجهة المحلية (_Local UI State_) التفاعلية (reactive)**.
+أبسط مثال على استخدام `ComponentStore` هو **حالة واجهة المستخدم المحلية (_Local UI State_) التفاعلية (reactive)**.
 
 <div class="callout is-helpful">
 <header>ملاحظة حول تفاعلية الـ component</header>
 
-من طرق تحسين أداء التطبيق استخدام استراتيجية change detection المسماة `OnPush`. لكن خلافًا للاعتقاد الشائع، لسنا مضطرين دائمًا إلى أن نطلب من change detection في Angular استدعاء `markForCheck()` أو `detectChanges()` (أو بدائل Angular Ivy). وكما يوضح [هذا المقال عن change detection](https://indepth.dev/the-last-guide-for-angular-change-detection-youll-ever-need/)، إذا نشأ الحدث (event) من الـ component نفسه فسيُفحص الـ component بحثًا عن التغييرات.
+من طرق تحسين أداء التطبيق استخدام استراتيجية change detection المسمّاة `OnPush`. لكن خلافًا للاعتقاد الشائع، لسنا مضطرين دائمًا إلى أن نطلب من change detection في Angular استدعاء `markForCheck()` أو `detectChanges()` (أو بدائل Angular Ivy). وكما يوضح [هذا المقال عن change detection](https://indepth.dev/the-last-guide-for-angular-change-detection-youll-ever-need/)، إذا نشأ الحدث (event) من الـ component نفسه فسيُفحص الـ component بحثًا عن التغييرات.
 وهذا يعني أن الـ components العرضية الشائعة (presentational، وتسمى أيضًا dumb) التي تتفاعل مع بقية التطبيق عبر Input(s)/Output(s) لا يلزم تعقيدها بحالة تفاعلية، رغم أننا فعلنا ذلك مع الـ Toggle Component المذكور أعلاه.
 
 </div>
 
-ومع ذلك، تكون الفائدة في معظم الحالات من جعل _حالة الواجهة المحلية_ **تفاعلية**:
+ومع ذلك، تكون الفائدة في معظم الحالات من جعل _حالة واجهة المستخدم المحلية_ **تفاعلية**:
 
 - في التطبيقات الـ Zoneless، يمكن بسهولة استبدال الـ `async` pipe ببديل Zoneless مثل [الـ `ngrxPush` pipe](guide/component/push)
 - في الـ components ذات منطق الأعمال غير البسيط، يمكن للتفاعلية أن تنظّم الحالة بصورة أفضل بالفصل الواضح بين الحالة الفعلية والقيم المشتقة، وبتحديد الـ side effects.
 
 <ngrx-docs-alert type="help">
 
-ComponentStore ليس الوحيد الذي يحمل حالة الواجهة المحلية التفاعلية، ففي بعض الأحيان تكفي `FormControl`s. فهي تحتوي الحالة ولها APIs تفاعلية.
+ليس ComponentStore الوحيد الذي يحمل حالة واجهة المستخدم المحلية التفاعلية، ففي بعض الأحيان تكفي `FormControl`s. فهي تحتوي الحالة ولها APIs تفاعلية.
 
 </ngrx-docs-alert>
 
-وهذا مثال `SlideToggleComponent` المبسّط الذي يستخدم `ComponentStore` لحالة الواجهة المحلية. في هذا المثال يوفّر الـ component نفسه الـ `ComponentStore` مباشرةً، وقد لا يكون هذا أفضل خيار لمعظم حالات استخدام `ComponentStore`. والأفضل بدلًا من ذلك استخدام service يرث من `ComponentStore` (`extends ComponentStore`).
+وهذا مثال `SlideToggleComponent` المبسّط الذي يستخدم `ComponentStore` لحالة واجهة المستخدم المحلية. في هذا المثال يوفّر الـ component نفسه الـ `ComponentStore` مباشرةً، وقد لا يكون هذا أفضل خيار لمعظم حالات استخدام `ComponentStore`. والأفضل بدلًا من ذلك استخدام service يرث من `ComponentStore` (`extends ComponentStore`).
 
 <ngrx-docs-alert type="help">
 
@@ -141,11 +141,11 @@ ComponentStore ليس الوحيد الذي يحمل حالة الواجهة ا�
 
 #### الخطوة 2. تحديث الحالة {#step-2.-updating-state}
 
-في مثال slide-toggle تُحدَّث الحالة (state) إما عبر `@Input` وإما بتفاعل المستخدم، الذي ينتج عنه استدعاء `onChangeEvent($event)` في الـ template. وكلاهما يغيّر جزءًا واحدًا من الحالة هو `checked: boolean`، ولذلك لدينا الـ updater المسمى `setChecked` الذي يُعاد استخدامه في موضعين. ويصف هذا الـ updater **كيف** تتغير الحالة: فهو يأخذ الحالة الحالية وقيمة ويُرجع الحالة الجديدة.
+في مثال slide-toggle تُحدَّث الحالة (state) إما عبر `@Input` وإما بتفاعل المستخدم، الذي ينتج عنه استدعاء `onChangeEvent($event)` في الـ template. وكلاهما يغيّر جزءًا واحدًا من الحالة هو `checked: boolean`، ولذلك لدينا الـ updater المسمّى `setChecked` الذي يُعاد استخدامه في موضعين. ويصف هذا الـ updater **كيف** تتغير الحالة: فهو يأخذ الحالة الحالية وقيمة ويُرجع الحالة الجديدة.
 
-والـ `@Input` هنا دالة (function) setter تمرّر القيمة إلى الـ updater المسمى `setChecked`.
+والـ `@Input` هنا دالة (function) setter تمرّر القيمة إلى الـ updater المسمّى `setChecked`.
 
-وعندما ينقر المستخدم الـ toggle (فيُطلَق حدث (event) 'change')، لا نستدعي الـ updater نفسه مباشرةً، بل يُستدعى الـ effect المسمى `onChangeEvent`. والسبب أننا نحتاج أيضًا إلى الـ side effect المتمثل في `event.source.stopPropagation` لمنع هذا الحدث من الصعود إلى الأعلى (bubbling)، إذ إن حدث الإخراج في slide-toggle اسمه 'change' أيضًا، وبعد ذلك فقط يُستدعى الـ updater المسمى `setChecked` بقيمة عنصر الإدخال.
+وعندما ينقر المستخدم الـ toggle (فيُطلَق حدث (event) 'change')، لا نستدعي الـ updater نفسه مباشرةً، بل يُستدعى الـ effect المسمّى `onChangeEvent`. والسبب أننا نحتاج أيضًا إلى الـ side effect المتمثل في `event.source.stopPropagation` لمنع هذا الحدث من الصعود إلى الأعلى (bubbling)، إذ إن حدث الإخراج في slide-toggle اسمه 'change' أيضًا، وبعد ذلك فقط يُستدعى الـ updater المسمّى `setChecked` بقيمة عنصر الإدخال.
 
 <ngrx-code-example
   header="slide-toggle.component.ts"
@@ -184,7 +184,7 @@ ComponentStore ليس الوحيد الذي يحمل حالة الواجهة ا�
 
 صُمم `ComponentStore` مع وضع هذا الأسلوب في الحسبان. فالـ APIs الرئيسية في `ComponentStore` (`updater` و`select` و`effect`) غايتها تغليف **كيفية** تغيير الحالة (state) أو استخراجها أو تنفيذ تأثيراتها، ثم استدعاؤها بوسائط (arguments).
 
-فيما يلي مثالان على إعادة تنفيذ [Paginator component](https://material.angular.io/components/paginator/overview) من Angular Material (مكتبة components للواجهات). وهما بديلان قريبان جدًا من الأصل في وظائفهما.
+فيما يلي مثالان على إعادة تنفيذ [Paginator component](https://material.angular.io/components/paginator/overview) من Angular Material (مكتبة components لواجهة المستخدم). وهما بديلان قريبان جدًا من الأصل في وظائفهما.
 
 وهذه هي الشيفرة المصدرية لملف [paginator.ts في Material](https://github.com/angular/components/blob/23d3c216c65b327e0acfb48b53302b8fda326e7f/src/material/paginator/paginator.ts#L112) للرجوع إليها.
 
@@ -256,13 +256,13 @@ ComponentStore ليس الوحيد الذي يحمل حالة الواجهة ا�
 
 <ngrx-docs-alert type="help">
 
-يُصدر `page$` قيمة `PageEvent` عندما يتغير حجم الصفحة أو فهرسها، لكن في بعض الحالات يحدّث الـ updater الخاصيتين معًا في الوقت نفسه. ولتجنب القيم "الوسيطة" المُصدَرة، يستخدم الـ selector المسمى `page$` الإعداد **`{debounce: true}`**. ويمكنك قراءة المزيد عن الـ debounce في [قسم الـ selectors](guide/component-store/read#debounce-selectors).
+يُصدر `page$` قيمة `PageEvent` عندما يتغير حجم الصفحة أو فهرسها، لكن في بعض الحالات يحدّث الـ updater الخاصيتين معًا في الوقت نفسه. ولتجنب القيم "الوسيطة" المُصدَرة، يستخدم الـ selector المسمّى `page$` الإعداد **`{debounce: true}`**. ويمكنك قراءة المزيد عن الـ debounce في [قسم الـ selectors](guide/component-store/read#debounce-selectors).
 
 </ngrx-docs-alert>
 
-### أنماط حالة الواجهة المحلية {#local-ui-state-patterns}
+### أنماط حالة واجهة المستخدم المحلية {#local-ui-state-patterns}
 
-الـ components التي تستخدم `ComponentStore` لإدارة **حالة (state) الواجهة المحلية** كثيرًا ما تستدعي الـ `updater` مباشرةً.
+الـ components التي تستخدم `ComponentStore` لإدارة **حالة (state) واجهة المستخدم المحلية** كثيرًا ما تستدعي الـ `updater` مباشرةً.
 
 ويمكن استخدام الـ effects أيضًا في الحالات التالية:
 

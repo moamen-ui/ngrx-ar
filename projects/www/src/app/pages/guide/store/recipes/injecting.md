@@ -71,7 +71,7 @@ export class FeatureModule {}
 
 ## حقن الـ Meta-Reducers {#injecting-meta-reducers}
 
-لحقن الـ meta reducers من نوع 'middleware'، استخدم الـ injection token المسمى `META_REDUCERS` المُصدَّر في
+لحقن الـ meta reducers من نوع 'middleware'، استخدم الـ injection token المسمّى `META_REDUCERS` المُصدَّر في
 الـ Store API و`Provider` لتسجيل الـ meta reducers عبر الـ dependency
 injection.
 

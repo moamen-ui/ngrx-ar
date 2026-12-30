@@ -17,7 +17,7 @@ ng add @ngrx/store-devtools@latest
 | `--module`  | اسم الملف الذي يحتوي على الـ module الذي تريد إضافة استيراد `StoreDevtoolsModule` إليه. ويمكن أن يتضمن أيضًا المسار النسبي إلى الملف، مثل `src/app/app.module.ts`.                                           | `string`   | `app`             |
 | `--maxAge`  | أقصى عدد من الـ actions يُسمح بحفظه في شجرة السجل. تُحذف أقدم الـ actions عند الوصول إلى maxAge. وهذا الخيار مهم جدًا للأداء. القيمة 0 تعني بلا حد. يجب أن تكون أكبر من 1 أو تساوي 0.                      | `number`   | `25`              |
 
-سينفّذ هذا الأمر الخطوات التالية تلقائيًا:
+يؤتمت هذا الأمر الخطوات التالية:
 
 1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/store-devtools`.
 2. تشغيل `npm install` لتثبيت هذه الـ dependencies.

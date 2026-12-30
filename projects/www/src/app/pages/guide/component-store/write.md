@@ -1,9 +1,9 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> هي الخيار الافتراضي الجديد.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
 يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة (state) المحلية في Angular.
-ورغم أن ComponentStore لا يزال مدعومًا، نشجّعك على استخدام `@ngrx/signals` في المشاريع الجديدة، وعلى التفكير في الـ migration للمشاريع القائمة.
+ومع أن ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 

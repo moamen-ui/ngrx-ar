@@ -3,7 +3,7 @@
 **<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
 يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
-ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
+ومع أن ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
@@ -13,7 +13,7 @@
 
 ## المفاهيم الأساسية {#key-concepts}
 
-- تعزل الـ effects الـ side effects عن الـ components، فتصبح الـ components أنقى: تختار الحالة (state) وتُطلق التحديثات و/أو الـ effects في الـ ComponentStore (أو في عدة ComponentStores).
+- تعزل الـ effects الـ side effects عن الـ components، فتصبح الـ components أنقى: تختار الحالة (state) وتُطلق التحديثات و/أو الـ effects في ComponentStore (أو في عدة ComponentStores).
 - الـ effects هي observables تستمع إلى المدخلات وتمرّرها عبر "الوصفة" المحددة لها.
 - يمكن أن تكون هذه المدخلات قيمًا، أو observables لقيم.
 - تنفّذ الـ effects مهامّ متزامنة (synchronous) أو غير متزامنة (asynchronous).

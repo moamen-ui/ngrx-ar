@@ -3,13 +3,13 @@
 **<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
 يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
-ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
+ومع أن ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
-# مقارنة بين الـ ComponentStore والـ Store {#comparison-of-componentstore-and-store}
+# مقارنة بين ComponentStore وStore {#comparison-of-componentstore-and-store}
 
-صُمّم كلٌّ من الـ ComponentStore والـ Store لإدارة الحالة (state) في تطبيق Angular، لكنهما يعالجان مشكلات مختلفة. المكتبتان مستقلتان إحداهما عن الأخرى، وبحسب عوامل كثيرة يُوصى باستخدام إحداهما أو الأخرى، أو حتى الاثنتين معًا.
+صُمّم كلٌّ من ComponentStore والـ Store لإدارة الحالة (state) في تطبيق Angular، لكنهما يعالجان مشكلات مختلفة. المكتبتان مستقلتان إحداهما عن الأخرى، وبحسب عوامل كثيرة يُوصى باستخدام إحداهما أو الأخرى، أو حتى الاثنتين معًا.
 
 من العوامل التي تؤثر في اختيار المكتبة (أو المكتبتين) ما يلي:
 
@@ -24,11 +24,11 @@
 
 وكلما طال عمر التطبيق وكبر حجمه، زادت الحاجة إلى الفصل بين طريقة جلب البيانات وطريقة عرض الـ components لها. وهذا يدفع إلى الفصل المبكر بين _"Data Transfer Objects"_ (وتُعرف أيضًا باسم _"Network Models"_)، وهي النماذج المستخدمة للتواصل مع الـ backend، و_"View Models"_، وهي النماذج التي تستخدمها الـ components في الـ templates.
 
-الـ ComponentStore مسؤول عن إدارة حالة أصغر وأكثر محلية. ومع أنه يمكن وجود عدة ComponentStores، فلا بد من فهم واضح لملكية الحالة في كل واحد منها.
+يتولى ComponentStore إدارة حالة أصغر وأكثر محلية. ومع أنه يمكن وجود عدة ComponentStores، فلا بد من فهم واضح لملكية الحالة في كل واحد منها.
 
 ## الفوائد والمقايضات {#benefits-and-trade-offs}
 
-للـ ComponentStore والـ Global Store فوائد كثيرة، ذُكر بعضها في [المقدمة](guide/store/why#why-use-ngrx-store-for-state-management?). فهما يساعدان على تنظيم الحالة (state)، ويسهّلان الـ migration إلى APIs جديدة، ويحصران التغييرات والـ side effects في مكان واحد، ويجعلان الـ components أصغر وأسهل في الاختبار وأفضل أداءً، لكنهما يضيفان في المقابل تعقيدًا إلى الشيفرة بسبب **الوساطة** (indirection).
+لـ ComponentStore والـ Global Store فوائد كثيرة، ذُكر بعضها في [المقدمة](guide/store/why#why-use-ngrx-store-for-state-management?). فهما يساعدان على تنظيم الحالة (state)، ويسهّلان الـ migration إلى APIs جديدة، ويحصران التغييرات والـ side effects في مكان واحد، ويجعلان الـ components أصغر وأسهل في الاختبار وأفضل أداءً، لكنهما يضيفان في المقابل تعقيدًا إلى الشيفرة بسبب **الوساطة** (indirection).
 
 <ngrx-docs-alert type="inform">
 
@@ -36,7 +36,7 @@
 
 </ngrx-docs-alert>
 
-كلاهما يجلب [بنية قائمة على الدفع (push-based)](https://medium.com/@thomasburlesonIA/push-based-architectures-with-rxjs-81b327d7c32d)، وهذه أول وساطة. فلم يعد بإمكان المطور أن يحصل على نتيجة استدعاء دالة (function) في الـ service، بل سيستمع إلى قيم الـ observables التي يعرضها ذلك الـ service. وفي المقابل لم يعد المطور بحاجة إلى الانشغال بما يغيّر الحالة، فكل ما يحتاج الـ component إلى معرفته أن شيئًا ما غيّرها. وإذا أراد الـ component تغيير الحالة بنفسه، فإنه يرسل رسالة بذلك (إما بعمل dispatch لـ action في الـ Store، أو باستدعاء `updater` أو `effect` في الـ ComponentStore).
+كلاهما يجلب [بنية قائمة على الدفع (push-based)](https://medium.com/@thomasburlesonIA/push-based-architectures-with-rxjs-81b327d7c32d)، وهذه أول وساطة. فلم يعد بإمكان المطور أن يحصل على نتيجة استدعاء دالة (function) في الـ service، بل سيستمع إلى قيم الـ observables التي يعرضها ذلك الـ service. وفي المقابل لم يعد المطور بحاجة إلى الانشغال بما يغيّر الحالة، فكل ما يحتاج الـ component إلى معرفته أن شيئًا ما غيّرها. وإذا أراد الـ component تغيير الحالة بنفسه، فإنه يرسل رسالة بذلك (إما بعمل dispatch لـ action في الـ Store، أو باستدعاء `updater` أو `effect` في ComponentStore).
 
 الـ actions هي الوساطة الثانية، وهي موجودة في الـ Global Store فقط. ولهذه الوساطة فوائد كثيرة، مثل:
 
@@ -44,27 +44,27 @@
 - قابلية أكبر للتوسع
 - أدوات DevTools مفيدة
 
-لا توجد هذه الوساطة في الـ ComponentStore، لكنه يفقد بذلك الفوائد المذكورة أعلاه.
+لا توجد هذه الوساطة في ComponentStore، لكنه يفقد بذلك الفوائد المذكورة أعلاه.
 
 ويجب أن يكون حجم الحالة التي يعمل بها أصغر، وهذا يجلب مجموعة أخرى من الفوائد، مثل:
 
-- الـ ComponentStore المرتبط بعقدة محددة في شجرة الـ components يُنظَّف تلقائيًا عند تدمير تلك العقدة
+- يُنظَّف ComponentStore المرتبط بعقدة محددة في شجرة الـ components تلقائيًا عند تدمير تلك العقدة
 - الحالة مكتفية بذاتها تمامًا في كل ComponentStore، مما يتيح وجود عدة نسخ مستقلة من الـ component نفسه
 - يوفّر إدارة حالة أبسط للتطبيقات الصغيرة والمتوسطة الحجم
 
 <ngrx-docs-alert type="help">
 
-الفرق بين فوائد الـ Stores ومقايضاتها يجعل الـ Global Store أنسب لإدارة الحالة العامة المشتركة، بينما يتفوق الـ ComponentStore في إدارة الحالة المحلية المعزولة، وكذلك حالة واجهة المستخدم الخاصة بالـ component.
+الفرق بين فوائد الـ Stores ومقايضاتها يجعل الـ Global Store أنسب لإدارة الحالة العامة المشتركة، بينما يتفوق ComponentStore في إدارة الحالة المحلية المعزولة، وكذلك حالة واجهة المستخدم الخاصة بالـ component.
 
 </ngrx-docs-alert>
 
-بحسب احتياجات التطبيق، قد يختار المطور الـ Store أو الـ ComponentStore، وفي التطبيقات الأكبر قد يختار الاثنين معًا: الـ Store **و**الـ ComponentStore.
+بحسب احتياجات التطبيق، قد يختار المطور الـ Store أو ComponentStore، وفي التطبيقات الأكبر قد يختار الاثنين معًا: الـ Store **و**ComponentStore.
 
 ## ملكية الحالة {#state-ownership}
 
 يعمل الـ Global Store مع كائن (object) immutable **واحد** يضم كل الحالة (state) المشتركة في التطبيق. وفيه عدة reducers، يتولى كل واحد منها **state slice** معينًا.
 
-كل ComponentStore مسؤول مسؤولية كاملة عن حالته الخاصة. وقد يوجد **عدد كبير** من الـ ComponentStores المختلفة، لكن على كل واحد منها أن يخزّن حالته المنفصلة الخاصة به.
+كل ComponentStore مسؤول مسؤولية كاملة عن حالته الخاصة. وقد يوجد **عدد كبير** من ComponentStores المختلفة، لكن على كل واحد منها أن يخزّن حالته المنفصلة الخاصة به.
 
 <figure>
   <img src="images/guide/component-store/state-structure.png" alt="مقارنة بين موضع ملكية الحالة في NgRx Store وفي Component Store" width="100%" height="100%" />
@@ -72,11 +72,11 @@
 
 ## بنية الملفات {#file-structure}
 
-يركّز الـ ComponentStore على جزء أصغر من الحالة (state)، ولذلك ينبغي أن يضم الحالة نفسها وكذلك كل "وصفة" لكيفية تغييرها. فكل الـ `updater`s والـ `effect`s يجب أن تكون جزءًا من الـ ComponentStore المسؤول عن تلك الحالة.
+يركّز ComponentStore على جزء أصغر من الحالة (state)، ولذلك ينبغي أن يضم الحالة نفسها وكذلك كل "وصفة" لكيفية تغييرها. فكل الـ `updater`s والـ `effect`s يجب أن تكون جزءًا من ComponentStore المسؤول عن تلك الحالة.
 
-وهذا يجعل الـ ComponentStore أقل قابلية للتوسع: فإذا كان في صنف (class) واحد updaters وeffects كثيرة جدًا، فسرعان ما يصبح غير مقروء.
+وهذا يجعل ComponentStore أقل قابلية للتوسع: فإذا كان في صنف (class) واحد updaters وeffects كثيرة جدًا، فسرعان ما يصبح غير مقروء.
 
-وينبغي أن تكون الـ `select`ors المشتركة جزءًا من الـ ComponentStore أيضًا، لكن الـ components التي تستهلكه قد تكون لها تفاصيلها الخاصة، مثل تجميع كل المعلومات التي يحتاج إليها _"View Model"_ الخاص بها. وفي هذه الحالات لا بأس بإنشاء `ComponentStore<object>` لا يدير حالة، ويضم عددًا من الـ selectors.
+وينبغي أن تكون الـ `select`ors المشتركة جزءًا من ComponentStore أيضًا، لكن الـ components التي تستهلكه قد تكون لها تفاصيلها الخاصة، مثل تجميع كل المعلومات التي يحتاج إليها _"View Model"_ الخاص بها. وفي هذه الحالات لا بأس بإنشاء `ComponentStore<object>` لا يدير حالة، ويضم عددًا من الـ selectors.
 
 <figure>
   <img src="images/guide/component-store/file-structure.png" alt="مقارنة بين بنية الملفات في NgRx Store وفي Component Store" width="100%" height="100%" />

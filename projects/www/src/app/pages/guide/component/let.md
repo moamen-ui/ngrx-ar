@@ -1,7 +1,7 @@
 <ngrx-docs-alert type="error">
 
 الـ package `@ngrx/component` في <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">وضع الصيانة</a>.
-تقتصر التغييرات عليه على إصلاح الأخطاء الحرجة.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
@@ -111,10 +111,10 @@ export class MyStandaloneComponent {}
 وإذا مُرِّر observable جديد إلى الـ directive `*ngrxLet` وقت التشغيل (runtime)،
 فسيُعرض الـ suspense template مرة أخرى إلى أن يُصدر الـ observable الجديد أول حدث.
 
-## استخدام الأسماء البديلة للقيم غير الـ observable {#using-aliases-for-non-observable-values}
+## استخدام الـ aliases للقيم غير الـ observable {#using-aliases-for-non-observable-values}
 
 يقبل الـ directive `*ngrxLet` أيضًا قيمًا ثابتة (غير observable) كوسيط (argument) إدخال.
-وتتيح هذه الميزة كتابة templates مقروءة باستخدام أسماء بديلة (aliases) للخصائص (properties) المتداخلة (nested) بعمق:
+وتتيح هذه الميزة كتابة templates مقروءة باستخدام aliases للخصائص (properties) المتداخلة (nested) بعمق:
 
 ```html
 <ng-container *ngrxLet="userForm.controls.email as email">
@@ -137,6 +137,6 @@ export class MyStandaloneComponent {}
 - يتيح عرض محتوى مختلف بحسب الحالة (state) الحالية للـ observable.
 - يتيح دمج عدة observables في الـ template.
 - يوفّر طريقة موحدة ومنظمة للتعامل مع `null` و`undefined`.
-- يتيح كتابة templates مقروءة باستخدام أسماء بديلة للخصائص (properties) المتداخلة (nested).
+- يتيح كتابة templates مقروءة باستخدام aliases للخصائص (properties) المتداخلة (nested).
 - يُشغّل change detection عبر `RenderScheduler`، الذي يختلف سلوكه بين الوضع مع zone والوضع بلا zone.
 - يتجاهل القيم المتطابقة المتتالية لتحسين الأداء.

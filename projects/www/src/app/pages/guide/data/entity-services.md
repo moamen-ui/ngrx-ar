@@ -200,7 +200,7 @@ export class AppEntityServices extends EntityServicesBase {
 
 </ngrx-code-example>
 
-يحقن `AppEntityService` أولًا الـ helper المسمى `EntityServicesElements` ويمرّره مباشرةً إلى الـ constructor الخاص بالصنف الأساسي.
+يحقن `AppEntityService` أولًا الـ helper المسمّى `EntityServicesElements` ويمرّره مباشرةً إلى الـ constructor الخاص بالصنف الأساسي.
 تضم هذه "العناصر" كل ما يحتاجه الصنف الأساسي لإنشاء وإدارة الـ entities التي وصفتها في الـ metadata.
 
 ثم يحقن الـ collection services المخصصة لديك، وهما `HeroesService` و`VillainsService`،

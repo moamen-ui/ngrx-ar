@@ -5,7 +5,7 @@
 
 </ngrx-docs-alert>
 
-# الـ entity collection {#entity-collection}
+# الـ Entity Collection {#entity-collection}
 
 تحتفظ مكتبة NgRx Data بـ _cache_ (`EntityCache`) يضم الـ _entity collections_ لكل _نوع entity_ في الـ _NgRx store_.
 

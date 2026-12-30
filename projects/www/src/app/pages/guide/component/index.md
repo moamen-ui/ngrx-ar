@@ -1,7 +1,7 @@
 <ngrx-docs-alert type="error">
 
 الـ package `@ngrx/component` في <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">وضع الصيانة</a>.
-تقتصر التغييرات عليه على إصلاح الأخطاء الحرجة.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
@@ -16,7 +16,7 @@ Component مكتبة لبناء templates تفاعلية (reactive) في Angular
 - عرض أحداث (events) الـ observable بطريقة عالية الأداء.
 - عرض محتوى مختلف بحسب الحالة (state) الحالية لـ observable.
 - دمج عدة observables في الـ template.
-- كتابة templates مقروءة باستخدام أسماء بديلة (aliases) للخصائص (properties) المتداخلة (nested).
+- كتابة templates مقروءة باستخدام aliases للخصائص (properties) المتداخلة (nested).
 - بناء تطبيقات Angular تفاعلية بالكامل، سواء وُجد `zone.js` أم لا.
 
 ## التثبيت {#installation}

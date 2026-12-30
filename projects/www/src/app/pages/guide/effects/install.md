@@ -15,16 +15,16 @@ ng add @ngrx/effects@latest
 | `--path`      | مسار الـ module الذي تريد إضافة استيراد `EffectsModule` إليه.                                                                                                                       | `string`   |
 | `--flat`      | يحدد ما إذا كان سيُنشأ مجلد لحفظ ملف الـ effects.                                                                                                                                   | `boolean`  | `true`        |
 | `--skipTests` | عند ضبطه على `true` لا تُنشأ ملفات الاختبار.                                                                                                                                        | `boolean`  | `false`       |
-| `--project`   | اسم المشروع المعرَّف في `angular.json`، ويساعد على تحديد الـ module الذي ستُضاف إليه `EffectsModule`.                                                                                | `string`   |
+| `--project`   | اسم المشروع المعرّف في ملف `angular.json`، لمساعدة الأمر على إيجاد الـ module الذي سيُضاف إليه `EffectsModule`.                                                                                | `string`   |
 | `--module`    | اسم الملف الذي يحتوي على الـ module الذي تريد إضافة استيراد `EffectsModule` إليه. ويمكن أن يتضمن أيضًا المسار النسبي إلى الملف، مثل `src/app/app.module.ts`                           | `string`   | `app`         |
 | `--minimal`   | عند ضبطه على `true` يوفّر الإعداد الأدنى فقط لـ root effects، إذ يسجّل `EffectsModule.forRoot()` في الـ `module` المحدد بمصفوفة فارغة.                                                | `boolean`  | `true`        |
 | `--group`     | يجمّع ملف الـ effects داخل مجلد `effects`.                                                                                                                                          | `boolean`  | `false`       |
 
 يؤتمت هذا الأمر الخطوات التالية:
 
-1. تحديث `dependencies` في `package.json` بإضافة `@ngrx/effects`.
+1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/effects`.
 2. تشغيل `npm install` لتثبيت هذه الـ dependencies.
-3. تحديث المصفوفة `imports` في `src/app/app.module.ts` بإضافة `EffectsModule.forRoot([AppEffects])`. وإذا مرّرت خيارات فسيحاول الأمر تحديد الـ module الذي تشير إليه وتحديثه.
+3. تحديث المصفوفة `imports` في `src/app/app.module.ts` بإضافة `EffectsModule.forRoot([AppEffects])`. وإذا مرّرت خيارات فسيحاول الأمر تحديد الـ module الذي تشير إليه الخيارات وتحديثه.
 4. إذا كان المشروع يستخدم `standalone bootstrap`، فيضيف `provideEffects()` إلى إعدادات التطبيق.
 
 ## التثبيت اليدوي {#manual-installation}

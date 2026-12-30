@@ -1,6 +1,6 @@
 # signal-store-feature-should-use-generic-type {#signal-store-feature-should-use-generic-type}
 
-يجب أن يعرّف الـ feature المخصص في SignalStore والذي يقبل مُدخلًا نوعًا generic.
+يجب أن يعرّف الـ feature المخصص في SignalStore الذي يقبل مدخلًا نوعًا generic.
 
 - **النوع**: problem
 - **قابلة للإصلاح التلقائي**: نعم

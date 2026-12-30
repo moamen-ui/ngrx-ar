@@ -1,6 +1,6 @@
 # prefer-effect-callback-in-block-statement {#prefer-effect-callback-in-block-statement}
 
-يسهّل الـ block statement تشخيص المشكلات.
+الـ block statement أسهل في تشخيص المشكلات.
 
 - **النوع**: suggestion
 - **قابلة للإصلاح التلقائي**: نعم

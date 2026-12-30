@@ -197,7 +197,7 @@ export const selectFeatureCount = createSelector(
 
 <ngrx-docs-alert type="inform">
 
-عند استخدام [Feature Creator](guide/store/feature-creators) يُولَّد الـ selector ذو المستوى الأعلى والـ selectors الفرعية لكل خاصية (property) من خصائص الـ feature state.
+عند استخدام [Feature Creators](guide/store/feature-creators) يُولَّد الـ selector ذو المستوى الأعلى والـ selectors الفرعية لكل خاصية (property) من خصائص الـ feature state.
 
 </ngrx-docs-alert>
 
@@ -416,7 +416,7 @@ store
 
 </ngrx-code-example>
 
-ويمكن إعادة كتابة ما سبق ليستخدم دالة `select()` المساعدة من NgRx:
+ويمكن إعادة كتابة ما سبق ليستخدم الدالة المساعدة `select()` من NgRx:
 
 <ngrx-code-example header="app.component.ts">
 
@@ -436,7 +436,7 @@ store
 
 #### الحل: استخراج pipeable operator {#solution-extracting-a-pipeable-operator}
 
-لجعل سلوك `select()` و`filter()` جزءًا من الشيفرة يمكن إعادة استخدامه، نستخرج [pipeable operator](https://rxjs.dev/guide/operators) باستخدام دالة `pipe()` المساعدة من RxJS:
+لجعل سلوك `select()` و`filter()` جزءًا من الشيفرة يمكن إعادة استخدامه، نستخرج [pipeable operator](https://rxjs.dev/guide/operators) باستخدام الدالة المساعدة `pipe()` من RxJS:
 
 <ngrx-code-example header="app.component.ts">
 

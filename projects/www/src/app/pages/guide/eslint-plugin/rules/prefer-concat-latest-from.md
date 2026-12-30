@@ -1,6 +1,6 @@
 # prefer-concat-latest-from {#prefer-concat-latest-from}
 
-استخدم `concatLatestFrom` بدلًا من `withLatestFrom` لمنع تنفيذ الـ selector قبل عمل dispatch للـ `Action` الصحيح.
+استخدم `concatLatestFrom` بدلًا من `withLatestFrom` لمنع تنفيذ الـ selector حتى عمل dispatch للـ `Action` الصحيح.
 
 - **النوع**: problem
 - **قابلة للإصلاح التلقائي**: نعم
@@ -14,7 +14,7 @@
 ## تفاصيل القاعدة {#rule-details}
 
 يضمن استخدام `concatLatestFrom` (نسخة lazy من `withLatestFrom`) أن يُستدعى الـ selector فقط عندما يستقبل الـ effect الـ action.
-وذلك بخلاف `withLatestFrom` الذي يعمل subscribe فورًا، سواء عُمل dispatch للـ action بعد أم لا. وإذا لم تكن الحالة (state) التي يستخدمها الـ selector قد هُيّئت بعد، فقد تحصل على خطأ غير متوقع.
+وذلك بخلاف `withLatestFrom` الذي يعمل subscribe فورًا، سواء جرى عمل dispatch للـ action بعد أم لا. وإذا لم تكن الحالة (state) التي يستخدمها الـ selector قد هُيّئت بعد، فقد تحصل على خطأ غير متوقع.
 
 أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
@@ -81,4 +81,4 @@ class Effect {
 ## للاستزادة {#further-reading}
 
 - [`concatLatestFrom` API](api/operators/concatLatestFrom)
-- [دمج الحالة](guide/effects#incorporating-state)
+- [الاستعانة بالحالة](guide/effects#incorporating-state)

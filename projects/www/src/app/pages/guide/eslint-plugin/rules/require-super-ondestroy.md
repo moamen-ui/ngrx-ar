@@ -1,6 +1,6 @@
 # require-super-ondestroy {#require-super-ondestroy}
 
-عند تجاوز (override) الدالة `ngOnDestroy()` في الـ ComponentStore، استدعِ `super.ngOnDestroy()`.
+عند تجاوز (override) الدالة `ngOnDestroy()` في ComponentStore، استدعِ `super.ngOnDestroy()`.
 
 - **النوع**: problem
 - **قابلة للإصلاح التلقائي**: لا

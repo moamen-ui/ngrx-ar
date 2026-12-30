@@ -1,6 +1,6 @@
 # SignalState {#signalstate}
 
-SignalState أداة خفيفة لإدارة الحالة (state) المبنية على الـ signals بطريقة موجزة وبسيطة.
+يُعد SignalState أداة خفيفة لإدارة الحالة (state) المبنية على الـ signals بطريقة موجزة وبسيطة.
 وهي مناسبة لإدارة حالات متوسطة الحجم، ويمكن استخدامها مباشرة في الـ components أو الـ services أو الدوال (functions) المستقلة.
 
 ## إنشاء SignalState {#creating-a-signalstate}
@@ -123,7 +123,7 @@ patchState(userState, { isAdmin: false }, (state) => ({
 
 </ngrx-docs-alert>
 
-### Updaters مخصصة للحالة {#custom-state-updaters}
+### الـ updaters المخصصة للحالة {#custom-state-updaters}
 
 بدلًا من تمرير حالات (states) جزئية أو updaters مباشرة إلى الدالة `patchState`، يمكن إنشاء updaters مخصصة للحالة.
 

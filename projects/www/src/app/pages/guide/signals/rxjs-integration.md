@@ -213,7 +213,7 @@ export class BookList {
 
 </ngrx-docs-alert>
 
-ويمكن أيضًا استخدام الدالة `rxMethod` لتعريف دوال (functions) تفاعلية للـ SignalStore.
+ويمكن أيضًا استخدام الدالة `rxMethod` لتعريف دوال (functions) تفاعلية لـ SignalStore.
 تجد المزيد من التفاصيل في دليل [دوال الـ Store التفاعلية](guide/signals/signal-store#reactive-store-methods).
 
 ### دوال تفاعلية بلا وسائط {#reactive-methods-without-arguments}

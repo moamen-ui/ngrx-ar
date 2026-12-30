@@ -1,6 +1,6 @@
 # prefer-inline-action-props {#prefer-inline-action-props}
 
-يُفضَّل استخدام أنواع inline بدلًا من الواجهات (interfaces) أو الأنواع (types) أو الأصناف (classes).
+يُفضَّل استخدام الأنواع المضمّنة (inline) بدلًا من الواجهات (interfaces) أو الأنواع (types) أو الأصناف (classes).
 
 - **النوع**: suggestion
 - **قابلة للإصلاح التلقائي**: لا

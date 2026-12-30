@@ -1,6 +1,6 @@
 # تتبّع الحالة {#state-tracking}
 
-يتيح تتبّع الحالة (state) تنفيذ ميزات SignalStore المخصصة، مثل تسجيل التغييرات (logging)، والتراجع عن تغييرات الحالة وإعادتها (undo/redo)، ومزامنة التخزين.
+يتيح تتبّع الحالة (state) تنفيذ features مخصصة لـ SignalStore، مثل تسجيل التغييرات (logging)، والتراجع عن تغييرات الحالة وإعادتها (undo/redo)، ومزامنة التخزين.
 
 ## استخدام `getState` و`effect` {#using-getstate-and-effect}
 

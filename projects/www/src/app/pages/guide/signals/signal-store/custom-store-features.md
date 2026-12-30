@@ -1,6 +1,6 @@
-# الـ Features المخصصة للـ Store {#custom-store-features}
+# الـ features المخصصة للـ store {#custom-store-features}
 
-توفّر الـ features المخصصة للـ SignalStore آلية قوية لتوسيع الوظائف الأساسية وتغليف الأنماط الشائعة، مما يسهّل إعادة استخدامها في عدة stores.
+توفّر الـ features المخصصة لـ SignalStore آلية قوية لتوسيع الوظائف الأساسية وتغليف الأنماط الشائعة، مما يسهّل إعادة استخدامها في عدة stores.
 
 ## إنشاء feature مخصص {#creating-a-custom-feature}
 
@@ -121,13 +121,13 @@ export const BooksStore = signalStore(
 <ngrx-docs-alert type="help">
 
 يستخدم هذا المثال الـ feature المسمّى `withEntities` من الـ plugin المسمّى `entities`.
-للمزيد من التفاصيل، راجع [دليل إدارة الـ Entities](guide/signals/signal-store/entity-management).
+للمزيد من التفاصيل، راجع دليل [إدارة الـ entities](guide/signals/signal-store/entity-management).
 
 </ngrx-docs-alert>
 
 ### المثال 2: تسجيل تغيّرات الحالة {#example-2-logging-state-changes}
 
-يوضح المثال التالي كيفية إنشاء feature مخصص يسجّل تغيّرات حالة (state) الـ SignalStore في الـ console.
+يوضح المثال التالي كيفية إنشاء feature مخصص يسجّل تغيّرات حالة (state) SignalStore في الـ console.
 
 <ngrx-code-example header="with-logger.ts">
 
@@ -355,7 +355,7 @@ export function withStatusMessage() {
 
 هناك أسلوب بديل للـ features المخصصة ذات المُدخل، وهو استخدام الأداة `withFeature` التي تمنح مرونة أكبر.
 
-تقبل الدالة (function) `withFeature` دالة callback تستقبل نسخة من الـ store وتُرجع feature للـ SignalStore.
+تقبل الدالة (function) `withFeature` دالة callback تستقبل نسخة من الـ store وتُرجع feature لـ SignalStore.
 وهذا يتيح استخدام features تعتمد على مُدخلات خارجية دون الاعتماد على البنية الداخلية للـ store.
 
 ```ts

@@ -1,11 +1,11 @@
 # الاختبار {#testing}
 
-SignalStore هو service من Angular، ويُختبر كأي service آخر. يفترض هذا الدليل استخدام Vitest (في browser mode)، وتنطبق الأفكار نفسها على أدوات تشغيل الاختبارات الأخرى.
+يُعد SignalStore service من Angular، ويُختبر كأي service آخر. يفترض هذا الدليل استخدام Vitest (في browser mode)، وتنطبق الأفكار نفسها على أدوات تشغيل الاختبارات الأخرى.
 
 يمكن تناول الاختبار بثلاث طرق:
 
 - **اختبار الـ store بمعزل عن غيره**، بعمل mock لـ dependencies الخاصة به واستدعاء الـ API الخاص به. وعند ذلك لا ينبغي أن تعمل الاختبارات spy على دوال (functions) الـ store: فإذا تعقّدت إحدى الدوال، يمكن استخراج منطقها إلى service، فتستدعي الدالة الـ service، ويعمل الاختبار mock للـ service أو يستبدل به نسخة بديلة (fake).
-- **تضمين الـ store في اختبار أوسع**، مثل feature كاملة تُختبر فيها الـ components والـ store معًا.
+- **تضمين الـ store في اختبار أوسع**، مثل feature كامل تُختبر فيه الـ components والـ store معًا.
 - **توفير نسخة بديلة أو mock من الـ store** عند اختبار component أو service يستخدمه.
 
 ## المبادئ الإرشادية {#guiding-principles}
@@ -19,7 +19,7 @@ SignalStore هو service من Angular، ويُختبر كأي service آخر. ي
 
 ولأجل الاختصار، تحتوي أمثلة الاختبار على التنفيذ والاختبار معًا.
 
-### store مُوفَّر عامًا {#globally-provided-store}
+### الـ store المُوفَّر عامًا {#globally-provided-store}
 
 إذا أُنشئ الـ store بالخيار `{ providedIn: 'root' }`، فيكفي `TestBed.inject(CounterStore)` لإنشاء نسخته.
 
@@ -47,7 +47,7 @@ describe('CounterStore (global)', () => {
 
 </ngrx-code-example>
 
-### store مُوفَّر محليًا {#locally-provided-store}
+### الـ store المُوفَّر محليًا {#locally-provided-store}
 
 إذا لم يكن الـ store مُوفَّرًا في الـ root، فإن testing module هو الذي يوفّره.
 
@@ -137,7 +137,7 @@ describe('CounterStore', () => {
 
 يُرجع تغليف نسخة الـ store بالدالة `unprotected` عرضًا قابلًا للكتابة يمكن تحديثه بـ `patchState`.
 
-وللتحقق من أن الـ computed المسمى `doubleCount` يتحدّث عند تغيّر `count`، تُعدَّل الحالة عبر `unprotected` ويُقرأ الـ computed من الـ store.
+وللتحقق من أن الـ computed المسمّى `doubleCount` يتحدّث عند تغيّر `count`، تُعدَّل الحالة عبر `unprotected` ويُقرأ الـ computed من الـ store.
 
 <ngrx-code-example header="counter-store.spec.ts">
 
@@ -436,9 +436,9 @@ describe('CounterComponent', () => {
 
 </ngrx-docs-alert>
 
-## اختبار ميزات SignalStore المخصصة {#testing-custom-signalstore-features}
+## اختبار الـ features المخصصة لـ SignalStore {#testing-custom-signalstore-features}
 
-يمكن اختبار الميزات المخصصة المبنية بـ [`signalStoreFeature`](/guide/signals/signal-store/custom-store-features) بإنشاء store بسيط يستخدم الميزة والتحقق منه.
+يمكن اختبار الـ features المخصصة المبنية بـ [`signalStoreFeature`](/guide/signals/signal-store/custom-store-features) بإنشاء store بسيط يستخدم الـ feature والتحقق منه.
 
 <ngrx-code-example header="with-counter.spec.ts">
 

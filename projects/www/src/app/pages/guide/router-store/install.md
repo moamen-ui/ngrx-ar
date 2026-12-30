@@ -16,7 +16,7 @@ ng add @ngrx/router-store@latest
 | `--project` | اسم المشروع المعرّف في ملف `angular.json`، لمساعدة الأمر على إيجاد الـ module الذي سيُضاف إليه `StoreRouterConnectingModule`.                                                            | `string`   |
 | `--module`  | اسم الملف الذي يحتوي على الـ module الذي تريد إضافة استيراد `StoreRouterConnectingModule` إليه. ويمكن أن يتضمن أيضًا المسار النسبي إلى الملف، مثل `src/app/app.module.ts`.                | `string`   | `app`             |
 
-سينفّذ هذا الأمر الخطوات التالية تلقائيًا:
+يؤتمت هذا الأمر الخطوات التالية:
 
 1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/router-store`.
 2. تشغيل `npm install` لتثبيت هذه الـ dependencies.

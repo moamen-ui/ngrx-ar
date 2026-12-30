@@ -1,7 +1,7 @@
 <ngrx-docs-alert type="error">
 
 الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
-تقتصر التغييرات على هذا الـ package على إصلاح الأخطاء الحرجة.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
@@ -372,7 +372,7 @@ _لا تتراجع_ NgRx Data تلقائيًا عن تغييرات `EntityCache`
 **correlation id** الخاص بـ _action الحفظ_ الذي تريد إلغاءه.
 
 يُخبر الوسيط (argument) الاختياري، وهو مصفوفة (array) `EntityNames`، الـ reducer الخاص بـ `EntityCache` بإيقاف الـ flags `loading`
-للـ collections المسماة في تلك المصفوفة (وكان `SAVE_ENTITIES` قد شغّلتها).
+للـ collections المسمّاة في تلك المصفوفة (وكان `SAVE_ENTITIES` قد شغّلتها).
 ويمكنك أيضًا تقديم "سبب" للإلغاء والـ tag المعتاد للـ action.
 
 يراقب الـ effect `EntityCacheEffects.saveEntitiesCancel$` هذا الـ action ويُمرَّر إلى

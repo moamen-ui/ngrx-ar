@@ -6,7 +6,7 @@
 وإذا استُبدل إعداد حالة الـ router الافتراضي بمفتاح آخر، فإن `getRouterSelectors` تأخذ دالة selector لاختيار الجزء من الحالة الذي تُحفظ فيه حالة الـ router.
 يوضح المثال أدناه كيفية توفير selector للمفتاح `router` في المستوى الأعلى من كائن (object) الحالة.
 
-**ملاحظة:** تعمل الدالة `getRouterSelectors` مع الـ `routerReducer` الذي يوفّره `@ngrx/router-store`. وإذا كنت تستخدم [serializer مخصصًا](guide/router-store/configuration#custom-router-state-serializer)، فعليك توفير الـ selectors الخاصة بك.
+**ملاحظة:** تعمل الدالة `getRouterSelectors` مع الـ `routerReducer` الذي يوفّره `@ngrx/router-store`. وإذا كنت تستخدم serializer مخصصًا (انظر [تخصيص الـ serializer لحالة الـ router](guide/router-store/configuration#custom-router-state-serializer))، فعليك توفير الـ selectors الخاصة بك.
 
 الاستخدام:
 

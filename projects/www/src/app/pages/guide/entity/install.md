@@ -8,7 +8,7 @@
 ng add @ngrx/entity@latest
 ```
 
-سينفّذ هذا الأمر الخطوات التالية تلقائيًا:
+يؤتمت هذا الأمر الخطوات التالية:
 
 1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/entity`.
 2. تشغيل `npm install` لتثبيت هذه الـ dependencies.

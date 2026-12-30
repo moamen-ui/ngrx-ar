@@ -3,29 +3,29 @@
 **<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
 يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
-ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
+ومع أن ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
 # دورة الحياة {#lifecycle}
 
-يأتي NgRx ComponentStore مع lifecycle hooks وobservables لتنفيذ مهام بعد إنشاء الـ ComponentStore لأول مرة، وبعد ضبط الحالة الابتدائية (initial state) لأول مرة، وعند تدمير الـ ComponentStore. يمكنك استخدام هذه الـ hooks لإعداد effects طويلة التشغيل، وربط منطق إضافي، وتنفيذ مهام أخرى خارج الـ constructor الخاص بالـ ComponentStore.
+يأتي NgRx ComponentStore مع lifecycle hooks وobservables لتنفيذ مهام بعد إنشاء ComponentStore لأول مرة، وبعد ضبط الحالة الابتدائية (initial state) لأول مرة، وعند تدمير ComponentStore. يمكنك استخدام هذه الـ hooks لإعداد effects طويلة التشغيل، وربط منطق إضافي، وتنفيذ مهام أخرى خارج الـ constructor الخاص بـ ComponentStore.
 
 ## الإعداد {#setup}
 
-يُفعَّل كلا الـ hooks بتوفير الـ ComponentStore عبر الدالة (function) `provideComponentStore()`. تسجّل هذه الدالة الـ ComponentStore كـ provider، وتُعدّ factory provider لإنشاء نسخة من الـ ComponentStore، ثم تستدعي الـ hooks التي نُفّذت.
+يُفعَّل كلا الـ hooks بتوفير ComponentStore عبر الدالة (function) `provideComponentStore()`. تسجّل هذه الدالة ComponentStore كـ provider، وتُعدّ factory provider لإنشاء نسخة من ComponentStore، ثم تستدعي الـ hooks التي نُفّذت.
 
 يوفّر Angular حاليًا tokens للتهيئة في عدة مواضع: `APP_INITIALIZER` و`BOOTSTRAP_INITIALIZER` لمنطق التهيئة على مستوى التطبيق/الـ bootstrap، و`ENVIRONMENT_INITIALIZER` لمنطق التهيئة على مستوى الـ environment injector. وتحاكي `provideComponentStore()` هذا السلوك لتشغيل الـ lifecycle hooks. والدالة مطلوبة لأنه لا توجد tokens مُوفَّرة على مستوى الـ injector الخاص بالـ component تتيح تنفيذ مهام التهيئة.
 
 <ngrx-docs-alert type="inform">
 
-**ملاحظة:** إذا نفّذت الـ lifecycle hooks في الـ ComponentStore وسجّلته في `providers` دون استخدام `provideComponentStore()`، فسيُسجَّل تحذير في الـ console الخاص بالمتصفح في بيئة التطوير.
+**ملاحظة:** إذا نفّذت الـ lifecycle hooks في ComponentStore وسجّلته في `providers` دون استخدام `provideComponentStore()`، فسيُسجَّل تحذير في الـ console الخاص بالمتصفح في بيئة التطوير.
 
 </ngrx-docs-alert>
 
 ## OnStoreInit {#onstoreinit}
 
-تُستخدم الواجهة (interface) `OnStoreInit` لتنفيذ `ngrxOnStoreInit` في صنف (class) الـ ComponentStore. ويُستدعى `ngrxOnStoreInit` مباشرةً بعد إنشاء نسخة من هذا الصنف.
+تُستخدم الواجهة (interface) `OnStoreInit` لتنفيذ `ngrxOnStoreInit` في صنف (class) ComponentStore. ويُستدعى `ngrxOnStoreInit` مباشرةً بعد إنشاء نسخة من هذا الصنف.
 
 <ngrx-code-example header="books.store.ts">
 
@@ -71,7 +71,7 @@ export class BooksPageComponent {
 
 ## OnStateInit {#onstateinit}
 
-تُستخدم الواجهة (interface) `OnStateInit` لتنفيذ `ngrxOnStateInit` في صنف (class) الـ ComponentStore. ويُستدعى `ngrxOnStateInit` **مرة واحدة فقط** بعد ضبط الحالة (state) في الـ ComponentStore لأول مرة. يدعم الـ ComponentStore تهيئة الحالة بشكل eager وبشكل lazy، ويُستدعى الـ hook بالطريقة المناسبة في الحالتين.
+تُستخدم الواجهة (interface) `OnStateInit` لتنفيذ `ngrxOnStateInit` في صنف (class) ComponentStore. ويُستدعى `ngrxOnStateInit` **مرة واحدة فقط** بعد ضبط الحالة (state) في ComponentStore لأول مرة. يدعم ComponentStore تهيئة الحالة بشكل eager وبشكل lazy، ويُستدعى الـ hook بالطريقة المناسبة في الحالتين.
 
 ### التهيئة eager للحالة {#eager-state-init}
 
@@ -169,9 +169,9 @@ export class BooksPageComponent implements OnInit {
 
 ## OnDestroy {#ondestroy}
 
-ينفّذ الـ ComponentStore أيضًا الواجهة `OnDestroy` من `@angular/core` لإكمال أي observables أنشأها داخليًا.
+ينفّذ ComponentStore أيضًا الواجهة `OnDestroy` من `@angular/core` لإكمال أي observables أنشأها داخليًا.
 
-كما يوفّر الخاصية (property) `destroy$` في صنف (class) الـ ComponentStore، ويمكن استخدامها بدلًا من إنشاء `Subject` يدويًا لإلغاء الـ subscription في أي observables أُنشئت في الـ component.
+كما يوفّر الخاصية (property) `destroy$` في صنف (class) ComponentStore، ويمكن استخدامها بدلًا من إنشاء `Subject` يدويًا لإلغاء الـ subscription في أي observables أُنشئت في الـ component.
 
 <ngrx-docs-alert type="inform">
 
@@ -222,4 +222,4 @@ export class BooksPageComponent implements OnInit {
 
 </ngrx-code-example>
 
-لا تُشترط الدالة `provideComponentStore()` للاستماع إلى الخاصية `destroy$` في الـ ComponentStore.
+لا تُشترط الدالة `provideComponentStore()` للاستماع إلى الخاصية `destroy$` في ComponentStore.

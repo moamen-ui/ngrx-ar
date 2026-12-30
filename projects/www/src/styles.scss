@@ -159,7 +159,7 @@ article {
   h1,
   h2,
   h3,
-  a,
+  a:not(td a),
   code:not(pre code, td code) {
     overflow-wrap: anywhere;
   }
