@@ -1,0 +1,6 @@
+node_modules
+upstream
+.DS_Store
+__pycache__
+projects/www/src/app/reference/**/*.json
+projects/www/src/app/examples/**/*.txt

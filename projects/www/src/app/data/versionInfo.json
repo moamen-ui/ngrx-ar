@@ -1,0 +1,41 @@
+{
+  "currentVersion": "22",
+  "docVersions": [
+    {
+      "title": "v21",
+      "url": "https://v21.ngrx.io"
+    },
+    {
+      "title": "v20",
+      "url": "https://v20.ngrx.io"
+    },
+    {
+      "title": "v19",
+      "url": "https://v19.ngrx.io"
+    },
+    {
+      "title": "v18",
+      "url": "https://v18.ngrx.io"
+    },
+    {
+      "title": "v17",
+      "url": "https://v17.ngrx.io"
+    },
+    {
+      "title": "v16",
+      "url": "https://v16.ngrx.io"
+    },
+    {
+      "title": "v15",
+      "url": "https://v15.ngrx.io"
+    },
+    {
+      "title": "v14",
+      "url": "https://v14.ngrx.io"
+    },
+    {
+      "title": "v13",
+      "url": "https://v13.ngrx.io"
+    }
+  ]
+}
