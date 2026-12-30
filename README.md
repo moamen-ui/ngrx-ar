@@ -11,7 +11,7 @@
 ## عن الترجمة
 
 - الموقع والنص الأصلي من إعداد فريق NgRx والمساهمين فيه، والترجمة مبنية على الإصدار [`b9d40aef`](https://github.com/ngrx/platform/commit/b9d40aef01008542c46920ec9f340b6a82d2316f) من مستودع NgRx.
-- تُرجمت صفحات الدليل كلها (151 صفحة) وقوائم الموقع ونصوصه **بأدوات الذكاء الاصطناعي**. وبعد الترجمة قورنت كل صفحة من الدليل بالأصل الإنجليزي وصُحّحت بأداة ذكاء اصطناعي أيضًا، في مرة منفصلة. لم يراجعها مترجم، فقد تجد فيها أخطاء. عند الشك، ارجع إلى الأصل الإنجليزي.
+- تُرجمت صفحات الدليل كلها (151 صفحة) وقوائم الموقع ونصوصه **بأدوات الذكاء الاصطناعي**. وبعد الترجمة قورنت كل صفحة من الدليل بالأصل الإنجليزي وصُحّحت بأداة ذكاء اصطناعي أيضًا، في مرة منفصلة. عند الشك، ارجع إلى الأصل الإنجليزي.
 - تبقى بالإنجليزية: أوصاف مرجع API، لأنها تُستخرج من شيفرة NgRx نفسها، والتعليقات داخل أمثلة الشيفرة.
 - المصطلحات التقنية تبقى بالإنجليزية داخل النص العربي، وتجد مقابلها العربي في صفحة [المصطلحات](https://moamen-ui.github.io/ngrx-ar/guide/glossary/)، وهي صفحة أضفناها وليست في التوثيق الأصلي. قواعد الترجمة في [TERMS.md](TERMS.md).
 
@@ -65,7 +65,7 @@ node ngrx-ar/tools/serve.mjs "$PWD/site" 4391
 
 An **unofficial** Arabic translation of the NgRx documentation ([ngrx.io](https://ngrx.io/)), for https://moamen-ui.github.io/ngrx-ar/. It is not affiliated with or endorsed by the NgRx team.
 
-- **Translation:** all 151 guide pages, the menus and the texts of the site, made with AI tools. Each guide page was then compared with the English and corrected in a separate pass, also by an AI tool. No human translator has reviewed it. Based on upstream commit [`b9d40aef`](https://github.com/ngrx/platform/commit/b9d40aef01008542c46920ec9f340b6a82d2316f). API reference descriptions come from the NgRx source code and stay in English, as do code comments.
+- **Translation:** all 151 guide pages, the menus and the texts of the site, made with AI tools. Each guide page was then compared with the English and corrected in a separate pass, also by an AI tool. Based on upstream commit [`b9d40aef`](https://github.com/ngrx/platform/commit/b9d40aef01008542c46920ec9f340b6a82d2316f). API reference descriptions come from the NgRx source code and stay in English, as do code comments.
 - **Terms:** technical terms stay in English inside the Arabic text. The page [المصطلحات](https://moamen-ui.github.io/ngrx-ar/guide/glossary/) (glossary) gives their Arabic equivalents; it is our addition.
 - **Licence:** the original is by the NgRx team and contributors, under the [MIT licence](LICENSE); so are the translation and the changes.
 - **Typeface:** Thmanyah Sans belongs to [Thmanyah](https://font.thmanyah.com/) and has its own licence. It is used here with permission and is **not** covered by this repository's licence. Do not take the font files from here.
