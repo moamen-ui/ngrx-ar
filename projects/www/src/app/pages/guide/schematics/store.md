@@ -1,77 +1,77 @@
-# Store
+# الـ store {#store}
 
 ---
 
-## Overview
+## نظرة عامة {#overview}
 
-Generates the initial setup for state management and registering new feature states. It registers the `@ngrx/store-devtools` integration and generates a state management file containing the state interface, the object map of action reducers and any associated meta-reducers.
+تنشئ الإعداد الابتدائي لإدارة الحالة (state) وتسجّل feature states جديدة. وتسجّل تكامل `@ngrx/store-devtools`، وتنشئ ملف إدارة الحالة الذي يحتوي على واجهة (interface) الحالة، وخريطة الكائنات (object map) من الـ reducers الخاصة بالـ actions، وأي meta-reducers مرتبطة بها.
 
-## Command
+## الأمر {#command}
 
 ```sh
 ng generate store State [options]
 ```
 
-##### OR
+##### أو {#or}
 
 ```sh
 ng generate st State [options]
 ```
 
-## Options
+## الخيارات {#options}
 
-Provide the project name where the state files will be created.
+حدّد اسم المشروع الذي ستُنشأ فيه ملفات الحالة (state).
 
 - `--project`
-  - Alias: `-p`
-  - Type: `string`
+  - الاختصار: `-p`
+  - النوع: `string`
 
-Provide the path to a file containing an `Angular Module` and the feature state will be added to its `imports` array using `StoreModule.forFeature` or `StoreModule.forRoot`.
+حدّد مسار ملف يحتوي على `Angular Module` وسيُضاف الـ feature state إلى المصفوفة (array) `imports` فيه باستخدام `StoreModule.forFeature` أو `StoreModule.forRoot`.
 
 - `--module`
-  - Alias: `-m`
-  - Type: `string`
+  - الاختصار: `-m`
+  - النوع: `string`
 
-When used with the `--module` option, it registers the state within the `Angular Module` using `StoreModule.forRoot`. The `--root` option should only be used to setup the global `@ngrx/store` providers.
+عند استخدامه مع الخيار `--module`، يسجّل الحالة داخل `Angular Module` باستخدام `StoreModule.forRoot`. ويجب ألا يُستخدم الخيار `--root` إلا لإعداد providers العامة الخاصة بـ `@ngrx/store`.
 
 - `--root`
-  - Type: `boolean`
-  - Default: `false`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Only provide minimal setup for the root state management. Only registers `StoreModule.forRoot()` in the provided module with an empty object, and default runtime checks.
+يوفّر الحد الأدنى فقط من الإعداد لإدارة حالة الـ root. ولا يسجّل سوى `StoreModule.forRoot()` في الـ module المحدد مع كائن (object) فارغ، وفحوصات runtime الافتراضية.
 
 - `--minimal`
-  - Type: `boolean`
-  - Default: `false`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Provide the folder where the state files will be created.
+حدّد المجلد الذي ستُنشأ فيه ملفات الحالة.
 
 - `--state-path`
-  - Type: `string`
-  - Default: `reducers`
+  - النوع: `string`
+  - الافتراضي: `reducers`
 
-Provide the name of the interface exported for your state. When defining with the `--root` option, the name of the store will be used to define the interface name.
+حدّد اسم الواجهة (interface) المُصدَّرة الخاصة بالحالة. وعند التعريف مع الخيار `--root`، يُستخدم اسم الـ store لتحديد اسم الواجهة.
 
 - `--state-interface`
-  - Type: `string`
-  - Default: `State`
+  - النوع: `string`
+  - الافتراضي: `State`
 
-## Examples
+## أمثلة {#examples}
 
-Generate the initial state management files and register it within the `app.module.ts`.
+أنشئ ملفات إدارة الحالة الابتدائية وسجّلها داخل `app.module.ts`.
 
 ```sh
 ng generate store State --root --module app.module.ts
 ```
 
-Generate an `Admin` feature state within the `admin` folder and register it with the `admin.module.ts` in the same folder.
+أنشئ feature state باسم `Admin` داخل المجلد `admin` وسجّله في الملف `admin.module.ts` الموجود في المجلد نفسه.
 
 ```sh
 ng generate module admin --flat false
 ng generate store admin/Admin -m admin.module.ts
 ```
 
-Generate the initial state management files within a `store` folder and register it within the `app.module.ts`.
+أنشئ ملفات إدارة الحالة الابتدائية داخل مجلد `store` وسجّلها داخل `app.module.ts`.
 
 ```sh
 ng generate store State --root --state-path store --module app.module.ts

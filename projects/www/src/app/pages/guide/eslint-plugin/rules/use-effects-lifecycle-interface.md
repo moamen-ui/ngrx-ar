@@ -1,22 +1,22 @@
-# use-effects-lifecycle-interface
+# use-effects-lifecycle-interface {#use-effects-lifecycle-interface}
 
-Ensures classes implement lifecycle interfaces corresponding to the declared lifecycle methods.
+تتأكد من أن الأصناف (classes) تطبّق واجهات دورة الحياة (lifecycle) المقابلة لدوال (functions) دورة الحياة المصرّح عنها.
 
-- **Type**: suggestion
-- **Fixable**: Yes
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: نعم
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-If a class is using an effect lifecycle hook, it should implement the corresponding interface.
-This prevents signature typos, and it's safer if the signature changes in the future.
+إذا كان الصنف (class) يستخدم lifecycle hook خاصًا بالـ effects، فيجب أن يطبّق الواجهة (interface) المقابلة له.
+ويمنع ذلك الأخطاء الإملائية في التوقيع، ويجعل الشيفرة أكثر أمانًا إذا تغيّر التوقيع مستقبلًا.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -47,7 +47,7 @@ class Effect {
 }
 ```
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 ```ts
 import { OnInitEffects } from '@ngrx/effects';
@@ -81,6 +81,6 @@ class Effect implements OnRunEffects {
 
 </ngrx-code-example>
 
-## Further reading
+## للاستزادة {#further-reading}
 
-- [Effect lifecycle docs](guide/effects/lifecycle#controlling-effects)
+- [توثيق دورة حياة الـ effects](guide/effects/lifecycle#controlling-effects)

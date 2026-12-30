@@ -1,56 +1,56 @@
-# Container
+# الـ container {#container}
 
 ---
 
-## Overview
+## نظرة عامة {#overview}
 
-Generates a component with `Store` injected into its constructor. You can optionally provide the path to your reducers and your state interface.
+تنشئ component يُحقن فيه `Store` عبر الـ constructor. ويمكنك اختياريًا تحديد مسار الـ reducers ومسار واجهة (interface) الحالة (state) الخاصة بك.
 
-## Command
+## الأمر {#command}
 
 ```sh
 ng generate container ComponentName [options]
 ```
 
-##### OR
+##### أو {#or}
 
 ```sh
 ng generate co ComponentName [options]
 ```
 
-### General Options
+### الخيارات العامة {#general-options}
 
-`Angular CLI` [component options](https://github.com/angular/angular-cli/wiki/generate-component#options).
+[خيارات الـ component](https://github.com/angular/angular-cli/wiki/generate-component#options) في `Angular CLI`.
 
-## Container Options
+## خيارات الـ container {#container-options}
 
-Provide the path to your file with an exported state interface
+حدّد مسار الملف الذي يحتوي على واجهة (interface) الحالة (state) المُصدَّرة
 
 - `--state`
-  - Type: `string`
+  - النوع: `string`
 
-Provide the name of the interface exported for your state interface
+حدّد اسم الواجهة المُصدَّرة الخاصة بالحالة
 
 - `--state-interface`
-  - Type: `string`
-  - Default: `State`
+  - النوع: `string`
+  - الافتراضي: `State`
 
-Specifies whether to create a unit test or an integration test
+يحدد ما إذا كان سيُنشأ اختبار وحدة (unit test) أو اختبار تكامل (integration test)
 
 - `--test-depth`
-  - Type: `string`
-  - Values: `unit|integration`
-  - Default: `integration`
+  - النوع: `string`
+  - القيم: `unit|integration`
+  - الافتراضي: `integration`
 
-## Examples
+## أمثلة {#examples}
 
-Generate a `UsersPage` container component with your reducers imported and the `Store` typed a custom interface named `MyState`.
+أنشئ container component باسم `UsersPage` مع استيراد الـ reducers الخاصة بك، وجعل نوع `Store` واجهة (interface) مخصصة اسمها `MyState`.
 
 ```sh
 ng generate container UsersPage --state reducers/index.ts --state-interface MyState
 ```
 
-If you want to generate a container with an scss file, add `@ngrx/schematics:container` to the `schematics` in your `angular.json`.
+إذا أردت إنشاء container مع ملف scss، فأضف `@ngrx/schematics:container` إلى `schematics` في ملف `angular.json`.
 
 ```json
 "schematics": {

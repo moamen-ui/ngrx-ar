@@ -1,19 +1,19 @@
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can make `@ngrx/schematics` the default collection for your application with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك جعل `@ngrx/schematics` الـ collection الافتراضي لتطبيقك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/schematics@latest
 ```
 
-This command will automate the following steps:
+ينفّذ هذا الأمر الخطوات التالية تلقائيًا:
 
-1. Add `@ngrx/schematics` to `angular.json` > `cli > schematicCollections`. If `schematicCollections` does not exist, it will be created.
+1. يضيف `@ngrx/schematics` إلى `angular.json` > `cli > schematicCollections`. وإذا لم يكن `schematicCollections` موجودًا، فسيُنشأ.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/schematics` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/schematics` يدويًا باستخدام أحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/schematics" npm-flags="--save-dev" yarn-flags="--dev"></ngrx-docs-install>

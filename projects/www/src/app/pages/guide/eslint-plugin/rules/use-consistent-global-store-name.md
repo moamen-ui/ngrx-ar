@@ -1,21 +1,21 @@
-# use-consistent-global-store-name
+# use-consistent-global-store-name {#use-consistent-global-store-name}
 
-Use a consistent name for the global store.
+استخدم اسمًا متسقًا للـ store العام.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: Yes
-- **Requires type checking**: No
-- **Configurable**: Yes
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: نعم
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: نعم
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-The name of the global store should be used consistent.
+يجب استخدام اسم الـ store العام بصورة متسقة.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -31,7 +31,7 @@ export class ClassTwo {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -47,12 +47,12 @@ export class ClassTwo {
 
 </ngrx-code-example>
 
-## Rule Config
+## إعداد القاعدة {#rule-config}
 
-To configure this rule you can change the preferred `name` of the global store.
-The default is `store`.
+لضبط هذه القاعدة يمكنك تغيير `name` المفضّل للـ store العام.
+والقيمة الافتراضية هي `store`.
 
-To change the name of the global store use:
+لتغيير اسم الـ store العام استخدم:
 
 ```json
 "rules": {

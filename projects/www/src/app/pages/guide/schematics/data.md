@@ -1,65 +1,65 @@
-# Data
+# الـ data {#data}
 
 ---
 
-## Overview
+## نظرة عامة {#overview}
 
-Generates the data entity model and service.
+تنشئ نموذج (model) الـ data entity والـ service الخاص به.
 
-## Command
+## الأمر {#command}
 
 ```sh
 ng generate data EntityName [options]
 ```
 
-##### OR
+##### أو {#or}
 
 ```sh
 ng generate dt EntityName [options]
 ```
 
-### Options
+### الخيارات {#options}
 
-Provide the project name where the entity files will be created.
+حدّد اسم المشروع الذي ستُنشأ فيه ملفات الـ entity.
 
 - `--project`
-  - Alias: `-p`
-  - Type: `string`
+  - الاختصار: `-p`
+  - النوع: `string`
 
-Nest the data entity files within a folder based on the `data`.
+ضع ملفات الـ data entity داخل مجلد مبني على `data`.
 
 - `--flat`
-  - Type: `boolean`
-  - Default: `true`
+  - النوع: `boolean`
+  - الافتراضي: `true`
 
-Group the data entity files within an `data` folder.
+اجمع ملفات الـ data entity داخل مجلد `data`.
 
 - `--group`
-  - Alias: `-g`
-  - Type: `boolean`
-  - Default: `false`
+  - الاختصار: `-g`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Generate a spec file alongside the data entity files.
+أنشئ ملف spec إلى جانب ملفات الـ data entity.
 
 - `--skip-tests`
-  - Type: `boolean`
-  - Default: `false`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-#### Examples
+#### أمثلة {#examples}
 
-Generate a `User` data entity files with an associated spec file.
+أنشئ ملفات data entity باسم `User` مع ملف spec مرتبط بها.
 
 ```sh
 ng generate data User
 ```
 
-Generate a `User` data entity files within a nested folder
+أنشئ ملفات data entity باسم `User` داخل مجلد متداخل
 
 ```sh
 ng generate data User --flat false
 ```
 
-Generate a `User` data entity file within a nested `data` folder
+أنشئ ملف data entity باسم `User` داخل مجلد `data` متداخل
 
 ```sh
 ng generate data User --group

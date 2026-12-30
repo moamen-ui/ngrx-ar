@@ -1,21 +1,21 @@
-# updater-explicit-return-type
+# updater-explicit-return-type {#updater-explicit-return-type}
 
-`Updater` should have an explicit return type.
+يجب أن يكون للـ `Updater` نوع إرجاع (return type) صريح.
 
-- **Type**: problem
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: problem
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-To enforce that the `updater` method from `@ngrx/component-store` returns the expected state interface, we must explicitly add the return type.
+لإلزام الدالة `updater` في `@ngrx/component-store` بأن تُرجع واجهة (interface) الحالة (state) المتوقعة، يجب أن نضيف نوع الإرجاع (return type) صراحةً.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -35,7 +35,7 @@ class MoviesStore extends ComponentStore<MoviesState> {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

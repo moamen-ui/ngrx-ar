@@ -1,21 +1,21 @@
-# signal-store-feature-should-use-generic-type
+# signal-store-feature-should-use-generic-type {#signal-store-feature-should-use-generic-type}
 
-A custom Signal Store feature that accepts an input should define a generic type.
+يجب أن يعرّف الـ feature المخصص في SignalStore والذي يقبل مُدخلًا نوعًا generic.
 
-- **Type**: problem
-- **Fixable**: Yes
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: problem
+- **قابلة للإصلاح التلقائي**: نعم
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-This rule ensure that a Signal Store feature uses a generic type to define the feature state.
+تضمن هذه القاعدة أن يستخدم الـ feature في SignalStore نوعًا generic لتعريف الـ feature state.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -44,7 +44,7 @@ function withY() {
 }
 ```
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 ```ts
 const withY = <Y>() =>
@@ -73,6 +73,6 @@ function withY<_>() {
 
 </ngrx-code-example>
 
-## Further reading
+## للاستزادة {#further-reading}
 
-- [Known TypeScript Issues with Custom Store Features](guide/signals/signal-store/custom-store-features#known-typescript-issues)
+- [مشكلات TypeScript المعروفة مع الـ features المخصصة في الـ store](guide/signals/signal-store/custom-store-features#known-typescript-issues)

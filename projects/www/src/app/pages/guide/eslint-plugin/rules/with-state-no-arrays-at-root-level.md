@@ -1,21 +1,21 @@
-# with-state-no-arrays-at-root-level
+# with-state-no-arrays-at-root-level {#with-state-no-arrays-at-root-level}
 
-withState should accept a record or dictionary as an input argument.
+يجب أن تقبل الدالة `withState` سجلًا (record) أو قاموسًا (dictionary) كوسيط (argument) إدخال.
 
-- **Type**: problem
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: Yes
-- **Configurable**: No
+- **النوع**: problem
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: نعم
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-This rule ensures that `withState` does not accept a non-record type at the root level. Arrays, sets, maps, and other non-plain-object types are forbidden as the initial state argument. A factory function is also accepted, in which case its return type is checked instead.
+تضمن هذه القاعدة ألا تقبل الدالة `withState` نوعًا غير سجل في المستوى الأعلى (root). فالمصفوفات (arrays) والـ sets والـ maps وغيرها من الأنواع التي ليست كائنات عادية (plain objects) ممنوعة كوسيط للحالة الابتدائية (initial state). وتُقبل أيضًا دالة (function) من نوع factory، وفي هذه الحالة يُفحص نوع إرجاعها (return type) بدلًا من ذلك.
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -39,7 +39,7 @@ const store = signalStore(withState(() => inject(INITIAL_STATE)));
 
 </ngrx-code-example>
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

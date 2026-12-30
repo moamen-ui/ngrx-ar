@@ -1,81 +1,80 @@
-# Action
+# الـ action {#action}
 
 ---
 
-## Overview
+## نظرة عامة {#overview}
 
-Generates an action file that includes a sample action,
-defined using the `createActionGroup` function.
+تنشئ ملف actions يحتوي على action تجريبي، معرَّف بالدالة (function) `createActionGroup`.
 
-## Command
+## الأمر {#command}
 
 ```sh
 ng generate action ActionName [options]
 ```
 
-##### OR
+##### أو {#or}
 
 ```sh
 ng generate a ActionName [options]
 ```
 
-### Options
+### الخيارات {#options}
 
-Provide the project name where the action files will be created.
+حدّد اسم المشروع الذي ستُنشأ فيه ملفات الـ actions.
 
 - `--project`
-  - Alias: `-p`
-  - Type: `string`
+  - الاختصار: `-p`
+  - النوع: `string`
 
-Specify the path to create the action file.
+حدّد المسار الذي سيُنشأ فيه ملف الـ actions.
 
 - `--path`
-  - Type: `string`
-  - Format: `path`
-  - Visible: `false`
-  - Default: `working directory`
+  - النوع: `string`
+  - الصيغة: `path`
+  - ظاهر: `false`
+  - الافتراضي: `working directory`
 
-Nest the actions file within a folder based on the action `name`.
+ضع ملف الـ actions داخل مجلد مبني على `name` الخاص بالـ action.
 
 - `--flat`
-  - Type: `boolean`
-  - Default: `true`
+  - النوع: `boolean`
+  - الافتراضي: `true`
 
-Group the action file within an `actions` folder.
+اجمع ملف الـ actions داخل مجلد `actions`.
 
 - `--group`
-  - Alias: `-g`
-  - Type: `boolean`
-  - Default: `false`
+  - الاختصار: `-g`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Specifies if api success and failure actions should be generated.
+يحدد ما إذا كانت ستُنشأ الـ actions الخاصة بنجاح استجابات الـ API وفشلها.
 
 - `--api`
-  - Alias: `-a`
-  - Type: `boolean`
-  - Default: `false`
+  - الاختصار: `-a`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Specify the prefix for the actions.
+حدّد البادئة (prefix) الخاصة بالـ actions.
 
 - `--prefix`
-  - Type: `string`
-  - Default: `load`
+  - النوع: `string`
+  - الافتراضي: `load`
 
-## Examples
+## أمثلة {#examples}
 
-Generate a `User` actions file with an associated spec file.
+أنشئ ملف actions باسم `User` مع ملف spec مرتبط به.
 
 ```sh
 ng generate action User
 ```
 
-Generate a `User` actions file within a nested folder
+أنشئ ملف actions باسم `User` داخل مجلد متداخل
 
 ```sh
 ng generate action User --flat false
 ```
 
-Generate a `User` actions file within a nested `actions` folder
+أنشئ ملف actions باسم `User` داخل مجلد `actions` متداخل
 
 ```sh
 ng generate action User --group

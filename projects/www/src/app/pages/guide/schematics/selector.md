@@ -1,59 +1,59 @@
-# Selector
+# الـ selector {#selector}
 
 ---
 
-## Overview
+## نظرة عامة {#overview}
 
-Generates a selector file for `@ngrx/store`.
+تنشئ ملف selectors خاصًا بـ `@ngrx/store`.
 
-## Command
+## الأمر {#command}
 
 ```sh
 ng generate selector selectorName [options]
 ```
 
-##### OR
+##### أو {#or}
 
 ```sh
 ng generate se selectorName [options]
 ```
 
-## Options
+## الخيارات {#options}
 
-Provide the project name where the selector files will be created.
+حدّد اسم المشروع الذي ستُنشأ فيه ملفات الـ selectors.
 
 - `--project`
-  - Alias: `-p`
-  - Type: `string`
+  - الاختصار: `-p`
+  - النوع: `string`
 
-Nest the effects file within a folder based by the selector `name`.
+ضع ملف الـ selectors داخل مجلد مبني على `name` الخاص بالـ selector.
 
 - `--flat`
-  - Type: `boolean`
-  - Default: `true`
+  - النوع: `boolean`
+  - الافتراضي: `true`
 
-Group the selector file within an `selectors` folder.
+اجمع ملف الـ selectors داخل مجلد `selectors`.
 
 - `--group`
-  - Alias: `-g`
-  - Type: `boolean`
-  - Default: `false`
+  - الاختصار: `-g`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Generate a spec file alongside the selector file.
+أنشئ ملف spec إلى جانب ملف الـ selectors.
 
 - `--skip-tests`
-  - Type: `boolean`
-  - Default: `false`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-## Examples
+## أمثلة {#examples}
 
-Generate a selector file.
+أنشئ ملف selectors.
 
 ```sh
 ng generate selector User
 ```
 
-Generate a selector file within a nested `selectors` folder
+أنشئ ملف selectors داخل مجلد `selectors` متداخل
 
 ```sh
 ng generate selector User --group

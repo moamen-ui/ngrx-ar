@@ -1,70 +1,70 @@
-# Entity
+# الـ entity {#entity}
 
 ---
 
-## Overview
+## نظرة عامة {#overview}
 
-Generates a set of entity files for managing a collection using `@ngrx/entity` including a set of predefined `actions`, a collection `model` and a `reducer` with state selectors.
+تنشئ مجموعة من ملفات الـ entity لإدارة مجموعة (collection) باستخدام `@ngrx/entity`، تشمل مجموعة من `actions` الجاهزة، و`model` للمجموعة، و`reducer` مع selectors للحالة (state).
 
-## Command
+## الأمر {#command}
 
 ```sh
 ng generate entity EntityName [options]
 ```
 
-##### OR
+##### أو {#or}
 
 ```sh
 ng generate en EntityName [options]
 ```
 
-## Options
+## الخيارات {#options}
 
-Provide the project name where the entity files will be created.
+حدّد اسم المشروع الذي ستُنشأ فيه ملفات الـ entity.
 
 - `--project`
-  - Alias: `-p`
-  - Type: `string`
+  - الاختصار: `-p`
+  - النوع: `string`
 
-Nest the effects file within a folder based on the entity `name`.
+ضع ملف الـ effects داخل مجلد مبني على `name` الخاص بالـ entity.
 
 - `--flat`
-  - Type: `boolean`
-  - Default: `true`
+  - النوع: `boolean`
+  - الافتراضي: `true`
 
-Provide the path to a file containing an `Angular Module` and the entity reducer will be added to its `imports` array using `StoreModule.forFeature`.
+حدّد مسار ملف يحتوي على `Angular Module` وسيُضاف الـ reducer الخاص بالـ entity إلى المصفوفة (array) `imports` فيه باستخدام `StoreModule.forFeature`.
 
 - `--module`
-  - Alias: `-m`
-  - Type: `string`
+  - الاختصار: `-m`
+  - النوع: `string`
 
-Provide the path to a `reducers` file containing a state interface and a object map of action reducers. The generated entity interface will be imported and added to the first defined interface within the file. The entity reducer will be imported and added to the first defined object with an `ActionReducerMap` type.
+حدّد مسار ملف `reducers` يحتوي على واجهة (interface) للحالة (state) وخريطة كائنات (object map) من الـ reducers الخاصة بالـ actions. ستُستورد واجهة الـ entity المنشأة وتُضاف إلى أول واجهة معرَّفة في الملف، وسيُستورد الـ reducer الخاص بالـ entity ويُضاف إلى أول كائن معرَّف بنوع `ActionReducerMap`.
 
 - `--reducers`
-  - Alias: `-r`
-  - Type: `string`
+  - الاختصار: `-r`
+  - النوع: `string`
 
-Generate spec files associated with the entity files.
+أنشئ ملفات spec مرتبطة بملفات الـ entity.
 
 - `--skip-tests`
-  - Type: `boolean`
-  - Default: `false`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-## Examples
+## أمثلة {#examples}
 
-Generate a set of `User` entity files and add it to a defined map of reducers generated from a [feature state](guide/schematics/store#examples).
+أنشئ مجموعة ملفات entity باسم `User` وأضفها إلى خريطة الـ reducers المعرَّفة التي أُنشئت من [feature state](guide/schematics/store#examples).
 
 ```sh
 ng generate entity User --reducers reducers/index.ts
 ```
 
-Generate a set of `User` entity files within a nested folder.
+أنشئ مجموعة ملفات entity باسم `User` داخل مجلد متداخل.
 
 ```sh
 ng generate entity User --flat false
 ```
 
-Generate a set of `User` entity files and register it within the `Angular Module` in `app.module.ts` as a feature state.
+أنشئ مجموعة ملفات entity باسم `User` وسجّلها داخل `Angular Module` في الملف `app.module.ts` كـ feature state.
 
 ```sh
 ng generate entity User -m app.module.ts

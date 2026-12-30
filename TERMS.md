@@ -75,8 +75,9 @@ Package and product names stay English without «الـ»: NgRx, Angular, Store,
 | dictionary; compiler; transaction; snapshot | قاموس (dictionary)؛ المصرّف (compiler)؛ معاملة (transaction)؛ لقطة (snapshot) |
 | race conditions; rehydrate; replay | حالات التسابق (race conditions)؛ إعادة تحميل (rehydrate)؛ إعادة تشغيل (replay) |
 | reactive method; scoped events | دالة تفاعلية (reactive method)؛ الأحداث ذات النطاق (scoped events) |
+| helper function | دالة مساعدة، دوال مساعدة |
 | unit test; integration test | اختبار الوحدة (unit test)؛ اختبار التكامل (integration test) |
-| case reducer, event creator, event bus, state updater, serializer, serializability, instrumentation, facade, helper, alias, domain model, spy | English |
+| case reducer, event creator, event bus, state updater, serializer, serializability, instrumentation, facade, alias, domain model, spy | English |
 | Tutorial; Included features | الدرس التطبيقي؛ الميزات المتضمنة |
 | rule pages: Type, Fixable, Suggestion, Requires type checking, Configurable | النوع؛ قابلة للإصلاح التلقائي؛ تقدّم اقتراحات؛ تتطلب فحص الأنواع؛ قابلة للضبط |
 | their values: problem, suggestion, Yes, No | مشكلة؛ اقتراح؛ نعم؛ لا |

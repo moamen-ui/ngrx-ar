@@ -1,91 +1,91 @@
-# Effect
+# الـ effect {#effect}
 
 ---
 
-## Overview
+## نظرة عامة {#overview}
 
-Generates an effect file for `@ngrx/effects`.
+تنشئ ملف effects خاصًا بـ `@ngrx/effects`.
 
-## Command
+## الأمر {#command}
 
 ```sh
 ng generate effect EffectName [options]
 ```
 
-##### OR
+##### أو {#or}
 
 ```sh
 ng generate ef EffectName [options]
 ```
 
-## Options
+## الخيارات {#options}
 
-Provide the project name where the effect files will be created.
+حدّد اسم المشروع الذي ستُنشأ فيه ملفات الـ effects.
 
 - `--project`
-  - Alias: `-p`
-  - Type: `string`
+  - الاختصار: `-p`
+  - النوع: `string`
 
-Nest the effects file within a folder based by the effect `name`.
+ضع ملف الـ effects داخل مجلد مبني على `name` الخاص بالـ effect.
 
 - `--flat`
-  - Type: `boolean`
-  - Default: `true`
+  - النوع: `boolean`
+  - الافتراضي: `true`
 
-Group the effect file within an `effects` folder.
+اجمع ملف الـ effects داخل مجلد `effects`.
 
 - `--group`
-  - Alias: `-g`
-  - Type: `boolean`
-  - Default: `false`
+  - الاختصار: `-g`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Provide the path to a file containing an `Angular Module` and the effect will be added to its `imports` array. If the `--root` option is not included, the effect will be registered using `EffectsModule.forFeature`.
+حدّد مسار ملف يحتوي على `Angular Module` وسيُضاف الـ effect إلى المصفوفة (array) `imports` فيه. وإذا لم يُضمَّن الخيار `--root`، فسيُسجَّل الـ effect باستخدام `EffectsModule.forFeature`.
 
 - `--module`
-  - Alias: `-m`
-  - Type: `string`
+  - الاختصار: `-m`
+  - النوع: `string`
 
-When used with the `--module` option, it registers an effect within the `Angular Module` using `EffectsModule.forRoot`.
+عند استخدامه مع الخيار `--module`، يسجّل الـ effect داخل `Angular Module` باستخدام `EffectsModule.forRoot`.
 
 - `--root`
-  - Type: `boolean`
-  - Default: `false`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Only provide minimal setup for the root effects setup. Only registers `EffectsModule.forRoot()` in the provided module with an empty array.
+يوفّر الحد الأدنى فقط من الإعداد للـ root effects. ولا يسجّل سوى `EffectsModule.forRoot()` في الـ module المحدد مع مصفوفة فارغة.
 
 - `--minimal`
-  - Type: `boolean`
-  - Default: `false`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Specifies if effect has api success and failure actions wired up.
+يحدد ما إذا كان الـ effect مربوطًا بـ actions نجاح استجابات الـ API وفشلها.
 
 - `--api`
-  - Alias: `-a`
-  - Type: `boolean`
-  - Default: `false`
+  - الاختصار: `-a`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Generate a spec file alongside the effect file.
+أنشئ ملف spec إلى جانب ملف الـ effects.
 
 - `--skip-tests`
-  - Type: `boolean`
-  - Default: `false`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-## Examples
+## أمثلة {#examples}
 
-Generate a `UserEffects` file and register it within the root Angular module in the root-level effects.
+أنشئ ملف `UserEffects` وسجّله داخل الـ Angular module الرئيسي ضمن الـ root effects.
 
 ```sh
 ng generate effect User --root -m app.module.ts
 ```
 
-Generate a `UserEffects` file within a `user` folder and register it with the `user.module.ts` file in the same folder.
+أنشئ ملف `UserEffects` داخل مجلد `user` وسجّله في الملف `user.module.ts` الموجود في المجلد نفسه.
 
 ```sh
 ng generate module User --flat false
 ng generate effect user/User -m user.module.ts
 ```
 
-Generate a `UserEffects` file within a nested `effects` folder
+أنشئ ملف `UserEffects` داخل مجلد `effects` متداخل
 
 ```sh
 ng generate effect User --group

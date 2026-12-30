@@ -1,16 +1,16 @@
-# @ngrx/schematics
+# @ngrx/schematics {#ngrx-schematics}
 
-Scaffolding library for Angular applications using NgRx libraries.
+مكتبة scaffolding لتطبيقات Angular التي تستخدم مكتبات NgRx.
 
-Schematics provides Angular CLI commands for generating files when building new NgRx feature areas and expanding existing ones. Built on top of [`Schematics`](https://angular.dev/tools/cli/schematics), this tool integrates with the [`Angular CLI`](https://angular.dev/tools/cli).
+يوفّر Schematics أوامر في Angular CLI لإنشاء الملفات عند بناء مناطق feature جديدة في NgRx أو توسيع الموجود منها. وهذه الأداة مبنية على [`Schematics`](https://angular.dev/tools/cli/schematics)، وتتكامل مع [`Angular CLI`](https://angular.dev/tools/cli).
 
-## Installation
+## التثبيت {#installation}
 
-Detailed installation instructions can be found on the [Installation](guide/schematics/install) page.
+تجد تعليمات التثبيت التفصيلية في صفحة [التثبيت](guide/schematics/install).
 
-## Dependencies
+## الـ dependencies {#dependencies}
 
-After installing `@ngrx/schematics`, install the NgRx dependencies.
+بعد تثبيت `@ngrx/schematics`، ثبّت الـ dependencies الخاصة بـ NgRx.
 
 ```sh
 npm install @ngrx/{store,effects,entity,store-devtools} --save
@@ -20,9 +20,9 @@ npm install @ngrx/{store,effects,entity,store-devtools} --save
 yarn add @ngrx/{store,effects,entity,store-devtools}
 ```
 
-## Initial State Setup
+## إعداد الحالة الابتدائية {#initial-state-setup}
 
-Generate the initial state management and register it within the `app.module.ts`
+أنشئ إعداد إدارة الحالة (state) الابتدائي وسجّله داخل `app.module.ts`
 
 ```sh
 ng generate @ngrx/schematics:store State --root --module app.module.ts
@@ -30,27 +30,27 @@ ng generate @ngrx/schematics:store State --root --module app.module.ts
 
 <ngrx-docs-alert type="inform">
 
-The @ngrx/schematics command prefix is only needed when the default collection isn't set.
+لا حاجة إلى البادئة @ngrx/schematics في الأمر إلا إذا لم يُضبط collection افتراضي.
 
 </ngrx-docs-alert>
 
-## Initial Effects Setup
+## إعداد الـ effects الابتدائي {#initial-effects-setup}
 
-Generate the root effects and register it within the `app.module.ts`
+أنشئ الـ root effects وسجّلها داخل `app.module.ts`
 
 ```sh
 ng generate @ngrx/schematics:effect App --root --module app.module.ts
 ```
 
-## Adding NgRx schematics to schematicCollections
+## إضافة schematics الخاصة بـ NgRx إلى schematicCollections {#adding-ngrx-schematics-to-schematiccollections}
 
-To use `@ngrx/schematics` in your Angular CLI project, add it manually to your `angular.json` or with the following command:
+لاستخدام `@ngrx/schematics` في مشروع Angular CLI، أضفه يدويًا إلى ملف `angular.json` أو استخدم الأمر التالي:
 
 ```sh
 ng config cli.schematicCollections "[\"@ngrx/schematics\"]"
 ```
 
-You should end up with the following result in your `angular.json`:
+ستحصل على النتيجة التالية في ملف `angular.json`:
 
 ```json
 {
@@ -60,7 +60,7 @@ You should end up with the following result in your `angular.json`:
 }
 ```
 
-Or, when the Angular schematic is also registered you should end up with following result:
+أو ستحصل على النتيجة التالية عند تسجيل Angular schematic أيضًا:
 
 ```json
 {
@@ -73,4 +73,4 @@ Or, when the Angular schematic is also registered you should end up with followi
 }
 ```
 
-The [collection schema](https://github.com/ngrx/platform/tree/main/modules/schematics/collection.json) also has aliases to the most common schematics used to generate files.
+ويحتوي [collection schema](https://github.com/ngrx/platform/tree/main/modules/schematics/collection.json) أيضًا على أسماء مستعارة (aliases) لأكثر الـ schematics استخدامًا في إنشاء الملفات.

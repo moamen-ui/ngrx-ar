@@ -1,21 +1,21 @@
-# signal-state-no-arrays-at-root-level
+# signal-state-no-arrays-at-root-level {#signal-state-no-arrays-at-root-level}
 
-signalState should accept a record or dictionary as an input argument.
+يجب أن تقبل الدالة signalState سجلًا (record) أو قاموسًا (dictionary) كوسيط (argument) إدخال.
 
-- **Type**: problem
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: Yes
-- **Configurable**: No
+- **النوع**: problem
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: نعم
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-This rule ensure that a Signal State shouldn't accept an array type at the root level.
+تضمن هذه القاعدة ألا يقبل SignalState نوع مصفوفة (array) في المستوى الأعلى (root).
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -30,7 +30,7 @@ const store = signalStore(withState(initialState));
 
 </ngrx-code-example>
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

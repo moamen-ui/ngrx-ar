@@ -1,91 +1,91 @@
-# Reducer
+# الـ reducer {#reducer}
 
 ---
 
-## Overview
+## نظرة عامة {#overview}
 
-Generates a reducer file that contains a state interface,
-an initial state object for the reducer, and a reducer function.
+تنشئ ملف reducer يحتوي على واجهة (interface) للحالة (state)،
+وكائن (object) للحالة الابتدائية الخاصة بالـ reducer، ودالة (function) reducer.
 
-## Command
+## الأمر {#command}
 
 ```sh
 ng generate reducer ReducerName [options]
 ```
 
-##### OR
+##### أو {#or}
 
 ```sh
 ng generate r ReducerName [options]
 ```
 
-### Options
+### الخيارات {#options}
 
-Provide the project name where the reducer files will be created.
+حدّد اسم المشروع الذي ستُنشأ فيه ملفات الـ reducer.
 
 - `--project`
-  - Alias: `-p`
-  - Type: `string`
+  - الاختصار: `-p`
+  - النوع: `string`
 
-Nest the reducer file within a folder based on the reducer `name`.
+ضع ملف الـ reducer داخل مجلد مبني على `name` الخاص بالـ reducer.
 
 - `--flat`
-  - Type: `boolean`
-  - Default: `true`
+  - النوع: `boolean`
+  - الافتراضي: `true`
 
-Group the reducer file within a `reducers` folder.
+اجمع ملف الـ reducer داخل مجلد `reducers`.
 
 - `--group`
-  - Alias: `-g`
-  - Type: `boolean`
-  - Default: `false`
+  - الاختصار: `-g`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Provide the path to a file containing an `Angular Module` and the entity reducer will be added to its `imports` array using `StoreModule.forFeature`.
+حدّد مسار ملف يحتوي على `Angular Module` وسيُضاف الـ reducer الخاص بالـ entity إلى المصفوفة (array) `imports` فيه باستخدام `StoreModule.forFeature`.
 
 - `--module`
-  - Alias: `-m`
-  - Type: `string`
+  - الاختصار: `-m`
+  - النوع: `string`
 
-Provide the path to a `reducers` file containing a state interface and an object map of action reducers. The generated reducer interface will be imported and added to the first defined interface within the file. The reducer will be imported and added to the first defined object with an `ActionReducerMap` type.
+حدّد مسار ملف `reducers` يحتوي على واجهة (interface) للحالة (state) وخريطة كائنات (object map) من الـ reducers الخاصة بالـ actions. ستُستورد واجهة الـ reducer المنشأة وتُضاف إلى أول واجهة معرَّفة في الملف، وسيُستورد الـ reducer ويُضاف إلى أول كائن معرَّف بنوع `ActionReducerMap`.
 
 - `--reducers`
-  - Alias: `-r`
-  - Type: `string`
+  - الاختصار: `-r`
+  - النوع: `string`
 
-Specifies if api success and failure actions should be added to the reducer.
+يحدد ما إذا كان يجب إضافة الـ actions الخاصة بنجاح استجابات الـ API وفشلها إلى الـ reducer.
 
 - `--api`
-  - Alias: `-a`
-  - Type: `boolean`
-  - Default: `false`
+  - الاختصار: `-a`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-Generate a spec file alongside the reducer file.
+أنشئ ملف spec إلى جانب ملف الـ reducer.
 
 - `--skip-tests`
-  - Type: `boolean`
-  - Default: `false`
+  - النوع: `boolean`
+  - الافتراضي: `false`
 
-## Examples
+## أمثلة {#examples}
 
-Generate a `User` reducer file add it to a defined map of reducers generated from a [feature state](guide/schematics/store#examples).
+أنشئ ملف reducer باسم `User` وأضفه إلى خريطة الـ reducers المعرَّفة التي أُنشئت من [feature state](guide/schematics/store#examples).
 
 ```sh
 ng generate reducer User --reducers reducers/index.ts
 ```
 
-Generate a `User` reducer file within a nested folder based on the reducer name.
+أنشئ ملف reducer باسم `User` داخل مجلد متداخل مبني على اسم الـ reducer.
 
 ```sh
 ng generate reducer User --flat false
 ```
 
-Generate a `User` reducer and register it within the `Angular Module` in `app.module.ts`.
+أنشئ reducer باسم `User` وسجّله داخل `Angular Module` في الملف `app.module.ts`.
 
 ```sh
 ng generate reducer User --module app.module.ts
 ```
 
-Generate a `User` reducer file within a nested `reducers` folder.
+أنشئ ملف reducer باسم `User` داخل مجلد `reducers` متداخل.
 
 ```sh
 ng generate reducer User --group
