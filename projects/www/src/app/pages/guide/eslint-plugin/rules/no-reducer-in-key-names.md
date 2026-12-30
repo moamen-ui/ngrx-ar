@@ -1,19 +1,19 @@
-# no-reducer-in-key-names
+# no-reducer-in-key-names {#no-reducer-in-key-names}
 
-Avoid the word "reducer" in the key names.
+تجنّب كلمة "reducer" في أسماء المفاتيح.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: Yes
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: نعم
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -33,7 +33,7 @@ export const reducers: ActionReducerMap<AppState> = {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -53,6 +53,6 @@ export const reducers: ActionReducerMap<AppState> = {
 
 </ngrx-code-example>
 
-## Further reading
+## للاستزادة {#further-reading}
 
-- [Redux Style Guide: Name State Slices Based On the Stored Data](https://redux.js.org/style-guide/style-guide#name-state-slices-based-on-the-stored-data)
+- [دليل أسلوب Redux: سمِّ الـ state slices بحسب البيانات المخزَّنة](https://redux.js.org/style-guide/style-guide#name-state-slices-based-on-the-stored-data)

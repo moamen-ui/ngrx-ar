@@ -1,26 +1,26 @@
-# avoid-combining-selectors
+# avoid-combining-selectors {#avoid-combining-selectors}
 
-Prefer combining selectors at the selector level.
+يُفضَّل دمج الـ selectors على مستوى الـ selector نفسه.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-A selector is a pure function that is used to derive state.
-Because a selector is a pure function (and a synchronous function), it's easier to test.
+الـ selector دالة نقية (pure function) تُستخدم لاشتقاق الحالة (state).
+ولأن الـ selector دالة نقية ومتزامنة (synchronous)، فاختباره أسهل.
 
-That's why it's recommended to build a view model by composing multiple selectors into one selector, instead of consuming multiple selector observable streams to create a view model in the component.
+ولهذا يُنصح ببناء الـ view model بتركيب عدة selectors في selector واحد، بدلًا من استهلاك عدة observable streams للـ selectors لإنشاء الـ view model داخل الـ component.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
-### Enrich state with other state in component
+### إثراء الحالة بحالة أخرى في الـ component {#enrich-state-with-other-state-in-component}
 
 <ngrx-code-example>
 
@@ -45,7 +45,7 @@ export class Component {
 
 </ngrx-code-example>
 
-### Filter state in component
+### تصفية الحالة في الـ component {#filter-state-in-component}
 
 ```ts
 export class Component {
@@ -60,9 +60,9 @@ export class Component {
 }
 ```
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
-### Enrich state with other state in selector
+### إثراء الحالة بحالة أخرى في الـ selector {#enrich-state-with-other-state-in-selector}
 
 ```ts
 export selectCustomersAndOrders = createSelector(
@@ -82,7 +82,7 @@ export class Component {
 }
 ```
 
-### Filter state in selector
+### تصفية الحالة في الـ selector {#filter-state-in-selector}
 
 <ngrx-code-example>
 
@@ -102,6 +102,6 @@ export class Component {
 
 </ngrx-code-example>
 
-## Further reading
+## للاستزادة {#further-reading}
 
-- [Maximizing and Simplifying Component Views with NgRx Selectors - by Brandon Roberts](https://brandonroberts.dev/blog/posts/2020-12-14-maximizing-simplifying-component-views-ngrx-selectors/#building-view-models)
+- [تعظيم عروض الـ component وتبسيطها باستخدام NgRx Selectors - بقلم Brandon Roberts](https://brandonroberts.dev/blog/posts/2020-12-14-maximizing-simplifying-component-views-ngrx-selectors/#building-view-models)

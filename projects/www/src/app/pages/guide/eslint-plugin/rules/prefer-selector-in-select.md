@@ -1,24 +1,24 @@
-# prefer-selector-in-select
+# prefer-selector-in-select {#prefer-selector-in-select}
 
-Using a selector in the `select` is preferred over `string` or `props drilling`.
+استخدام selector داخل `select` أفضل من استخدام سلسلة نصية (string) أو `props drilling`.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-It's recommended to use selectors to get data out of the state tree.
-A selector is memoized, thus this has the benefit that it's faster because the result is cached and will only be recalculated when it's needed.
+يُنصح باستخدام الـ selectors للحصول على البيانات من شجرة الحالة (state tree).
+والـ selector يكون memoized، وبالتالي فهو أسرع لأن النتيجة تُحفظ في الـ cache ولا يُعاد حسابها إلا عند الحاجة.
 
-Because a selector is just a pure function, it's easier to test.
+ولأن الـ selector مجرد دالة نقية (pure function)، فاختباره أسهل.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -34,7 +34,7 @@ this.store.pipe(select((state) => state.customers));
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -47,7 +47,7 @@ this.store.pipe(select(fromCustomers.selectAllCustomers));
 
 </ngrx-code-example>
 
-## Further reading
+## للاستزادة {#further-reading}
 
-- [Selector docs](guide/store/selectors)
-- [Testing selectors docs](guide/store/testing#testing-selectors)
+- [توثيق الـ selectors](guide/store/selectors)
+- [توثيق اختبار الـ selectors](guide/store/testing#testing-selectors)

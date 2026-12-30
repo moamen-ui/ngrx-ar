@@ -1,22 +1,22 @@
-# prefer-effect-callback-in-block-statement
+# prefer-effect-callback-in-block-statement {#prefer-effect-callback-in-block-statement}
 
-A block statement is easier to troubleshoot.
+يسهّل الـ block statement تشخيص المشكلات.
 
-- **Type**: suggestion
-- **Fixable**: Yes
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: نعم
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-This rule prefers that the callback of an effect is a block statement.
-This makes it easier to troubleshoot type errors, for when example an RxJS operator isn't imported.
+تفضّل هذه القاعدة أن يكون الـ callback الخاص بالـ effect عبارة عن block statement.
+وهذا يسهّل تشخيص أخطاء الأنواع، كما في حالة عدم استيراد RxJS operator مثلًا.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -33,7 +33,7 @@ class Effect {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -50,6 +50,6 @@ class Effect {
 
 </ngrx-code-example>
 
-## Further reading
+## للاستزادة {#further-reading}
 
-- https://github.com/ngrx/platform/issues/2192
+- نقاش GitHub: https://github.com/ngrx/platform/issues/2192

@@ -1,23 +1,23 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# Entity Metadata
+# الـ Entity Metadata {#entity-metadata}
 
-The NgRx Data library maintains a **_cache_** of entity collection data in the _NgRx store_.
+تحتفظ مكتبة NgRx Data بـ **_cache_** لبيانات الـ entity collections في الـ _store الخاص بـ NgRx_.
 
-You tell the NgRx Data library about those collections and the entities they contain with **_entity metadata_**.
+تُخبر أنت مكتبة NgRx Data بتلك الـ collections والـ entities التي تحتويها عبر **_entity metadata_**.
 
-The entities within a collection belong to the same **_entity type_**.
-Each _entity type_ appears as named instance of the NgRx Data [**`EntityMetadata<T>`**](#metadata-properties) interface.
+تنتمي الـ entities داخل الـ collection إلى **_نوع (type) entity_** واحد.
+يظهر كل _نوع entity_ كنسخة مسمّاة من واجهة (interface) [**`EntityMetadata<T>`**](#metadata-properties) في NgRx Data.
 
-You can specify metadata for several entities at the same time in an **`EntityMetadataMap`**.
+يمكنك تحديد الـ metadata لعدة entities في الوقت نفسه داخل **`EntityMetadataMap`**.
 
-Here is an example `EntityMetadataMap` similar to the one in the demo app
-that defines metadata for two entities, `Hero` and `Villain`.
+إليك مثالًا على `EntityMetadataMap` مشابهًا للموجود في التطبيق التجريبي،
+يحدد الـ metadata لـ entities اثنين، هما `Hero` و`Villain`.
 
 <ngrx-code-example header="app-entity-metadata.ts">
 
@@ -44,11 +44,11 @@ export const appEntityMetadata: EntityMetadataMap = {
 
 </ngrx-code-example>
 
-## Register metadata
+## تسجيل الـ metadata {#register-metadata}
 
-You must register the metadata with the NgRx Data `EntityDefinitionService`.
+يجب عليك تسجيل الـ metadata لدى `EntityDefinitionService` الخاص بـ NgRx Data.
 
-The easiest way to register metadata is to define a single `EntityMetadataMap` for the entire application and specify it in the one place where you initialize the NgRx Data library:
+أسهل طريقة لتسجيل الـ metadata هي تعريف `EntityMetadataMap` واحد للتطبيق كله وتحديده في المكان الوحيد الذي تهيّئ فيه مكتبة NgRx Data:
 
 ```typescript
     EntityDataModule.forRoot({
@@ -58,17 +58,17 @@ The easiest way to register metadata is to define a single `EntityMetadataMap` f
     })
 ```
 
-If you define entities in several, different _eagerly-loaded_ Angular modules, you can add the metadata for each module with the multi-provider.
+إذا عرّفت الـ entities في عدة modules مختلفة من Angular تُحمَّل بصورة _eager_، يمكنك إضافة الـ metadata لكل module باستخدام الـ multi-provider.
 
 ```typescript
 { provide: ENTITY_METADATA_TOKEN, multi: true, useValue: someEntityMetadata }
 ```
 
-This technique won't work for a _lazy-loaded_ module.
-The `ENTITY_METADATA_TOKEN` provider was already set and consumed by the time the _lazy-loaded_ module arrives.
+لن تنجح هذه الطريقة مع module _lazy-loaded_.
+فقد كان الـ provider الخاص بـ `ENTITY_METADATA_TOKEN` قد ضُبط واستُهلك بالفعل عند وصول الـ module الـ _lazy-loaded_.
 
-The module should inject the `EntityDefinitionService`
-instead and register metadata directly with one of the registration methods.
+بدلًا من ذلك، يجب أن يحقن الـ module الـ `EntityDefinitionService`
+ويسجّل الـ metadata مباشرةً باستخدام إحدى دوال (functions) التسجيل.
 
 ```typescript
 @NgModule({...})
@@ -80,19 +80,19 @@ class LazyModule {
 }
 ```
 
-## Metadata Properties
+## خصائص الـ metadata {#metadata-properties}
 
-The `EntityMetadata<T>` interface describes aspects of an entity type that tell the NgRx Data library how to manage collections of entity data of type `T`.
+تصف واجهة (interface) `EntityMetadata<T>` جوانب نوع (type) الـ entity التي تخبر مكتبة NgRx Data بكيفية إدارة الـ collections لبيانات الـ entity من النوع `T`.
 
-Type `T` is your application's TypeScript representation of that entity; it can be an interface or a class.
+النوع `T` هو تمثيل تطبيقك بلغة TypeScript لذلك الـ entity؛ ويمكن أن يكون واجهة أو صنفًا (class).
 
-### _entityName_
+### _entityName_ {#entityname}
 
-The `entityName` of the type is the only **required metadata property**.
-It's the unique _key_ of the entity type's metadata in cache.
+الـ `entityName` الخاص بالنوع هو **الخاصية (property) الوحيدة المطلوبة في الـ metadata**.
+وهو المفتاح الفريد لـ metadata نوع الـ entity في الـ cache.
 
-It _must_ be specified for individual `EntityMetadata` instances.
-If you omit it in an `EntityMetadataMap`, the map _key_ becomes the `entityName` as in this example.
+ويجب _تحديده_ لكل نسخة من `EntityMetadata` على حدة.
+وإذا حذفته في `EntityMetadataMap`، يصبح _مفتاح_ الـ map هو `entityName` كما في هذا المثال.
 
 ```typescript
 const map = {
@@ -100,37 +100,37 @@ const map = {
 };
 ```
 
-The spelling and case (typically PascalCase) of the `entityName` is important for NgRx Data conventions. It appears in the generated [_entity actions_](guide/data/entity-actions), in error messages, and in the persistence operations.
+تهم تهجئة `entityName` وطريقة كتابة أحرفه (وهي عادةً PascalCase) في اصطلاحات NgRx Data. فهو يظهر في [_entity actions_](guide/data/entity-actions) المولَّدة، وفي رسائل الخطأ، وفي عمليات الحفظ (persistence).
 
-Importantly, the default [_entity dataservice_](guide/data/entity-dataservice) creates HTTP resource URLs from the lowercase version of this name. For example, if the `entityName` is "Hero", the default data service will POST to a URL such as `'api/hero'`.
+والأهم أن [_entity dataservice_](guide/data/entity-dataservice) الافتراضي ينشئ عناوين URL لموارد HTTP من النسخة ذات الأحرف الصغيرة لهذا الاسم. فمثلًا، إذا كان `entityName` هو "Hero"، فإن الـ data service الافتراضي سيرسل طلب (request) POST إلى URL مثل `'api/hero'`.
 
 <ngrx-docs-alert type="help">
 
-By default it generates the _plural_ of the entity name when preparing a _collection_ resource URL.
+يولّد افتراضيًا _صيغة الجمع_ لاسم الـ entity عند تجهيز URL لمورد الـ _collection_.
 
-It isn't good at pluralization.
-It would produce `'api/heros'` for the URL to fetch _all heroes_ because it blindly adds an `'s'` to the end of the lowercase entity name.
+لكنه ليس جيدًا في صياغة الجمع.
+فسيُنتج `'api/heros'` كـ URL لجلب _كل الـ heroes_ لأنه يضيف `'s'` إلى نهاية اسم الـ entity بالأحرف الصغيرة دون تمييز.
 
-Of course the proper plural of "hero" is "hero**es**", not "hero**s**".
-You'll see how to correct this problem [below](#plurals).
+وبالطبع فإن الجمع الصحيح لـ "hero" هو "hero**es**" وليس "hero**s**".
+سترى كيف تصحح هذه المشكلة [أدناه](#plurals).
 
 </ngrx-docs-alert>
 
-### _filterFn_
+### _filterFn_ {#filterfn}
 
-Many applications allow the user to filter a cached entity collection.
+تتيح تطبيقات كثيرة للمستخدم تصفية entity collection مخزّن في الـ cache.
 
-In the accompanying demonstration app, the user can filter _heroes_ by name and can filter _villains_ by name or the villain's _saying_.
+في التطبيق التجريبي المرافق، يمكن للمستخدم تصفية الـ _heroes_ بالاسم، وتصفية الـ _villains_ بالاسم أو بـ _saying_ الشرير.
 
-We felt this common scenario is worth building into the NgRx Data library. So every entity can have an _optional_ filter function.
+رأينا أن هذا السيناريو الشائع يستحق أن يُبنى داخل مكتبة NgRx Data. لذلك يمكن أن تكون لكل entity دالة (function) تصفية _اختيارية_.
 
-Each collection's `filteredEntities` selector applies the filter function to the collection, based on the user's filtering criteria, which are held in the stored entity collection's `filter` property.
+يطبّق الـ selector المسمى `filteredEntities` في كل collection دالة التصفية على الـ collection، بناءً على معايير التصفية التي يحددها المستخدم، والمحفوظة في الخاصية (property) `filter` في الـ entity collection المخزّن.
 
-If there is no filter function, the `filteredEntities` selector is the same as the `selectAll` selector, which returns all entities in the collection.
+وإذا لم توجد دالة تصفية، فإن `filteredEntities` يطابق الـ selector المسمى `selectAll`، الذي يُرجع كل الـ entities في الـ collection.
 
-A filter function (see `EntityFilterFn`) takes an entity collection and the user's filtering criteria (the filter _pattern_) and returns an array of the selected entities.
+تأخذ دالة التصفية (انظر `EntityFilterFn`) entity collection ومعايير التصفية التي يحددها المستخدم (_نمط_ التصفية)، وتُرجع مصفوفة (array) بالـ entities المختارة.
 
-Here's an example that filters for entities with a `name` property whose value contains the search string.
+إليك مثالًا يصفّي الـ entities التي لها خاصية `name` تحتوي قيمتها على سلسلة البحث.
 
 ```typescript
 export function nameFilter(
@@ -141,10 +141,10 @@ export function nameFilter(
 }
 ```
 
-The NgRx Data library includes a helper function, `PropsFilterFnFactory<T>`, that creates an entity filter function which will treat the user's input
-as a case-insensitive, regular expression and apply it to one or more properties of the entity.
+تتضمن مكتبة NgRx Data دالة مساعدة هي `PropsFilterFnFactory<T>`، تنشئ دالة تصفية للـ entity تعامل مُدخل المستخدم
+على أنه تعبير نمطي (regular expression) لا يفرّق بين الأحرف الكبيرة والصغيرة، وتطبّقه على خاصية واحدة أو أكثر من خصائص الـ entity.
 
-The demo uses this helper to create hero and villain filters. Here's how the app creates the `nameAndSayingFilter` function for villains.
+يستخدم التطبيق التجريبي هذه الدالة المساعدة لإنشاء دوال تصفية الـ heroes والـ villains. وهكذا ينشئ التطبيق الدالة `nameAndSayingFilter` للـ villains.
 
 ```typescript
 /**
@@ -162,43 +162,43 @@ export function nameAndSayingFilter(
 }
 ```
 
-### _selectId_
+### _selectId_ {#selectid}
 
-Every _entity type_ must have a _primary key_ whose value is an integer or a string.
+يجب أن يكون لكل نوع (type) entity _مفتاح أساسي_ (primary key) قيمته عدد صحيح أو سلسلة نصية (string).
 
-The NgRx Data library assumes that the entity has an `id` property whose value is the primary key.
+تفترض مكتبة NgRx Data أن للـ entity خاصية (property) `id` قيمتها هي المفتاح الأساسي.
 
-Not every entity will have a primary key property named `id`. For some entities, the primary key could be the combined value of two or more properties.
+ليس لكل entity خاصية مفتاح أساسي اسمها `id`. فقد يكون المفتاح الأساسي لبعض الـ entities هو القيمة المركّبة من خاصيتين أو أكثر.
 
-In these cases, you specify a `selectId` function that, given an entity instance, returns an integer or string primary key value.
+في هذه الحالات، تحدد دالة (function) `selectId` تُرجع، عند إعطائها نسخة من الـ entity، قيمة المفتاح الأساسي، وتكون عددًا صحيحًا أو سلسلة نصية.
 
-In the _EntityCollectionReducer_ [tests](https://github.com/ngrx/platform/blob/main/modules/data/spec/reducers/entity-collection-reducer.spec.ts),
-the `Villain` type has a string primary key property named `key`.
-The `selectorId` function is this:
+في [اختبارات](https://github.com/ngrx/platform/blob/main/modules/data/spec/reducers/entity-collection-reducer.spec.ts) الـ _EntityCollectionReducer_،
+يملك النوع `Villain` خاصية مفتاح أساسي نصية اسمها `key`.
+والدالة `selectorId` هي:
 
 ```typescript
 selectId: (villain: Villain) => villain.key;
 ```
 
-### _sortComparer_
+### _sortComparer_ {#sortcomparer}
 
-The NgRx Data library keeps the collection entities in a specific order.
+تحتفظ مكتبة NgRx Data بـ entities الـ collection بترتيب معيّن.
 
 <ngrx-docs-alert type="help">
 
-This is actually a feature of the underlying NgRx Entity library.
+هذه في الواقع ميزة في مكتبة NgRx Entity التي تقوم عليها.
 
 </ngrx-docs-alert>
 
-The default order is the order in which the entities arrive from the server.
-The entities you add are pushed to the end of the collection.
+الترتيب الافتراضي هو الترتيب الذي تصل به الـ entities من الخادم (server).
+أما الـ entities التي تضيفها فتُدفع إلى نهاية الـ collection.
 
-You may prefer to maintain the collection in some other order.
-When you provide a `sortComparer` function, the _NgRx-lib_ keeps the collection in the order prescribed by your comparer.
+قد تفضّل إبقاء الـ collection بترتيب آخر.
+وعندما توفّر دالة (function) `sortComparer`، تُبقي مكتبة NgRx الـ collection بالترتيب الذي يحدده الـ comparer الخاص بك.
 
-In the demo app, the villains metadata has no comparer so its entities are in default order.
+في التطبيق التجريبي، لا يحتوي الـ metadata الخاص بالـ villains على comparer، لذا تكون الـ entities بالترتيب الافتراضي.
 
-The hero metadata have a `sortByName` comparer that keeps the collection in alphabetical order by `name`.
+أما الـ metadata الخاص بالـ heroes ففيه comparer اسمه `sortByName` يُبقي الـ collection مرتبًا أبجديًا بحسب `name`.
 
 ```typescript
 export function sortByName(
@@ -209,31 +209,31 @@ export function sortByName(
 }
 ```
 
-Run the demo app and try changing existing hero names or adding new heroes.
+شغّل التطبيق التجريبي وجرّب تغيير أسماء الـ heroes الحاليين أو إضافة heroes جدد.
 
-Your app can call the `selectKey` selector to see the collection's `ids` property, which returns an array of the collection's primary key values in sorted order.
+يمكن لتطبيقك استدعاء الـ selector المسمى `selectKey` لرؤية خاصية (property) `ids` في الـ collection، التي تُرجع مصفوفة (array) بقيم المفاتيح الأساسية للـ collection مرتبةً.
 
-### _entityDispatcherOptions_
+### _entityDispatcherOptions_ {#entitydispatcheroptions}
 
-These options determine the default behavior of the collection's _dispatcher_ which sends actions to the reducers and effects.
+تحدد هذه الخيارات السلوك الافتراضي لـ _dispatcher_ الـ collection الذي ينقل الـ actions إلى الـ reducers والـ effects.
 
-A dispatcher save command will add, delete, or update
-the collection _before_ sending a corresponding HTTP request (_optimistic_) or _after_ (_pessimistic_).
-The caller can specify in the optional `isOptimistic` parameter.
-If the caller doesn't specify, the dispatcher chooses based on default options.
+يضيف أمر الحفظ في الـ dispatcher إلى الـ collection أو يحذف منه أو يحدّثه
+قبل إرسال طلب (request) HTTP المقابل، وهذا هو التحديث المتفائل (optimistic)، أو بعده، وهذا هو التحديث المتحفظ (pessimistic).
+ويمكن للمستدعي أن يحدد ذلك في المعامل (parameter) الاختياري `isOptimistic`.
+وإذا لم يحدد المستدعي، يختار الـ dispatcher بناءً على الخيارات الافتراضية.
 
-The _defaults_ are the safe ones: _optimistic_ for delete and _pessimistic_ for add and update.
-You can override those choices here.
+القيم الافتراضية هي الآمنة: متفائل للحذف، ومتحفظ للإضافة والتحديث.
+ويمكنك تجاوز هذه الخيارات هنا.
 
-### _additionalCollectionState_
+### _additionalCollectionState_ {#additionalcollectionstate}
 
-Each NgRx Data entity collection in the store has
-[predefined properties](guide/data/entity-collection).
+لكل entity collection في NgRx Data داخل الـ store
+[خصائص (properties) محددة مسبقًا](guide/data/entity-collection).
 
-You can add your own collection properties by setting the `additionalCollectionState` property to an object with those custom collection properties.
+يمكنك إضافة خصائص خاصة بك إلى الـ collection بتعيين الخاصية `additionalCollectionState` إلى كائن (object) يحتوي هذه الخصائص المخصصة للـ collection.
 
-The _EntitySelectors_ [tests](https://github.com/ngrx/platform/blob/main/modules/data/spec/selectors/entity-selectors.spec.ts)
-illustrate by adding `foo` and `bar` collection properties to test hero metadata.
+تُوضّح [اختبارات](https://github.com/ngrx/platform/blob/main/modules/data/spec/selectors/entity-selectors.spec.ts) الـ _EntitySelectors_
+ذلك بإضافة الخاصيتين `foo` و`bar` إلى الـ collection ضمن metadata الاختبار الخاص بالـ hero.
 
 ```typescript
   additionalCollectionState: {
@@ -242,15 +242,15 @@ illustrate by adding `foo` and `bar` collection properties to test hero metadata
   }
 ```
 
-The property values become the initial collection values for those properties when NgRx Data first creates the collection in the store.
+تصبح قيم هذه الخصائص هي القيم الابتدائية لها في الـ collection عندما ينشئ NgRx Data الـ collection في الـ store لأول مرة.
 
-The NgRx Data library generates selectors for these properties, but has no way to update them. You'll have to create or extend the existing reducers to do that yourself.
+تولّد مكتبة NgRx Data selectors لهذه الخصائص، لكن لا توجد لديها طريقة لتحديثها. وعليك أن تنشئ reducers أو توسّع الموجودة منها لتفعل ذلك بنفسك.
 
-If the property you want to add comes from `backend`, you will need some additional work to make sure the property can be saved into the store from `Effects` correctly.
+وإذا كانت الخاصية التي تريد إضافتها قادمة من الـ `backend`، فستحتاج إلى عمل إضافي لتضمن أنه يمكن حفظ الخاصية في الـ store من الـ `Effects` بالشكل الصحيح.
 
-#### Step 1: Implement `PersistenceResultHandler` to save data from backend to action.payload
+#### الخطوة 1: نفّذ `PersistenceResultHandler` لحفظ البيانات القادمة من الـ backend في action.payload {#step-1-implement-persistenceresulthandler-to-save-data-from-backend-to-action.payload}
 
-Create a new class `AdditionalPersistenceResultHandler` that `extends DefaultPersistenceResultHandler` and overwrite the [handleSuccess](https://github.com/ngrx/platform/blob/main/modules/data/src/dataservices/persistence-result-handler.service.ts) method, the purpose is to parse the data received from `DataService`, retrieve the additional property, and then save this to the `action.payload`. Note that the default reducer for success actions requires that `action.payload.data` is an array of entities or an entity. This would need to be set after retrieving the additional property, not shown in the example below.
+أنشئ صنفًا (class) جديدًا اسمه `AdditionalPersistenceResultHandler` `extends DefaultPersistenceResultHandler`، وأعد كتابة الدالة (function) [handleSuccess](https://github.com/ngrx/platform/blob/main/modules/data/src/dataservices/persistence-result-handler.service.ts)؛ والغرض من ذلك تحليل البيانات المستلمة من `DataService`، واستخراج الخاصية (property) الإضافية، ثم حفظها في `action.payload`. لاحظ أن الـ reducer الافتراضي لـ actions النجاح يشترط أن تكون `action.payload.data` مصفوفة (array) من الـ entities أو entity واحدًا. وهذا يجب ضبطه بعد استخراج الخاصية الإضافية، ولم يظهر في المثال أدناه.
 
 ```typescript
 export class AdditionalPersistenceResultHandler extends DefaultPersistenceResultHandler {
@@ -270,9 +270,9 @@ export class AdditionalPersistenceResultHandler extends DefaultPersistenceResult
 }
 ```
 
-#### Step 2: Overwrite `EntityCollectionReducerMethods` to save the additional property from action.payload to the EntityCollection instance
+#### الخطوة 2: أعد كتابة `EntityCollectionReducerMethods` لحفظ الخاصية الإضافية من action.payload في نسخة EntityCollection {#step-2-overwrite-entitycollectionreducermethods-to-save-the-additional-property-from-action.payload-to-the-entitycollection-instance}
 
-Following the prior step, we have added the additional property to the `action.payload`. Up next we need to set it to the instance of EntityCollection in the `reducer`. In order to accomplish that, we need to create an `AdditionalEntityCollectionReducerMethods` that `extends EntityCollectionReducerMethods`. In addition, we will need to overwrite the method to match your `action`. For example, if the additional property `foo` is only available in `queryMany action(triggered by EntityCollectionService.getWithQuery)`, we can follow this approach.
+بعد الخطوة السابقة، أضفنا الخاصية (property) الإضافية إلى `action.payload`. والآن نحتاج إلى تعيينها في نسخة `EntityCollection` داخل الـ reducer. ولتحقيق ذلك، علينا إنشاء صنف (class) اسمه `AdditionalEntityCollectionReducerMethods` يرث `EntityCollectionReducerMethods`. وبالإضافة إلى ذلك، سنحتاج إلى إعادة كتابة الدالة (function) التي تطابق الـ `action` الخاص بك. فمثلًا، إذا كانت الخاصية الإضافية `foo` متاحة فقط في الـ `queryMany action(triggered by EntityCollectionService.getWithQuery)`، فيمكننا اتباع هذا النهج.
 
 ```typescript
 export class AdditionalEntityCollectionReducerMethods<
@@ -298,11 +298,11 @@ export class AdditionalEntityCollectionReducerMethods<
 }
 ```
 
-#### Step 3: Register customized `EntityCollectionReducerMethods` and `AdditionalPersistenceResultHandler`.
+#### الخطوة 3: سجّل `EntityCollectionReducerMethods` المخصص و`AdditionalPersistenceResultHandler`. {#step-3-register-customized-entitycollectionreducermethods-and-additionalpersistenceresulthandler.}
 
-Finally we need to register the `AdditionalPersistenceResultHandler` and `AdditionalEntityCollectionReducerMethods` to replace the default implementation.
+أخيرًا علينا تسجيل `AdditionalPersistenceResultHandler` و`AdditionalEntityCollectionReducerMethods` ليحلّا محل التنفيذ الافتراضي.
 
-Register `AdditionalPersistenceResultHandler` in `NgModule`,
+سجّل `AdditionalPersistenceResultHandler` في `NgModule`،
 
 ```typescript
 @NgModule({
@@ -310,7 +310,7 @@ Register `AdditionalPersistenceResultHandler` in `NgModule`,
 })
 ```
 
-Register `AdditionalEntityCollectionReducerMethods`, to do that, we need to create an `AdditionalEntityCollectionReducerMethodFactory`, for details, see [Entity Reducer](guide/data/entity-reducer)
+سجّل `AdditionalEntityCollectionReducerMethods`؛ ولفعل ذلك علينا إنشاء `AdditionalEntityCollectionReducerMethodFactory`، وللتفاصيل انظر [الـ Entity Reducer](guide/data/entity-reducer)
 
 ```typescript
 @Injectable()
@@ -331,7 +331,7 @@ export class AdditionalEntityCollectionReducerMethodsFactory {
 }
 ```
 
-Register `AdditionalEntityCollectionReducerMethodsFactory` to `NgModule`,
+سجّل `AdditionalEntityCollectionReducerMethodsFactory` في `NgModule`،
 
 ```typescript
 @NgModule({
@@ -342,33 +342,33 @@ Register `AdditionalEntityCollectionReducerMethodsFactory` to `NgModule`,
 })
 ```
 
-Now you can get `foo` from `backend` just like another `EntityCollection` level property.
+يمكنك الآن الحصول على `foo` من الـ `backend` تمامًا مثل أي خاصية (property) أخرى على مستوى `EntityCollection`.
 
 <a id="plurals"></a>
 
-## Pluralizing the entity name
+## صياغة جمع اسم الـ entity {#pluralizing-the-entity-name}
 
-The NgRx Data [`DefaultDataService`](guide/data/entity-dataservice) relies on the `HttpUrlGenerator` to create conventional HTTP resource names (URLs) for each entity type.
+يعتمد [`DefaultDataService`](guide/data/entity-dataservice) في NgRx Data على `HttpUrlGenerator` لإنشاء أسماء موارد HTTP المتعارف عليها (URLs) لكل نوع (type) entity.
 
-By convention, an HTTP request targeting a single entity item contains the lowercase, singular version of the entity type name. For example, if the entity type `entityName` is "Hero", the default data service will POST to a URL such as `'api/hero'`.
+بحسب الاصطلاح، يحتوي طلب (request) HTTP الذي يستهدف عنصر entity واحدًا على صيغة المفرد بأحرف صغيرة من اسم نوع الـ entity. فمثلًا، إذا كان `entityName` لنوع الـ entity هو "Hero"، فإن الـ data service الافتراضي سيرسل طلب POST إلى URL مثل `'api/hero'`.
 
-By convention, an HTTP request targeting multiple entities contains the lowercase, _plural_ version of the entity type name. The URL of a GET request that retrieved all heroes should be something like `'api/heroes'`.
+وبحسب الاصطلاح أيضًا، يحتوي طلب HTTP الذي يستهدف عدة entities على صيغة _الجمع_ بأحرف صغيرة من اسم نوع الـ entity. فيجب أن يكون URL طلب GET الذي يجلب كل الـ heroes شيئًا مثل `'api/heroes'`.
 
-The `HttpUrlGenerator` can't pluralize the entity type name on its own. It delegates to an injected _pluralizing class_, called `Pluralizer`.
+لا يستطيع `HttpUrlGenerator` صياغة جمع اسم نوع الـ entity بنفسه. بل يفوّض ذلك إلى صنف (class) محقون لصياغة الجمع، يسمى `Pluralizer`.
 
-The `Pluralizer` class has a _pluralize()_ method that takes the singular string and returns the plural string.
+للصنف `Pluralizer` الدالة (function) _pluralize()_ التي تأخذ سلسلة نصية (string) بصيغة المفرد وتُرجع سلسلة نصية بصيغة الجمع.
 
-The default `Pluralizer` handles many of the common English pluralization rules such as appending an `'s'`.
-That's fine for the `Villain` type (which becomes "Villains") and even for `Company` (which becomes "Companies").
+يعالج الـ `Pluralizer` الافتراضي كثيرًا من قواعد الجمع الإنجليزية الشائعة مثل إلحاق `'s'`.
+وهذا مناسب للنوع `Villain` (الذي يصبح "Villains") وحتى للنوع `Company` (الذي يصبح "Companies").
 
-It's far from perfect. For example, it incorrectly turns `Hero` into "Heros" instead of "Heroes".
+لكنه بعيد عن الكمال. فمثلًا، يحوّل `Hero` خطأً إلى "Heros" بدلًا من "Heroes".
 
-Fortunately, the default `Pluralizer` also injects a map of singular to plural strings (with the `PLURAL_NAMES_TOKEN`).
+لحسن الحظ، يحقن الـ `Pluralizer` الافتراضي أيضًا map من صيغ المفرد إلى صيغ الجمع (عبر `PLURAL_NAMES_TOKEN`).
 
-Its `pluralize()` method looks for the singular entity name in that map and uses the corresponding plural value if found.
-Otherwise, it returns the default pluralization of the entity name.
+تبحث الدالة `pluralize()` عن اسم الـ entity المفرد في ذلك الـ map، وتستخدم قيمة الجمع المقابلة إن وجدتها.
+وإلا فإنها تُرجع صيغة الجمع الافتراضية لاسم الـ entity.
 
-If this scheme works for you, create a map of _singular-to-plural_ entity names for the exceptional cases:
+إذا كان هذا الأسلوب مناسبًا لك، فأنشئ map من أسماء الـ entities من المفرد إلى الجمع للاستثناءات:
 
 ```typescript
 export const pluralNames = {
@@ -377,7 +377,7 @@ export const pluralNames = {
 };
 ```
 
-Then specify this map while configuring the NgRx Data library.
+ثم حدّد هذا الـ map أثناء ضبط مكتبة NgRx Data.
 
 ```typescript
     EntityDataModule.forRoot({
@@ -386,13 +386,13 @@ Then specify this map while configuring the NgRx Data library.
     })
 ```
 
-If you define your _entity model_ in separate Angular modules, you can incrementally add a plural names map with the multi-provider.
+وإذا عرّفت _نموذج الـ entity_ في modules منفصلة من Angular، فيمكنك إضافة map لأسماء الجمع تدريجيًا باستخدام الـ multi-provider.
 
 ```typescript
 { provide: PLURAL_NAMES_TOKEN, multi: true, useValue: morePluralNames }
 ```
 
-If this scheme isn't working for you, replace the `Pluralizer` class with your own invention.
+وإذا لم يناسبك هذا الأسلوب، فاستبدل الصنف `Pluralizer` بما تبتكره بنفسك.
 
 ```typescript
 { provide: Pluralizer, useClass: MyPluralizer }

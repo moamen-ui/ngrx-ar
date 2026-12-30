@@ -1,21 +1,21 @@
-# on-function-explicit-return-type
+# on-function-explicit-return-type {#on-function-explicit-return-type}
 
-`On` function should have an explicit return type.
+يجب أن يكون للدالة `on` نوع إرجاع (return type) صريح.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: Yes
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: نعم
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-When we use the `on` function to create reducers, we usually copy the state into a new object, and then add the properties that are being modified after that certain action. This may result in unexpected typing problems, we can add new properties into the state that did not exist previously. TypeScript doesn't see this as a problem and might change the state's interface. The solution is to provide an explicit return type to the `on` function callback.
+عندما نستخدم الدالة `on` لإنشاء الـ reducers، فإننا عادةً ننسخ الحالة (state) إلى كائن (object) جديد، ثم نضيف بعد ذلك الخصائص (properties) التي تتغير عقب الـ action المعيّن. وقد يؤدي هذا إلى مشكلات غير متوقعة في الأنواع، إذ يمكننا إضافة خصائص جديدة إلى الحالة لم تكن موجودة من قبل. ولا يعدّ TypeScript هذا مشكلة، وقد يغيّر واجهة (interface) الحالة. والحل هو تحديد نوع إرجاع صريح للـ callback الخاص بالدالة `on`.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -36,7 +36,7 @@ const reducer = createReducer<AppState>(
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

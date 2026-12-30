@@ -1,21 +1,21 @@
-# avoid-combining-component-store-selectors
+# avoid-combining-component-store-selectors {#avoid-combining-component-store-selectors}
 
-Prefer combining selectors at the selector level.
+يُفضَّل دمج الـ selectors على مستوى الـ selector نفسه.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
-### Enrich state with other state in component
+### إثراء الحالة بحالة أخرى في الـ component {#enrich-state-with-other-state-in-component}
 
 <ngrx-code-example>
 
@@ -34,7 +34,7 @@ export class Component extends ComponentStore<MoviesState> {
 
 </ngrx-code-example>
 
-### Filter state in component
+### تصفية الحالة في الـ component {#filter-state-in-component}
 
 ```ts
 export class Component extends ComponentStore<MoviesState> {
@@ -49,9 +49,9 @@ export class Component extends ComponentStore<MoviesState> {
 }
 ```
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
-### Enrich state with other state in selector
+### إثراء الحالة بحالة أخرى في الـ selector {#enrich-state-with-other-state-in-selector}
 
 ```ts
 export class Component extends ComponentStore<StoreState> {
@@ -70,7 +70,7 @@ export class Component extends ComponentStore<StoreState> {
 }
 ```
 
-### Filter state in selector
+### تصفية الحالة في الـ selector {#filter-state-in-selector}
 
 <ngrx-code-example>
 

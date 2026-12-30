@@ -1,35 +1,35 @@
-# no-store-subscription
+# no-store-subscription {#no-store-subscription}
 
-Using the `async` pipe is preferred over `store` subscription.
+يُفضَّل استخدام الـ pipe `async` على عمل subscribe في الـ `store`.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-This rule prevents manual subscriptions to the store, which can lead to memory leaks if not properly unsubscribed. Using the `async` pipe is the recommended approach because Angular automatically handles the subscription and unsubscription, keeping your component code cleaner and preventing memory leaks.
+تمنع هذه القاعدة عمل subscribe يدويًا في الـ store، وهو ما قد يؤدي إلى تسرّب الذاكرة إن لم يُلغَ الـ subscription بصورة صحيحة. ويُوصى باستخدام الـ pipe `async` لأن Angular يتولى الـ subscription وإلغاءه تلقائيًا، فتبقى شيفرة الـ component أنظف ويُمنع تسرّب الذاكرة.
 
-### Why Avoid Store Subscriptions?
+### لماذا نتجنّب الـ subscriptions في الـ store؟ {#why-avoid-store-subscriptions?}
 
-⚠️ **Problems with manual store subscriptions:**
+⚠️ **مشكلات الـ subscription اليدوي في الـ store:**
 
-- Creates a manual subscription that must be explicitly unsubscribed (e.g., using `takeUntil`, `async`, or `destroyRef`), otherwise it will persist beyond the component's lifecycle causing memory leaks
-  Will not trigger change detection in zoneless mode. Users have to ensure it otherwise.
+- ينشئ subscription يدويًا يجب إلغاؤه صراحةً (مثل استخدام `takeUntil` أو `async` أو `destroyRef`)، وإلا استمر بعد انتهاء دورة حياة (lifecycle) الـ component فيتسبب في تسرّب الذاكرة
+  ولا يُشغّل الـ change detection في وضع zoneless. وعلى المستخدمين ضمان ذلك بوسيلة أخرى.
 
-✅ **Benefits of using the async pipe:**
+✅ **فوائد استخدام الـ pipe `async`:**
 
-- No manual subscription management - Angular's `async` pipe handles subscription and unsubscription automatically
-- Keeps the component more declarative
+- لا حاجة إلى إدارة الـ subscription يدويًا: يتولى الـ pipe `async` في Angular عمل الـ subscribe وإلغاءه تلقائيًا
+- يجعل الـ component أكثر تصريحية (declarative)
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
-1. Subscribing to the store to get data from a selector
+1. عمل subscribe في الـ store للحصول على بيانات من selector
 
 <ngrx-code-example>
 
@@ -43,7 +43,7 @@ ngOnInit() {
 
 </ngrx-code-example>
 
-2. Subscribing to the store for side effects
+2. عمل subscribe في الـ store لتنفيذ side effects
 
 <ngrx-code-example>
 
@@ -62,9 +62,9 @@ ngOnInit() {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
-1. Using the `async` pipe to get data from a selector
+1. استخدام الـ pipe `async` للحصول على بيانات من selector
 
 <ngrx-code-example>
 
@@ -78,7 +78,7 @@ selectedProduct$ = this.store.select(selectedProduct);
 
 </ngrx-code-example>
 
-2. Consider using an effect for side effects
+2. فكّر في استخدام effect للتعامل مع الـ side effects
 
 <ngrx-code-example>
 

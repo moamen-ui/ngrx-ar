@@ -62,6 +62,25 @@ A word in none of the lists: if developers normally say it in English, leave it 
 
 Package and product names stay English without «الـ»: NgRx, Angular, Store, Effects, Entity, Data, Component Store, Router Store, Store Devtools, Signals, Operators, Schematics, ESLint Plugin (the package), RxJS, TypeScript, Redux DevTools. Do not confuse the package with the term: «توفّر مكتبة Component» is the package, «الـ component» is an Angular component.
 
+## One wording on all pages
+
+| English | Always |
+|---|---|
+| SignalStore, SignalState, ComponentStore (names) | without «الـ», masculine: «يوفّر SignalStore…»، «نسخة SignalStore»؛ plural «عدة SignalStores» |
+| the service / plugin / selector … called X | «الـ service المسمّى `Events`», masculine, with shadda |
+| feature of a SignalStore (`withEntities`, `withReducer`) | الـ feature، الـ features: «الـ feature المسمّى `withReducer`»، «الـ features المخصصة». «ميزة» only for a feature of a product |
+| filter | يصفّي، تصفية (not ترشيح) |
+| flag that is not a command-line flag | الخاصية or الخيار (not راية) |
+| API, APIs; user interface | الـ API، الـ APIs (never واجهة)؛ واجهة المستخدم, without brackets |
+| dictionary; compiler; transaction; snapshot | قاموس (dictionary)؛ المصرّف (compiler)؛ معاملة (transaction)؛ لقطة (snapshot) |
+| race conditions; rehydrate; replay | حالات التسابق (race conditions)؛ إعادة تحميل (rehydrate)؛ إعادة تشغيل (replay) |
+| reactive method; scoped events | دالة تفاعلية (reactive method)؛ الأحداث ذات النطاق (scoped events) |
+| unit test; integration test | اختبار الوحدة (unit test)؛ اختبار التكامل (integration test) |
+| case reducer, event creator, event bus, state updater, serializer, serializability, instrumentation, facade, helper, alias, domain model, spy | English |
+| Tutorial; Included features | الدرس التطبيقي؛ الميزات المتضمنة |
+| rule pages: Type, Fixable, Suggestion, Requires type checking, Configurable | النوع؛ قابلة للإصلاح التلقائي؛ تقدّم اقتراحات؛ تتطلب فحص الأنواع؛ قابلة للضبط |
+| their values: problem, suggestion, Yes, No | مشكلة؛ اقتراح؛ نعم؛ لا |
+
 ## Writing
 
 - Western digits. Arabic punctuation (، ؛ ؟). Prose quotes «…». Tanween before the alif: «تلقائيًا».

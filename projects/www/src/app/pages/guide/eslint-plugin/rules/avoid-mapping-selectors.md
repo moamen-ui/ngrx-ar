@@ -1,24 +1,24 @@
-# avoid-mapping-selectors
+# avoid-mapping-selectors {#avoid-mapping-selectors}
 
-Avoid mapping logic outside the selector level.
+تجنّب وضع منطق التحويل (mapping) خارج مستوى الـ selector.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-A selector is a pure function that is used to derive state.
-Because a selector is a pure function (and it's synchronous), it's easier to test.
+الـ selector دالة نقية (pure function) تُستخدم لاشتقاق الحالة (state).
+ولأن الـ selector دالة نقية ومتزامنة (synchronous)، فاختباره أسهل.
 
-That's why it's recommended to put (mapping) logic into a selector, instead of in the component by using the RxJS `map` operator.
+ولهذا يُنصح بوضع منطق التحويل (mapping) داخل الـ selector، بدلًا من وضعه في الـ component باستخدام الـ operator `map` من RxJS.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -32,7 +32,7 @@ export class Component {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

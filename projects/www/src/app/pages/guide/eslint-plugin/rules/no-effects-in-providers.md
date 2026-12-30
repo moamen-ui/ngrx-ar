@@ -1,23 +1,23 @@
-# no-effects-in-providers
+# no-effects-in-providers {#no-effects-in-providers}
 
-`Effect` should not be listed as a provider if it is added to the `EffectsModule`.
+يجب ألا يُدرج الـ `Effect` ضمن الـ providers إذا كان مضافًا إلى `EffectsModule`.
 
-- **Type**: problem
-- **Fixable**: Yes
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: problem
+- **قابلة للإصلاح التلقائي**: نعم
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-An effect class should only be added to the `EffectsModule` by using the `forRoot()` and `forFeature()` methods, **not** by adding the effect class to the Angular providers.
+يجب إضافة صنف (class) الـ effect إلى `EffectsModule` باستخدام الدالتين `forRoot()` و`forFeature()` فقط، **وليس** بإضافة صنف الـ effect إلى الـ providers في Angular.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
-With `forRoot`:
+مع `forRoot`:
 
 <ngrx-code-example>
 
@@ -31,7 +31,7 @@ export class AppModule {}
 
 </ngrx-code-example>
 
-With `forFeature`:
+مع `forFeature`:
 
 ```ts
 @NgModule({
@@ -41,9 +41,9 @@ With `forFeature`:
 export class CustomersModule {}
 ```
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
-With `forRoot`:
+مع `forRoot`:
 
 ```ts
 @NgModule({
@@ -52,7 +52,7 @@ With `forRoot`:
 export class AppModule {}
 ```
 
-With `forFeature`:
+مع `forFeature`:
 
 <ngrx-code-example>
 
@@ -65,6 +65,6 @@ export class CustomersModule {}
 
 </ngrx-code-example>
 
-## Further reading
+## للاستزادة {#further-reading}
 
 - [EffectsModule API](api/effects/EffectsModule)

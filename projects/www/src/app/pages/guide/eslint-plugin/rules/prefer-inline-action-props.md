@@ -1,23 +1,23 @@
-# prefer-inline-action-props
+# prefer-inline-action-props {#prefer-inline-action-props}
 
-Prefer using inline types instead of interfaces, types or classes.
+يُفضَّل استخدام أنواع inline بدلًا من الواجهات (interfaces) أو الأنواع (types) أو الأصناف (classes).
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: Yes
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: نعم
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-Lots of actions in an NgRx codebase have props, and we need to define the props type of an action when the action is defined. It might seem better to use named interfaces or types while defining those types, but in reality, it will obscure their meaning to the developer using them. Actions props are essentially like function arguments, and the function caller needs to know exactly what type of data to provide (which results in a better IDE experience).
+تحتوي كثير من الـ actions في أي مشروع يستخدم NgRx على props، ونحتاج إلى تعريف نوع الـ props للـ action عند تعريفه. وقد يبدو أن استخدام واجهات (interfaces) أو أنواع (types) مسمّاة لتعريف هذه الأنواع أفضل، لكنه في الواقع يحجب معناها عن المطوّر الذي يستخدمها. فالـ props الخاصة بالـ actions تشبه في جوهرها وسائط (arguments) الدالة (function)، ومن يستدعيها يحتاج إلى معرفة نوع البيانات المطلوب تمريرها بالضبط (وهذا يمنحه تجربة أفضل في الـ IDE).
 
-Note: some property names are not allowed to be used, such as `type`
+ملاحظة: بعض أسماء الخصائص (properties) غير مسموح باستخدامها، مثل `type`
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -34,7 +34,7 @@ export const addUser = createAction(
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

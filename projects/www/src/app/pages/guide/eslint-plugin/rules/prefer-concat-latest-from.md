@@ -1,22 +1,22 @@
-# prefer-concat-latest-from
+# prefer-concat-latest-from {#prefer-concat-latest-from}
 
-Use `concatLatestFrom` instead of `withLatestFrom` to prevent the selector from firing until the correct `Action` is dispatched.
+استخدم `concatLatestFrom` بدلًا من `withLatestFrom` لمنع تنفيذ الـ selector قبل عمل dispatch للـ `Action` الصحيح.
 
-- **Type**: problem
-- **Fixable**: Yes
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: Yes
+- **النوع**: problem
+- **قابلة للإصلاح التلقائي**: نعم
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: نعم
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-Using `concatLatestFrom` (a lazy version of `withLatestFrom`) ensures that the selector is only invoked when the effect receives the action.
-In contrast to `withLatestFrom` that immediately subscribes whether the action is dispatched yet or not. If that state used by the selector is not initialized yet, you could get an error that you're not expecting.
+يضمن استخدام `concatLatestFrom` (نسخة lazy من `withLatestFrom`) أن يُستدعى الـ selector فقط عندما يستقبل الـ effect الـ action.
+وذلك بخلاف `withLatestFrom` الذي يعمل subscribe فورًا، سواء عُمل dispatch للـ action بعد أم لا. وإذا لم تكن الحالة (state) التي يستخدمها الـ selector قد هُيّئت بعد، فقد تحصل على خطأ غير متوقع.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -37,7 +37,7 @@ class Effect {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -57,12 +57,12 @@ class Effect {
 
 </ngrx-code-example>
 
-## Rule Config
+## إعداد القاعدة {#rule-config}
 
-To configure this rule you can use the `strict` option.
-The default is `false`.
+لضبط هذه القاعدة يمكنك استخدام الخيار `strict`.
+والقيمة الافتراضية هي `false`.
 
-To always report the uses of `withLatestFrom` use:
+للإبلاغ دائمًا عن استخدامات `withLatestFrom` استخدم:
 
 ```json
 "rules": {
@@ -70,7 +70,7 @@ To always report the uses of `withLatestFrom` use:
 }
 ```
 
-To report only needed uses of `withLatestFrom` use:
+وللإبلاغ فقط عن استخدامات `withLatestFrom` الضرورية استخدم:
 
 ```json
 "rules": {
@@ -78,7 +78,7 @@ To report only needed uses of `withLatestFrom` use:
 }
 ```
 
-## Further reading
+## للاستزادة {#further-reading}
 
 - [`concatLatestFrom` API](api/operators/concatLatestFrom)
-- [Incorporating State](guide/effects#incorporating-state)
+- [دمج الحالة](guide/effects#incorporating-state)

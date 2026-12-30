@@ -1,24 +1,24 @@
-# avoid-cyclic-effects
+# avoid-cyclic-effects {#avoid-cyclic-effects}
 
-Avoid `Effect` that re-emit filtered actions.
+تجنّب الـ effects التي تُعيد إصدار الـ actions التي رشّحتها.
 
-- **Type**: problem
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: Yes
-- **Configurable**: No
+- **النوع**: problem
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: نعم
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-This rule prevents that the same action as the filtered action is dispatched in an effect, causing an infinite loop.
-Effects that are configured with `dispatch: false`, are discarded.
+تمنع هذه القاعدة عمل dispatch للـ action نفسه الذي جرى ترشيحه داخل الـ effect، لأن ذلك يسبب حلقة لا نهائية.
+أما الـ effects المضبوطة بالخيار `dispatch: false` فتُتجاهل.
 
-For the rare cases where you need to re-dispatch the same action, you can disable this rule.
+وفي الحالات النادرة التي تحتاج فيها إلى إعادة عمل dispatch للـ action نفسه، يمكنك تعطيل هذه القاعدة.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -48,7 +48,7 @@ class Effect {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

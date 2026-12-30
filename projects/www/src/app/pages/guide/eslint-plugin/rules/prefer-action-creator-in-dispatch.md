@@ -1,19 +1,19 @@
-# prefer-action-creator-in-dispatch
+# prefer-action-creator-in-dispatch {#prefer-action-creator-in-dispatch}
 
-Using `action creator` in `dispatch` is preferred over `object` or old `Action`.
+استخدام `action creator` داخل `dispatch` أفضل من استخدام `object` أو `Action` القديم.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -27,7 +27,7 @@ this.store$.dispatch({ type: 'custom' });
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

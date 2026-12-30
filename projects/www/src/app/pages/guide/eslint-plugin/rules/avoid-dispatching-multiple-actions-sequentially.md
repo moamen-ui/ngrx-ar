@@ -1,22 +1,22 @@
-# avoid-dispatching-multiple-actions-sequentially
+# avoid-dispatching-multiple-actions-sequentially {#avoid-dispatching-multiple-actions-sequentially}
 
-It is recommended to only dispatch one `Action` at a time.
+يُنصح بعمل dispatch لـ `Action` واحد فقط في كل مرة.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-An action should be an event that abstracts away the details of store internals.
-An action can be a composition of several events, in which case the developer might be tempted to dispatch several actions in sequence. But a better approach is to dispatch one "combining" action, which exactly describes what that event entails.
+يجب أن يكون الـ action حدثًا (event) يُخفي تفاصيل الـ store الداخلية.
+وقد يتكوّن الـ action من عدة أحداث، وفي هذه الحالة قد يميل المطوّر إلى عمل dispatch لعدة actions بالتتابع. لكن الأفضل هو عمل dispatch لـ action واحد «جامع» يصف بدقة ما يتضمنه ذلك الحدث.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -37,7 +37,7 @@ export class Component implement OnInit {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

@@ -1,23 +1,23 @@
-# select-style
+# select-style {#select-style}
 
-Selector can be used either with `select` as a pipeable operator or as a method.
+يمكن استخدام الـ selector إما مع `select` بوصفها pipeable operator، أو باستدعائها مباشرة على الـ store.
 
-- **Type**: suggestion
-- **Fixable**: Yes
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: Yes
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: نعم
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: نعم
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-There are two ways of selecting data from the store, either by using the `this.store.select(selectorFn)` method, or by using the `this.store.pipe(select(selectorFn))` operator. Either way is considered correct, although the first way is preferred as it requires less code and it doesn't require the need to import the `selector` operator.
+هناك طريقتان لاختيار البيانات من الـ store: استخدام `this.store.select(selectorFn)`، أو استخدام الـ operator `this.store.pipe(select(selectorFn))`. وكلتاهما تُعدّ صحيحة، لكن الأولى مفضّلة لأنها تتطلب شيفرة أقل ولا تحتاج إلى استيراد الـ operator `selector`.
 
-Because it's important to keep things consistent, this rule disallows using both across the same codebase.
+ولأن الاتساق مهم، تمنع هذه القاعدة استخدام الطريقتين معًا في المشروع نفسه.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -30,7 +30,7 @@ export class Component {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -43,12 +43,12 @@ export class Component {
 
 </ngrx-code-example>
 
-## Rule Config
+## إعداد القاعدة {#rule-config}
 
-To configure this rule you can change the preferred `mode` of the selectors, the allowed values are `method` and `operator`.
-The default is `method`.
+لضبط هذه القاعدة يمكنك تغيير النمط `mode` المفضّل لاستخدام الـ selectors، والقيم المسموحة هي `method` و`operator`.
+والقيمة الافتراضية هي `method`.
 
-To prefer the **method** syntax (`this.store.select(selector)`) use:
+لتفضيل صيغة **method** (`this.store.select(selector)`) استخدم:
 
 ```json
 "rules": {
@@ -56,7 +56,7 @@ To prefer the **method** syntax (`this.store.select(selector)`) use:
 }
 ```
 
-To prefer the **operator** syntax (`this.store.pipe(select(selector))`) use:
+ولتفضيل صيغة **operator** (`this.store.pipe(select(selector))`) استخدم:
 
 ```json
 "rules": {

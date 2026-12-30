@@ -1,23 +1,23 @@
-# no-dispatch-in-effects
+# no-dispatch-in-effects {#no-dispatch-in-effects}
 
-`Effect` should not call `store.dispatch`.
+يجب ألا يستدعي الـ `Effect` الدالة `store.dispatch`.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: Yes
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: نعم
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-An effect should handle actions and map them to a singular action.
-Each effect should be clear and concise and must be understandable to what it does affect.
-Dispatching an action from inside an effect instead of (or together with) mapping it to an action can result in painfully hard-to-find bugs and is generally considered a bad practice.
+يجب أن يعالج الـ effect الـ actions ويحوّلها إلى action واحد.
+ويجب أن يكون كل effect واضحًا وموجزًا، وأن يكون مفهومًا ما الذي يؤثر فيه.
+أما عمل dispatch لـ action من داخل الـ effect بدلًا من تحويله إلى action (أو إلى جانب ذلك) فقد يؤدي إلى أخطاء يصعب العثور عليها للغاية، ويُعدّ عمومًا ممارسة سيئة.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -50,7 +50,7 @@ export class Effects {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

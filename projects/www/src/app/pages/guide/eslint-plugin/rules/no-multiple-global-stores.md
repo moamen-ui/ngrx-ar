@@ -1,21 +1,21 @@
-# no-multiple-global-stores
+# no-multiple-global-stores {#no-multiple-global-stores}
 
-There should only be one global store injected.
+يجب حقن store عام واحد فقط.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: Yes
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: نعم
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-There is only one global store, thus there should also only be one global store injected in a class (component, service, ...). Violating this rule is often paired with violating the [`no-typed-global-store`](guide/eslint-plugin/rules/no-typed-global-store) rule.
+يوجد store عام واحد فقط، ولذلك يجب أن يُحقن store عام واحد فقط في الصنف (class) سواء كان component أو service أو غير ذلك. وغالبًا ما تقترن مخالفة هذه القاعدة بمخالفة قاعدة [`no-typed-global-store`](guide/eslint-plugin/rules/no-typed-global-store).
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -30,7 +30,7 @@ export class Component {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

@@ -1,21 +1,21 @@
-# enforce-type-call
+# enforce-type-call {#enforce-type-call}
 
-The `type` function must be called.
+يجب استدعاء الدالة `type`.
 
-- **Type**: problem
-- **Fixable**: Yes
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: problem
+- **قابلة للإصلاح التلقائي**: نعم
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-This rule ensures that the `type` function from `@ngrx/signals` is properly called when used to define types. The function must be invoked with parentheses `()` after the generic type parameter.
+تضمن هذه القاعدة استدعاء الدالة `type` من `@ngrx/signals` بصورة صحيحة عند استخدامها لتعريف الأنواع (types). ويجب استدعاؤها بالقوسين `()` بعد معامل (parameter) النوع الـ generic.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -31,7 +31,7 @@ import { type as typeFn } from '@ngrx/signals';
 const stateType = typeFn<{ count: number }>;
 ```
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 ```ts
 import { type } from '@ngrx/signals';
@@ -47,6 +47,6 @@ const stateType = typeFn<{ count: number; name: string }>();
 
 </ngrx-code-example>
 
-## Further reading
+## للاستزادة {#further-reading}
 
-- [Signal Store Documentation](guide/signals/signal-store)
+- [توثيق SignalStore](guide/signals/signal-store)

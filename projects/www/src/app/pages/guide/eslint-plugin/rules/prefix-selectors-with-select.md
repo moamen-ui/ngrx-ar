@@ -1,21 +1,21 @@
-# prefix-selectors-with-select
+# prefix-selectors-with-select {#prefix-selectors-with-select}
 
-The selector should start with "select", for example "selectEntity".
+يجب أن يبدأ اسم الـ selector بالكلمة "select"، مثل "selectEntity".
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: Yes
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: نعم
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-It's recommended prefixing selector function names with the word "select" combined with a description of the value being selected.
+يُنصح بأن تبدأ أسماء دوال (functions) الـ selectors بالكلمة "select" متبوعة بوصف للقيمة المختارة.
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -51,7 +51,7 @@ const createSelector = createSelectorFactory((projectionFun) =>
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -72,6 +72,6 @@ export const selectThing = (id: string) =>
 
 </ngrx-code-example>
 
-## Further reading
+## للاستزادة {#further-reading}
 
-- [Redux Style Guide](https://redux.js.org/style-guide/style-guide#name-selector-functions-as-selectthing)
+- [دليل أسلوب Redux](https://redux.js.org/style-guide/style-guide#name-selector-functions-as-selectthing)

@@ -1,27 +1,27 @@
-# good-action-hygiene
+# good-action-hygiene {#good-action-hygiene}
 
-Ensures the use of good action hygiene.
+تضمن اتباع ممارسات جيدة لنظافة الـ actions (action hygiene).
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-An action should be a unique event in the application.
-An action should:
+يجب أن يكون الـ action حدثًا (event) فريدًا في التطبيق.
+ويجب على الـ action:
 
-- tell where it's dispatched
-- tell what event has occurred
+- أن يوضح المكان الذي يُعمل منه dispatch
+- أن يوضح الحدث الذي وقع
 
-The template we use for an action's type is `[Source] Event`.
+الصيغة التي نستخدمها لـ type الخاص بالـ action هي `[Source] Event`.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -34,7 +34,7 @@ export const customersLoadedSuccess = createAction(
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -49,6 +49,6 @@ export const customersLoadedSuccess = createAction(
 
 </ngrx-code-example>
 
-## Further reading
+## للاستزادة {#further-reading}
 
-- [Good Action Hygiene with NgRx Mike Ryan](https://www.youtube.com/watch?v=JmnsEvoy-gY)
+- [نظافة الـ actions الجيدة مع NgRx - Mike Ryan](https://www.youtube.com/watch?v=JmnsEvoy-gY)

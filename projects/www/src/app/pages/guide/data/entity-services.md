@@ -1,22 +1,21 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# EntityServices
+# الـ EntityServices {#entityservices}
 
-`EntityServices` is a facade over the NgRx Data services and the NgRx Data `EntityCache`.
+`EntityServices` هي facade فوق خدمات NgRx Data والـ `EntityCache` الخاص بـ NgRx Data.
 
-## Registry of _EntityCollectionServices_
+## سجل الـ _EntityCollectionServices_ {#registry-of-entitycollectionservices}
 
-It is primarily a registry of [EntityCollectionServices](guide/data/entity-collection-service).
+هي في الأساس سجل لـ [EntityCollectionServices](guide/data/entity-collection-service).
 
-Call its `EntityServices.getEntityCollectionService(entityName)` method to get the singleton
-`EntityCollectionService` for that entity type.
+استدعِ `EntityServices.getEntityCollectionService(entityName)` للحصول على الـ singleton من `EntityCollectionService` لنوع (type) الـ entity ذاك.
 
-Here's a component doing that.
+هذا component يفعل ذلك.
 
 <ngrx-code-example header="heroes-component.ts">
 
@@ -36,16 +35,15 @@ export class HeroesComponent implements OnInit {
 
 </ngrx-code-example>
 
-If the `EntityCollectionService` service does not yet exist,
-`EntityServices` creates a default instance of that service and registers
-that instance for future reference.
+إذا لم يكن الـ `EntityCollectionService` موجودًا بعد، ينشئ `EntityServices` نسخة افتراضية من ذلك الـ service
+ويسجّل تلك النسخة للرجوع إليها لاحقًا.
 
-## Create a custom _EntityCollectionService_
+## إنشاء _EntityCollectionService_ مخصص {#create-a-custom-entitycollectionservice}
 
-You'll often create custom `EntityCollectionService` classes with additional capabilities and convenience members,
-as explained in the [EntityCollectionService](guide/data/entity-collection-service) doc.
+ستنشئ في كثير من الأحيان أصنافًا (classes) مخصصة من `EntityCollectionService` بقدرات إضافية وأعضاء مساعدة،
+كما هو موضّح في دليل [EntityCollectionService](guide/data/entity-collection-service).
 
-Here's an example.
+إليك مثالًا.
 
 <ngrx-code-example header="heroes.service.ts">
 
@@ -72,7 +70,7 @@ export class HeroesService extends EntityCollectionServiceBase<Hero> {
 
 </ngrx-code-example>
 
-Of course you must provide the custom service before you use it, typically in an Angular `NgModule`.
+بالطبع عليك توفير الـ service المخصص قبل استخدامه، وعادةً يكون ذلك في `NgModule` الخاص بـ Angular.
 
 <ngrx-code-example header="heroes.module.ts">
 
@@ -90,8 +88,8 @@ export class HeroesModule {}
 
 </ngrx-code-example>
 
-The following alternative example uses the **preferred "tree-shakable" `Injectable()`**
-to provide the service in the root module.
+يستخدم المثال البديل التالي **الأسلوب المفضّل `Injectable()` القابل للـ tree-shaking**
+لتوفير الـ service في الـ root module.
 
 ```javascript
 @Injectable({ providedIn: 'root' })
@@ -100,7 +98,7 @@ export class HeroesService extends EntityCollectionServiceBase<Hero> {
 }
 ```
 
-You can inject that custom service directly into the component.
+يمكنك حقن ذلك الـ service المخصص مباشرةً في الـ component.
 
 <ngrx-code-example header="heroes.component.ts (v2)">
 
@@ -120,23 +118,23 @@ export class HeroesComponent {
 
 </ngrx-code-example>
 
-Nothing new so far.
-But we want to be able to get the `HeroesService` from `EntityServices.getEntityCollectionService()`
-just as we get the default collection services.
+لا جديد حتى الآن.
+لكننا نريد أن نتمكن من الحصول على `HeroesService` من `EntityServices.getEntityCollectionService()`
+تمامًا كما نحصل على الـ collection services الافتراضية.
 
-This consistency will pay off when the app has a lot of collection services
+وسيؤتي هذا الاتساق ثماره عندما يحتوي التطبيق على الكثير من الـ collection services.
 
-## Register the custom _EntityCollectionService_
+## تسجيل _EntityCollectionService_ المخصص {#register-the-custom-entitycollectionservice}
 
-When you register an instance of a custom `EntityCollectionService` with `EntityServices`, other callers of
-`EntityServices.getEntityCollectionService()` get that custom service instance.
+عندما تسجّل نسخة من `EntityCollectionService` مخصص لدى `EntityServices`، فإن أي جهة أخرى
+تستدعي `EntityServices.getEntityCollectionService()` تحصل على نسخة الـ service المخصص تلك.
 
-You'll want to do that before anything tries to acquire it via the `EntityServices`.
+ستحتاج إلى فعل ذلك قبل أن يحاول أي شيء الحصول عليه عبر `EntityServices`.
 
-One solution is to inject custom collection services in the constructor of the module that provides them,
-and register them there.
+أحد الحلول أن تحقن الـ collection services المخصصة في الـ constructor الخاص بالـ module الذي يوفّرها،
+وتسجّلها هناك.
 
-The following example demonstrates.
+يوضّح المثال التالي ذلك.
 
 <ngrx-code-example header="app.module.ts">
 
@@ -157,13 +155,13 @@ export class AppModule {
 
 </ngrx-code-example>
 
-## Sub-class _EntityServices_ for application class convenience
+## إنشاء صنف فرعي من _EntityServices_ لتسهيل العمل في التطبيق {#sub-class-entityservices-for-application-class-convenience}
 
-Another useful solution is to create a sub-class of `EntityServices`
-that both injects the custom collection services
-and adds convenience members for your application.
+حل آخر مفيد هو إنشاء صنف (class) فرعي من `EntityServices`
+يحقن الـ collection services المخصصة
+ويضيف أعضاء مساعدة خاصة بتطبيقك.
 
-The following `AppEntityServices` demonstrates.
+يوضّح `AppEntityServices` التالي ذلك.
 
 <ngrx-code-example header="app-entity-services.ts">
 
@@ -202,28 +200,28 @@ export class AppEntityServices extends EntityServicesBase {
 
 </ngrx-code-example>
 
-`AppEntityService` first injects the `EntityServicesElements` helper which it passes straight through to the base class constructor.
-The "elements" enclose the ingredients that the base class needs to make and manage the entities you described in metadata.
+يحقن `AppEntityService` أولًا الـ helper المسمى `EntityServicesElements` ويمرّره مباشرةً إلى الـ constructor الخاص بالصنف الأساسي.
+تضم هذه "العناصر" كل ما يحتاجه الصنف الأساسي لإنشاء وإدارة الـ entities التي وصفتها في الـ metadata.
 
-Then it injects your two custom collection services, `HeroesService` and `VillainsService`,
-and exposes them directly to consumers as convenience properties for accessing those services.
+ثم يحقن الـ collection services المخصصة لديك، وهما `HeroesService` و`VillainsService`،
+ويعرضهما مباشرةً للمستهلكين كخصائص (properties) مساعدة للوصول إلى تلك الـ services.
 
-In this example, we don't need a custom collection service for the `SideKick` entity.
-The default service will do.
+في هذا المثال لا نحتاج إلى collection service مخصص للـ entity `SideKick`.
+فالـ service الافتراضي يكفي.
 
-Nonetheless, we add a `sideKicksService` property that gets or creates a default service for `SideKick`.
-Consumers will find this more discoverable and easier to call than `getEntityCollectionService()`.
+ومع ذلك نضيف خاصية `sideKicksService` تحصل على service افتراضي لـ `SideKick` أو تنشئه.
+سيجد المستهلكون هذا أسهل اكتشافًا وأيسر استدعاءً من `getEntityCollectionService()`.
 
-Of course the base class `EntityServices` members, such as `getEntityCollectionService()`, `entityCache$`,
-and `registerEntityCollectionService()` are all available.
+وبالطبع تظل أعضاء الصنف الأساسي `EntityServices`، مثل `getEntityCollectionService()` و`entityCache$`
+و`registerEntityCollectionService()`، متاحة جميعها.
 
-Next, provide `AppEntityServices` in an Angular `NgModule` both as itself (`AppEntityServices`)
-and as an alias for `EntityServices`.
+بعد ذلك وفّر `AppEntityServices` في `NgModule` الخاص بـ Angular بوصفه نفسه (`AppEntityServices`)
+وبوصفه alias لـ `EntityServices`.
 
-In this manner, an application class references this same `AppEntityServices` service instance,
-whether it injects `AppEntityServices` or `EntityServices`.
+بهذه الطريقة يشير أي صنف في التطبيق إلى نسخة الـ service `AppEntityServices` نفسها،
+سواء حقن `AppEntityServices` أو `EntityServices`.
 
-See it here in the sample app.
+شاهد ذلك هنا في التطبيق التجريبي.
 
 <ngrx-code-example header="store/entity/entity-module">
 
@@ -241,13 +239,13 @@ export class EntityStoreModule { ... }
 
 </ngrx-code-example>
 
-## Access multiple _EntityCollectionServices_
+## الوصول إلى عدة _EntityCollectionServices_ {#access-multiple-entitycollectionservices}
 
-A complex component may need access to multiple entity collections.
-The `EntityServices` registry makes this easy,
-even when the `EntityCollectionServices` are customized for each entity type.
+قد يحتاج الـ component المعقد إلى الوصول إلى عدة entity collections.
+يجعل سجل `EntityServices` ذلك سهلًا،
+حتى عندما تكون الـ `EntityCollectionServices` مخصصة لكل نوع (type) من الـ entity.
 
-You'll only need **a single injected constructor parameter**, the `EntityServices`.
+ستحتاج فقط إلى **معامل (parameter) واحد محقون في الـ constructor**، وهو `EntityServices`.
 
 <ngrx-code-example header="character-container.component.ts">
 
@@ -278,8 +276,8 @@ export class CharacterContainerComponent implements OnInit {
 
 </ngrx-code-example>
 
-An application-specific sub-class of `EntityServices`, such as the `AppEntityServices` above,
-makes this a little nicer.
+صنف (class) فرعي من `EntityServices` خاص بالتطبيق، مثل `AppEntityServices` أعلاه،
+يجعل هذا أجمل قليلًا.
 
 <ngrx-code-example header="character-container.component.ts (with AppEntityServices)">
 

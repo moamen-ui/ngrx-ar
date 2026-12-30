@@ -1,22 +1,22 @@
-# no-multiple-actions-in-effects
+# no-multiple-actions-in-effects {#no-multiple-actions-in-effects}
 
-`Effect` should not return multiple actions.
+يجب ألا يُرجع الـ `Effect` عدة actions.
 
-- **Type**: problem
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: Yes
-- **Configurable**: No
+- **النوع**: problem
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: نعم
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-An Effect should map one event (action) to a single other action.
-An action can result in several other Effects being triggered, or multiple changes in the reducer, in which case the developer might be tempted to map an Effect to several actions. A more understandable approach is to dispatch one "combining" action that describes what happened (a unique event), rather than multiple actions.
+يجب أن يحوّل الـ effect حدثًا (event) واحدًا (action) إلى action آخر واحد.
+وقد يؤدي الـ action إلى تشغيل عدة effects أخرى، أو إلى تغييرات متعددة في الـ reducer، وفي هذه الحالة قد يميل المطوّر إلى تحويل الـ effect إلى عدة actions. والأسلوب الأوضح هو عمل dispatch لـ action واحد «جامع» يصف ما حدث (حدثًا فريدًا) بدلًا من عدة actions.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -58,7 +58,7 @@ export class Effects {
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

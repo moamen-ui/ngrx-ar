@@ -139,8 +139,8 @@ def problems(p):
     paragraphs = lambda t: len([x for x in re.split(r'\n\s*\n', t) if x.strip()])
     if paragraphs(e) != paragraphs(a): w.append(f'paragraphs {paragraphs(e)}->{paragraphs(a)}')
     # Terms stay in English, so only whole English sentences are suspicious.
-    text = re.sub(r'`[^`\n]*`|<[^>]*>|\]\([^)]*\)|⟦[^⟧]*⟧', '', a)
-    left = [l.strip()[:60] for l in text.split('\n') if len(re.findall(r'[A-Za-z]{2,}', l)) >= 6 and not re.search('[\u0600-\u06ff]', l)]
+    text = re.sub(r'`[^`\n]*`|<[^>]*>|\]\([^)]*\)|⟦[^⟧]*⟧|https?://\S+', '', a)
+    left = [l.strip()[:60] for l in text.split('\n') if len(re.findall(r'[A-Za-z][A-Za-z-]+', l)) >= 6 and not re.search('[\u0600-\u06ff]', l)]
     if left: w.append(f'English lines {left[:3]}')
     return w + terms(a)
 

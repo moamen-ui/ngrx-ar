@@ -1,21 +1,21 @@
-# prefer-protected-state
+# prefer-protected-state {#prefer-protected-state}
 
-A Signal Store prefers protected state
+يُفضَّل أن تكون حالة (state) الـ SignalStore محمية (protected)
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: Yes
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: نعم
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-This rule ensures that state changes are only managed by the Signal Store to prevent unintended modifications and provide clear ownership of where changes occur.
+تضمن هذه القاعدة أن تُدار تغييرات الحالة (state) داخل الـ SignalStore وحده، لمنع التعديلات غير المقصودة وتوضيح الجهة المسؤولة عن إجراء التغييرات.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -25,7 +25,7 @@ const Store = signalStore({ protectedState: false }, withState({}));
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 ```ts
 const Store = signalStore(withState({}));

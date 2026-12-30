@@ -1,26 +1,26 @@
-# prefer-one-generic-in-create-for-feature-selector
+# prefer-one-generic-in-create-for-feature-selector {#prefer-one-generic-in-create-for-feature-selector}
 
-Prefer using a single generic to define the feature state.
+يُفضَّل استخدام generic واحد لتعريف الـ feature state.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: Yes
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: نعم
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-`createFeatureSelector` is typically used with `forFeature`, which should not be aware about the shape of the Global Store. Most of the time, feature states are lazy-loaded. As such, they only need to know (and care) about their own shape.
+يُستخدم `createFeatureSelector` عادةً مع `forFeature`، الذي لا ينبغي أن يعرف شكل الـ store العام (Global Store). وفي معظم الأحيان تُحمَّل الـ feature states بطريقة lazy، ولذلك تحتاج فقط إلى معرفة شكلها هي والاهتمام به.
 
-This doesn't affect the [composability of these selectors](https://timdeschryver.dev/blog/sharing-data-between-modules-is-peanuts) across features.
-You can still use multiple selectors from different feature states together.
+ولا يؤثر هذا في [قابلية تركيب هذه الـ selectors](https://timdeschryver.dev/blog/sharing-data-between-modules-is-peanuts) عبر الـ features.
+ولا يزال بإمكانك استخدام عدة selectors من feature states مختلفة معًا.
 
-> Tip: If you're accessing a lazy loaded feature that isn't loaded yet, the state returned by `createFeatureSelector` is `undefined`.
+> نصيحة: إذا كنت تصل إلى feature محمّل بطريقة lazy ولم يُحمَّل بعد، فإن الحالة (state) التي يُرجعها `createFeatureSelector` تكون `undefined`.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -33,7 +33,7 @@ const customersFeatureState = createFeatureSelector<
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

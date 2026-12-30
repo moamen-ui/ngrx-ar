@@ -1,23 +1,23 @@
-# avoid-duplicate-actions-in-reducer
+# avoid-duplicate-actions-in-reducer {#avoid-duplicate-actions-in-reducer}
 
-A `Reducer` should handle an `Action` once.
+يجب أن يعالج الـ `Reducer` الـ `Action` مرة واحدة.
 
-- **Type**: suggestion
-- **Fixable**: No
-- **Suggestion**: Yes
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: suggestion
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: نعم
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-While it's technically allowed to handle an action more than once in a reducer, this often means something is wrong. Probably this is just a typo or a copy-paste mistake. When that's not the case, it's often desired to rethink and refactor the reducer.
+رغم أن معالجة الـ action أكثر من مرة في الـ reducer مسموحة تقنيًا، فإن ذلك يعني غالبًا وجود خطأ ما، وربما يكون مجرد خطأ مطبعي أو نسخ ولصق غير مقصود. وإن لم يكن الأمر كذلك، فمن المستحسن إعادة التفكير في الـ reducer وإعادة هيكلته.
 
-A valid reason why an action can be handled more than once in a single reducer, is when the reducer is consumed by a [higher-order reducer](https://github.com/ngrx/platform/issues/1956#issuecomment-526720340). If that's the case, this rule isn't triggered.
+ومن الأسباب المشروعة لمعالجة الـ action أكثر من مرة داخل reducer واحد أن يُستهلك هذا الـ reducer من قِبل [higher-order reducer](https://github.com/ngrx/platform/issues/1956#issuecomment-526720340). وفي هذه الحالة لا تُفعَّل هذه القاعدة.
 
-Examples of **incorrect** code for this rule:
+أمثلة على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -31,7 +31,7 @@ export const reducer = createReducer(
 
 </ngrx-code-example>
 
-Examples of **correct** code for this rule:
+أمثلة على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 

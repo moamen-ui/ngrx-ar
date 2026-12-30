@@ -1,21 +1,21 @@
-# require-super-ondestroy
+# require-super-ondestroy {#require-super-ondestroy}
 
-When overriding `ngOnDestroy()` in a component store, call `super.ngOnDestroy()`.
+عند تجاوز (override) الدالة `ngOnDestroy()` في الـ ComponentStore، استدعِ `super.ngOnDestroy()`.
 
-- **Type**: problem
-- **Fixable**: No
-- **Suggestion**: No
-- **Requires type checking**: No
-- **Configurable**: No
+- **النوع**: problem
+- **قابلة للإصلاح التلقائي**: لا
+- **تقدّم اقتراحات**: لا
+- **تتطلب فحص الأنواع**: لا
+- **قابلة للضبط**: لا
 
 <!-- Everything above this generated, do not edit -->
 <!-- MANUAL-DOC:START -->
 
-## Rule Details
+## تفاصيل القاعدة {#rule-details}
 
-This rule enforces that any class which inherits the `ComponentStore` class and overrides the `ngOnDestroy` lifecycle hook must include a call to `super.ngOnDestroy()`. This ensures proper cleanup of resources managed by the `ComponentStore` class.
+تفرض هذه القاعدة أن أي صنف (class) يرث الصنف `ComponentStore` ويتجاوز الـ lifecycle hook `ngOnDestroy` يجب أن يتضمن استدعاءً لـ `super.ngOnDestroy()`. وهذا يضمن تنظيف الموارد التي يديرها الصنف `ComponentStore` بصورة صحيحة.
 
-Example of **incorrect** code for this rule:
+مثال على شيفرة **غير صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
@@ -35,7 +35,7 @@ export class BooksStore
 
 </ngrx-code-example>
 
-Example of **correct** code for this rule:
+مثال على شيفرة **صحيحة** حسب هذه القاعدة:
 
 <ngrx-code-example>
 
