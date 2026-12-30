@@ -67,7 +67,7 @@ Package and product names stay English without «الـ»: NgRx, Angular, Store,
 - Western digits. Arabic punctuation (، ؛ ؟). Prose quotes «…». Tanween before the alif: «تلقائيًا».
 - «الـ» and the English word have a space between them: «الـ store»، «بالـ store»، «للـ store». Without an article: «لـ Angular»، «بـ RxJS».
 - English terms are masculine (الـ store يحتفظ، الـ reducer يُرجع); their plurals take the feminine singular (الـ actions تصف). «مكتبة»، «حالة» and other Arabic words keep their own gender.
-- A sentence should not begin with inline code or an English word when an Arabic word can come first: «يوفّر NgRx…», «الدالة `on`…».
+- A sentence or heading should not begin with inline code or an English word when an Arabic word can come first: «يوفّر NgRx…», «الدالة `on`…».
 - No direction marks, no «تم + مصدر» chains (write the verb), no English comma after an Arabic word.
 
 ## Marks of the kit

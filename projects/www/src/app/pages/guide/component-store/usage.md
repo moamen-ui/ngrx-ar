@@ -1,84 +1,84 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> is the new default.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هي الخيار الافتراضي الجديد.**
 
-The NgRx team recommends using the `@ngrx/signals` library for local state management in Angular.
-While ComponentStore remains supported, we encourage using `@ngrx/signals` for new projects and considering migration for existing ones.
+يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة (state) المحلية في Angular.
+ورغم أن ComponentStore لا يزال مدعومًا، نشجّعك على استخدام `@ngrx/signals` في المشاريع الجديدة، وعلى التفكير في الـ migration للمشاريع القائمة.
 
 </ngrx-docs-alert>
 
-# Usage
+# الاستخدام {#usage}
 
-## Types of State
+## أنواع الحالة {#types-of-state}
 
-There are multiple types of state that exist in the application, and state management libraries are there to help manage/synchronize/update them. The topic of which one to choose, ComponentStore or the Global Store, or maybe both would be helpful, is described at [ComponentStore vs Store](guide/component-store/comparison) section.
+توجد في التطبيق أنواع متعددة من الحالة (state)، وتساعد مكتبات إدارة الحالة على إدارتها ومزامنتها وتحديثها. أما اختيار المناسب منها، أي ComponentStore أو الـ store العام، أو استخدام الاثنين معًا، فموضحٌ في قسم [ComponentStore مقابل Store](guide/component-store/comparison).
 
-The types of state that developers typically deal with in applications are:
+أنواع الحالة التي يتعامل معها المطوّرون عادةً في التطبيقات هي:
 
-- **Server/Backend(s) State**. This is the ultimate source of truth of all the data.
-- **Persisted State**. The "snapshots" of backend data transferred _to_ and _from_ application. E.g. Movies data passed as a JSON response, or user's rating for a particular Movie passed as an update request.
-- **URL State**. This is the state of the URL itself. Depending on which URL the user navigates to, the app would open specific pages and thus might request for _Persisted State_.
-- **Client State**. The state within the application that is not persisted to the backend. E.g. The info about which Tab is open in the application.
-- **Local UI State**. The state within a component itself. E.g. `isEnabled` toggle state of Toggle Component.
+- **حالة الخادم أو الـ backend**. وهي المصدر النهائي الموثوق لكل البيانات.
+- **الحالة المحفوظة (Persisted State)**. هي "لقطات" من بيانات الـ backend تنتقل _إلى_ التطبيق و_منه_. مثل بيانات الأفلام التي تصل على هيئة استجابة (response) JSON، أو تقييم المستخدم لفيلم معين الذي يُرسَل في طلب (request) تحديث.
+- **حالة الـ URL**. وهي حالة الـ URL نفسه. بحسب الـ URL الذي ينتقل إليه المستخدم، يفتح التطبيق صفحات معينة، وقد يطلب لذلك _الحالة المحفوظة_.
+- **حالة العميل (Client State)**. وهي الحالة داخل التطبيق التي لا تُحفظ في الـ backend. مثل المعلومة عن أي تبويب مفتوح في التطبيق.
+- **حالة الواجهة المحلية (Local UI State)**. وهي الحالة داخل الـ component نفسه. مثل حالة التبديل `isEnabled` في Toggle Component.
 
 <figure>
-  <img src="images/guide/component-store/types-of-state.png" alt="Types of state in a typical SPA" width="100%" height="100%" />
+  <img src="images/guide/component-store/types-of-state.png" alt="أنواع الحالة في تطبيق SPA نموذجي" width="100%" height="100%" />
 </figure>
 
-There are more types of states, but these are the most important ones in the context of state management.
+هناك أنواع أخرى من الحالة، لكن هذه هي الأهم في سياق إدارة الحالة.
 
 <ngrx-docs-alert type="inform">
 
-Synchronizing these states is one of the most complex tasks that developers have to solve.
+مزامنة هذه الحالات من أعقد المهام التي يحتاج المطوّرون إلى حلها.
 
 </ngrx-docs-alert>
 
-Here is a small example to demonstrate how even a simple task might involve all of them:
+وهذا مثال صغير يبيّن كيف قد تشمل مهمة بسيطة هذه الأنواع كلها:
 
-1. The user opens the page at a specific URL, "https://www.TheBestMoviesOfAllTimeEver.com/favorites". That changes the **_URL State_**.
-1. The URL has a path for a specific tab, "favorites". That selection becomes part of the **_Client State_**.
-1. This results in API calls to the backend to get the data of the movies that the user marked as "favorites". We receive a snapshot of **_Persisted State_**.
-1. The Toggle Component that lives next to the _"is favorite"_ label is turned ON. The "ON" state is derived from the data that the application received and passed to the Toggle Component through `@Input() isEnabled: boolean`. The component itself is not aware of _Persisted State_ or what it even means to be ON in the context of the rest of the application. All it knows is that it needs to be visually displayed as ON. The `isEnabled` state is **_Local UI State_**.
-1. The user might decide that this movie is no longer their favorite and would click the Toggle button to turn it OFF. The _Local UI State_ of the component is then changed, the `@Output() changed` event is emitted and picked up by a container component which would then call the backend to update the _Persisted State_.
+1. يفتح المستخدم الصفحة على URL محدد، "https://www.TheBestMoviesOfAllTimeEver.com/favorites". وهذا يغيّر **_حالة الـ URL_**.
+1. يحتوي الـ URL على مسار لتبويب معين، "favorites". ويصبح هذا الاختيار جزءًا من **_حالة العميل_**.
+1. ينتج عن ذلك استدعاءات API إلى الـ backend لجلب بيانات الأفلام التي وضع لها المستخدم علامة "favorites". فنستقبل لقطة من **_الحالة المحفوظة_**.
+1. يُفعَّل الـ Toggle Component الموجود بجانب النص _"is favorite"_. وتُشتق حالة "ON" من البيانات التي استقبلها التطبيق ومرّرها إلى الـ Toggle Component عبر `@Input() isEnabled: boolean`. والـ component نفسه لا يعرف شيئًا عن _الحالة المحفوظة_، ولا عن معنى أن يكون في حالة ON ضمن بقية التطبيق. كل ما يعرفه أن عليه أن يظهر بصريًا في حالة ON. وحالة `isEnabled` هي **_حالة الواجهة المحلية_**.
+1. قد يقرر المستخدم أن هذا الفيلم لم يعد من مفضلاته، فينقر زر الـ Toggle لإيقافه. عندها تتغير _حالة الواجهة المحلية_ للـ component، ويُطلَق الحدث `@Output() changed` ويلتقطه container component يستدعي بدوره الـ backend لتحديث _الحالة المحفوظة_.
 
-This was a very simple example. Typically developers have to solve many problems that are more interconnected. What if the user is not logged in? Should we wait until the new favorite state is persisted to the backend and only then show disabled state or should we do this optimistically? and so on.
+كان هذا مثالًا بسيطًا جدًا. وعادةً ما يواجه المطوّرون مشكلات كثيرة أشد ترابطًا. ماذا لو لم يكن المستخدم مسجّل الدخول؟ وهل ننتظر حتى تُحفظ حالة المفضلة الجديدة في الـ backend ثم نعرض الحالة المعطّلة، أم نفعل ذلك بتفاؤل (optimistically)؟ وهكذا.
 
 <ngrx-docs-alert type="help">
 
-Understanding these types of state helps us define our usage of ComponentStore.
+يساعدنا فهم هذه الأنواع من الحالة على تحديد كيفية استخدام ComponentStore.
 
 </ngrx-docs-alert>
 
-## Use Case 1: Local UI State
+## حالة الاستخدام 1: حالة الواجهة المحلية {#use-case-1-local-ui-state}
 
-### Example 1: ComponentStore as part of the component
+### المثال 1: ComponentStore كجزء من الـ component {#example-1-componentstore-as-part-of-the-component}
 
-The simplest example usage of `ComponentStore` is **reactive _Local UI State_**.
+أبسط مثال على استخدام `ComponentStore` هو **حالة الواجهة المحلية (_Local UI State_) التفاعلية (reactive)**.
 
 <div class="callout is-helpful">
-<header>A note about component reactivity</header>
+<header>ملاحظة حول تفاعلية الـ component</header>
 
-One of the ways to improve the performance of the application is to use the `OnPush` change detection strategy. However, contrary to the popular belief, we do not always need to tell Angular's change detection to `markForCheck()` or `detectChanges()` (or the Angular Ivy alternatives). As pointed out in [this article on change detection](https://indepth.dev/the-last-guide-for-angular-change-detection-youll-ever-need/), if the event originates from the component itself, the component will be dirty checked.
-This means that common presentational (aka dumb) components that interact with the rest of the application with Input(s)/Output(s) do not have to be overcomplicated with reactive state, even though we did it to the Toggle Component mentioned above.
+من طرق تحسين أداء التطبيق استخدام استراتيجية change detection المسماة `OnPush`. لكن خلافًا للاعتقاد الشائع، لسنا مضطرين دائمًا إلى أن نطلب من change detection في Angular استدعاء `markForCheck()` أو `detectChanges()` (أو بدائل Angular Ivy). وكما يوضح [هذا المقال عن change detection](https://indepth.dev/the-last-guide-for-angular-change-detection-youll-ever-need/)، إذا نشأ الحدث (event) من الـ component نفسه فسيُفحص الـ component بحثًا عن التغييرات.
+وهذا يعني أن الـ components العرضية الشائعة (presentational، وتسمى أيضًا dumb) التي تتفاعل مع بقية التطبيق عبر Input(s)/Output(s) لا يلزم تعقيدها بحالة تفاعلية، رغم أننا فعلنا ذلك مع الـ Toggle Component المذكور أعلاه.
 
 </div>
 
-Having said that, in most cases making _Local UI State_ **reactive** is beneficial:
+ومع ذلك، تكون الفائدة في معظم الحالات من جعل _حالة الواجهة المحلية_ **تفاعلية**:
 
-- For Zoneless application, the `async` pipe can easily be substituted with a Zoneless alternative such as the [`ngrxPush` pipe](guide/component/push)
-- For components with non-trivial business logic, reactivity can organize the state better by clearly separating actual state from derived values and identifying side-effects.
+- في التطبيقات الـ Zoneless، يمكن بسهولة استبدال الـ `async` pipe ببديل Zoneless مثل [الـ `ngrxPush` pipe](guide/component/push)
+- في الـ components ذات منطق الأعمال غير البسيط، يمكن للتفاعلية أن تنظّم الحالة بصورة أفضل بالفصل الواضح بين الحالة الفعلية والقيم المشتقة، وبتحديد الـ side effects.
 
 <ngrx-docs-alert type="help">
 
-ComponentStore is not the only reactive _Local UI State_ holder - sometimes `FormControl`s are good enough. They contain the state and they have reactive APIs.
+ComponentStore ليس الوحيد الذي يحمل حالة الواجهة المحلية التفاعلية، ففي بعض الأحيان تكفي `FormControl`s. فهي تحتوي الحالة ولها APIs تفاعلية.
 
 </ngrx-docs-alert>
 
-Here's the simplified `SlideToggleComponent` example which uses `ComponentStore` for _Local UI State_. In this example, the `ComponentStore` is provided directly by the component itself, which might not be the best choice for most of the use cases of `ComponentStore`. Instead, consider a service that `extends ComponentStore`.
+وهذا مثال `SlideToggleComponent` المبسّط الذي يستخدم `ComponentStore` لحالة الواجهة المحلية. في هذا المثال يوفّر الـ component نفسه الـ `ComponentStore` مباشرةً، وقد لا يكون هذا أفضل خيار لمعظم حالات استخدام `ComponentStore`. والأفضل بدلًا من ذلك استخدام service يرث من `ComponentStore` (`extends ComponentStore`).
 
 <ngrx-docs-alert type="help">
 
-You can see the full example at StackBlitz: <ngrx-docs-stackblitz name="component-store-slide-toggle"></ngrx-docs-stackblitz>
+يمكنك الاطلاع على المثال الكامل في StackBlitz: <ngrx-docs-stackblitz name="component-store-slide-toggle"></ngrx-docs-stackblitz>
 
 </ngrx-docs-alert>
 
@@ -90,11 +90,11 @@ You can see the full example at StackBlitz: <ngrx-docs-stackblitz name="componen
   </ngrx-code-example>
 </ngrx-code-tabs>
 
-Below are the steps of integrating `ComponentStore` into a component.
+فيما يلي خطوات دمج `ComponentStore` في الـ component.
 
-#### Step 1. Setting up
+#### الخطوة 1. الإعداد {#step-1.-setting-up}
 
-First, the state for the component needs to be identified. In `SlideToggleComponent` only the state of whether the toggle is turned ON or OFF is stored.
+أولًا، يجب تحديد الحالة (state) التي يحتاجها الـ component. في `SlideToggleComponent` لا تُخزَّن إلا حالة كون الـ toggle في وضع ON أو OFF.
 
 <ngrx-code-example
   header="slide-toggle.component.ts"
@@ -103,11 +103,11 @@ First, the state for the component needs to be identified. In `SlideToggleCompon
 
 </ngrx-code-example>
 
-Then we need to provide `ComponentStore` in the component's providers, so that each new instance of `SlideToggleComponent` has its own `ComponentStore`. It also has to be injected into the constructor.
+ثم نحتاج إلى توفير `ComponentStore` في providers الخاصة بالـ component، حتى تكون لكل نسخة جديدة من `SlideToggleComponent` نسخة `ComponentStore` خاصة بها. كما يجب حقنه في الـ constructor.
 
 <ngrx-docs-alert type="inform">
 
-In this example `ComponentStore` is provided directly in the component. This works for simple cases, however in real-world cases it is recommended to create a separate Service, for example `SlideToggleStore`, that would extend `ComponentStore` and would contain all the business logic. This new Service is then provided in the component. See examples below.
+في هذا المثال يُوفَّر `ComponentStore` مباشرةً في الـ component. ويصلح هذا للحالات البسيطة، أما في التطبيقات الحقيقية فيُنصح بإنشاء service منفصل، مثل `SlideToggleStore`، يرث من `ComponentStore` ويحتوي على كل منطق الأعمال. ثم يُوفَّر هذا الـ service الجديد في الـ component. انظر الأمثلة أدناه.
 
 </ngrx-docs-alert>
 
@@ -118,17 +118,17 @@ In this example `ComponentStore` is provided directly in the component. This wor
 
 </ngrx-code-example>
 
-Next, the default state for the component needs to be set. It could be done lazily, however it needs to be done before any of `updater`s are executed, because they rely on the state to be present and would throw an error if the state is not initialized by the time they are invoked.
+بعد ذلك يجب ضبط الحالة الافتراضية للـ component. ويمكن فعل ذلك بشكل lazy، لكن يجب أن يتم قبل تنفيذ أي `updater`، لأنها تعتمد على وجود الحالة، وسترمي خطأً إذا لم تكن الحالة مهيّأة وقت استدعائها.
 
-State is initialized by calling `setState` and passing an object that matches the interface of `SlideToggleState`.
+تُهيَّأ الحالة باستدعاء `setState` وتمرير كائن (object) يطابق واجهة (interface) `SlideToggleState`.
 
 <ngrx-docs-alert type="inform">
 
-`setState` could be called with either an object or a callback.
+يمكن استدعاء `setState` بكائن أو بـ callback.
 
-When it is called with an object, state is initialized or reset to that object.
+عند استدعائها بكائن، تُهيَّأ الحالة أو تُضبط من جديد على ذلك الكائن.
 
-When it is called with a callback, the state is updated.
+وعند استدعائها بـ callback، تُحدَّث الحالة.
 
 </ngrx-docs-alert>
 
@@ -139,13 +139,13 @@ When it is called with a callback, the state is updated.
 
 </ngrx-code-example>
 
-#### Step 2. Updating state
+#### الخطوة 2. تحديث الحالة {#step-2.-updating-state}
 
-In the slide-toggle example, the state is updated either through `@Input` or by a user interaction, which results in a `onChangeEvent($event)` call in the template. Both of them change the same piece of state - `checked: boolean`, thus we have the `setChecked` updater that is reused in two places. This updater describes **HOW** the state changes - it takes the current state and a value and returns the new state.
+في مثال slide-toggle تُحدَّث الحالة (state) إما عبر `@Input` وإما بتفاعل المستخدم، الذي ينتج عنه استدعاء `onChangeEvent($event)` في الـ template. وكلاهما يغيّر جزءًا واحدًا من الحالة هو `checked: boolean`، ولذلك لدينا الـ updater المسمى `setChecked` الذي يُعاد استخدامه في موضعين. ويصف هذا الـ updater **كيف** تتغير الحالة: فهو يأخذ الحالة الحالية وقيمة ويُرجع الحالة الجديدة.
 
-`@Input` here is a setter function that passes the value to the `setChecked` updater.
+والـ `@Input` هنا دالة (function) setter تمرّر القيمة إلى الـ updater المسمى `setChecked`.
 
-When a user clicks the toggle (triggering a 'change' event), instead of calling the same updater directly, the `onChangeEvent` effect is called. This is done because we also need to have the side-effect of `event.source.stopPropagation` to prevent this event from bubbling up (slide-toggle output event in named 'change' as well) and only after that the `setChecked` updater is called with the value of the input element.
+وعندما ينقر المستخدم الـ toggle (فيُطلَق حدث (event) 'change')، لا نستدعي الـ updater نفسه مباشرةً، بل يُستدعى الـ effect المسمى `onChangeEvent`. والسبب أننا نحتاج أيضًا إلى الـ side effect المتمثل في `event.source.stopPropagation` لمنع هذا الحدث من الصعود إلى الأعلى (bubbling)، إذ إن حدث الإخراج في slide-toggle اسمه 'change' أيضًا، وبعد ذلك فقط يُستدعى الـ updater المسمى `setChecked` بقيمة عنصر الإدخال.
 
 <ngrx-code-example
   header="slide-toggle.component.ts"
@@ -154,12 +154,12 @@ When a user clicks the toggle (triggering a 'change' event), instead of calling 
 
 </ngrx-code-example>
 
-#### Step 3. Reading the state
+#### الخطوة 3. قراءة الحالة {#step-3.-reading-the-state}
 
-Finally, the state is aggregated with selectors into two properties:
+وأخيرًا، تُجمَّع الحالة (state) بواسطة الـ selectors في خاصيتين (properties):
 
-- `vm$` property collects all the data needed for the template - this is the _ViewModel_ of `SlideToggleComponent`.
-- `change` is the `@Output` of `SlideToggleComponent`. Instead of creating an `EventEmitter`, here the output is connected to the Observable source directly.
+- الخاصية `vm$` تجمع كل البيانات التي يحتاجها الـ template، وهي الـ _view model_ الخاص بـ `SlideToggleComponent`.
+- `change` هي الـ `@Output` الخاص بـ `SlideToggleComponent`. وبدلًا من إنشاء `EventEmitter`، يُربط الـ output هنا مباشرةً بمصدر Observable.
 
 <ngrx-code-example
   header="slide-toggle.component.ts"
@@ -168,31 +168,31 @@ Finally, the state is aggregated with selectors into two properties:
 
 </ngrx-code-example>
 
-This example does not have a lot of business logic, however it is still fully reactive.
+ليس في هذا المثال كثير من منطق الأعمال، لكنه مع ذلك تفاعلي بالكامل.
 
-### Example 2: Service extending ComponentStore
+### المثال 2: service يرث من ComponentStore {#example-2-service-extending-componentstore}
 
-`SlideToggleComponent` is a fairly simple component and having `ComponentStore` within the component itself is still manageable. When components takes more Inputs and/or has more events within its template, it becomes larger and harder to read/maintain.
+يُعد `SlideToggleComponent` component بسيطًا نسبيًا، ووجود `ComponentStore` داخله لا يزال أمرًا يمكن التعامل معه. لكن حين يأخذ الـ component مزيدًا من الـ Inputs و/أو يحتوي الـ template على أحداث (events) أكثر، يكبر ويصعب قراءته وصيانته.
 
-Extracting the business logic of a component into a separate Service also helps reduce the cognitive load while reading the components code.
+كما أن نقل منطق الأعمال الخاص بالـ component إلى service منفصل يقلل العبء الذهني عند قراءة شيفرة الـ component.
 
 <ngrx-docs-alert type="inform">
 
-A Service that extends ComponentStore and contains business logic of the component brings many advantages. **This is also the recommended usage of ComponentStore**.
+الـ service الذي يرث من ComponentStore ويحتوي على منطق الأعمال الخاص بالـ component له مزايا كثيرة. **وهذا هو الاستخدام الموصى به لـ ComponentStore أيضًا**.
 
 </ngrx-docs-alert>
 
-`ComponentStore` was designed with such an approach in mind. The main APIs of `ComponentStore` (`updater`, `select` and `effect`) are meant to wrap the **HOW** state is changed, extracted or effected, and then called with arguments.
+صُمم `ComponentStore` مع وضع هذا الأسلوب في الحسبان. فالـ APIs الرئيسية في `ComponentStore` (`updater` و`select` و`effect`) غايتها تغليف **كيفية** تغيير الحالة (state) أو استخراجها أو تنفيذ تأثيراتها، ثم استدعاؤها بوسائط (arguments).
 
-Below are the two examples of a re-implemented [Paginator component](https://material.angular.io/components/paginator/overview) from Angular Material (a UI component library). These re-implementations are very functionally close alternatives.
+فيما يلي مثالان على إعادة تنفيذ [Paginator component](https://material.angular.io/components/paginator/overview) من Angular Material (مكتبة components للواجهات). وهما بديلان قريبان جدًا من الأصل في وظائفهما.
 
-Here's the source code of the [Material's paginator.ts](https://github.com/angular/components/blob/23d3c216c65b327e0acfb48b53302b8fda326e7f/src/material/paginator/paginator.ts#L112) as a reference.
+وهذه هي الشيفرة المصدرية لملف [paginator.ts في Material](https://github.com/angular/components/blob/23d3c216c65b327e0acfb48b53302b8fda326e7f/src/material/paginator/paginator.ts#L112) للرجوع إليها.
 
-What we can see is that while the _"PaginatorComponent providing ComponentStore"_ example already makes the component a lot smaller, reactive, removes `this._changeDetectorRef.markForCheck()` and organizes it into distinct "read"/"write"/"effect" buckets, it still could be hard to read. The _"PaginatorComponent with PaginatorStore"_ example adds readability and further improves the testability of behaviors and business logic.
+نلاحظ أن مثال _"PaginatorComponent providing ComponentStore"_ يجعل الـ component أصغر بكثير وتفاعليًا، ويزيل `this._changeDetectorRef.markForCheck()`، وينظّمه في مجموعات "read" و"write" و"effect" واضحة، لكن قراءته قد تظل صعبة. أما مثال _"PaginatorComponent with PaginatorStore"_ فيضيف قابلية للقراءة ويحسّن أكثر إمكانية اختبار السلوكيات ومنطق الأعمال.
 
 <ngrx-docs-alert type="help">
 
-You can see the examples at StackBlitz:
+يمكنك الاطلاع على الأمثلة في StackBlitz:
 
 - "PaginatorComponent providing ComponentStore" <ngrx-docs-stackblitz name="component-store-paginator" noDownload></ngrx-docs-stackblitz>
 - "PaginatorComponent with PaginatorStore Service" <ngrx-docs-stackblitz name="component-store-paginator-service" noDownload></ngrx-docs-stackblitz>
@@ -214,9 +214,9 @@ You can see the examples at StackBlitz:
   </ngrx-code-example>
 </ngrx-code-tabs>
 
-#### Updating the state
+#### تحديث الحالة {#updating-the-state}
 
-With `ComponentStore` extracted into `PaginatorStore`, the developer is now using updaters and effects to update the state. `@Input` values are passed directly into `updater`s as their arguments.
+بعد نقل `ComponentStore` إلى `PaginatorStore`، يستخدم المطوّر الآن الـ updaters والـ effects لتحديث الحالة (state). وتُمرَّر قيم `@Input` مباشرةً إلى الـ `updater`s كوسائط (arguments) لها.
 
 <ngrx-code-example
   header="paginator.store.ts"
@@ -225,9 +225,9 @@ With `ComponentStore` extracted into `PaginatorStore`, the developer is now usin
 
 </ngrx-code-example>
 
-Not all `updater`s have to be called in the `@Input`. For example, `changePageSize` is called from the template.
+ليس من الضروري استدعاء كل `updater` من داخل `@Input`. فمثلًا يُستدعى `changePageSize` من الـ template.
 
-Effects are used to perform additional validation and get extra information from sources with derived data (i.e. selectors).
+وتُستخدم الـ effects لإجراء تحقق إضافي ولجلب معلومات إضافية من مصادر ذات بيانات مشتقة (أي الـ selectors).
 
 <ngrx-code-example
   header="paginator.store.ts"
@@ -236,9 +236,9 @@ Effects are used to perform additional validation and get extra information from
 
 </ngrx-code-example>
 
-#### Reading the state
+#### قراءة الحالة {#reading-the-state}
 
-`PaginatorStore` exposes the two properties: `vm$` for an aggregated _ViewModel_ to be used in the template and `page$` that would emit whenever data aggregated from a `PageEvent` changes.
+يكشف `PaginatorStore` خاصيتين (properties): `vm$` لـ _view model_ مجمَّع يُستخدم في الـ template، و`page$` الذي يُصدر قيمة كلما تغيّرت البيانات المجمَّعة من `PageEvent`.
 
 <ngrx-code-tabs>
   <ngrx-code-example
@@ -256,22 +256,22 @@ Effects are used to perform additional validation and get extra information from
 
 <ngrx-docs-alert type="help">
 
-`page$` would emit `PageEvent` when page size or page index changes, however in some cases updater would update both of these properties at the same time. To avoid "intermediary" emissions, `page$` selector is using **`{debounce: true}`** configuration. More about debouncing can be found in [selector section](guide/component-store/read#debounce-selectors).
+يُصدر `page$` قيمة `PageEvent` عندما يتغير حجم الصفحة أو فهرسها، لكن في بعض الحالات يحدّث الـ updater الخاصيتين معًا في الوقت نفسه. ولتجنب القيم "الوسيطة" المُصدَرة، يستخدم الـ selector المسمى `page$` الإعداد **`{debounce: true}`**. ويمكنك قراءة المزيد عن الـ debounce في [قسم الـ selectors](guide/component-store/read#debounce-selectors).
 
 </ngrx-docs-alert>
 
-### Local UI State patterns
+### أنماط حالة الواجهة المحلية {#local-ui-state-patterns}
 
-Components that use `ComponentStore` for managing **Local UI State** are frequently calling `updater`s directly.
+الـ components التي تستخدم `ComponentStore` لإدارة **حالة (state) الواجهة المحلية** كثيرًا ما تستدعي الـ `updater` مباشرةً.
 
-Effects can also be used when:
+ويمكن استخدام الـ effects أيضًا في الحالات التالية:
 
-- side effects are required (e.g. `event.stopPropagation()`)
-- derived data (from selectors) is needed to influence the new state
-- they are orchestrating a number of well-defined updaters
+- عند الحاجة إلى side effects (مثل `event.stopPropagation()`)
+- عند الحاجة إلى بيانات مشتقة (من الـ selectors) للتأثير في الحالة الجديدة
+- عندما تنسّق عددًا من الـ updaters المحددة بوضوح
 
-The last point can sometimes be refactored into another `updater`. Use your best judgment.
+ويمكن أحيانًا إعادة هيكلة النقطة الأخيرة إلى `updater` آخر. فاستخدم تقديرك.
 
-`@Output()`s and derived data are **reacting** to these state changes and are generated using `selector`s.
+أما `@Output()` والبيانات المشتقة فهي **تتفاعل** مع تغييرات الحالة هذه، وتُنشأ باستخدام الـ `selector`s.
 
-A _ViewModel_ for the component is also composed from `selector`s.
+كما يُركَّب الـ _view model_ الخاص بالـ component من الـ `selector`s.

@@ -1,140 +1,140 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# Entity DataService
+# Entity DataService {#entity-dataservice}
 
-The NgRx Data library expects to persist entity data with calls to a REST-like web api with endpoints for each entity type.
+تتوقع مكتبة NgRx Data أن تحفظ بيانات الـ entity عبر استدعاءات إلى web API على نمط REST تتوفر فيه endpoints لكل نوع (type) من الـ entities.
 
-The `EntityDataService` maintains a registry of service classes dedicated to persisting data for a specific entity type.
+يحتفظ `EntityDataService` بسجل (registry) لأصناف (classes) الـ service المخصصة لحفظ البيانات لنوع entity محدد.
 
-When the NgRx Data library sees an action for an entity _persistence operation_, it asks the `EntityDataService` for the registered data service that makes HTTP calls for that entity type, and calls the appropriate service method.
+وحين ترى مكتبة NgRx Data action خاصًا بـ _عملية حفظ_ (persistence operation) لـ entity، تطلب من `EntityDataService` الـ data service المسجّل الذي ينفّذ استدعاءات HTTP لذلك النوع، وتستدعي الدالة (function) المناسبة فيه.
 
-A data service is an instance of a class that implements the `EntityCollectionDataService`.
-This interface supports a basic set of CRUD operations for an entity.
-Each that return `Observables`:
+الـ data service نسخة (instance) من صنف ينفّذ `EntityCollectionDataService`.
+وتدعم هذه الواجهة (interface) مجموعة أساسية من عمليات CRUD على الـ entity.
+وكل دالة منها تُرجع `Observables`:
 
-| Method                                                                                               | Meaning                                   | HTTP Method with endpoint        |
+| الدالة                                                                                               | المعنى                                    | طريقة HTTP مع الـ endpoint       |
 | ---------------------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------------------- |
-| `add(entity: T): Observable<T>, httpOptions?: HttpOptions`                                           | Add a new entity                          | `POST` /api/hero/                |
-| `delete(id: number` &#x7c; `string, httpOptions?: HttpOptions): Observable<number` &#x7c; `string>`  | Delete an entity by primary key value     | `DELETE` /api/hero/5             |
-| `getAll(httpOptions?: HttpOptions): Observable<T[]>`                                                 | Get all instances of this entity type     | `GET` /api/heroes/               |
-| `getById(id: number` &#x7c; `string, httpOptions?: HttpOptions): Observable<T>`                      | Get an entity by its primary key          | `GET` /api/hero/5                |
-| `getWithQuery(queryParams: QueryParams` &#x7c; `string, httpOptions?: HttpOptions): Observable<T[]>` | Get entities that satisfy the query       | `GET` /api/heroes/?name=bombasto |
-| `update(update: Update<T>, httpOptions?: HttpOptions): Observable<T>`                                | Update an existing entity                 | `PUT` /api/hero/5                |
-| `upsert(entity: T, httpOptions?: HttpOptions): Observable<T>`                                        | Upsert an entity (if api supports upsert) | `POST` /api/hero/5               |
+| `add(entity: T): Observable<T>, httpOptions?: HttpOptions`                                           | إضافة entity جديد                         | `POST` /api/hero/                |
+| `delete(id: number` &#x7c; `string, httpOptions?: HttpOptions): Observable<number` &#x7c; `string>`  | حذف entity بقيمة المفتاح الأساسي          | `DELETE` /api/hero/5             |
+| `getAll(httpOptions?: HttpOptions): Observable<T[]>`                                                 | جلب كل نسخ هذا النوع من الـ entity        | `GET` /api/heroes/               |
+| `getById(id: number` &#x7c; `string, httpOptions?: HttpOptions): Observable<T>`                      | جلب entity بمفتاحه الأساسي                | `GET` /api/hero/5                |
+| `getWithQuery(queryParams: QueryParams` &#x7c; `string, httpOptions?: HttpOptions): Observable<T[]>` | جلب الـ entities التي تستوفي الاستعلام    | `GET` /api/heroes/?name=bombasto |
+| `update(update: Update<T>, httpOptions?: HttpOptions): Observable<T>`                                | تحديث entity موجود                        | `PUT` /api/hero/5                |
+| `upsert(entity: T, httpOptions?: HttpOptions): Observable<T>`                                        | عمل upsert لـ entity (إذا كان الـ API يدعمه) | `POST` /api/hero/5            |
 
 <ngrx-docs-alert type="help">
 
-`QueryParams` is a _parameter-name/value_ map
-You can also supply the query string itself.
-`HttpClient` safely encodes both into an encoded query string.
+الـ `QueryParams` خريطة من _اسم المعامل (parameter) إلى قيمته_.
+ويمكنك أيضًا تمرير سلسلة الاستعلام (query string) نفسها.
+ويرمّز `HttpClient` كليهما بأمان إلى سلسلة استعلام مرمّزة.
 
-`Update<T>` is an object with a strict subset of the entity properties.
-It _must_ include the properties that participate in the primary key (e.g., `id`).
-The update property values are the _properties-to-update_;
-unmentioned properties should retain their current values.
+الـ `Update<T>` كائن (object) يضم مجموعة جزئية صارمة من خصائص (properties) الـ entity.
+ويجب أن يتضمن الخصائص التي تشارك في المفتاح الأساسي (مثل `id`).
+وقيم خصائص التحديث هي _الخصائص المراد تحديثها_؛
+أما الخصائص غير المذكورة فتحتفظ بقيمها الحالية.
 
-`HttpOptions` is an object containing properties that will be forwarded on
-to the Data Service's http requests. The `DefaultDataService` uses this data to create `HttpHeaders` and `HttpParams`
-to pass to `HttpClient` requests. This allows the configuration of Http Query Parameters and/or
-Http Headers from the `EntityCollectionDataService` api.
+الـ `HttpOptions` كائن يحتوي على خصائص تُمرَّر إلى
+طلبات http الخاصة بالـ data service. يستخدم `DefaultDataService` هذه البيانات لإنشاء `HttpHeaders` و`HttpParams`
+ليمرّرهما إلى طلبات `HttpClient`. ويتيح هذا ضبط معاملات استعلام Http و/أو
+ترويسات Http من واجهة `EntityCollectionDataService`.
 
 </ngrx-docs-alert>
 
-The default data service methods return the `Observables` returned by the corresponding Angular `HttpClient` methods.
+تُرجع دوال الـ data service الافتراضية الـ `Observables` التي تُرجعها دوال `HttpClient` المقابلة في Angular.
 
-Your API should return an object in the shape of the return type for each data service method. For example: when calling `.add(entity)` your API
-should create the entity and then return the full entity matching `T` as that is the value that will be set as the record in the store for that entities primary
-key. The one method that differs from the others is `delete`. `delete` requires a response type of the entities primary key, `string | number`, instead of the full object, `T`, that was deleted.
+ينبغي أن يُرجع الـ API الخاص بك كائنًا بشكل نوع الإرجاع لكل دالة في الـ data service. فمثلًا: عند استدعاء `.add(entity)` ينبغي أن ينشئ الـ API
+الـ entity ثم يُرجع الـ entity كاملًا بما يطابق `T`، لأنه القيمة التي ستُضبط سجلًّا في الـ store للمفتاح الأساسي
+لذلك الـ entity. والدالة الوحيدة التي تختلف عن الباقي هي `delete`؛ فهي تتطلب نوع استجابة (response) هو المفتاح الأساسي للـ entity، أي `string | number`، بدلًا من الكائن الكامل `T` الذي حُذف.
 
 <ngrx-docs-alert type="help">
 
-If you create your own data service alternatives, they should return similar `Observables`.
+إذا أنشأت بدائل خاصة بك للـ data service، فينبغي أن تُرجع `Observables` مشابهة.
 
 </ngrx-docs-alert>
 
-## Register data services
+## تسجيل الـ data services {#register-data-services}
 
-The `EntityDataService` registry is empty by default.
+سجل `EntityDataService` فارغ افتراضيًا.
 
-You can add custom data services to it by creating instances of those classes and registering them with `EntityDataService` in one of two ways.
+يمكنك إضافة data services مخصصة إليه بإنشاء نسخ (instances) من أصنافها (classes) وتسجيلها في `EntityDataService` بإحدى طريقتين.
 
-1.  register a single data service by entity name with the `registerService()` method.
+1.  تسجيل data service واحد باسم الـ entity بالدالة `registerService()`.
 
-2.  register several data services at the same time with by calling `registerServices` with an _entity-name/service_ map.
+2.  تسجيل عدة data services دفعة واحدة باستدعاء `registerServices` مع خريطة _اسم الـ entity/الـ service_.
 
 <ngrx-docs-alert type="help">
 
-You can create and import a module that registers your custom data services as shown in the _EntityDataService_ [tests](https://github.com/ngrx/platform/blob/main/modules/data/spec/dataservices/entity-data.service.spec.ts)
+يمكنك إنشاء module واستيراده لتسجيل الـ data services المخصصة لديك، كما هو موضح في [اختبارات](https://github.com/ngrx/platform/blob/main/modules/data/spec/dataservices/entity-data.service.spec.ts) الـ _EntityDataService_
 
 </ngrx-docs-alert>
 
-If you decide to register an entity data service, be sure to do so _before_ you ask NgRx Data to perform a persistence operation for that entity.
+إذا قررت تسجيل data service لـ entity، فاحرص على فعل ذلك _قبل_ أن تطلب من NgRx Data تنفيذ عملية حفظ لذلك الـ entity.
 
-Otherwise, the NgRx Data library will create and register an instance of the default data service `DefaultDataService<T>` for that entity type.
+وإلا فستنشئ مكتبة NgRx Data نسخة من الـ data service الافتراضي `DefaultDataService<T>` لذلك النوع من الـ entity وتسجّلها.
 
-## The _DefaultDataService_
+## الـ _DefaultDataService_ {#the-defaultdataservice}
 
-The demo app doesn't register any entity data services.
-It relies entirely on a `DefaultDataService`, created for each entity type, by the injected `DefaultDataServiceFactory`.
+لا يسجّل التطبيق التجريبي أي data services للـ entity.
+بل يعتمد كليًا على `DefaultDataService` الذي ينشئه `DefaultDataServiceFactory` المحقون لكل نوع entity.
 
-A `DefaultDataService<T>` makes REST-like calls to the server's web api with Angular's `HttpClient`.
+ينفّذ `DefaultDataService<T>` استدعاءات على نمط REST إلى web API الخاص بالخادم (server) بواسطة `HttpClient` في Angular.
 
-It composes HTTP URLs from a _root_ path (see ["Configuration"](#configuration) below) and the entity name.
+وهو يركّب عناوين HTTP URLs من مسار _root_ (انظر ["الإعدادات"](#configuration) أدناه) واسم الـ entity.
 
-For example,
+فمثلًا،
 
-- if the persistence action is to delete a hero with id=42 _and_
-- the root path is `'api'` _and_
-- the entity name is `'Hero'`, _then_
-- the DELETE request URL will be `'api/hero/42'`.
+- إذا كانت عملية الحفظ هي حذف hero معرّفه id=42 _و_
+- كان مسار الـ root هو `'api'` _و_
+- كان اسم الـ entity هو `'Hero'`، _فإن_
+- عنوان طلب (request) الـ DELETE سيكون `'api/hero/42'`.
 
-When the persistence operation concerns multiple entities, the `DefaultDataService` substitutes the plural of the entity type name for the resource name.
+وحين تتعلق عملية الحفظ بعدة entities، يستبدل `DefaultDataService` اسم المورد (resource) بصيغة الجمع من اسم نوع الـ entity.
 
-The `QUERY_ALL` action to get all heroes would result in an HTTP GET request to the URL `'api/heroes'`.
+فالـ action `QUERY_ALL` لجلب كل الـ heroes ينتج عنه طلب HTTP GET إلى العنوان `'api/heroes'`.
 
-The `DefaultDataService` doesn't know how to pluralize the entity type name.
-It doesn't even know how to create the base resource names.
+لا يعرف `DefaultDataService` كيف يحوّل اسم نوع الـ entity إلى صيغة الجمع.
+ولا يعرف حتى كيف ينشئ أسماء الموارد الأساسية.
 
-It relies on an injected `HttpUrlGenerator` service to produce the appropriate endpoints.
-And the default implementation of the `HttpUrlGenerator` relies on the
-`Pluralizer` service to produce the plural collection resource names.
+إنه يعتمد على service محقون هو `HttpUrlGenerator` لإنتاج الـ endpoints المناسبة.
+والتنفيذ الافتراضي لـ `HttpUrlGenerator` يعتمد بدوره على
+service اسمه `Pluralizer` لإنتاج أسماء موارد الـ collection بصيغة الجمع.
 
-The [_Entity Metadata_](guide/data/entity-metadata#plurals) guide
-explains how to configure the default `Pluralizer` .
+يشرح دليل [_Entity Metadata_](guide/data/entity-metadata#plurals)
+كيفية ضبط الـ `Pluralizer` الافتراضي.
 
 <a id="configuration"></a>
 
-### Configure the _DefaultDataService_
+### ضبط الـ _DefaultDataService_ {#configure-the-defaultdataservice}
 
-The collection-level data services construct their own URLs for HTTP calls. They typically rely on shared configuration information such as the root of every resource URL.
+تبني الـ data services على مستوى الـ collection عناوين URL الخاصة بها لاستدعاءات HTTP. وهي تعتمد عادةً على معلومات إعدادات مشتركة، مثل جذر (root) عنوان كل مورد.
 
-The shared configuration values are almost always specific to the application and may vary according the runtime environment.
+القيم المشتركة للإعدادات خاصة بالتطبيق في الغالب، وقد تختلف بحسب بيئة وقت التشغيل (runtime).
 
-The NgRx Data library defines a `DefaultDataServiceConfig` for
-conveying shared configuration to an entity collection data service.
+تعرّف مكتبة NgRx Data الـ `DefaultDataServiceConfig`
+لنقل الإعدادات المشتركة إلى data service الخاص بـ entity collection.
 
-The most important configuration property, `root`, returns the _root_ of every web api URL, the parts that come before the entity resource name. If you are using a remote API, this value can include the protocol, domain, port, and root path, such as `https://my-api-domain.com:8000/api/v1`.
+أهم خاصية (property) إعداد هي `root`، وهي تُرجع _جذر_ كل عنوان web API، أي الأجزاء التي تسبق اسم مورد الـ entity. وإذا كنت تستخدم API بعيدًا، فيمكن أن تتضمن هذه القيمة البروتوكول والنطاق والمنفذ ومسار الجذر، مثل `https://my-api-domain.com:8000/api/v1`.
 
-For a `DefaultDataService<T>`, the default value is `'api'`, which results in URLs such as `api/heroes`.
+القيمة الافتراضية لـ `DefaultDataService<T>` هي `'api'`، فتنتج عناوين مثل `api/heroes`.
 
-The `timeout` property sets the maximum time (in ms) before the _ng-lib_ persistence operation abandons hope of receiving a server reply and cancels the operation. The default value is `0`, which means that requests do not timeout.
+تحدد الخاصية `timeout` أقصى مدة (بالميلي ثانية) قبل أن تفقد عملية الحفظ في _ng-lib_ الأمل في وصول رد من الخادم (server) وتلغي العملية. والقيمة الافتراضية هي `0`، أي أن الطلبات (requests) لا تنتهي مهلتها.
 
-The `delete404OK` flag tells the data service what to do if the server responds to a DELETE request with a `404 - Not Found`.
+يحدد الخيار `delete404OK` ما يفعله الـ data service إذا ردّ الخادم على طلب DELETE بالرمز `404 - Not Found`.
 
-In general, not finding the resource to delete is harmless and
-you can save yourself the headache of ignoring a DELETE 404 error
-by setting this flag to `true`, which is the default for the `DefaultDataService<T>`.
+عمومًا، عدم العثور على المورد المراد حذفه غير ضار،
+ويمكنك توفير عناء تجاهل خطأ DELETE 404
+بضبط هذا الخيار على `true`، وهي القيمة الافتراضية في `DefaultDataService<T>`.
 
-When running a demo app locally, the server may respond more quickly than it will in production. You can simulate real-world by setting the `getDelay` and `saveDelay` properties.
+عند تشغيل تطبيق تجريبي محليًا، قد يستجيب الخادم أسرع مما سيفعل في بيئة الإنتاج. ويمكنك محاكاة العالم الحقيقي بضبط الخاصيتين `getDelay` و`saveDelay`.
 
-#### Provide a custom configuration
+#### توفير إعدادات مخصصة {#provide-a-custom-configuration}
 
-First, create a custom configuration object of type `DefaultDataServiceConfig` :
+أنشئ أولًا كائن (object) إعدادات مخصصًا من النوع `DefaultDataServiceConfig`:
 
 ```typescript
 const defaultDataServiceConfig: DefaultDataServiceConfig = {
@@ -143,7 +143,7 @@ const defaultDataServiceConfig: DefaultDataServiceConfig = {
 };
 ```
 
-Provide it in an eagerly-loaded `NgModule` such as the `EntityStoreModule` in the sample application:
+ثم وفّره في `NgModule` يُحمَّل بنمط eager مثل `EntityStoreModule` في التطبيق النموذجي:
 
 ```typescript
 @NgModule({
@@ -151,16 +151,16 @@ Provide it in an eagerly-loaded `NgModule` such as the `EntityStoreModule` in th
 })
 ```
 
-## Custom _EntityDataService_
+## الـ _EntityDataService_ المخصص {#custom-entitydataservice}
 
-While the NgRx Data library provides a configuration object to modify certain aspects of the _DefaultDataService_,
-you may want to further customize what happens when you save or retrieve data for a particular collection.
+بينما توفّر مكتبة NgRx Data كائنًا (object) للإعدادات لتعديل جوانب معينة من _DefaultDataService_،
+قد ترغب في مزيد من التخصيص لما يحدث عند حفظ بيانات collection معينة أو جلبها.
 
-For example, you may need to modify fetched entities to convert strings to dates, or to add additional properties to an entity.
+فمثلًا، قد تحتاج إلى تعديل الـ entities المجلوبة لتحويل السلاسل النصية (strings) إلى تواريخ، أو لإضافة خصائص (properties) إضافية إلى entity.
 
-You could do this by creating a custom data service and registering that service with the `EntityDataService`.
+يمكنك فعل ذلك بإنشاء data service مخصص وتسجيله في `EntityDataService`.
 
-To illustrate this, the sample app adds a `dateLoaded` property to the `Hero` entity to record when a hero is loaded from the server into the _NgRx-store_ entity cache.
+ولتوضيح ذلك، يضيف التطبيق النموذجي الخاصية `dateLoaded` إلى الـ entity `Hero` لتسجيل وقت تحميل hero من الخادم (server) إلى الـ cache الخاص بالـ entities في الـ _NgRx store_.
 
 ```typescript
 export class Hero {
@@ -171,10 +171,10 @@ export class Hero {
 }
 ```
 
-To support this feature, we 'll create a `HeroDataService` class that implements the `EntityCollectionDataService<T>` interface.
+ولدعم هذه الميزة، سننشئ صنف (class) `HeroDataService` يطبّق الواجهة (interface) `EntityCollectionDataService<T>`.
 
-In the sample app the `HeroDataService` derives from the NgRx Data `DefaultDataService<T>` in order to leverage its base functionality.
-It only overrides what it really needs.
+في التطبيق النموذجي يشتق `HeroDataService` من `DefaultDataService<T>` في NgRx Data للاستفادة من وظائفه الأساسية.
+ولا يتجاوز (override) إلا ما يحتاجه فعلًا.
 
 <ngrx-code-example header="store/entity/hero-data-service.ts">
 
@@ -232,12 +232,12 @@ export class HeroDataService extends DefaultDataService<Hero> {
 
 </ngrx-code-example>
 
-This `HeroDataService` hooks into the _get_ operations to set the `Hero.dateLoaded` on fetched hero entities.
-It also tells the logger when it is created (see the console output of the running sample) .
+يتدخل `HeroDataService` هذا في عمليات الـ _get_ لضبط `Hero.dateLoaded` على الـ entities من نوع hero المجلوبة.
+كما يخبر الـ logger عند إنشائه (انظر مخرجات الـ console في التطبيق النموذجي أثناء تشغيله).
 
-Finally, we must tell NgRx Data about this new data service.
+وأخيرًا، يجب أن نخبر NgRx Data بهذا الـ data service الجديد.
 
-The sample app provides `HeroDataService` and registers it by calling the `registerService()` method on the `EntityDataService` in the app's _entity store module_:
+يوفّر التطبيق النموذجي `HeroDataService` ويسجّله باستدعاء الدالة `registerService()` على `EntityDataService` في _entity store module_ الخاص بالتطبيق:
 
 <ngrx-code-example header="store/entity-store.module.ts">
 
@@ -262,13 +262,13 @@ export class EntityStoreModule {
 
 </ngrx-code-example>
 
-### A custom _DataService_
+### الـ _DataService_ المخصص بالكامل {#a-custom-dataservice}
 
-You don't have to override members of the `DefaultDataService`.
-You could write a completely custom alternative that queries and saves
-entities by any mechanism you choose.
+لا يلزمك تجاوز أعضاء (members) `DefaultDataService`.
+يمكنك كتابة بديل مخصص بالكامل يستعلم عن
+الـ entities ويحفظها بأي آلية تختارها.
 
-You can register it the same way as long as it adheres to the interface.
+ويمكنك تسجيله بالطريقة نفسها ما دام يلتزم بالواجهة (interface).
 
 ```typescript
 // Register custom data service

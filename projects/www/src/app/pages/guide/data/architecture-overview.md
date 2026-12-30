@@ -1,43 +1,43 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package مقتصرة على إصلاح الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# Architecture overview
+# نظرة عامة على البنية {#architecture-overview}
 
-You describe your entity model to NgRx Data in a few lines of [entity metadata](guide/data/entity-metadata) and let the library do the rest of the work.
+ما عليك سوى أن تصف نموذج الـ entity الخاص بك لـ NgRx Data في بضعة أسطر من [الـ metadata الخاصة بالـ entity](guide/data/entity-metadata)، وتترك المكتبة تنجز بقية العمل.
 
-Your component injects an NgRx Data **`EntityCollectionService`** and calls one or more of the standard set of command methods for dispatching actions.
+يحقن الـ component الخاص بك **`EntityCollectionService`** من NgRx Data، ويستدعي واحدة أو أكثر من دوال (functions) الأوامر القياسية لعمل dispatch للـ actions.
 
-Your component also subscribes to one or more of the service's `Observable` _selectors_ in order to reactively process and display entity state changes produced by those commands.
+كما يعمل الـ component subscribe في واحد أو أكثر من الـ selectors من نوع `Observable` في الـ service، ليعالج بطريقة تفاعلية (reactive) تغييرات حالة (state) الـ entity الناتجة عن تلك الأوامر ويعرضها.
 
-NgRx Data is really just NgRx under the hood. The data flows in typical NgRx fashion.
-The following diagram illustrates the journey of a persistence `EntityAction`
-such as `QUERY_ALL` for the `Hero` entity type.
+NgRx Data هو في حقيقته NgRx من الداخل، وتتدفق البيانات فيه على الطريقة المعتادة في NgRx.
+يوضح المخطط التالي رحلة `EntityAction` خاص بالحفظ (persistence)،
+مثل `QUERY_ALL` لنوع الـ entity المسمى `Hero`.
 
 <figure>
-  <img src="images/guide/data/action-flow.png" alt="flow diagram">
+  <img src="images/guide/data/action-flow.png" alt="مخطط التدفق">
 </figure>
 
-1.  The view/component calls [`EntityCollectionService.getAll()`](guide/data/entity-services), which dispatches the hero's `QUERY_ALL` [EntityAction](guide/data/entity-actions) to the store.
+1.  يستدعي الـ view/الـ component الدالة [`EntityCollectionService.getAll()`](guide/data/entity-services)، التي تعمل dispatch للـ [EntityAction](guide/data/entity-actions) المسمى `QUERY_ALL` الخاص بالـ hero إلى الـ store.
 
-2.  NgRx kicks into gear ...
-    1.  The NgRx Data [EntityReducer](guide/data/entity-reducer) reads the action's `entityName` property (`Hero` in this example) and
-        forwards the action and existing entity collection state to the `EntityCollectionReducer` for heroes.
+2.  يبدأ NgRx عمله ...
+    1.  يقرأ [EntityReducer](guide/data/entity-reducer) في NgRx Data الخاصية `entityName` في الـ action (وهي `Hero` في هذا المثال)، ثم
+        يمرّر الـ action وحالة الـ entity collection الحالية إلى `EntityCollectionReducer` الخاص بالـ heroes.
 
-    1.  The collection reducer picks a switch-case based on the action's `entityOp` (operation) property.
-        That case processes the action and collection state into a new (updated) hero collection.
+    1.  يختار الـ collection reducer الـ case المناسب في switch بحسب الخاصية `entityOp` (العملية) في الـ action.
+        ويعالج ذلك الـ case الـ action وحالة الـ collection لينتج hero collection جديدًا (محدّثًا).
 
-    1.  The store updates the _entity cache_ in the state tree with that updated collection.
+    1.  يحدّث الـ store الـ _entity cache_ في شجرة الحالة بذلك الـ collection المحدَّث.
 
-    1.  _NgRx_ observable selectors detect and report the changes (if any) to subscribers in the view.
+    1.  تكتشف الـ observable selectors في _NgRx_ التغييرات (إن وُجدت)، وتبلّغ بها الـ subscribers في الـ view.
 
-3.  The original `EntityAction` then goes to the [EntityEffects](guide/data/entity-effects).
+3.  بعد ذلك ينتقل الـ `EntityAction` الأصلي إلى [EntityEffects](guide/data/entity-effects).
 
-4.  The effect selects an [EntityDataService](guide/data/entity-dataservice) for that entity type. The data service sends an HTTP request to the server.
+4.  يختار الـ effect الـ [EntityDataService](guide/data/entity-dataservice) الخاص بنوع الـ entity هذا. ويرسل الـ data service طلب (request) HTTP إلى الخادم (server).
 
-5.  The effect turns the HTTP response into a new _success_ action with heroes (or an _error_ action if the request failed).
+5.  يحوّل الـ effect استجابة (response) HTTP إلى action جديد للنجاح (_success_) يحمل الـ heroes، أو إلى action للخطأ (_error_) إذا فشل الطلب.
 
-6.  _NgRx effects_ Dispatches that action to the store, which reiterates step #2 to update the collection with heroes and refresh the view.
+6.  تعمل _NgRx effects_ dispatch لذلك الـ action إلى الـ store، فتتكرر الخطوة رقم 2 لتحديث الـ collection بالـ heroes وتحديث الـ view.

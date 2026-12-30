@@ -1,25 +1,24 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# Entity Collection
+# الـ entity collection {#entity-collection}
 
-The NgRx Data library maintains a _cache_ (`EntityCache`) of
-_entity collections_ for each _entity type_ in the _NgRx store_.
+تحتفظ مكتبة NgRx Data بـ _cache_ (`EntityCache`) يضم الـ _entity collections_ لكل _نوع entity_ في الـ _NgRx store_.
 
-An _entity_collection_ implements the `EntityCollection` interface for an entity type.
+يطبّق الـ _entity collection_ واجهة (interface) `EntityCollection` لنوع الـ entity.
 
-| Property      | Meaning                                                                                                     |
+| الخاصية      | المعنى                                                                                                      |
 | ------------- | ----------------------------------------------------------------------------------------------------------- |
-| `ids`         | Primary key values in default sort order                                                                    |
-| `entities`    | Map of primary key to entity data values                                                                    |
-| `filter`      | The user's filtering criteria                                                                               |
-| `loaded`      | Whether collection was filled by QueryAll; forced false after clear                                         |
-| `loading`     | Whether currently waiting for query results to arrive from the server                                       |
-| `changeState` | When [change-tracking](guide/data/entity-change-tracker) is enabled, the `ChangeStates` of unsaved entities |
+| `ids`         | قيم المفتاح الأساسي بترتيب الفرز الافتراضي                                                                  |
+| `entities`    | خريطة من المفتاح الأساسي إلى قيم بيانات الـ entity                                                          |
+| `filter`      | معايير التصفية التي يحددها المستخدم                                                                         |
+| `loaded`      | هل مُلئت المجموعة (collection) بواسطة QueryAll؛ تُفرض القيمة false بعد المسح                                       |
+| `loading`     | هل يجري حاليًا انتظار وصول نتائج الاستعلام من الخادم (server)                                                    |
+| `changeState` | عند تفعيل [تتبّع التغييرات](guide/data/entity-change-tracker)، تكون `ChangeStates` الخاصة بالـ entities غير المحفوظة |
 
-You can extend an entity types with _additional properties_ via
-[entity metadata](guide/data/entity-metadata#additionalcollectionstate).
+يمكنك توسيع أنواع الـ entity بـ _خصائص (properties) إضافية_ عبر
+[بيانات الـ entity الوصفية (metadata)](guide/data/entity-metadata#additionalcollectionstate).

@@ -1,97 +1,97 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# EntityChangeTracker
+# EntityChangeTracker {#entitychangetracker}
 
-NgRx Data tracks entity changes that haven't yet been saved on the server.
-It also preserves "original values" for these changes and you can revert them with _undo actions_.
+يتتبّع NgRx Data تغييرات الـ entity التي لم تُحفظ بعد على الخادم (server).
+كما يحتفظ بـ"القيم الأصلية" لهذه التغييرات، ويمكنك التراجع عنها بواسطة _undo actions_.
 
-Change-tracking and _undo_ are important for applications that make _optimistic saves_.
+يُعدّ تتبّع التغييرات والـ _undo_ مهمين للتطبيقات التي تجري _عمليات حفظ متفائلة_ (optimistic saves).
 
-## Optimistic versus Pessimistic save
+## الحفظ المتفائل مقابل الحفظ المتحفظ {#optimistic-versus-pessimistic-save}
 
-An _optimistic save_ stores a new or changed entity in the cache _before making a save request to the server_.
-It also removes an entity from the store _before making a delete request to the server_.
+يخزّن _الحفظ المتفائل_ (optimistic save) entity جديدًا أو معدَّلًا في الـ cache _قبل إرسال طلب (request) الحفظ إلى الخادم (server)_.
+كما يزيل entity من الـ store _قبل إرسال طلب الحذف إلى الخادم_.
 
 <ngrx-docs-alert type="help">
 
-The `EntityAction.isOptimistic` flag is one of the `EntityActionOptions`. Set it to override the action's default optimistic or pessimistic behavior.
+الخيار `EntityAction.isOptimistic` أحد خيارات `EntityActionOptions`. اضبطه لتجاوز السلوك المتفائل أو المتحفظ الافتراضي للـ action.
 
 </ngrx-docs-alert>
 
-Many apps are easier to build when saves are "optimistic" because
-the changes are immediately available to application code that is watching collection selectors.
-The app doesn't have to wait for confirmation that the entity operation succeeded on the server.
+يسهل بناء كثير من التطبيقات عندما تكون عمليات الحفظ "متفائلة"، لأن
+التغييرات تصبح متاحة فورًا لشيفرة التطبيق التي تراقب selectors الـ entity collection.
+فلا يضطر التطبيق إلى انتظار تأكيد نجاح عملية الـ entity على الخادم.
 
-A _pessimistic save_ doesn't update the store until the server confirms that the save succeeded,
-which NgRx Data then turns into a "SUCCESS" action that updates the collection.
-With a _pessimistic_ save, the changes won't be available in the store
+أما _الحفظ المتحفظ_ (pessimistic save) فلا يحدّث الـ store حتى يؤكد الخادم نجاح الحفظ،
+ثم يحوّل NgRx Data هذا التأكيد إلى action من نوع "SUCCESS" يحدّث الـ entity collection.
+ومع الحفظ _المتحفظ_ لن تكون التغييرات متاحة في الـ store قبل وصول هذا التأكيد.
 
-This confirmation cycle can (and usually will) take significant time and the app has to account for that gap somehow.
-The app could "freeze" the UX (perhaps with a modal spinner and navigation guards) until the confirmation cycle completes.
-That's tricky code to write and race conditions are inevitable.
-And it's difficult to hide this gap from the user and keep the user experience responsive.
+قد تستغرق دورة التأكيد هذه (وغالبًا ستستغرق) وقتًا طويلًا، ولا بد أن يراعي التطبيق هذه الفجوة بطريقة ما.
+يمكن للتطبيق أن "يجمّد" تجربة المستخدم (UX) (ربما بـ spinner من نوع modal وبـ guards للتنقل) حتى تكتمل دورة التأكيد.
+وهذه شيفرة صعبة الكتابة، والـ race conditions فيها حتمية.
+ومن الصعب أيضًا إخفاء هذه الفجوة عن المستخدم والحفاظ على استجابة تجربة المستخدم.
 
-This isn't a problem with optimistic saves because the changed data are immediately available in the store.
+لا تظهر هذه المشكلة مع الحفظ المتفائل لأن البيانات المتغيرة تكون متاحة في الـ store فورًا.
 
 <ngrx-docs-alert type="help">
 
-The developer always has the option to wait for confirmation of an optimistic save.
-But the changed entity data will be in the store during that wait.
+يملك المطوّر دائمًا خيار انتظار تأكيد الحفظ المتفائل.
+لكن بيانات الـ entity المتغيرة ستكون موجودة في الـ store أثناء ذلك الانتظار.
 
 </ngrx-docs-alert>
 
-### Save errors
+### أخطاء الحفظ {#save-errors}
 
-The downside of optimistic save is that _the save could fail_ for many reasons including lost connection,
-timeout, or rejection by the server.
+الجانب السلبي للحفظ المتفائل أن _الحفظ قد يفشل_ لأسباب كثيرة، منها انقطاع الاتصال
+وانتهاء المهلة ورفض الخادم (server) للطلب.
 
-When the client or server rejects the save request,
-the _nrgx_ `EntityEffect.persist$` dispatches an error action ending in `_ERROR`.
+عندما يرفض العميل (client) أو الخادم طلب الحفظ،
+يعمل `EntityEffect.persist$` في NgRx dispatch لـ action خطأ ينتهي بـ `_ERROR`.
 
-**The default entity reducer methods do nothing with save errors.**
+**لا تفعل دوال (functions) الـ entity reducer الافتراضية أي شيء عند أخطاء الحفظ.**
 
-There is no issue if the operation was _pessimistic_.
-The collection had not been updated so there is no obvious inconsistency between the state
-of the entity in the collection and on the server.
+لا توجد مشكلة إذا كانت العملية _متحفظة_.
+فالـ entity collection لم يُحدَّث، ولا يوجد تعارض واضح بين حالة (state) الـ entity
+في الـ collection وحالته على الخادم.
 
-If the operation was _optimistic_, the entity in the cached collection has been added, removed, or updated.
-The entity and the collection are no longer consistent with the state on the server.
+أما إذا كانت العملية _متفائلة_، فقد أُضيف الـ entity في الـ collection المخزّن في الـ cache أو أُزيل منه أو حُدّث.
+ولم يعد الـ entity والـ collection متسقين مع الحالة على الخادم.
 
-That may be a problem for your application.
-If the save fails, the entity in cache no longer accurately reflects the state of the entity on the server.
-While that can happen for other reasons (e.g., a different user changed the same data),
-when you get a save error, you're almost certainly out-of-sync and should be able to do something about it.
+قد تكون هذه مشكلة لتطبيقك.
+فإذا فشل الحفظ، لم يعد الـ entity في الـ cache يعكس بدقة حالة الـ entity على الخادم.
+وقد يحدث ذلك لأسباب أخرى (مثل أن يغيّر مستخدم آخر البيانات نفسها)،
+لكنك عند حدوث خطأ في الحفظ تكون على الأرجح غير متطابق مع الخادم، وينبغي أن تتمكن من فعل شيء حيال ذلك.
 
-Change tracking gives the developer the option to respond to a server error
-by dispatching an _undo action_ for the entity (or entities) and
-thereby reverting the entity (or entities) to the last known server state.
+يمنح تتبّع التغييرات المطوّر خيار الاستجابة لخطأ الخادم
+بعمل dispatch لـ _undo action_ للـ entity (أو الـ entities)،
+وبذلك يعيد الـ entity (أو الـ entities) إلى آخر حالة معروفة على الخادم.
 
-_Undo_ is NOT automatic.
-You may have other save error recovery strategies that preserve the user's
-unsaved changes.
-It is up to you if and when to dispatch one of the `UNDO_...` actions.
+الـ _undo_ **ليس** تلقائيًا.
+فقد تكون لديك استراتيجيات أخرى للتعافي من أخطاء الحفظ تحافظ على
+التغييرات غير المحفوظة للمستخدم.
+والأمر متروك لك في تحديد هل تعمل dispatch لأحد actions `UNDO_...` ومتى.
 
-## Change Tracking
+## تتبّع التغييرات {#change-tracking}
 
-The NgRx Data tracks an entity's change-state in the collection's `changeState` property.
+يتتبّع NgRx Data حالة (state) تغيّر الـ entity في الخاصية `changeState` الخاصة بالـ entity collection.
 
-When change tracking is enabled (the default), the `changeState` is a _primary key to_ `changeState` _map_.
+عندما يكون تتبّع التغييرات مفعّلًا (وهذا هو الافتراضي)، تكون `changeState` _خريطة من المفتاح الأساسي إلى_ `changeState`.
 
 <ngrx-docs-alert type="help">
 
-You can disable change tracking for an individual action or the collection as a whole as
-described [below](#disable-change-tracking).
+يمكنك تعطيل تتبّع التغييرات لـ action بعينه أو للـ entity collection كله، كما هو
+موضح [أدناه](#disable-change-tracking).
 
 </ngrx-docs-alert>
 
-### _ChangeState_
+### _ChangeState_ {#changestate}
 
-A `changeState` map adheres to the following interface
+تلتزم خريطة `changeState` بالواجهة (interface) التالية:
 
 <ngrx-code-example header="ChangeState">
 
@@ -111,38 +111,38 @@ export enum ChangeType {
 
 </ngrx-code-example>
 
-A _ChangeState_ describes an entity that changed since its last known server value.
-The `changeType` property tells you how it changed.
+يصف _ChangeState_ entity تغيّر منذ آخر قيمة معروفة له من الخادم.
+وتخبرك الخاصية (property) `changeType` كيف تغيّر.
 
 <ngrx-docs-alert type="help">
 
-`Unchanged` is an _implied_ state.
-Only changed entities are recorded in the collection's `changeState` property.
-If an entity's key is not present, assume it is `Unchanged` and has not changed since it was last
-retrieved from or successfully saved to the server.
+الحالة (state) `Unchanged` حالة _ضمنية_.
+فلا تُسجَّل في الخاصية `changeState` الخاصة بالـ entity collection إلا الـ entities التي تغيّرت.
+وإذا لم يكن مفتاح الـ entity موجودًا، فافترض أنه `Unchanged` وأنه لم يتغير منذ آخر مرة
+استُرجع فيها من الخادم أو حُفظ عليه بنجاح.
 
 </ngrx-docs-alert>
 
-The _original value_ is the last known value from the server.
-The `changeState` object holds an entity's _original value_ for _two_ of these states: _Updated_ and _Deleted_.
-For an _Unchanged_ entity, the current value is the original value so there is no need to duplicate it.
-There could be no original value for an entity this is added to the collection but no yet saved.
+_القيمة الأصلية_ هي آخر قيمة معروفة من الخادم.
+يحتفظ الكائن (object) `changeState` بـ_القيمة الأصلية_ للـ entity في حالتين (_اثنتين_) من هذه الحالات: _Updated_ و_Deleted_.
+أما الـ entity الـ _Unchanged_ فقيمته الحالية هي قيمته الأصلية، فلا حاجة إلى تكرارها.
+وقد لا تكون هناك قيمة أصلية لـ entity أُضيف إلى الـ entity collection ولم يُحفظ بعد.
 
-## EntityActions and change tracking.
+## الـ EntityActions وتتبّع التغييرات {#entityactions-and-change-tracking.}
 
-The collection is created with an empty `changeState` map.
+يُنشأ الـ entity collection بخريطة `changeState` فارغة.
 
-### Recording a change state
+### تسجيل حالة التغيّر {#recording-a-change-state}
 
-Many _EntityOp_ reducer methods will record an entity's change state.
-Once an entity is recorded in the `changeState`, its `changeType` and `originalValue` generally do not change.
-Once "added", "deleted" or "updated", an entity stays
-that way until committed or undone.
+تسجّل كثير من دوال (functions) الـ reducer الخاصة بـ _EntityOp_ حالة (state) تغيّر الـ entity.
+وبعد تسجيل الـ entity في `changeState`، لا يتغير عادةً `changeType` ولا `originalValue`.
+فبعد أن يصبح الـ entity "added" أو "deleted" أو "updated" يبقى
+كذلك حتى يُعمل له commit أو undo.
 
-Delete (remove) is a special case with special rules.
-[See below](#delete).
+الحذف (remove) حالة خاصة لها قواعد خاصة.
+[انظر أدناه](#delete).
 
-Here are the most important `EntityOps` that record an entity in the `changeState` map:
+فيما يلي أهم الـ `EntityOps` التي تسجّل entity في خريطة `changeState`:
 
 <ngrx-code-example>
 
@@ -170,23 +170,23 @@ UPSERT_MANY;
 
 </ngrx-code-example>
 
-### Removing an entity from the _changeState_ map.
+### إزالة entity من خريطة _changeState_ {#removing-an-entity-from-the-changestate-map.}
 
-An entity which has no entry in the `ChangeState` map is presumed to be unchanged.
+يُفترض أن الـ entity الذي لا يوجد له إدخال في خريطة `ChangeState` لم يتغير.
 
-The _commit_ and _undo_ operations remove entries from the `ChangeState` which means, in effect, that they are "unchanged."
+تزيل عمليتا الـ _commit_ والـ _undo_ إدخالات من `ChangeState`، ما يعني فعليًا أنها تصبح "unchanged".
 
-The **commit** operations simply remove entities from the `changeState`.
-They have no other effect on the collection.
+تزيل عمليات الـ **commit** الـ entities من `changeState` فحسب.
+وليس لها أي تأثير آخر على الـ entity collection.
 
-The [**undo** operations](#undo) replace entities in the collection based on
-information in the `changeState` map, reverting them their last known server-side state, and removing them from the `changeState` map.
-These entities become "unchanged."
+أما [عمليات الـ **undo**](#undo) فتستبدل الـ entities في الـ entity collection اعتمادًا على
+المعلومات في خريطة `changeState`، فتعيدها إلى آخر حالة (state) معروفة لها على جانب الخادم، وتزيلها من خريطة `changeState`.
+وتصبح هذه الـ entities "unchanged".
 
-An entity ceases to be in a changed state when the server returns a new version of the entity.
-Operations that put that entity in the store also remove it from the `changeState` map.
+يتوقف الـ entity عن كونه في حالة تغيّر عندما يُرجع الخادم نسخة جديدة منه.
+والعمليات التي تضع ذلك الـ entity في الـ store تزيله أيضًا من خريطة `changeState`.
 
-Here are the operations that remove one or more specified entities from the `changeState` map.
+فيما يلي العمليات التي تزيل entity محددًا أو أكثر من خريطة `changeState`.
 
 <ngrx-code-example>
 
@@ -211,10 +211,10 @@ UNDO_MANY;
 
 </ngrx-code-example>
 
-### Operations that clear the _changeState_ map.
+### العمليات التي تفرّغ خريطة _changeState_ {#operations-that-clear-the-changestate-map.}
 
-The `EntityOps` that replace or remove every entity in the collection also reset the `changeState` to an empty object.
-All entities in the collection (if any) become "unchanged".
+تعيد الـ `EntityOps` التي تستبدل كل entity في الـ entity collection أو تزيله ضبط `changeState` إلى كائن (object) فارغ أيضًا.
+وتصبح كل الـ entities في الـ entity collection (إن وجدت) "unchanged".
 
 <ngrx-code-example>
 
@@ -228,111 +228,111 @@ UNDO_ALL;
 
 </ngrx-code-example>
 
-Two of these may surprise you.
+قد تفاجئك اثنتان منها.
 
-1.  `ADD_ALL` is interpreted as a cache load from a known state.
-    These entities are presumed _unchanged_.
-    If you have a different intent, use `ADD_MANY`.
+1.  تُفسَّر `ADD_ALL` على أنها تحميل للـ cache من حالة (state) معروفة.
+    ويُفترض أن هذه الـ entities _لم تتغير_.
+    وإذا كان قصدك غير ذلك، فاستخدم `ADD_MANY`.
 
-2.  `REMOVE_ALL` is interpreted as a cache clear with nothing to save. If you have a different intent, use _removeMany_.
+2.  تُفسَّر `REMOVE_ALL` على أنها مسح للـ cache دون شيء للحفظ. وإذا كان قصدك غير ذلك، فاستخدم _removeMany_.
 
-You can (re)set the `changeState` to anything with `EntityOp.SET_CHANGE_STATE`.
+يمكنك ضبط `changeState` (أو إعادة ضبطه) على أي قيمة بالعملية `EntityOp.SET_CHANGE_STATE`.
 
-This is a super-powerful operation that you should rarely perform.
-It's most useful if you've created your own entity action and are
-modifying the collection in some unique way.
+هذه عملية قوية جدًا ينبغي ألا تنفّذها إلا نادرًا.
+وتفيد أكثر ما تفيد إذا أنشأت entity action خاصًا بك وكنت
+تعدّل الـ entity collection بطريقة فريدة.
 
 <a id="undo"></a>
 
-## _Undo_ (revert) an unsaved change
+## الـ _undo_ (التراجع) عن تغيير لم يُحفظ {#undo-(revert)-an-unsaved-change}
 
-You have many options for handling an optimistic save error.
-One of them is to revert the change to the entity's last known state on the server by dispatching an _undo_ action.
+أمامك خيارات كثيرة للتعامل مع خطأ حفظ متفائل.
+أحدها التراجع عن تغيير الـ entity إلى آخر حالة (state) معروفة له على الخادم بعمل dispatch لـ action من نوع _undo_.
 
-There are three _undo_ `EntityOps` that revert entities:
-`UNDO_ONE`, `UNDO_MANY` and `UNDO_ALL`.
+هناك ثلاث عمليات `EntityOps` من نوع _undo_ تعيد الـ entities إلى حالتها السابقة:
+`UNDO_ONE` و`UNDO_MANY` و`UNDO_ALL`.
 
-For `UNDO_ONE` and `UNDO_MANY`, the id(s) of the entities to revert are in the action payload.
+في `UNDO_ONE` و`UNDO_MANY`، توجد معرّفات (ids) الـ entities المراد إعادتها في الـ payload الخاص بالـ action.
 
-`UNDO_ALL` reverts every entity in the `changeState` map.
+تعيد `UNDO_ALL` كل entity في خريطة `changeState`.
 
-Each entity is reverted as follows:
+يُعاد كل entity على النحو التالي:
 
-- `ADDED` - Remove from the collection and discard
+- `ADDED` - يُزال من الـ entity collection ويُهمل
 
-- `DELETED` - Add the _original value_ of the removed entity to the collection.
-  If the collection is sorted, it will be moved into place.
-  If unsorted, it's added to the end of the collection.
+- `DELETED` - تُضاف _القيمة الأصلية_ للـ entity المحذوف إلى الـ entity collection.
+  وإذا كان الـ entity collection مرتبًا، فسيوضع في مكانه المناسب.
+  وإذا لم يكن مرتبًا، فيُضاف إلى نهايته.
 
-- `UPDATED` - Update the collection with the entity's _original value_.
+- `UPDATED` - يُحدَّث الـ entity collection بـ_القيمة الأصلية_ للـ entity.
 
-If you try to undo/revert an entity whose id is not in the `changeState` map, the action is silently ignored.
+إذا حاولت عمل undo أو إعادة لـ entity ليس معرّفه في خريطة `changeState`، فإن الـ action يُتجاهل بصمت.
 
 <a id="delete"></a>
 
-### Deleting/removing entities
+### حذف الـ entities وإزالتها {#deleting-removing-entities}
 
-There are special change tracking rules for deleting/removing an entity from the collection
+هناك قواعد خاصة لتتبّع التغييرات عند حذف entity من الـ entity collection أو إزالته منه
 
-#### Added entities
+#### الـ entities المضافة {#added-entities}
 
-When you remove or delete an "added" entity, the change tracker removes the entity from the `changeState` map because there is no server state to which such an entity could be restored.
+عندما تزيل أو تحذف entity "added"، يزيل متتبّع التغييرات هذا الـ entity من خريطة `changeState`، لأنه لا توجد حالة (state) على الخادم (server) يمكن إعادته إليها.
 
-The reducer methods that delete and remove entities should immediately remove an _added entity_ from the collection.
-
-<ngrx-docs-alert type="help">
-
-The default delete and remove reducer methods remove these entities immediately.
-
-</ngrx-docs-alert>
-
-They should not send HTTP DELETE requests to the server because these entities do not exist on the server.
+ينبغي أن تزيل دوال (functions) الـ reducer التي تحذف الـ entities وتزيلها الـ _entity المضاف_ من الـ entity collection فورًا.
 
 <ngrx-docs-alert type="help">
 
-The default `EntityEffects.persist$` effect does not make HTTP DELETE requests for these entities.
+تزيل دوال الـ reducer الافتراضية للحذف والإزالة هذه الـ entities فورًا.
 
 </ngrx-docs-alert>
 
-#### Updated entities
+وينبغي ألا ترسل طلبات HTTP DELETE إلى الخادم لأن هذه الـ entities غير موجودة عليه.
 
-An entity registered in the `changeState` map as "updated"
-is reclassified as "deleted".
-Its `originalValue` stays the same.
-Undoing the change will restore the entity to the collection in its pre-update state.
+<ngrx-docs-alert type="help">
+
+لا يرسل الـ effect الافتراضي `EntityEffects.persist$` طلبات HTTP DELETE لهذه الـ entities.
+
+</ngrx-docs-alert>
+
+#### الـ entities المحدَّثة {#updated-entities}
+
+الـ entity المسجّل في خريطة `changeState` على أنه "updated"
+يُعاد تصنيفه إلى "deleted".
+وتبقى قيمة `originalValue` كما هي.
+والتراجع عن التغيير يعيد الـ entity إلى الـ entity collection بحالته قبل التحديث.
 
 <a id="merge-strategy"></a>
 
-### Merge Strategies
+### استراتيجيات الدمج {#merge-strategies}
 
-You can determine how NgRx Data will merge entities after a query, a save, or a cache operation by setting the
-entity action's optional `mergeStrategy` property to one of the three strategy enums:
+يمكنك تحديد كيفية دمج NgRx Data للـ entities بعد استعلام أو حفظ أو عملية على الـ cache،
+بضبط الخاصية (property) الاختيارية `mergeStrategy` في الـ entity action على واحدة من قيم الـ enum الثلاث التالية:
 
-1. `IgnoreChanges` - Update the collection entities and ignore all change tracking for this operation. Each entity's `changeState` is untouched.
+1. `IgnoreChanges` - تحديث الـ entities في الـ entity collection مع تجاهل تتبّع التغييرات كله في هذه العملية. ولا يُمسّ `changeState` الخاص بكل entity.
 
-2. `PreserveChanges` - Updates current values for unchanged entities.
-   For each changed entity it preserves the current value and overwrites the `originalValue` with the merge entity.
-   This is the query-success default.
+2. `PreserveChanges` - تحدّث القيم الحالية للـ entities غير المتغيرة.
+   وفي كل entity متغير تحافظ على القيمة الحالية وتستبدل `originalValue` بالـ entity المدموج.
+   وهذا هو الافتراضي عند نجاح الاستعلام.
 
-3. `OverwriteChanges` - Replace the current collection entities.
-   For each merged entity it discards the `changeState` and sets the `changeType` to "unchanged".
-   This is the save-success default.
+3. `OverwriteChanges` - تستبدل الـ entities الحالية في الـ entity collection.
+   وفي كل entity مدموج تتخلص من `changeState` وتضبط `changeType` على "unchanged".
+   وهذا هو الافتراضي عند نجاح الحفظ.
 
-Disabling change tracking with `IgnoreChanges` is the most frequent choice.
+تعطيل تتبّع التغييرات بـ `IgnoreChanges` هو الخيار الأكثر شيوعًا.
 
 <a id="disable-change-tracking"></a>
 
-### Disable change tracking
+### تعطيل تتبّع التغييرات {#disable-change-tracking}
 
-You can opt-out of change tracking for the entire collection by setting the collection's `noChangeTracking` flag to `true` in its `entityMetadata`.
-When `true`, NgRx Data does not track any changes for this collection
-and the `EntityCollection.changeState` property remains an empty object.
+يمكنك إلغاء تتبّع التغييرات للـ entity collection كله بضبط الخاصية (property) `noChangeTracking` للـ collection على `true` في `entityMetadata`.
+وعندما تكون `true`، لا يتتبّع NgRx Data أي تغييرات لهذا الـ entity collection
+وتبقى الخاصية `EntityCollection.changeState` كائنًا (object) فارغًا.
 
-You can opt-out of change tracking for a _specific_ entity action by supplying the `mergeStrategy` in the optional `EntityActionOptions` that you can pass in the action payload.
+ويمكنك إلغاء تتبّع التغييرات لـ entity action _معيّن_ بتمرير `mergeStrategy` في `EntityActionOptions` الاختيارية التي يمكنك تمريرها في الـ payload الخاص بالـ action.
 
-> If you don't specify a `MergeStrategy`, NgRx Data uses the default for that action.
+> إذا لم تحدّد `MergeStrategy`، يستخدم NgRx Data القيمة الافتراضية لذلك الـ action.
 
-If you are dispatching an action with `EntityDispatcher` and you don't want that action to be change-tracked, you might write something like this:
+إذا كنت تعمل dispatch لـ action بواسطة `EntityDispatcher` ولا تريد تتبّع التغييرات فيه، فيمكنك كتابة شيء كهذا:
 
 ```typescript
 const hero: Hero = { id: 42, name: 'Francis' };
@@ -342,7 +342,7 @@ dispatcher.addOneToCache(hero, {
 });
 ```
 
-You can also pass that option to methods of a helpful `EntityCollectionService` facade such as your custom `HeroService`
+ويمكنك أيضًا تمرير هذا الخيار إلى دوال (functions) facade مفيد من نوع `EntityCollectionService`، مثل `HeroService` المخصص لديك:
 
 ```typescript
 const hero: Hero = { id: 42, name: 'Francis' };
@@ -352,7 +352,7 @@ heroService.addOneToCache(hero, {
 });
 ```
 
-If you prepare the `EntityAction` directly with an `EntityActionFactory`, it might look like this:
+وإذا أعددت الـ `EntityAction` مباشرة بواسطة `EntityActionFactory`، فقد يبدو الأمر هكذا:
 
 ```typescript
 const hero: Hero = { id: 42, name: 'Francis' };

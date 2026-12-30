@@ -1,31 +1,31 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> is the new default.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هي الخيار الافتراضي الجديد.**
 
-The NgRx team recommends using the `@ngrx/signals` library for local state management in Angular.
-While ComponentStore remains supported, we encourage using `@ngrx/signals` for new projects and considering migration for existing ones.
+يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة (state) المحلية في Angular.
+ورغم أن ComponentStore لا يزال مدعومًا، نشجّعك على استخدام `@ngrx/signals` في المشاريع الجديدة، وعلى التفكير في الـ migration للمشاريع القائمة.
 
 </ngrx-docs-alert>
 
-# Updating state
+# تحديث الحالة {#updating-state}
 
-ComponentStore can be updated in 3 ways:
+يمكن تحديث ComponentStore بثلاث طرق:
 
-- by calling `setState`.
-- by calling `patchState`.
-- by creating an `updater` and passing inputs through it.
+- باستدعاء `setState`.
+- باستدعاء `patchState`.
+- بإنشاء `updater` وتمرير المدخلات عبره.
 
-## `updater` method
+## الدالة `updater` {#updater-method}
 
-The `updater` method describes HOW the state changes. It takes a pure function with the current state and the value as arguments,
-and should return the new state, updated immutably.
+تصف الدالة `updater` كيف تتغير الحالة (state). وهي تأخذ دالة نقية (pure function) تستقبل الحالة الحالية والقيمة كوسيطين (arguments)،
+ويجب أن تُرجع الحالة الجديدة محدّثة بطريقة immutable.
 
-There could be many updaters within a ComponentStore. They are analogous to "CASE" statements or `on()` functions in `@ngrx/store` reducer.
+قد يوجد عدة updaters داخل ComponentStore واحد. وهي تشبه عبارات "CASE" أو الدوال `on()` في الـ reducer الخاص بـ `@ngrx/store`.
 
 <ngrx-docs-alert type="help">
 
-Using the `updater` method allows developers to extract business logic out of components into services,
-which makes components easier to read and test.
+يتيح استخدام الدالة `updater` للمطوّرين نقل منطق الأعمال من الـ components إلى الـ services،
+مما يجعل الـ components أسهل في القراءة والاختبار.
 
 </ngrx-docs-alert>
 
@@ -46,7 +46,7 @@ export class MoviesStore extends ComponentStore<MoviesState> {
 
 </ngrx-code-example>
 
-Updater then can be called with the values imperatively or could take an Observable.
+يمكن بعد ذلك استدعاء الـ updater بالقيم بأسلوب أمري (imperative)، أو تمرير Observable إليه.
 
 <ngrx-code-example header="movies-page.component.ts">
 
@@ -68,14 +68,13 @@ export class MoviesPageComponent {
 
 </ngrx-code-example>
 
-## `setState` method
+## الدالة `setState` {#setstate-method}
 
-The `setState` method can be called by either providing the object of state type or as a callback.
+يمكن استدعاء الدالة `setState` بتمرير كائن (object) من نوع الحالة (state)، أو بتمرير callback.
 
-When the object is provided it resets the entire state to the provided value. This is also how lazy
-initialization is performed.
+عند تمرير الكائن، تُضبط الحالة كلها من جديد على القيمة الممرَّرة. وبهذه الطريقة أيضًا تتم التهيئة الكسولة (lazy initialization).
 
-The callback approach allows developers to change the state partially.
+أما أسلوب الـ callback فيتيح للمطوّرين تغيير جزء من الحالة.
 
 <ngrx-code-example header="movies-page.component.ts">
 
@@ -111,17 +110,17 @@ export class MoviesPageComponent implements OnInit {
 
 </ngrx-code-example>
 
-## `patchState` method
+## الدالة `patchState` {#patchstate-method}
 
-The `patchState` method can be called by providing a partial state Observable<object>, object, or a partial updater callback.
+يمكن استدعاء الدالة `patchState` بتمرير حالة (state) جزئية على هيئة Observable<object>، أو كائن، أو callback يحدّث جزءًا من الحالة.
 
-When the partial state is provided it patches the state with the provided value.
+عند تمرير الحالة الجزئية، تُدمَج القيمة الممرَّرة في الحالة.
 
-When the partial updater is provided it patches the state with the value returned from the callback.
+وعند تمرير callback التحديث الجزئي، تُدمَج القيمة التي يُرجعها في الحالة.
 
 <ngrx-docs-alert type="inform">
 
-**Note:** The state has to be initialized before any of `patchState` calls, otherwise "not initialized" error will be thrown.
+**ملاحظة:** يجب تهيئة الحالة قبل أي استدعاء لـ `patchState`، وإلا سيُرمى الخطأ "not initialized".
 
 </ngrx-docs-alert>
 

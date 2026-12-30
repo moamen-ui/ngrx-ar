@@ -1,25 +1,24 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package مقتصرة على إصلاح الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# Entity Actions
+# الـ Entity Actions {#entity-actions}
 
-The [`EntityCollectionService`](guide/data/entity-services) dispatches an `EntityAction` to the _NgRx store_ when you call one of its commands to query or update entities in a cached collection.
+يعمل [`EntityCollectionService`](guide/data/entity-services) dispatch لـ `EntityAction` إلى الـ _NgRx store_ عندما تستدعي أحد أوامره لاستعلام الـ entities أو تحديثها في collection مخزَّن مؤقتًا.
 
-## _Action_ and _EntityAction_
+## الـ _Action_ والـ _EntityAction_ {#action-and-entityaction}
 
-A vanilla
-[_NgRx `Action`_](guide/store/actions) is a message.
-The message describes an operation that can change state in the _store_.
+الـ [_NgRx `Action`_](guide/store/actions) العادي هو رسالة.
+تصف هذه الرسالة عملية يمكن أن تغيّر الحالة (state) في الـ _store_.
 
-The _action_'s `type` identifies the operation.
-It's optional `payload` carries the message data necessary to perform the operation.
+يحدد `type` في الـ _action_ العملية.
+وتحمل الخاصية (property) الاختيارية `payload` بيانات الرسالة اللازمة لتنفيذ العملية.
 
-An `EntityAction` is a super-set of the _NgRx `Action`_.
-It has additional properties that guide NgRx Data's handling of the action. Here's the full interface.
+الـ `EntityAction` توسعة لـ _NgRx `Action`_،
+فله خصائص إضافية توجّه طريقة تعامل NgRx Data مع الـ action. وهذه هي الواجهة (interface) الكاملة.
 
 <ngrx-code-example header="EntityAction">
 
@@ -53,102 +52,102 @@ export interface EntityActionPayload<P = any>
 
 </ngrx-code-example>
 
-- `type` - action name, typically generated from the `tag` and the `entityOp`.
-- `entityName` - the name of the entity type.
-- `entityOp` - the name of an entity operation.
-- `data?` - the message data for the action.
-- `correlationId?` - a serializable object (typically a string) for correlating related actions.
-- `isOptimistic?` - true if should perform the action optimistically (before the server responds).
-- `mergeStrategy` - how to merge an entity into the cache. See [Change Tracking](guide/data/entity-change-tracker).
-- `tag?` - the tag to use within the generated type. If not specified, the `entityName` is the tag.
-- `error?` - an unexpected action processing error.
-- `skip?` - true if downstream consumers should skip processing the action.
+- `type` - اسم الـ action، ويُولَّد عادةً من `tag` و`entityOp`.
+- `entityName` - اسم نوع الـ entity.
+- `entityOp` - اسم عملية على الـ entity.
+- `data?` - بيانات الرسالة الخاصة بالـ action.
+- `correlationId?` - كائن (object) serializable، وهو في العادة سلسلة نصية (string)، لربط الـ actions المترابطة.
+- `isOptimistic?` - تكون true إذا كان يجب تنفيذ الـ action بتفاؤل (قبل أن يستجيب الخادم).
+- `mergeStrategy` - كيفية دمج الـ entity في الـ cache. انظر [تتبّع التغييرات](guide/data/entity-change-tracker).
+- `tag?` - الوسم الذي يُستخدم داخل الـ `type` المُولَّد. إن لم يُحدَّد فالوسم هو `entityName`.
+- `error?` - خطأ غير متوقع أثناء معالجة الـ action.
+- `skip?` - تكون true إذا كان على المستهلكين اللاحقين تخطي معالجة الـ action.
 
-The `type` is the only property required by _NgRx_. It is a string that uniquely identifies the action among the set of all the types of actions that can be dispatched to the store.
+الخاصية `type` هي الوحيدة التي يطلبها _NgRx_. وهي سلسلة نصية تحدد الـ action تحديدًا فريدًا بين جميع أنواع الـ actions التي يمكن عمل dispatch لها إلى الـ store.
 
-NgRx Data doesn't care about the `type`. It pays attention to the `entityName` and `entityOp` properties.
+أما NgRx Data فلا يهتم بـ `type`، وإنما ينتبه إلى الخاصيتين `entityName` و`entityOp`.
 
-The `entityName` is the name of the entity type.
-It identifies the _entity collection_ in the NgRx Data cache to which this action applies.
-This name corresponds to [NgRx Data _metadata_](guide/data/entity-metadata) for that collection.
-An entity interface or class name, such as `'Hero'`, is a typical `entityName`.
+الخاصية `entityName` هي اسم نوع الـ entity.
+وهي تحدد الـ _entity collection_ في الـ cache الخاص بـ NgRx Data التي ينطبق عليها هذا الـ action.
+ويقابل هذا الاسم [الـ _metadata_ الخاصة بـ NgRx Data](guide/data/entity-metadata) لتلك الـ collection.
+ومن الأمثلة المعتادة على `entityName` اسم واجهة أو صنف (class) خاص بالـ entity، مثل `'Hero'`.
 
-The `entityOp` identifies the operation to perform on the _entity collection_,
-one of the `EntityOp` enumerations that correspond to one of the
-almost _sixty_ distinct operations that NgRx Data can perform on a collection.
+تحدد الخاصية `entityOp` العملية التي ستُنفَّذ على الـ _entity collection_،
+وهي أحد عناصر التعداد `EntityOp`، وكل منها يقابل واحدة من
+نحو _ستين_ عملية مختلفة يستطيع NgRx Data تنفيذها على collection.
 
-The `data` is conceptually the body of the message.
-Its type and content should fit the requirements of the operation to be performed.
+أما `data` فهي من حيث المفهوم متن الرسالة.
+ويجب أن يناسب نوعها ومحتواها متطلبات العملية التي ستُنفَّذ.
 
-The optional `correlationId?` is an optional serializable object (usually a GUID) that correlates two or more actions such as the action that initiates a server action ("get all heroes") and the subsequent actions that follow after the server action completed ("got heroes successfully" or "error while getting heroes").
+الخاصية الاختيارية `correlationId?` كائن serializable اختياري (يكون عادةً GUID) يربط بين عدة actions، مثل الـ action الذي يبدأ عملية على الخادم ("جلب كل الـ heroes") والـ actions اللاحقة التي تأتي بعد اكتمال تلك العملية ("جُلبت الـ heroes بنجاح" أو "وقع خطأ أثناء جلب الـ heroes").
 
-The optional `mergeStrategy` tells NgRx Data how to "merge" the result of the action into the cache.
-Mostly this is an instruction to the the [Change Tracking](guide/data/entity-change-tracker) sub-system.
+تخبر الخاصية الاختيارية `mergeStrategy` NgRx Data بكيفية "دمج" نتيجة الـ action في الـ cache.
+وهي في الغالب تعليمات موجهة إلى النظام الفرعي [تتبّع التغييرات](guide/data/entity-change-tracker).
 
-The optional `tag` appears in the generated `type` text when the `EntityActionFactory` creates this `EntityAction`.
+تظهر الخاصية الاختيارية `tag` في نص `type` المُولَّد عندما ينشئ `EntityActionFactory` هذا الـ `EntityAction`.
 
-The `entityName` is the default tag that appears between brackets in the formatted `type`,
-e.g., `'[Hero] NgRx Data/query-all'`.
-You can set this tag to identify the purpose of the operation and "who" dispatched it.
-NgRx Data will put your tag between the brackets in the formatted `type`.
+الخاصية `entityName` هي الوسم الافتراضي الذي يظهر بين قوسين في `type` المنسَّق،
+مثل `'[Hero] NgRx Data/query-all'`.
+ويمكنك ضبط هذا الوسم ليبيّن الغرض من العملية و"مَن" عمل لها dispatch.
+وسيضع NgRx Data وسمك بين القوسين في `type` المنسَّق.
 
-The `error` property indicates that something went wrong while processing the action. [See more below](#action-error).
+تشير الخاصية `error` إلى أن خطأ ما حدث أثناء معالجة الـ action. [انظر المزيد أدناه](#action-error).
 
-The `skip` property tells downstream action receivers that they should skip the usual action processing.
-This flag is usually missing and is implicitly false.
-[See more below](#action-skip).
+تخبر الخاصية `skip` الجهات التي تستقبل الـ action لاحقًا بأن عليها تخطي المعالجة المعتادة له.
+وتكون هذه الخاصية غير موجودة في العادة، وقيمتها false ضمنًا.
+[انظر المزيد أدناه](#action-skip).
 
-## _EntityAction_ consumers
+## مستهلكو الـ _EntityAction_ {#entityaction-consumers}
 
-The NgRx Data library ignores the `Action.type`.
-All NgRx Data library behaviors are determined by the `entityName` and `entityOp` properties alone.
+تتجاهل مكتبة NgRx Data القيمة `Action.type`.
+وتتحدد كل سلوكيات المكتبة بالخاصيتين `entityName` و`entityOp` وحدهما.
 
-The NgRx Data `EntityReducer` redirects an action to an `EntityCollectionReducer` based on the `entityName`
-and that reducer processes the action based on the `entityOp`.
+يوجّه `EntityReducer` في NgRx Data الـ action إلى `EntityCollectionReducer` بحسب `entityName`،
+ثم يعالج ذلك الـ reducer الـ action بحسب `entityOp`.
 
-`EntityEffects` intercepts an action if its `entityOp` is among the small set of persistence `EntityAction.entityOp` names.
-The effect picks the right _data service_ for that action's `entityName`, then tells the service to make the appropriate HTTP request and handle the response.
+ويعترض `EntityEffects` الـ action إذا كان `entityOp` فيه ضمن المجموعة الصغيرة من أسماء `EntityAction.entityOp` الخاصة بالحفظ (persistence).
+ثم يختار الـ effect الـ _data service_ المناسب لـ `entityName` في ذلك الـ action، ويطلب منه إرسال طلب (request) HTTP المناسب ومعالجة الاستجابة (response).
 
-## Creating an _EntityAction_
+## إنشاء _EntityAction_ {#creating-an-entityaction}
 
-You can create an `EntityAction` by hand if you wish.
-The NgRx Data library considers _any action_ with an `entityName` and `entityOp` properties to be an `EntityAction`.
+يمكنك إنشاء `EntityAction` يدويًا إن شئت.
+فمكتبة NgRx Data تعدّ _أي action_ يحمل الخاصيتين `entityName` و`entityOp` من نوع `EntityAction`.
 
-The `EntityActionFactory.create()` method helps you create a consistently well-formed `EntityAction` instance
-whose `type` is a string composed from the `tag` (the `entityName` by default) and the `entityOp`.
+تساعدك الدالة `EntityActionFactory.create()` على إنشاء نسخة `EntityAction` سليمة البنية باتساق،
+يكون `type` فيها سلسلة نصية مكوّنة من `tag` (وهو `entityName` افتراضيًا) و`entityOp`.
 
-For example, the default generated `Action.type` for the operation that queries the server for all heroes is `'[Hero] NgRx Data/query-all'`.
+فمثلًا، قيمة `Action.type` المُولَّدة افتراضيًا للعملية التي تستعلم من الخادم عن كل الـ heroes هي `'[Hero] NgRx Data/query-all'`.
 
 <ngrx-docs-alert type="help">
 
-The `EntityActionFactory.create()` method calls the factory's `formatActionType()` method
-to produce the `Action.type` string.
+تستدعي الدالة `EntityActionFactory.create()` الدالة `formatActionType()` التابعة للـ factory
+لتنتج السلسلة النصية `Action.type`.
 
-Because NgRx Data ignores the `type`, you can replace `formatActionType()` with your own method if you prefer a different format
-or provide and inject your own `EntityActionFactory`.
+ولأن NgRx Data يتجاهل `type`، يمكنك استبدال `formatActionType()` بدالتك الخاصة إن فضّلت صيغة مختلفة،
+أو توفير `EntityActionFactory` خاص بك وحقنه.
 
 </ngrx-docs-alert>
 
-Note that **_each entity type has its own \_unique_ `Action` for each operation\_**, as if you had created them individually by hand.
+لاحظ أن **لكل نوع entity `Action` _فريدًا_ خاصًا به لكل عملية**، كما لو أنك أنشأتها واحدًا واحدًا يدويًا.
 
-## Tagging the EntityAction
+## وسم الـ EntityAction {#tagging-the-entityaction}
 
-A well-formed action `type` can tell the reader what changed and
-who changed it.
+يستطيع الـ `type` السليم للـ action أن يخبر القارئ بما تغيّر
+وبمن غيّره.
 
-The NgRx Data library doesn't look at the type of an `EntityAction`,
-only its `entityName` and `entityOp`.
-So you can get the same behavior from several different actions,
-each with its own informative `type`, as long as they share the same
-`entityName` and `entityOp`.
+لا تنظر مكتبة NgRx Data إلى نوع `EntityAction`،
+وإنما إلى `entityName` و`entityOp` فقط.
+لذلك يمكنك الحصول على السلوك نفسه من عدة actions،
+لكل منها `type` مفيد خاص به، ما دامت لها
+`entityName` و`entityOp` نفسيهما.
 
-The optional `tag` parameter of the `EntityActionFactory.create()` method makes
-it easy to produce meaningful _EntityActions_.
+يسهّل المعامل (parameter) الاختياري `tag` في الدالة `EntityActionFactory.create()`
+إنتاج _EntityActions_ ذات معنى.
 
-You don't have to specify a tag. The `entityName` is the default tag that appears between brackets in the formatted `type`,
-e.g., `'[Hero] NgRx Data/query-all'`.
+ليس عليك تحديد وسم. فالوسم الافتراضي هو `entityName`، ويظهر بين قوسين في `type` المنسَّق،
+مثل `'[Hero] NgRx Data/query-all'`.
 
-Here's an example that uses the injectable `EntityActionFactory` to construct the default "query all heroes" action.
+وهذا مثال يستخدم `EntityActionFactory` الـ injectable لبناء الـ action الافتراضي "استعلم عن كل الـ heroes".
 
 ```typescript
 const action = this.entityActionFactory.create<Hero>(
@@ -159,22 +158,22 @@ const action = this.entityActionFactory.create<Hero>(
 store.dispatch(action);
 ```
 
-Thanks to the NgRx Data _Effects_, this produces _two_ actions in the log, the first to initiate the request and the second with the successful response:
+بفضل الـ _Effects_ في NgRx Data، ينتج عن هذا _اثنان_ من الـ actions في السجل: الأول يبدأ الطلب، والثاني يحمل الاستجابة الناجحة:
 
 ```typescript
 [Hero] ngrx/data/query-all
 [Hero] ngrx/data/query-all/success
 ```
 
-This default `entityName` tag identifies the action's target entity collection.
-But you can't understand the _context_ of the action from these log entries. You don't know who dispatched the action or why.
-The action `type` is too generic.
+يحدد الوسم الافتراضي `entityName` الـ entity collection المستهدفة بالـ action.
+لكنك لا تستطيع فهم _سياق_ الـ action من إدخالات السجل هذه، فلا تعرف مَن عمل dispatch للـ action ولا لماذا.
+فالـ `type` للـ action عام أكثر من اللازم.
 
-You can create a more informative action by providing a tag that
-better describes what is happening and also make it easier to find
-where that action is dispatched by your code.
+يمكنك إنشاء action أكثر فائدة بتحديد وسم
+يصف ما يحدث بصورة أفضل، وبهذا يسهل أيضًا العثور على
+المكان الذي تعمل فيه شيفرتك dispatch لذلك الـ action.
 
-For example,
+مثال على ذلك:
 
 ```typescript
 const action = this.entityActionFactory.create<Hero>(
@@ -187,20 +186,20 @@ const action = this.entityActionFactory.create<Hero>(
 store.dispatch(action);
 ```
 
-The action log now looks like this:
+ويبدو سجل الـ actions الآن هكذا:
 
 ```typescript
 [Load Heroes On Start] ngrx/data/query-all
 [Load Heroes On Start] ngrx/data/query-all/success
 ```
 
-### Handcrafted _EntityAction_
+### _EntityAction_ مكتوب يدويًا {#handcrafted-entityaction}
 
-You don't have to create entity actions with the `EntityActionFactory`.
-Any action object with an `entityName` and `entityOp` property is
-an entity action, as explained [below](#where-are-the-entityactions).
+لا يلزمك إنشاء الـ entity actions بواسطة `EntityActionFactory`.
+فأي كائن (object) action له الخاصيتان `entityName` و`entityOp` هو
+entity action، كما هو موضح [أدناه](#where-are-the-entityactions?).
 
-The following example creates the initiating "query all heroes" action by hand.
+ينشئ المثال التالي الـ action الذي يبدأ عملية "استعلم عن كل الـ heroes" يدويًا.
 
 ```typescript
 const action = {
@@ -212,109 +211,109 @@ const action = {
 store.dispatch(action);
 ```
 
-It triggers the HTTP request via _NgRx Data effects_, as in the previous examples.
+وهو يطلق طلب HTTP عبر _NgRx Data effects_، كما في الأمثلة السابقة.
 
-Just be aware that _NgRx Data effects_ uses the `EntityActionFactory` to create the second, success Action.
-Without the `tag` property, it produces a generic success action.
+لكن انتبه إلى أن _NgRx Data effects_ تستخدم `EntityActionFactory` لإنشاء الـ Action الثاني، أي action النجاح.
+وبدون الخاصية `tag` ينتج action نجاح عام.
 
-The log of the two action types will look like this:
+سيبدو سجل نوعَي الـ action هكذا:
 
 ```sh
 some/arbitrary/action/type
 [Hero] NgRx Data/query-all-success
 ```
 
-## Where are the _EntityActions_?
+## أين الـ _EntityActions_؟ {#where-are-the-entityactions?}
 
-In an NgRx Data app, the NgRx Data library creates and dispatches _EntityActions_ for you.
+في تطبيق NgRx Data تنشئ مكتبة NgRx Data الـ _EntityActions_ وتعمل لها dispatch نيابة عنك.
 
-_EntityActions_ are largely invisible when you call the [`EntityCollectionService`](guide/data/entity-services) API.
-You can see them in action with the
-[NgRx store dev-tools](guide/store-devtools).
+والـ _EntityActions_ غير ظاهرة في الغالب عندما تستخدم الـ API الخاص بـ [`EntityCollectionService`](guide/data/entity-services).
+ويمكنك رؤيتها أثناء العمل عبر
+[الـ devtools الخاصة بـ NgRx store](guide/store-devtools).
 
-## Why this matters
+## لماذا هذا مهم {#why-this-matters}
 
-In an ordinary _NgRx_ application, you hand-code every `Action` for every _state_ in the store
-as well as the [reducers](guide/store/reducers)
-that process those _actions_.
+في تطبيق _NgRx_ عادي، تكتب يدويًا كل `Action` لكل حالة (state) في الـ store،
+وكذلك [الـ reducers](guide/store/reducers)
+التي تعالج تلك الـ _actions_.
 
-It takes many _actions_, a complex _reducer_, and the help of an NgRx [Effect](guide/effects) to manage queries and saves for a _single_ entity type.
+ويلزمك كثير من الـ _actions_، وreducer معقد، ومساعدة [Effect](guide/effects) في NgRx لإدارة عمليات الاستعلام والحفظ لنوع entity _واحد_.
 
-The NgRx [Entity](guide/entity) library makes the job considerably easier.
+وتجعل مكتبة [Entity](guide/entity) في NgRx هذه المهمة أسهل بكثير.
 
 <ngrx-docs-alert type="help">
 
-The NgRx Data library internally delegates much of the heavy lifting to NgRx _Entity_.
+تفوّض مكتبة NgRx Data داخليًا جزءًا كبيرًا من العمل الشاق إلى _Entity_ في NgRx.
 
 </ngrx-docs-alert>
 
-But you must still write a lot of code for each entity type.
-You're expected to create _eight actions_ per entity type and
-write a _reducer_ that responds to these eight actions by calling eight methods of an NgRx [_EntityAdapter_](guide/entity/adapter#adapter-collection-methods).
+لكن يبقى عليك كتابة كثير من الشيفرة لكل نوع entity.
+فالمتوقع منك أن تنشئ _ثمانية actions_ لكل نوع entity،
+وتكتب _reducer_ يستجيب لهذه الـ actions الثمانية باستدعاء ثماني دوال (functions) من [_EntityAdapter_](guide/entity/adapter#adapter-collection-methods) في NgRx.
 
-These artifacts only address the _cached_ entity collection.
+وهذه العناصر تتناول الـ entity collection _المخزَّنة مؤقتًا_ فقط.
 
-You may write as many as _eighteen additional actions_ to support a typical complement of asynchronous CRUD (Create, Retrieve, Update, Delete) operations. You'll have to dispatch them to the store where you'll process them with more _reducer_ methods and _effects_ that you must also hand code.
+وقد تكتب ما يصل إلى _ثمانية عشر action إضافيًا_ لدعم المجموعة المعتادة من عمليات CRUD غير المتزامنة (asynchronous): الإنشاء (Create) والجلب (Retrieve) والتحديث (Update) والحذف (Delete). وعليك أن تعمل لها dispatch إلى الـ store، حيث تعالجها بدوال reducer إضافية وبـ _effects_ يجب أن تكتبها يدويًا أيضًا.
 
-With vanilla _NgRx_, you'll go through this exercise for _every entity type_.
-That's a lot of code to write, test, and maintain.
+ومع _NgRx_ العادي ستكرر هذا العمل لـ _كل نوع entity_.
+وهذا كثير من الشيفرة التي عليك كتابتها واختبارها وصيانتها.
 
-With the help of NgRx Data, you don't write any of it.
-NgRx Data creates the _actions_ and the _dispatchers_, _reducers_, and _effects_ that respond to those actions.
+أما بمساعدة NgRx Data فلا تكتب منها شيئًا.
+إذ ينشئ NgRx Data الـ _actions_ والـ _dispatchers_ والـ _reducers_ والـ _effects_ التي تستجيب لتلك الـ actions.
 
 <a id="action-error"></a>
 
-## _EntityAction.error_
+## _EntityAction.error_ {#entityaction.error}
 
-The presence of an `EntityAction.error` property indicates that something bad happened while processing the action.
+وجود الخاصية `EntityAction.error` يدل على أن أمرًا سيئًا وقع أثناء معالجة الـ action.
 
-An `EntityAction` should be immutable. The `EntityAction.error` property is the _only_ exception and is strictly an internal property of the NgRx Data system.
-You should rarely (if ever) set it yourself.
+يجب أن يكون `EntityAction` كائنًا (object) immutable. والخاصية `EntityAction.error` هي الاستثناء _الوحيد_، وهي خاصية (property) داخلية بحتة في نظام NgRx Data.
+وينبغي ألا تضبطها بنفسك إلا نادرًا جدًا، إن فعلت ذلك أصلًا.
 
-The primary use case for `error` is to catch reducer exceptions.
-_NgRx_ stops subscribing to reducers if one of them throws an exception.
-Catching reducer exceptions allows the application to continue operating.
+الاستخدام الأساسي لـ `error` هو التقاط الاستثناءات (exceptions) في الـ reducers.
+إذ يتوقف _NgRx_ عن عمل subscribe في الـ reducers إذا رمى أحدها استثناءً.
+والتقاط استثناءات الـ reducers يسمح للتطبيق بمواصلة العمل.
 
-NgRx Data traps an error thrown by an `EntityCollectionReducer` and sets the `EntityAction.error` property to the caught error object.
+يلتقط NgRx Data الخطأ الذي يرميه `EntityCollectionReducer` ويضبط الخاصية `EntityAction.error` على كائن الخطأ الملتقَط.
 
-The `error` property is important when the errant action is a _persistence action_ (such as `SAVE_ADD_ONE`).
-The `EntityEffects` will see that such an action has an error and will return the corresponding failure action (`SAVE_ADD_ONE_ERROR`) immediately, without attempting an HTTP request.
+وتكتسب الخاصية `error` أهمية حين يكون الـ action المعيب _action حفظ_ (مثل `SAVE_ADD_ONE`).
+ففي هذه الحالة يرى `EntityEffects` أن هذا الـ action فيه خطأ، فيُرجع فورًا action الفشل المقابل له (`SAVE_ADD_ONE_ERROR`) دون محاولة إرسال طلب HTTP.
 
 <ngrx-docs-alert type="inform">
 
-This is the only way we've found to prevent a bad action from getting through the effect and triggering an HTTP request.
+هذه هي الطريقة الوحيدة التي وجدناها لمنع action معيب من المرور عبر الـ effect وإطلاق طلب HTTP.
 
 </ngrx-docs-alert>
 
 <a id="action-skip"></a>
 
-## _EntityAction.skip_
+## _EntityAction.skip_ {#entityaction.skip}
 
-The `skip` property tells downstream action receivers that they should skip the usual action processing.
-This flag is usually missing and is implicitly false.
+تخبر الخاصية `skip` الجهات التي تستقبل الـ action لاحقًا بأن عليها تخطي المعالجة المعتادة له.
+وتكون هذه الخاصية (property) غير موجودة في العادة، وقيمتها false ضمنًا.
 
-The NgRx Data sets `skip=true` when you try to delete a new entity that has not been saved.
-When the `EntityEffects.persist$` method sees this flag set true on the `EntityAction` envelope,
-it skips the HTTP request and dispatches an appropriate `_SUCCESS` action with the
-original request payload.
+يضبط NgRx Data القيمة `skip=true` عندما تحاول حذف entity جديد لم يُحفظ.
+وعندما ترى الدالة `EntityEffects.persist$` أن هذه الخاصية مضبوطة على true في غلاف `EntityAction`،
+تتخطى طلب HTTP وتعمل dispatch لـ action `_SUCCESS` المناسب مع
+الـ payload الأصلي للطلب.
 
-This feature allows NgRx Data to avoid making a DELETE request when you try to delete an entity
-that has been added to the collection but not saved.
-Such a request would have failed on the server because there is no such entity to delete.
+وتتيح هذه الميزة لـ NgRx Data تجنّب إرسال طلب DELETE عندما تحاول حذف entity
+أُضيف إلى الـ collection ولم يُحفظ.
+فمثل هذا الطلب كان سيفشل على الخادم لأنه لا يوجد entity بهذا الوصف ليُحذف.
 
-See the [`EntityChangeTracker`](guide/data/entity-change-tracker) page for more about change tracking.
+انظر صفحة [`EntityChangeTracker`](guide/data/entity-change-tracker) للمزيد عن تتبّع التغييرات.
 
 <a id="entity-cache-actions"></a>
 
-## EntityCache-level actions
+## الـ actions على مستوى EntityCache {#entitycache-level-actions}
 
-A few actions target the entity cache as a whole.
+تستهدف بعض الـ actions الـ entity cache ككل.
 
-`SET_ENTITY_CACHE` replaces the entire cache with the object in the action payload,
-effectively re-initializing the entity cache to a known state.
+يستبدل `SET_ENTITY_CACHE` الـ cache كله بالكائن (object) الموجود في الـ payload الخاص بالـ action،
+فيعيد تهيئة الـ entity cache فعليًا إلى حالة (state) معروفة.
 
-`MERGE_ENTITY_CACHE` replaces specific entity collections in the current entity cache
-with those collections present in the action payload.
-It leaves the other current collections alone.
+ويستبدل `MERGE_ENTITY_CACHE` الـ entity collections المحددة في الـ entity cache الحالي
+بتلك الموجودة في الـ payload الخاص بالـ action،
+ويترك بقية الـ collections الحالية كما هي.
 
-Learn about them in the "[EntityReducer](guide/data/entity-reducer#entity-cache-actions)" document.
+تعرّف عليها في وثيقة "[EntityReducer](guide/data/entity-reducer#entity-cache-actions)".

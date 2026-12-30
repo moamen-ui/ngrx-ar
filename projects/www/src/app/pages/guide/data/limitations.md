@@ -1,87 +1,87 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# NgRx Data Limitations
+# قيود NgRx Data {#ngrx-data-limitations}
 
-The NgRx Data library lacks many capabilities of a [full-featured entity management](#alternatives) system.
+تفتقر مكتبة NgRx Data إلى كثير من إمكانات نظام [إدارة entities متكامل](#alternatives).
 
-You may be able to work-around some of the limitations without too much effort,
-particularly when the shortcomings are a problem for just a few entity types.
+وقد تتمكن من التحايل على بعض هذه القيود دون جهد كبير،
+خصوصًا حين تكون العيوب مشكلة في عدد قليل من أنواع الـ entities فقط.
 
-This page lists many of the serious limitations we've recognized ourselves.
+تسرد هذه الصفحة كثيرًا من القيود الجادة التي لاحظناها بأنفسنا.
 
-If curing them were easy, we'd have done so already.
-Sometimes there are acceptable, well-known solutions that just take a little more effort.
-Some solutions are too complicated or perform poorly.
-In some cases, we have no good ideas at all.
+لو كان علاجها سهلًا لفعلنا ذلك من قبل.
+فأحيانًا توجد حلول مقبولة ومعروفة جيدًا لكنها تتطلب جهدًا أكبر قليلًا.
+وبعض الحلول معقد أكثر من اللازم أو ضعيف الأداء.
+وفي بعض الحالات لا تتوفر لدينا أي أفكار جيدة.
 
-If there's enough interest in this NgRx Data, we'd like to tackle some of these problems.
-We could use your help.
+وإذا وُجد اهتمام كافٍ بـ NgRx Data هذا، فنحن نرغب في معالجة بعض هذه المشكلات.
+ونحتاج إلى مساعدتك.
 
-## Deep entity cloning
+## النسخ العميق للـ entities {#deep-entity-cloning}
 
-This library (like the NgRx [Entity](guide/entity) library
-on which it depends) assumes that entity property values
-are simple data types such as strings, numbers, and dates.
+تفترض هذه المكتبة (مثل مكتبة NgRx [Entity](guide/entity)
+التي تعتمد عليها) أن قيم خصائص (properties) الـ entities
+أنواع بيانات بسيطة مثل السلاسل النصية (strings) والأرقام والتواريخ.
 
-Nothing enforces that assumption.
-Many web APIs return entity data with complex properties.
-A property value could be a _value type_ (e.g., a _money type_ that combines a currency indicator and an amount).
-It could have a nested structure (e.g., an address).
+ولا شيء يفرض هذا الافتراض.
+فكثير من الـ web APIs تُرجع بيانات entities ذات خصائص معقدة.
+وقد تكون قيمة الخاصية _نوعًا قيميًا (value type)_ (مثل _نوع المال_ الذي يجمع بين مؤشر العملة والمبلغ).
+وقد تكون ذات بنية متداخلة (nested) (مثل العنوان).
 
-This library shallow-clones the entity data in the collections.
-It doesn't clone complex, nested, or array properties.
-You'll have to do the deep equality tests and cloning yourself _before_ asking NgRx Data to save data.
+تنسخ هذه المكتبة بيانات الـ entities في الـ collections نسخًا سطحيًا (shallow clone).
+ولا تنسخ الخصائص المعقدة أو المتداخلة أو المصفوفات (arrays).
+وعليك أنت إجراء اختبارات المساواة العميقة والنسخ العميق _قبل_ أن تطلب من NgRx Data حفظ البيانات.
 
-## Non-normalized server responses
+## استجابات الخادم غير المسطّحة {#non-normalized-server-responses}
 
-Many query APIs return an entity bundle with data for many different entity types.
+تُرجع كثير من الـ query APIs حزمة entities تضم بيانات لأنواع entities مختلفة كثيرة.
 
-This library only handles responses with a single entity or an array of entities of the same type.
-When you adopt the _redux_ pattern, you're expected to "normalize" the entity data
-as you would a _relational database_.
+لا تتعامل هذه المكتبة إلا مع الاستجابات (responses) التي تحتوي على entity واحد أو على مصفوفة (array) من الـ entities من النوع نفسه.
+وعندما تعتمد نمط _redux_، يُتوقع منك أن «تسطّح» بنية (normalize) بيانات الـ entities
+كما تفعل في _قاعدة بيانات علائقية_.
 
-This library lacks the tools to help you disaggregate and normalize server response data.
+وتفتقر هذه المكتبة إلى الأدوات التي تساعدك على تفكيك بيانات استجابة الخادم وتسطيحها.
 
-## Entity relationships and navigation
+## علاقات الـ entities والتنقل بينها {#entity-relationships-and-navigation}
 
-Entities are often related to each other via _foreign keys_.
-These relationships can be represented as a directed graph, often with cycles.
+ترتبط الـ entities ببعضها غالبًا عبر _المفاتيح الخارجية (foreign keys)_.
+ويمكن تمثيل هذه العلاقات برسم بياني موجَّه، وفيه دورات في أحيان كثيرة.
 
-This library is unaware of _relationships_ and _foreign keys_ that may be implicit in the entity data.
-It's up to you to make something out of those relationships and keys.
+لا تعرف هذه المكتبة _العلاقات_ و_المفاتيح الخارجية_ التي قد تكون ضمنية في بيانات الـ entities.
+وعليك أنت أن تستفيد من هذه العلاقات والمفاتيح بنفسك.
 
-It's not easy to represent relationships.
+وتمثيل العلاقات ليس سهلًا.
 
-A `Customer` entity could have a one-to-many relationship with `Order` entities.
-The `Order` entity has an `order.customer` property whose value is the primary key
-of its parent `Customer`.
+فقد تكون للـ entity من النوع `Customer` علاقة واحد إلى متعدد مع الـ entities من النوع `Order`.
+وللـ entity من النوع `Order` خاصية `order.customer` قيمتها المفتاح الأساسي
+للـ `Customer` الأب.
 
-Each `Order` has related `LineItems`.
-A `LineItems` has a one-to-one relationship with `Product`.
-And so it goes.
+ولكل `Order` عناصر `LineItems` مرتبطة به.
+وللـ `LineItems` علاقة واحد إلى واحد مع `Product`.
+وهكذا دواليك.
 
-There are other cardinalities to consider (one-to-zero, one-to-zero-or-many, many-to-many, etc.).
-A good solution would include an extension of the `EntityMetadata` that identified relationships, their cardinalities, and their foreign keys.
+وهناك أنواع أخرى من العلاقات (cardinalities) يجب النظر فيها (واحد إلى صفر، واحد إلى صفر أو متعدد، متعدد إلى متعدد، وغيرها).
+ويتطلب الحل الجيد توسيع `EntityMetadata` بحيث يحدد العلاقات وأنواعها ومفاتيحها الخارجية.
 
-It can be convenient to construct classes for `Customer` and `Order` that have
-properties for navigating between them (_navigation properties_).
-The domain logic for the model may argue for unidirectional navigations in some cases
-and bi-directional navigations in others.
+وقد يكون مناسبًا بناء أصناف (classes) لـ `Customer` و`Order`
+فيها خصائص (properties) للتنقل بين الـ entities (_navigation properties_).
+وقد يرجّح منطق المجال في النموذج التنقل في اتجاه واحد في بعض الحالات
+والتنقل في الاتجاهين في حالات أخرى.
 
-We have to be prepared for any load order.
-The _orders_ could arrive before their parent _customers_.
-A good solution would tolerate that, making connections and breaking them again
-as entities enter and leave the cache.
+ويجب أن نكون مستعدين لأي ترتيب للتحميل.
+فقد تصل _الطلبات (orders)_ قبل _العملاء (customers)_ الذين تتبعهم.
+والحل الجيد يتسامح مع ذلك، فيُنشئ الروابط ويفكّها من جديد
+كلما دخلت الـ entities إلى الـ cache وخرجت منه.
 
-There will be long chains of navigations (`Customer <-> Order <-> <-> LineItem <-> Product <-> Supplier`).
-How should these be implemented?
+وستوجد سلاسل تنقل طويلة (`Customer <-> Order <-> <-> LineItem <-> Product <-> Supplier`).
+فكيف ينبغي تنفيذها؟
 
-One approach is to combine _Observable selector_ properties like this
+أحد الأساليب هو الجمع بين خصائص _selectors من نوع Observable_ هكذا
 
 ```typescript
 orders$ = combineLatest([currentCustomerId$, orders$]).pipe(
@@ -93,69 +93,69 @@ orders$ = combineLatest([currentCustomerId$, orders$]).pipe(
 
 <ngrx-docs-alert type="help">
 
-We'll explore this and rival approaches in a future documentation update.
+سنستكشف هذا الأسلوب والأساليب المنافسة له في تحديث لاحق للتوثيق.
 
 </ngrx-docs-alert>
 
-## Client-side primary key generation
+## توليد المفتاح الأساسي من جهة العميل {#client-side-primary-key-generation}
 
-You are responsible for setting the primary key of an entity you create.
+أنت المسؤول عن تعيين المفتاح الأساسي لأي entity تنشئها.
 
-If the server supplies the key, you can send the new entity to the server
-and rely on the server to send the entity back with its assigned key.
-It's up to you to orchestrate that cycle.
+إذا كان الخادم هو من يوفّر المفتاح، فيمكنك إرسال الـ entity الجديد إلى الخادم
+والاعتماد عليه ليعيده إليك مع المفتاح الذي عيّنه له.
+وعليك أنت تنسيق هذه الدورة.
 
-It's far better if the client assigns the key.
-You can create new records offline or recover if your connection to the server
-breaks inconveniently during the save.
+والأفضل بكثير أن يعيّن العميل المفتاح.
+فبذلك تستطيع إنشاء سجلات جديدة دون اتصال، أو التعافي إذا انقطع اتصالك بالخادم
+في وقت غير مناسب أثناء الحفظ.
 
-It's easy to generate a new _guid_ (or _uuid_) key.
-It's much harder to generate integer or semantic keys because
-you need a foolproof way to enforce uniqueness.
+ومن السهل توليد مفتاح _guid_ (أو _uuid_) جديد.
+أما توليد مفاتيح عددية أو دلالية فأصعب كثيرًا،
+لأنك تحتاج إلى طريقة محكمة تضمن عدم تكرارها.
 
-Server-supplied keys greatly complicate maintenance of a cache of inter-related entities.
-You'll have to find a way to hold the related entities together until you can save them.
+والمفاتيح التي يوفّرها الخادم تعقّد كثيرًا صيانة cache من الـ entities المترابطة.
+فعليك أن تجد طريقة لإبقاء الـ entities المرتبطة معًا إلى أن تتمكن من حفظها.
 
-Temporary-key generation is one approach. It requires complex key-fixup logic
-to replace the temporary keys in _foreign key properties_
-with the server-supplied permanent keys.
+وتوليد المفاتيح المؤقتة أحد الأساليب. لكنه يتطلب منطقًا معقدًا لتصحيح المفاتيح (key-fixup)
+يستبدل المفاتيح المؤقتة في _خصائص (properties) المفاتيح الخارجية_
+بالمفاتيح الدائمة التي يوفّرها الخادم.
 
-## Data integrity rules
+## قواعد سلامة البيانات {#data-integrity-rules}
 
-Entities are often governed by intra- and inter-entity validation rules.
-The `Customer.name` property may be required.
-The `Order.shipDate` must be after the `Order.orderDate`.
-The parent `Order` of a `LineItem` may have to exist.
+تحكم الـ entities في الغالب قواعد تحقق داخل الـ entity الواحد وبين الـ entities.
+فقد تكون الخاصية `Customer.name` مطلوبة.
+ويجب أن يكون `Order.shipDate` بعد `Order.orderDate`.
+وقد يجب أن يوجد الـ `Order` الأب لأي `LineItem`.
 
-You can weave validation rules into your application logic
-but you'll have to do so without the help of the `NgRx Data` library.
+يمكنك دمج قواعد التحقق في منطق تطبيقك،
+لكن عليك فعل ذلك دون مساعدة مكتبة `NgRx Data`.
 
-It would be great if the library knew about the rules (in `EntityMetadata`?), ran the validation rules at appropriate times, displayed validation errors on screen, and prevented the save of entities with errors.
+وسيكون رائعًا لو عرفت المكتبة هذه القواعد (في `EntityMetadata` مثلًا)، ونفّذت قواعد التحقق في الأوقات المناسبة، وعرضت أخطاء التحقق على الشاشة، ومنعت حفظ الـ entities التي فيها أخطاء.
 
-These might be features in a future version of this library.
+وقد تصبح هذه ميزات في إصدار مستقبلي من هذه المكتبة.
 
 <a name="serialization"></a>
 
-## Server/client entity mapping
+## مطابقة الـ entities بين الخادم والعميل {#server-client-entity-mapping}
 
-The representation of an entity on the server may be different than on the client.
+قد يختلف تمثيل الـ entity على الخادم عنه على العميل.
 
-Perhaps the camelCased property names on the client-side entity are PascalCased on the server.
-Maybe a server-side property is spelled differently than on the client.
-Maybe the client entity should have some properties that don't belong on the server entity (or vice-versa).
+ربما تكون أسماء الخصائص (properties) في الـ entity على العميل بصيغة camelCase بينما هي على الخادم بصيغة PascalCase.
+وربما تُكتب خاصية على الخادم بإملاء مختلف عنه على العميل.
+وربما ينبغي أن تحتوي الـ entity على العميل خصائص لا مكان لها في الـ entity على الخادم (أو العكس).
 
-Today you could transform the data in both directions with [`HttpClient` interceptors](https://angular.dev/guide/http/interceptors).
-But this seems like a problem that would be more easily and transparently addressed as a feature of `NgRx Data`.
+يمكنك اليوم تحويل البيانات في الاتجاهين بـ [`HttpClient` interceptors](https://angular.dev/guide/http/interceptors).
+لكن يبدو أن هذه مشكلة يسهل علاجها وبشفافية أكبر لو كانت ميزة في `NgRx Data`.
 
-## No request concurrency checking
+## لا فحص لتزامن الطلبات {#no-request-concurrency-checking}
 
-The user saves a new `Customer`, followed by a query for all customers.
-Is the new customer in the query response?
+يحفظ المستخدم `Customer` جديدًا، ثم يستعلم عن كل العملاء.
+فهل يظهر العميل الجديد في استجابة الاستعلام؟
 
-`NgRx Data` does not coordinate save and query requests and does not guarantee order of responses.
+لا ينسّق `NgRx Data` بين طلبات الحفظ وطلبات الاستعلام، ولا يضمن ترتيب وصول الاستجابات.
 
-You'll have to manage that yourself.
-Here's some pseudo-code that might do that for the previous example:
+وعليك أن تتولى ذلك بنفسك.
+وفيما يلي شيفرة وهمية (pseudo-code) قد تفعل ذلك في المثال السابق:
 
 ```javascript
 // add new customer, then query all customers
@@ -165,57 +165,57 @@ customerService
   .subscribe((custs) => (this.customers = custs));
 ```
 
-The same reasoning applies to _any_ request that must follow in a precise sequence.
+والمنطق نفسه ينطبق على _أي_ طلب يجب أن يأتي بترتيب دقيق.
 
-## No update concurrency checking
+## لا فحص لتزامن التحديثات {#no-update-concurrency-checking}
 
-There is no intrinsic mechanism to enforce concurrency checks when updating a record even if the record contains a concurrency property.
+لا توجد آلية مدمجة تفرض فحص التزامن (concurrency) عند تحديث سجل، حتى لو كان في السجل خاصية (property) للتزامن.
 
-For example, the user saves a change to the customer's address from "123 Main Street" to "45 Elm Avenue".
-Then the user changes and saves the address again to "89 Bower Road".
-Another user changes the same address to "67 Maiden Lane".
+فمثلًا، يحفظ المستخدم تغييرًا في عنوان العميل من «123 Main Street» إلى «45 Elm Avenue».
+ثم يغيّر العنوان ويحفظه مرة أخرى إلى «89 Bower Road».
+ويغيّر مستخدم آخر العنوان نفسه إلى «67 Maiden Lane».
 
-What's the actual address in the database? What's the address in the user's cache?
+فما العنوان الفعلي في قاعدة البيانات؟ وما العنوان في الـ cache لدى المستخدم؟
 
-It could be any of the three addresses depending on when the server saw them and when the responses arrived.
-You cannot know.
+قد يكون أيًا من العناوين الثلاثة بحسب وقت رؤية الخادم لها ووقت وصول الاستجابات.
+ولا يمكنك أن تعرف.
 
-Many applications maintain a concurrency property that guards against updating an entity
-that was updated by someone else.
-The `NgRx Data` library is unaware of this protocol.
-You'll have to manage concurrency yourself.
+وتحتفظ تطبيقات كثيرة بخاصية للتزامن تحمي من تحديث entity
+سبق أن حدّثه شخص آخر.
+ولا تعرف مكتبة `NgRx Data` هذا البروتوكول.
+وعليك أن تدير التزامن بنفسك.
 
-## No offline capability
+## لا دعم للعمل دون اتصال {#no-offline-capability}
 
-NgRx Data lacks support for accumulating changes while the application is offline and then saving those changes to the server when connectivity is restored.
+لا يدعم NgRx Data تجميع التغييرات أثناء عمل التطبيق دون اتصال، ثم حفظها على الخادم عند عودة الاتصال.
 
-The _NgRx_ system has some of the ingredients of an offline capability.
-Actions are immutable and serializable so they can be stashed in browser storage of some kind while offline and replayed later.
+في نظام _NgRx_ بعض مقومات هذه القدرة.
+فالـ actions immutable وserializable، فيمكن تخزينها في تخزين المتصفح بنوع ما أثناء انقطاع الاتصال ثم إعادة تشغيلها لاحقًا.
 
-But there are far more difficult problems to overcome than just recording changes for playback.
-NgRx Data makes no attempt to address these problems.
+لكن هناك مشكلات أصعب بكثير يجب التغلب عليها، لا يكفي فيها تسجيل التغييرات لإعادة تشغيلها.
+ولا يحاول NgRx Data معالجة هذه المشكلات.
 
-## Query language
+## لغة الاستعلام {#query-language}
 
-Servers often offer a sophisticated query API for selecting entities from the server, sorting them on the server, grabbing related entities at the same time, and reducing the number of downloaded fields.
+كثيرًا ما تقدّم الخوادم query API متطورًا لاختيار الـ entities منها وترتيبها على الخادم وجلب الـ entities المرتبطة بها في الوقت نفسه وتقليل الحقول التي تُنزَّل.
 
-This library's `getWithQuery()` command takes a query specification in the form of a _parameter/value_ map or a URL query string.
+يأخذ الأمر `getWithQuery()` في هذه المكتبة مواصفات الاستعلام على شكل خريطة _معاملات (parameters) وقيم_ أو سلسلة استعلام URL.
 
-There is no apparatus for composing queries or sending them to the server except as a query string.
+وليست هناك أي أداة لتركيب الاستعلامات أو إرسالها إلى الخادم إلا بصيغة سلسلة استعلام.
 
 <a id="alternatives"></a>
 
-## An alternative to NgRx Data
+## بديل لـ NgRx Data {#an-alternative-to-ngrx-data}
 
-[BreezeJS](http://www.getbreezenow.com/breezejs) is a free, open source,
-full-featured entity management library that overcomes (almost) all of the
-limitations described above.
-Many Angular (and AngularJS) applications use _Breeze_ today.
+[BreezeJS](http://www.getbreezenow.com/breezejs) مكتبة مجانية مفتوحة المصدر
+لإدارة الـ entities، وهي متكاملة الإمكانات، وتتجاوز (تقريبًا) كل
+القيود الموضحة أعلاه.
+وتستخدم تطبيقات Angular (وAngularJS) كثيرة _Breeze_ اليوم.
 
-It's not the library for you if you **_require_** a small library that adheres to _reactive_, _immutable_, _redux-like_ principles.
+وهي ليست المكتبة المناسبة لك إذا كنت **_تشترط_** مكتبة صغيرة تلتزم بمبادئ _تفاعلية (reactive)_ و_immutable_ و_شبيهة بـ redux_.
 
 <ngrx-docs-alert type="help">
 
-Disclosure: one of the NgRx Data authors, Ward Bell, is an original core Breeze contributor.
+إفصاح: أحد مؤلفي NgRx Data، وهو Ward Bell، من المساهمين الأساسيين الأصليين في Breeze.
 
 </ngrx-docs-alert>

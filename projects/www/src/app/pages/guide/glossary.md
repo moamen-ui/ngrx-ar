@@ -61,7 +61,7 @@
 | standalone | مستقل | component أو directive أو pipe لا يحتاج إلى module ليعمل. |
 | template | قالب | شيفرة HTML التي تحدد واجهة الـ component. |
 
-## RxJS ومصطلحات عامة {#rxjs-and-general-terms}
+## مصطلحات RxJS ومصطلحات عامة {#rxjs-and-general-terms}
 
 | المصطلح | المقابل العربي | المعنى |
 |---|---|---|

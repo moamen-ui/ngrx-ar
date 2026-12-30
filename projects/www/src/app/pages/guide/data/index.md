@@ -1,72 +1,72 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# @ngrx/data
+# @ngrx/data {#ngrx-data}
 
-NgRx Data is an extension that offers a gentle introduction to NgRx by simplifying management of **entity data** while reducing the amount of explicitness.
+NgRx Data امتداد يقدّم مدخلًا سلسًا إلى NgRx، إذ يبسّط إدارة **بيانات الـ entities (entity data)** ويقلّل من الحاجة إلى كتابة كل شيء بصورة صريحة.
 
-## Introduction
+## مقدمة {#introduction}
 
-Many applications have substantial _domain models_ with 10s or 100s of entity types.
+لدى كثير من التطبيقات _domain models_ ضخمة تضم عشرات أو مئات من أنواع الـ entities.
 
-Such applications typically create, retrieve, update, and delete entity data that are "persisted" in a database of some sort, hosted on a remote server.
+تقوم هذه التطبيقات عادةً بإنشاء بيانات الـ entities وقراءتها وتعديلها وحذفها، وهذه البيانات «محفوظة» (persisted) في قاعدة بيانات من نوع ما، مستضافة على خادم (server) بعيد.
 
-Developers who build these apps with the NgRx [Store](guide/store), [Effects](guide/effects), and [Entity](guide/entity) libraries alone tend to write a large number of _actions_, _action-creators_, _reducers_, _effects_, _dispatchers_, and _selectors_ as well as the HTTP GET, PUT, POST, and DELETE methods _for each entity type_.
-There will be a lot of repetitive code to create, maintain, and test.
-The more entities in your model, the bigger the challenge.
+أما المطورون الذين يبنون هذه التطبيقات باستخدام مكتبات [Store](guide/store) و[Effects](guide/effects) و[Entity](guide/entity) في NgRx وحدها، فيميلون إلى كتابة عدد كبير من الـ _actions_ والـ _action creators_ والـ _reducers_ والـ _effects_ والـ _dispatchers_ والـ _selectors_، إضافةً إلى دوال (functions) HTTP GET وPUT وPOST وDELETE، _لكل نوع entity_.
+وهذا يعني شيفرة كثيرة مكررة يجب إنشاؤها وصيانتها واختبارها.
+وكلما زاد عدد الـ entities في نموذجك زاد التحدي.
 
-With NgRx Data you can develop large entity models quickly with very little code
-and without knowing much NgRx at all.
-Yet all of NgRx remains accessible to you, when and if you want it.
+مع NgRx Data يمكنك تطوير نماذج entities كبيرة بسرعة وبشيفرة قليلة جدًا،
+ودون أن تعرف الكثير عن NgRx أصلًا.
+ومع ذلك يبقى NgRx بكامله متاحًا لك متى أردت وإن أردت.
 
-NgRx Data is an abstraction over the Store, Effects, and Entity that radically reduces
-the amount of code you'll write.
-As with any abstraction, while you gain simplicity,
-you lose the explicitness of direct interaction with the supporting NgRx libraries.
+NgRx Data طبقة تجريد (abstraction) فوق Store وEffects وEntity، وهي تقلّل كثيرًا
+من حجم الشيفرة التي ستكتبها.
+وكما هو الحال مع أي تجريد، فإنك تكسب البساطة،
+لكنك تفقد الوضوح الذي يوفّره التعامل المباشر مع مكتبات NgRx الداعمة.
 
-## Key Concepts
+## المفاهيم الأساسية {#key-concepts}
 
-#### NgRx Data
+#### NgRx Data {#ngrx-data}
 
-- automates the creation of actions, reducers, effects, dispatchers, and selectors for each entity type.
-- provides default HTTP GET, PUT, POST, and DELETE methods for each entity type.
-- holds entity data as collections within a cache which is a slice of NgRx store state.
-- supports optimistic and pessimistic save strategies
-- enables transactional save of multiple entities of multiple types in the same request.
-- makes reasonable default implementation choices
-- offers numerous extension points for changing or augmenting those default behaviors.
+- يؤتمت إنشاء الـ actions والـ reducers والـ effects والـ dispatchers والـ selectors لكل نوع entity.
+- يوفّر دوال (functions) HTTP GET وPUT وPOST وDELETE افتراضية لكل نوع entity.
+- يحتفظ ببيانات الـ entities على شكل collections داخل cache هو جزء من حالة (state) الـ store في NgRx.
+- يدعم استراتيجيات الحفظ المتفائلة (optimistic) والمتحفظة (pessimistic).
+- يتيح حفظ عدة entities من أنواع متعددة حفظًا transactional في الطلب (request) نفسه.
+- يتخذ خيارات تنفيذ افتراضية معقولة.
+- يقدّم نقاط امتداد (extension points) كثيرة لتغيير هذه السلوكيات الافتراضية أو تعزيزها.
 
-NgRx Data targets management of _persisted entity data_, like _Customers_ and _Orders_, that many apps query and save to remote storage. That's its sweet spot.
+يستهدف NgRx Data إدارة _بيانات الـ entities المحفوظة_، مثل _العملاء (Customers)_ و_الطلبات (Orders)_، التي تستعلم عنها تطبيقات كثيرة وتحفظها في تخزين بعيد. وهذا هو مجاله الأمثل.
 
-It is ill-suited to _non-entity_ data.
-Value types, enumerations, session data and highly idiosyncratic data are better managed with standard NgRx.
-Real-world apps will benefit from a combination of NgRx techniques, all sharing a common store.
+وهو غير مناسب لبيانات _غير الـ entities_.
+فالأنواع القيمية (value types) والـ enumerations وبيانات الجلسة (session) والبيانات الفريدة جدًا تُدار بصورة أفضل بـ NgRx القياسي.
+وستستفيد التطبيقات الواقعية من مزيج من تقنيات NgRx، وتتشارك كلها store واحدًا.
 
-#### Entity
+#### الـ entity {#entity}
 
-An **entity** is an object with long-lived data values that you read from and write to a database. An entity refers to some "thing" in the application domain. Examples include a _Customer_, _Order_, _LineItem_, _Product_, _Person_ and _User_.
+الـ **entity** كائن (object) تُقرأ قيمه من قاعدة بيانات وتُكتب فيها، وهي قيم طويلة العمر. ويشير الـ entity إلى «شيء» ما في مجال التطبيق. ومن أمثلته _Customer_ و_Order_ و_LineItem_ و_Product_ و_Person_ و_User_.
 
-An **entity** is a specific kind of data, an object defined by its _thread of continuity and identity_.
+والـ **entity** نوع محدد من البيانات، وهو كائن تحدّده _سلسلة من الاستمرارية والهوية_.
 
-We experience its "continuity" by storing and retrieving ("persisting") entity objects in a permanent store on a server, a store such as a database. Whether we retrieve the "Sally" entity today or tomorrow or next week, we "mean" that we're getting the same conceptual "Sally" no matter how her data attributes have changed.
+نلمس هذه «الاستمرارية» حين نخزّن كائنات الـ entities ونسترجعها («نحفظها» persisting) في مخزن دائم على الخادم، مثل قاعدة بيانات. فسواء استرجعنا الـ entity المسمّى «Sally» اليوم أو غدًا أو بعد أسبوع، فإننا «نقصد» أننا نحصل على «Sally» نفسها من الناحية المفاهيمية، مهما تغيّرت سماتها.
 
-In NgRx Data we maintain the entity object's identity by means of its **primary key**. Every entity in NgRx Data must have a _primary key_. The primary key is usually a single attribute of the object. For example, that "Sally" entity object might be an instance of the "Customer" entity type, an instance whose permanent, unchanging primary key is the `id` property with a value of `42`.
+وفي NgRx Data نحافظ على هوية كائن الـ entity عبر **المفتاح الأساسي (primary key)**. يجب أن يكون لكل entity في NgRx Data _مفتاح أساسي_. وهو في الغالب سمة واحدة من سمات الكائن. فمثلًا قد تكون الـ entity «Sally» نسخة (instance) من النوع «Customer»، وهي نسخة مفتاحها الأساسي الدائم الثابت هو الخاصية `id` وقيمتها `42`.
 
-The primary key doesn't have to be a single attribute. It can consist of multiple attributes of the object if you need that feature. What matters is that the primary key _uniquely_ identifies that object within a permanent collection of entities of the same type. There can be exactly one `Customer` entity with `id: 42` and that entity is "Sally".
+ولا يلزم أن يكون المفتاح الأساسي سمة واحدة. فيمكن أن يتكوّن من عدة سمات في الكائن إذا احتجت إلى ذلك. المهم أن يحدّد المفتاح الأساسي هوية الكائن _بصورة فريدة_ داخل مجموعة (collection) دائمة من الـ entities من النوع نفسه. فلا يمكن أن يوجد إلا entity واحد من النوع `Customer` بالقيمة `id: 42`، وهذا الـ entity هو «Sally».
 
-### Entity Collection
+### الـ entity collection {#entity-collection}
 
-The notion of an _Entity Collection_ is also fundamental to NgRx Data. All entities belong to a collection of the same entity type. A `Customer` entity belongs to a `Customers` collection.
+مفهوم _الـ entity collection_ أساسي كذلك في NgRx Data. فكل الـ entities تنتمي إلى collection من نوع الـ entity نفسه. فالـ entity من النوع `Customer` ينتمي إلى collection اسمه `Customers`.
 
-Even if you have only one instance of an entity type, it must be held within an entity collection: perhaps a collection with a single element.
+وحتى لو لم يكن لديك سوى نسخة واحدة من نوع entity، فيجب حفظها داخل entity collection، ولو كان collection ذا عنصر واحد.
 
-## Defining the entities
+## تعريف الـ entities {#defining-the-entities}
 
-A `EntityMetadataMap` tells NgRx Data about your entities. Add a property to the set for each entity name.
+يخبر `EntityMetadataMap` مكتبة NgRx Data بالـ entities الخاصة بك. أضف خاصية (property) إلى المجموعة لكل اسم entity.
 
 <ngrx-code-example header="entity-metadata.ts">
 
@@ -89,11 +89,11 @@ export const entityConfig = {
 
 </ngrx-code-example>
 
-Export the entity configuration to be used when registering it in your `AppModule`.
+صدّر إعدادات الـ entities لتُستخدم عند تسجيلها في `AppModule`.
 
-## Registering the entity store
+## تسجيل الـ entity store {#registering-the-entity-store}
 
-Once the entity configuration is created, you need to put it into the root store for NgRx. This is done by importing the `entityConfig` and then passing it to the `EntityDataModule.forRoot()` function.
+بعد إنشاء إعدادات الـ entities، عليك وضعها في الـ root store الخاص بـ NgRx. وذلك باستيراد `entityConfig` ثم تمريره إلى الدالة `EntityDataModule.forRoot()`.
 
 <ngrx-code-example header="app.module.ts">
 
@@ -121,9 +121,9 @@ export class AppModule {}
 
 </ngrx-code-example>
 
-### Using the Standalone API
+### استخدام الـ Standalone API {#using-the-standalone-api}
 
-Registering the root entity data can also be done using the standalone APIs if you are bootstrapping an Angular application using standalone features.
+يمكن أيضًا تسجيل بيانات الـ entities في الـ root باستخدام الـ standalone APIs إذا كنت تشغّل تطبيق Angular بميزات standalone.
 
 <ngrx-code-example header="main.ts">
 
@@ -149,9 +149,9 @@ bootstrapApplication(AppComponent, {
 
 </ngrx-code-example>
 
-## Creating entity data services
+## إنشاء الـ services الخاصة ببيانات الـ entities {#creating-entity-data-services}
 
-NgRx Data handles creating, retrieving, updating, and deleting data on your server by extending `EntityCollectionServiceBase` in your service class.
+يتولى NgRx Data إنشاء البيانات واسترجاعها وتحديثها وحذفها على خادمك عندما يرث صنف (class) الـ service الذي تكتبه من `EntityCollectionServiceBase`.
 
 <ngrx-code-example header="hero.service.ts">
 
@@ -175,9 +175,9 @@ export class HeroService extends EntityCollectionServiceBase<Hero> {
 
 </ngrx-code-example>
 
-## Using NgRx Data in components
+## استخدام NgRx Data في الـ components {#using-ngrx-data-in-components}
 
-To access the entity data, components should inject entity data services.
+للوصول إلى بيانات الـ entities، ينبغي أن تحقن الـ components الـ services الخاصة ببيانات الـ entities.
 
 <ngrx-code-example header="heroes.component.ts">
 
@@ -225,6 +225,6 @@ export class HeroesComponent implements OnInit {
 
 </ngrx-code-example>
 
-In this example, you need to listen for the stream of heroes. The `heroes$` property references the `heroService.entities$` Observable. When state is changed as a result of a successful HTTP request (initiated by `getAll()`, for example), the `heroes$` property will emit the latest Hero array.
+في هذا المثال تحتاج إلى الاستماع إلى الـ stream الخاص بالأبطال (heroes). فالخاصية `heroes$` تشير إلى الـ observable المسمّى `heroService.entities$`. وعندما تتغيّر الحالة (state) نتيجة طلب HTTP ناجح (يبدأه `getAll()` مثلًا)، تُصدر الخاصية `heroes$` أحدث مصفوفة (array) من الأبطال (Hero).
 
-By default, the service includes the `loading$` Observable to indicate whether an HTTP request is in progress. This helps applications manage loading states.
+وبصورة افتراضية يتضمن الـ service الـ observable المسمّى `loading$` الذي يدل على ما إذا كان طلب HTTP قيد التنفيذ. وهذا يساعد التطبيقات على إدارة حالات التحميل.

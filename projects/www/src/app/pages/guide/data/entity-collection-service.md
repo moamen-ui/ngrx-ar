@@ -1,34 +1,34 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# EntityCollectionService
+# EntityCollectionService {#entitycollectionservice}
 
-An **`EntityCollectionService`** is a facade over the NgRx Data **dispatcher** and **selectors$** that manages an entity `T` collection cached in the _NgRx store_.
+الـ **`EntityCollectionService`** هو facade فوق الـ **dispatcher** والـ **selectors$** في NgRx Data، ويدير الـ entity collection الخاص بالنوع `T` والمخزّن في الـ cache داخل الـ _NgRx store_.
 
-The **_Dispatcher_** features **command** methods that dispatch [_entity actions_](guide/data/entity-actions) to the _NgRx store_.
-These commands either update the entity collection directly or trigger HTTP requests to a server. When the server responds, the NgRx Data library dispatches new actions with the response data and these actions update the entity collection.
+يوفّر الـ **_dispatcher_** دوال (functions) **command** تعمل dispatch لـ [_entity actions_](guide/data/entity-actions) إلى الـ _NgRx store_.
+تحدّث هذه الـ commands الـ entity collection مباشرة، أو تطلق طلبات (requests) HTTP إلى الخادم (server). وحين يستجيب الخادم، تعمل مكتبة NgRx Data dispatch لـ actions جديدة تحمل بيانات الاستجابة (response)، وتحدّث هذه الـ actions الـ entity collection.
 
-The `EntityCommands` interface lists all the commands and what they do.
+تسرد الواجهة (interface) `EntityCommands` جميع الـ commands وما تفعله.
 
-Your application calls these _command methods_ to update
-the _cached entity collection_ in the _NgRx store_.
+يستدعي تطبيقك دوال الـ command هذه لتحديث
+الـ _cached entity collection_ في الـ _NgRx store_.
 
-**_Selectors$_** are properties returning _selector observables_.
-Each _observable_ watches for a specific change in the cached entity collection and emits the changed value.
+أما الـ **_selectors$_** فهي خصائص (properties) تُرجع _selector observables_.
+يراقب كل _observable_ تغييرًا محددًا في الـ entity collection المخزّن في الـ cache، ويُصدر القيمة المتغيّرة.
 
-The `EntitySelectors$` interface lists all of the pre-defined _selector observable properties_ and
-explains which collection properties they observe.
+تسرد الواجهة `EntitySelectors$` جميع خصائص الـ _selector observable_ المعرّفة مسبقًا،
+وتشرح أي خصائص في الـ entity collection تراقبها.
 
-Your application subscribes to _selector observables_
-in order to process and display entities in the collection.
+يعمل تطبيقك subscribe في الـ _selector observables_
+لمعالجة الـ entities في الـ entity collection وعرضها.
 
-## Examples from the demo app
+## أمثلة من التطبيق التجريبي {#examples-from-the-demo-app}
 
-Here are simplified excerpts from the demo app's `HeroesComponent` showing the component calling _command methods_ and subscribing to _selector observables_.
+فيما يلي مقتطفات مبسّطة من `HeroesComponent` في التطبيق التجريبي، تُظهر الـ component وهو يستدعي _دوال (functions) الـ command_ ويعمل subscribe في الـ _selector observables_.
 
 ```typescript
 constructor(EntityCollectionServiceFactory: EntityCollectionServiceFactory) {
@@ -43,135 +43,136 @@ deleteHero(hero: Hero) { this.heroService.delete(hero.id); }
 update(hero: Hero) { this.heroService.update(hero); }
 ```
 
-### Create the _EntityCollectionService_ with a factory
+### إنشاء الـ _EntityCollectionService_ بواسطة factory {#create-the-entitycollectionservice-with-a-factory}
 
-The component injects the NgRx Data `EntityCollectionServiceFactory` and
-creates an `EntityCollectionService` for `Hero` entities.
-
-<ngrx-docs-alert type="help">
-
-We'll go inside the factory [later in this guide](#entitycollectionservicefactory).
-
-</ngrx-docs-alert>
-
-### Create the _EntityCollectionService_ as a class
-
-Alternatively, you could have created a single `HeroEntityService` elsewhere, perhaps in the `AppModule`, and injected it into the component's constructor.
-
-There are two basic ways to create the service class.
-
-1.  Derive from `EntityCollectionServiceBase<T>`
-1.  Write a `HeroEntityService` with just the API you need.
-
-When `HeroEntityService` derives from `EntityCollectionServiceBase<T>` it must inject the `EntityCollectionServiceFactory` into its constructor.
-There are examples of this approach in the demo app.
-
-When defining an `HeroEntityService` with a limited API,
-you may also inject `EntityCollectionServiceFactory` as a source of the
-functionality that you choose to expose.
-
-Let your preferred style and app needs determine which creation technique you choose.
-
-### Set component _selector$_ properties
-
-A `selector$` property is an _observable_ that emits when a _selected_ state property changes.
+يحقن الـ component الـ `EntityCollectionServiceFactory` الخاص بـ NgRx Data،
+ويُنشئ `EntityCollectionService` لـ entities من النوع `Hero`.
 
 <ngrx-docs-alert type="help">
 
-Some folks refer to such properties as **state streams**.
+سنتعمّق في الـ factory [لاحقًا في هذا الدليل](#entitycollectionservicefactory).
 
 </ngrx-docs-alert>
 
-The example component has two such properties that expose two `EntityCollectionService` _selector observables_: `filteredEntities$` and `loading$`.
+### إنشاء الـ _EntityCollectionService_ كصنف {#create-the-entitycollectionservice-as-a-class}
 
-The `filteredEntities$` _observable_ produces an array of the currently cached `Hero` entities that satisfy the user's filter criteria.
-This _observable_ produces a new array of heroes if the user
-changes the filter or if some action changes the heroes in the cached collection.
+بدلًا من ذلك، كان بإمكانك إنشاء `HeroEntityService` واحد في مكان آخر، ربما في `AppModule`، وحقنه في الـ constructor الخاص بالـ component.
 
-The `loading$` _observable_ produces `true` while the
-[data service](guide/data/entity-dataservice) is waiting for heroes from the server.
-It produces `false` when the server responds.
-The demo app subscribes to `loading$` so that it can turn a visual loading indicator on and off.
+هناك طريقتان أساسيتان لإنشاء صنف (class) الـ service.
+
+1.  الاشتقاق من `EntityCollectionServiceBase<T>`
+1.  كتابة `HeroEntityService` يضم الـ API الذي تحتاجه فقط.
+
+عندما يشتق `HeroEntityService` من `EntityCollectionServiceBase<T>`، يجب أن يحقن `EntityCollectionServiceFactory` في الـ constructor الخاص به.
+توجد أمثلة على هذا الأسلوب في التطبيق التجريبي.
+
+وعند تعريف `HeroEntityService` بـ API محدود،
+يمكنك أيضًا حقن `EntityCollectionServiceFactory` مصدرًا للوظائف
+التي تختار إتاحتها.
+
+دع أسلوبك المفضّل واحتياجات التطبيق يحدّدان أي أسلوب إنشاء تختار.
+
+### ضبط خصائص `selector$` في الـ component {#set-component-selector$-properties}
+
+الخاصية `selector$` هي _observable_ تُصدر قيمة عندما تتغير خاصية (property) _محددة_ من الحالة (state).
 
 <ngrx-docs-alert type="help">
 
-These component and `EntityCollectionService` selector property names end in `'$'` which is a common convention for a property that returns an `Observable`.
-All _selector observable_ properties of an `EntityCollectionService` follow this convention.
+يسمّي بعض المطوّرين هذه الخصائص **state streams**.
 
 </ngrx-docs-alert>
 
-#### The _selector observable_ versus the _selector function_
+يضم الـ component في المثال خاصيتين كهاتين تكشفان اثنين من الـ _selector observables_ الخاصة بـ `EntityCollectionService`: `filteredEntities$` و`loading$`.
 
-The _`selector$`_ observable (ending with an `'$'`) differs from the similarly named and
-closely-related `selector` function (no `'$'` suffix)
+يُنتج الـ _observable_ `filteredEntities$` مصفوفة (array) بالـ entities من النوع `Hero` المخزّنة حاليًا في الـ cache والتي تستوفي معايير التصفية التي يحدّدها المستخدم.
+ويُنتج هذا الـ _observable_ مصفوفة جديدة من الـ heroes إذا غيّر المستخدم
+معايير التصفية، أو إذا غيّر أي action الـ heroes في الـ collection المخزّن في الـ cache.
 
-A `selector` is a _function_ that _selects_ a slice of state from the entity collection.
-A `selector$` observable emits that slice of state when the state changes.
+يُنتج الـ _observable_ `loading$` القيمة `true` طوال انتظار
+[الـ data service](guide/data/entity-dataservice) للـ heroes من الخادم (server)،
+ويُنتج `false` عندما يستجيب الخادم.
+يعمل التطبيق التجريبي subscribe في `loading$` ليتمكن من تشغيل مؤشر التحميل المرئي وإيقافه.
 
-NgRx Data creates a `selector$` observable by passing the _selector_ function to the NgRx `select` operator and piping it onto the NgRx store, as seen in the following example:
+<ngrx-docs-alert type="help">
+
+تنتهي أسماء خصائص الـ selector هذه في الـ component وفي `EntityCollectionService` بالرمز `'$'`، وهو اصطلاح شائع للخاصية التي تُرجع `Observable`.
+وتتبع جميع خصائص الـ _selector observable_ في `EntityCollectionService` هذا الاصطلاح.
+
+</ngrx-docs-alert>
+
+#### الـ _selector observable_ مقابل دالة الـ _selector_ {#the-selector-observable-versus-the-selector-function}
+
+يختلف الـ observable `selector$` (المنتهي بالرمز `'$'`) عن
+دالة `selector` المشابهة له في الاسم والوثيقة الصلة به (بلا اللاحقة `'$'`).
+
+الـ `selector` دالة (function) _تختار_ state slice من الـ entity collection.
+أما الـ observable `selector$` فيُصدر هذا الـ state slice عندما تتغير الحالة (state).
+
+ينشئ NgRx Data الـ observable `selector$` بتمرير دالة الـ _selector_ إلى الـ operator `select` في NgRx ثم استدعاء pipe على الـ NgRx store، كما في المثال التالي:
 
 ```typescript
 loading$ = this.store.select(selectLoading);
 ```
 
-#### Using _selectors$_
+#### استخدام الـ _selectors$_ {#using-selectors$}
 
-The component _class_ does not subscribe to these `selector$` properties but the component _template_ does.
+لا يعمل صنف (class) الـ component subscribe في خصائص (properties) `selector$` هذه، لكن الـ template الخاص بالـ component يفعل ذلك.
 
-The template binds to them and forwards their _observables_ to the Angular `AsyncPipe`, which subscribes to them.
-Here's an excerpt of the `filteredHeroes$` binding.
+يرتبط الـ template بها ويمرّر الـ _observables_ الخاصة بها إلى `AsyncPipe` في Angular، الذي يعمل subscribe فيها.
+فيما يلي مقتطف من الربط (binding) الخاص بـ `filteredHeroes$`.
 
 ```html
 <div *ngIf="filteredHeroes$ | async as heroes">...</div>
 ```
 
-### Call _command methods_
+### استدعاء دوال الـ _command_ {#call-command-methods}
 
-Most of the `HeroesComponent` methods delegate to `EntityCollectionService` command methods such as `getAll()` and `add()`.
+تفوّض معظم دوال (functions) `HeroesComponent` إلى دوال الـ command في `EntityCollectionService` مثل `getAll()` و`add()`.
 
-There are two kinds of commands:
+هناك نوعان من الـ commands:
 
-1.  Commands that trigger requests to the server.
-1.  Cache-only commands that update the cached entity collection.
+1.  commands تطلق طلبات (requests) إلى الخادم (server).
+1.  commands تعمل على الـ cache فقط وتحدّث الـ entity collection المخزّن.
 
-The server commands are simple verbs like "add" and "getAll".
-They dispatch actions that trigger asynchronous requests to a remote server.
+الـ commands الخاصة بالخادم أفعال بسيطة مثل "add" و"getAll".
+وهي تعمل dispatch لـ actions تطلق طلبات غير متزامنة (asynchronous) إلى خادم بعيد.
 
-The cache-only command methods are longer verbs like "addManyToCache" and "removeOneFromCache"
-and their names all contain the word "cache".
-They update the cached collection immediately (synchronously).
+أما دوال الـ commands التي تعمل على الـ cache فقط فأفعال أطول مثل "addManyToCache" و"removeOneFromCache"،
+وتحتوي أسماؤها جميعًا على كلمة "cache".
+وهي تحدّث الـ collection المخزّن فورًا، أي بشكل متزامن (synchronous).
 
 <ngrx-docs-alert type="help">
 
-Most applications call the server commands because they want to query and save entity data.
+تستدعي معظم التطبيقات الـ commands الخاصة بالخادم لأنها تريد الاستعلام عن بيانات الـ entity وحفظها.
 
-Apps rarely call the cache-only commands because direct updates to the entity collection
-are lost when the application shuts down.
+ونادرًا ما تستدعي التطبيقات الـ commands التي تعمل على الـ cache فقط، لأن التحديثات المباشرة على الـ entity collection
+تضيع عند إغلاق التطبيق.
 
 </ngrx-docs-alert>
 
-Many `EntityCollectionService` command methods take a value.
-The value is _typed_ (often as `Hero`) so you won't make a mistake by passing in the wrong kind of value.
+تأخذ كثير من دوال الـ command في `EntityCollectionService` قيمة (value).
+وهذه القيمة لها نوع (type) محدد، وغالبًا `Hero`، فلا تقع في خطأ تمرير قيمة من نوع خاطئ.
 
-Internally, an entity service method creates an
-[_entity action_](guide/data/entity-actions) that corresponds to the method's intent. The action's _payload_ is either the value passed to the method or an appropriate derivative of that value.
+داخليًا، تنشئ دالة الـ entity service
+[_entity action_](guide/data/entity-actions) تقابل الغرض من الدالة. ويكون الـ _payload_ الخاص بالـ action إما القيمة الممرّرة إلى الدالة وإما مشتقًا مناسبًا منها.
 
-_Immutability_ is a core principle of the _redux pattern_.
-Several of the command methods take an entity argument such as a `Hero`.
-An entity argument **must never be a cached entity object**.
-It can be a _copy_ of a cached entity object and it often is.
-The demo application always calls these command methods with copies of the entity data.
+الـ _immutability_ مبدأ أساسي في _نمط redux_.
+تأخذ عدة دوال command وسيطًا (argument) من نوع entity مثل `Hero`.
+ويجب ألّا يكون وسيط الـ entity **كائنًا (object) من نوع entity مخزّنًا في الـ cache** أبدًا.
+يمكن أن يكون _نسخة_ من كائن entity المخزّن في الـ cache، وغالبًا ما يكون كذلك.
+ويستدعي التطبيق التجريبي هذه الدوال دائمًا بنسخ من بيانات الـ entity.
 
-All _command methods_ return `void` or an `Observable`.
-A core principle of the _redux pattern_ is that _commands_ never return a value. They just _do things_ that have side-effects.
-Thus, the action is only dispatched when the command is invoked, and re-subscribing to a command's returned `Observable` will not
-dispatch another action.
+تُرجع جميع _دوال الـ command_ القيمة `void` أو `Observable`.
+ومن المبادئ الأساسية في _نمط redux_ أن الـ _commands_ لا تُرجع قيمة أبدًا؛ فهي _تفعل أشياء_ لها side effects فحسب.
+ولذلك لا يُعمل dispatch للـ action إلا عند استدعاء الـ command،
+ولن يؤدي عمل subscribe مرة أخرى في الـ `Observable` الذي تُرجعه الـ command إلى
+عمل dispatch لـ action آخر.
 
-Rather than expect a result from the command,
-you subscribe to a _selector$_ property that reflects
-the effects of the command. If the command did something you care about, a _selector$_ property should be able to tell you about it.
+بدلًا من انتظار نتيجة من الـ command،
+اعمل subscribe في خاصية (property) _selector$_ تعكس
+آثار الـ command. فإذا فعلت الـ command شيئًا يهمّك، فينبغي أن تخبرك خاصية _selector$_ بذلك.
 
-## _EntityCollectionServiceFactory_
+## _EntityCollectionServiceFactory_ {#entitycollectionservicefactory}
 
-The `create<T>()` method of the NgRx Data `EntityCollectionServiceFactory` produces a new instance
-of the `EntityCollectionServiceBase<T>` class that implements the `EntityCollectionService` interface for the entity type `T`.
+تُنتج الدالة (function) `create<T>()` في `EntityCollectionServiceFactory` الخاص بـ NgRx Data نسخة جديدة
+من الصنف (class) `EntityCollectionServiceBase<T>` الذي يطبّق الواجهة (interface) `EntityCollectionService` لنوع الـ entity `T`.

@@ -1,195 +1,197 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# NgRx Data FAQs
+# الأسئلة الشائعة عن NgRx Data {#ngrx-data-faqs}
 
 <a id="no-boilerplate-claim"></a>
 
-## You said I'd never write an action. But what if ...
+## قلتم إنني لن أكتب action أبدًا. لكن ماذا لو ... {#you-said-i'd-never-write-an-action.-but-what-if-...}
 
-Hold on. We said "you _may never_ write an action, reducer, selector, or effect."
+لحظة. نحن قلنا: «قد لا تضطر أبدًا إلى كتابة action أو reducer أو selector أو effect».
 
-That doesn’t mean you _won’t ever_.
-In fact, a critical feature of NgRx Data is that you can add your own properties to collections, additional actions, reducer cases, selectors, etc.
+وهذا لا يعني أنك _لن تكتبها أبدًا_.
+بل إن من أهم ميزات NgRx Data أن بوسعك إضافة خصائصك (properties) الخاصة إلى الـ collections، وإضافة actions جديدة وفروع reducer وselectors وغيرها.
 
-You aren't locked in to the way NgRx Data does things.
-You can customize almost anything, both at the single entity-type level and for all entity types.
+أنت لست مقيّدًا بالطريقة التي ينجز بها NgRx Data الأمور.
+يمكنك تخصيص أي شيء تقريبًا، سواء على مستوى نوع entity واحد أو على مستوى كل الأنواع.
 
-But you ONLY do so when you want to do something unusual … and that, by definition, is not boilerplate.
+لكنك لا تفعل ذلك إلا عندما تريد أمرًا غير معتاد ... وهذا، بحكم التعريف، ليس boilerplate.
 
 <a id="entity"></a>
 
-## What is an _entity_?
+## ما الـ _entity_؟ {#what-is-an-entity?}
 
-An **_entity_** is an object with _long-lived data values_ that you read from and write to a database.
+الـ **_entity_** كائن (object) له _قيم بيانات طويلة العمر_ تُقرأ من قاعدة بيانات وتُكتب فيها.
 
 <ngrx-docs-alert type="help">
 
-Operations that access the database are called **_persistence_** operations.
+تسمى العمليات التي تصل إلى قاعدة البيانات عمليات **_حفظ (persistence)_**.
 
 </ngrx-docs-alert>
 
-An _entity_ refers to some "thing" in the application domain, such as a customer.
-Such things are unique even as their values change. Accordingly each entity has a unique **_primary key_**, also called its **_identifier_**.
+يشير الـ _entity_ إلى «شيء» ما في مجال التطبيق، مثل عميل (customer).
+وهذه الأشياء فريدة حتى حين تتغيّر قيمها. ولذلك يكون لكل entity **_مفتاح أساسي (primary key)_** فريد، يسمى أيضًا **_المعرّف (identifier)_**.
 
-Each _entity_ object is an instance of an **_entity type_**. That type could be represented explicitly as a class or an interface. Or it could just be a bag of data.
+وكل كائن _entity_ هو نسخة (instance) من **_نوع entity_**. ويمكن تمثيل هذا النوع صراحةً بصنف (class) أو واجهة (interface)، أو يكون مجرد «حزمة بيانات» (bag of data).
 
-To manage entities with NgRx Data, you describe each entity type with [**_entity metadata_**](guide/data/entity-metadata).
+ولإدارة الـ entities باستخدام NgRx Data، تصف كل نوع entity بـ [**_entity metadata_**](guide/data/entity-metadata).
 
-The application's **_entity model_** is the set of all entity types in your application that are described with _entity metadata_.
+أما **_نموذج الـ entities (entity model)_** في التطبيق فهو مجموعة أنواع الـ entities كلها في تطبيقك التي وُصفت بـ _entity metadata_.
 
-In some definitions, the _entity type_ and _entity model_ describe both the data and the _logic_ that govern that data such as data integrity rules (e.g., validations) and behaviors (e.g., calculations). The _current version_ of NgRx Data library is unaware of entity logic beyond what is strictly necessary to persist entity data values.
+وفي بعض التعريفات يصف _نوع الـ entity_ و_نموذج الـ entities_ البيانات و_المنطق_ الذي يحكمها معًا، مثل قواعد سلامة البيانات (مثل التحقق من الصحة) والسلوكيات (مثل العمليات الحسابية). أما _الإصدار الحالي_ من مكتبة NgRx Data فلا يعرف شيئًا عن منطق الـ entities إلا ما يلزم تمامًا لحفظ قيم بيانات الـ entities.
 
 <a id="no-panacea"></a>
 
-## Is NgRx Data the answer for everything?
+## هل NgRx Data هو الحل لكل شيء؟ {#is-ngrx-data-the-answer-for-everything?}
 
-**_No!_**
-The NgRx Data library is narrowly focused on a single objective:
-to simplify management of [_entity data_](#entity).
+**_لا!_**
+تركّز مكتبة NgRx Data تركيزًا ضيقًا على هدف واحد:
+هو تبسيط إدارة [_بيانات الـ entities_](#entity).
 
-Entity data are a particularly opportune target for simplification
-because they appear in high volume in many applications and
-the sheer number of _similar-but-different_ NgRx code artifacts necessary to manage that data is daunting.
+وبيانات الـ entities هدف مناسب جدًا للتبسيط
+لأنها تظهر بكثرة في تطبيقات عديدة،
+ولأن العدد الهائل من عناصر شيفرة NgRx _المتشابهة لكن المختلفة_ اللازمة لإدارتها أمر مرهق.
 
-Anything we can do to shrink entity management code and to leverage the commonalities across entity types will repay the effort handsomely.
+وكل ما نستطيع فعله لتقليص شيفرة إدارة الـ entities والاستفادة من القواسم المشتركة بين أنواعها سيعوّض الجهد بسخاء.
 
-But _entity data_ is only _one_ kind of application data.
+لكن _بيانات الـ entities_ ليست سوى _نوع واحد_ من بيانات التطبيق.
 
-Configuration data, user roles, the user's prior selections, the current state of screen layouts ...
-these are all important and highly idiosyncratic data that can benefit from
-custom coding with standard _NgRx_ techniques.
+بيانات الإعدادات وأدوار المستخدمين واختيارات المستخدم السابقة والحالة (state) الراهنة لتخطيطات الشاشة ...
+كلها بيانات مهمة وفريدة جدًا، ويمكن أن تستفيد من
+شيفرة مكتوبة يدويًا بتقنيات _NgRx_ القياسية.
 
-Data streamed from remote sources such as trading systems,
-mobile asset tracking systems, and IoT devices are not entity data
-and may not be a good fit for the NgRx Data library.
-They are still worth managing with _NgRx_.
+أما البيانات المتدفقة من مصادر بعيدة،
+مثل أنظمة التداول وأنظمة تتبع الأصول المتنقلة وأجهزة IoT،
+فليست بيانات entities
+وقد لا تناسب مكتبة NgRx Data.
+ومع ذلك تستحق أن تُدار بـ _NgRx_.
 
-It bears repeating: the NgRx Data library is good for
-querying, caching, and saving _entity data_ ... and that's it.
+ومن المفيد التكرار: مكتبة NgRx Data جيدة في
+الاستعلام عن _بيانات الـ entities_ والاحتفاظ بها في الـ cache وحفظها ... وهذا كل شيء.
 
 <a id="ngrx"></a>
 
-## How does NgRx Data relate to other NgRx libraries?
+## ما علاقة NgRx Data بمكتبات NgRx الأخرى؟ {#how-does-ngrx-data-relate-to-other-ngrx-libraries?}
 
-NgRx is a collection of libraries for writing Angular applications in a "reactive style" that combines the
-**[redux pattern](#redux)** and tools with [RxJS Observables](#rxjs).
+NgRx مجموعة من المكتبات لكتابة تطبيقات Angular بـ «أسلوب تفاعلي (reactive)» يجمع بين
+**[نمط redux](#redux)** وأدواته و[RxJS Observables](#rxjs).
 
-`NgRx Data` builds upon three _NgRx_ libraries:
-[Store](guide/store),
-[Effects](guide/effects), and
-[Entity](guide/entity).
+تُبنى مكتبة `NgRx Data` على ثلاث مكتبات من _NgRx_:
+[Store](guide/store)
+و[Effects](guide/effects)
+و[Entity](guide/entity).
 
 <a id="ngrx-entity"></a>
 
-## How is NgRx _Data_ different from NgRx _Entity_?
+## ما الفرق بين NgRx _Data_ وNgRx _Entity_؟ {#how-is-ngrx-data-different-from-ngrx-entity?}
 
-**The NgRx Data library _extends_ [Entity](guide/entity)**.
+**مكتبة NgRx Data _توسّع_ مكتبة [Entity](guide/entity)**.
 
-The _Entity_ library provides the
-core representation of a single _entity collection_ within an NgRx _Store_.
-Its `EntityAdapter` defines common operations for querying and updating individual cached entity collections.
+توفّر مكتبة _Entity_
+التمثيل الأساسي لـ _entity collection_ واحدة داخل _Store_ في NgRx.
+ويحدد `EntityAdapter` فيها العمليات الشائعة للاستعلام عن الـ entity collections الموجودة في الـ cache كل على حدة وتحديثها.
 
-The NgRx Data library leverages these capabilities while offering higher-level features including:
+وتستفيد مكتبة NgRx Data من هذه الإمكانات، وتقدّم فوقها ميزات أعلى مستوى، منها:
 
-- metadata-driven entity model.
+- نموذج entities تحركه الـ metadata.
 
-- actions, reducers, and selectors for all entity types in the model.
+- actions وreducers وselectors لكل أنواع الـ entities في النموذج.
 
-- asynchronous fetch and save HTTP operations as NgRx _Effects_.
+- عمليات HTTP غير متزامنة (asynchronous) لجلب البيانات وحفظها، على هيئة _Effects_ في NgRx.
 
-- a reactive `EntityCollectionService` with a simple API that
-  encapsulates _NgRx_ interaction details.
+- `EntityCollectionService` تفاعلي (reactive) له API بسيط
+  يغلّف تفاصيل التعامل مع _NgRx_.
 
-Nothing is hidden from you.
-The store, the actions, the adapter, and the entity collections remain visible and directly accessible.
+لا شيء مخفي عنك.
+فالـ store والـ actions والـ adapter والـ entity collections تبقى كلها ظاهرة ويمكن الوصول إليها مباشرةً.
 
-The fixes and enhancements in future NgRx _Entity_ versions flow through NgRx Data to your application.
+وتصل إلى تطبيقك عبر NgRx Data الإصلاحات والتحسينات
+التي تدخل مستقبلًا على إصدارات NgRx _Entity_.
 
 <a id="redux"></a>
 
-## What is _redux_?
+## ما الـ _redux_؟ {#what-is-redux?}
 
-[Redux](https://redux.js.org/) is an implementation of a pattern for managing application [state](#state) in a web client application.
+[Redux](https://redux.js.org/) تنفيذ لنمط يُستخدم لإدارة [الحالة (state)](#state) في تطبيق ويب من جهة العميل.
 
-It is notable for:
+ويتميز بما يلي:
 
-- Holding all _shared state_ as objects in a single, central _store_.
+- يحتفظ بكل _الحالة المشتركة_ على شكل كائنات (objects) في _store_ مركزي واحد.
 
-- All objects in the store are [_immutable_](https://en.wikipedia.org/wiki/Immutable_object).
-  You never directly set any property of any object held in a redux store.
+- كل الكائنات في الـ store [_immutable_](https://en.wikipedia.org/wiki/Immutable_object).
+  فلا تعيّن مباشرةً أي خاصية (property) من أي كائن محفوظ في redux store.
 
-- You update the store by _dispatching actions_ to the store.
+- تحدّث الـ store بأن _تعمل dispatch للـ actions_ إليه.
 
-- An _action_ is like a message. It always has a _type_. It often has a _payload_ which is the data for that message.
+- الـ _action_ أشبه برسالة. ويكون له دائمًا _type_. وغالبًا ما يكون له _payload_ وهو بيانات تلك الرسالة.
 
-- Action instances are immutable.
+- نُسخ الـ actions immutable.
 
-- Action instances are serializable (because the redux dev tools demand it and we should be able to persist them to local browser storage between user sessions).
+- نُسخ الـ actions serializable (لأن أدوات redux dev tools تشترط ذلك، ولأننا ينبغي أن نستطيع حفظها في التخزين المحلي للمتصفح بين جلسات المستخدم).
 
-- All store values are immutable and serializable.
+- كل قيم الـ store immutable وserializable.
 
-- _actions_ sent to the store are processed by _reducers_. A reducer may update the store by replacing old objects in the store with new objects that have the updated state.
+- تعالج الـ _reducers_ الـ _actions_ المُرسلة إلى الـ store. وقد يحدّث الـ reducer الـ store باستبدال الكائنات القديمة فيه بكائنات جديدة تحمل الحالة المحدّثة.
 
-- All _reducers_ are “pure” functions.
-  They have no side-effects.
+- كل الـ _reducers_ دوال «نقية» (pure functions).
+  وليس لها side effects.
 
-- The store publishes an _event_ when updated by a reducer.
+- ينشر الـ store _حدثًا (event)_ عندما يحدّثه reducer.
 
-- Your application listens for store _events_; when it hears an event of interest, the app pulls the corresponding object(s) from the store.
+- يستمع تطبيقك إلى _أحداث_ الـ store؛ وعندما يسمع حدثًا يهمه، يجلب الكائن (أو الكائنات) المقابل من الـ store.
 
-_NgRx_ is similar in almost all important respects.
-It differs most significantly in replacing _events_ with _observables_.
+يشبه _NgRx_ هذا النمط في كل الجوانب المهمة تقريبًا.
+وأبرز اختلاف بينهما أنه يستعيض عن _الأحداث_ بالـ _observables_.
 
-_NgRx_ relies on
-[RxJS Observables](#rxjs) to listen for store events, select those that matter, and push the selected object(s) to your application.
+ويعتمد _NgRx_ على
+[RxJS Observables](#rxjs) في الاستماع إلى أحداث الـ store، واختيار المهم منها، ودفع الكائن (أو الكائنات) المختار إلى تطبيقك.
 
 <a id="state"></a>
 
-## What is _state_?
+## ما الحالة؟ {#what-is-state?}
 
-_State_ is data.
-Applications have several kinds of state including:
+الحالة (state) هي بيانات.
+وللتطبيقات أنواع عدة من الحالة، منها:
 
-- _application_ state is _session_ data that determine how your application works. Filter values and router configurations are examples of _application_ state.
+- حالة _التطبيق_ (application state) هي بيانات _جلسة_ تحدد طريقة عمل تطبيقك. ومن أمثلتها قيم عوامل التصفية (filters) وإعدادات الـ router.
 
-- _persistent_ state is "permanent" data that you store in a remote database. [Entities](#entity) are a prime example of _persistent_ state.
+- الحالة _الدائمة_ (persistent state) هي بيانات «دائمة» تخزّنها في قاعدة بيانات بعيدة. و[الـ entities](#entity) مثال بارز على الحالة _الدائمة_.
 
-- _shared_ state is data that are shared among application components and services.
+- الحالة _المشتركة_ (shared state) هي بيانات تتشاركها components وservices التطبيق.
 
-In _NgRx_, as in the redux pattern, all stored state is (or should be) _immutable_.
-You never change the properties of objects in the store.
-You replace them with new objects, created through a merge of the previous property values and new property values.
+وفي _NgRx_، كما في نمط redux، تكون كل الحالة المخزّنة (أو ينبغي أن تكون) _immutable_.
+فلا تغيّر أبدًا خصائص (properties) الكائنات (objects) الموجودة في الـ store.
+بل تستبدلها بكائنات جديدة، تُنشأ بدمج قيم الخصائص السابقة مع القيم الجديدة.
 
-Arrays are completely replaced when you add, remove, or replace any of their items.
+وتُستبدل المصفوفات (arrays) بالكامل عند إضافة أي عنصر منها أو حذفه أو استبداله.
 
 <a id="rxjs"></a>
 
-## What are _RxJS Observables_
+## ما الـ _RxJS Observables_؟ {#what-are-rxjs-observables}
 
-[RxJS Observables](https://rxjs-dev.firebaseapp.com/) is a library for programming in a "reactive style".
+[RxJS Observables](https://rxjs-dev.firebaseapp.com/) مكتبة للبرمجة بـ «أسلوب تفاعلي (reactive)».
 
-Many Angular APIs produce _RxJS Observables_ so programming "reactively" with _Observables_ is familiar to many Angular developers. Search the web for many helpful resources on _RxJS_.
+كثير من الـ APIs في Angular تنتج _RxJS Observables_، فالبرمجة «التفاعلية» بـ _Observables_ مألوفة لدى كثير من مطوري Angular. وتجد على الإنترنت موارد مفيدة كثيرة عن _RxJS_.
 
 <a id="code-generation"></a>
 
-## What's wrong with code generation?
+## ما العيب في توليد الشيفرة؟ {#what's-wrong-with-code-generation?}
 
-Some folks try to conquer the "too much boilerplate" problem by generating the code.
+يحاول بعض الناس التغلب على مشكلة «الـ boilerplate الكثير» بتوليد الشيفرة.
 
-Adding the `Foo` entity type? Run a code generator to produce _actions_, _action-creators_, _reducers_, _effects_, _dispatchers_, and _selectors_ for `Foo`.
-Run another one to produce the service that makes HTTP GET, PUT, POST, and DELETE calls for `Foo`.
+هل تضيف نوع entity اسمه `Foo`؟ شغّل مولّد شيفرة لينتج _actions_ و_action creators_ و_reducers_ و_effects_ و_dispatchers_ و_selectors_ لـ `Foo`.
+وشغّل مولّدًا آخر لينتج الـ service الذي ينفّذ استدعاءات HTTP GET وPUT وPOST وDELETE لـ `Foo`.
 
-Maybe it generates canned tests for them too.
+وربما يولّد اختبارات جاهزة لها أيضًا.
 
-Now you have ten (or more) new files for `Foo`. Multiply that by a 100 entity model and you have 1000 files. Cool!
+الآن صار لديك عشرة ملفات جديدة (أو أكثر) لـ `Foo`. اضرب ذلك في نموذج من 100 entity فيصير لديك 1000 ملف. رائع!
 
-Except you're responsible for everyone of those files. Overtime you're bound to modify some of them to satisfy some peculiarity of the type.
+إلا أنك مسؤول عن كل ملف منها. وعلى مرّ الوقت لا بد أن تعدّل بعضها لتلائم خصوصية نوع معين.
 
-Then there is a bug fix or a new feature or a new way to generate some of these files. It's your job to upgrade them. Which ones did you change? Why?
+ثم يأتي إصلاح خطأ أو ميزة جديدة أو طريقة جديدة لتوليد بعض هذه الملفات. وتصبح ترقيتها مهمتك. أيها عدّلتَ؟ ولماذا؟
 
-Good luck!
+حظًا سعيدًا!

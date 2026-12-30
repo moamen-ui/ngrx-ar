@@ -1,43 +1,43 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ package محدودة بإصلاحات الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can install the Data package to your project with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك تثبيت مكتبة Data في مشروعك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/data@latest
 ```
 
-### Optional `ng add` flags
+### خيارات `ng add` الإضافية {#optional-ng-add-flags}
 
-| flag                | description                                                                                                                                                                             | value type | default value |
+| الخيار              | الوصف                                                                                                                                                                                   | نوع القيمة | القيمة الافتراضية |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------- |
-| `--project`         | Name of the project defined in your `angular.json` to help locating the module to add the `EntityDataModule` to.                                                                        | `string`   |
-| `--module`          | Name of file containing the module that you wish to add the import for the `EntityDataModule` to. Can also include the relative path to the file. For example, `src/app/app.module.ts`. | `string`   | `app`         |
-| `--effects`         | If `false` it will use the `EntityDataModuleWithoutEffects` module instead of the default `EntityDataModule`.                                                                           | `boolean`  | `true`        |
-| `--migrateNgRxData` | If `true` it will replace the `ngrx-data` module with the `@ngrx/data` module.                                                                                                          | `boolean`  | `false`       |
-| `--entityConfig`    | If `false` it will not create and declare the `entity-metadata` file.                                                                                                                   | `boolean`  | `true`        |
+| `--project`         | اسم المشروع المعرَّف في `angular.json`، ويساعد في تحديد الـ module الذي ستُضاف إليه `EntityDataModule`.                                                                                   | `string`   |
+| `--module`          | اسم الملف الذي يحتوي على الـ module الذي تريد إضافة استيراد `EntityDataModule` إليه. يمكن أن يتضمن أيضًا المسار النسبي للملف، مثل `src/app/app.module.ts`.                                  | `string`   | `app`         |
+| `--effects`         | إذا كانت القيمة `false` فسيُستخدم الـ module المسمّى `EntityDataModuleWithoutEffects` بدلًا من `EntityDataModule` الافتراضي.                                                              | `boolean`  | `true`        |
+| `--migrateNgRxData` | إذا كانت القيمة `true` فسيُستبدل الـ module المسمّى `ngrx-data` بالـ module المسمّى `@ngrx/data`.                                                                                          | `boolean`  | `false`       |
+| `--entityConfig`    | إذا كانت القيمة `false` فلن يُنشأ ملف `entity-metadata` ولن يُصرَّح عنه.                                                                                                                  | `boolean`  | `true`        |
 
-This command will automate the following steps:
+يؤتمت هذا الأمر الخطوات التالية:
 
-1. Update `package.json` > `dependencies` with `@ngrx/data`.
-2. Run `npm install` to install those dependencies.
-3. Update your `src/app/app.module.ts` > `imports` array with `EntityDataModule` or `EntityDataModuleWithoutEffects` depending on the `effects` flag.
+1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/data`.
+2. تنفيذ `npm install` لتثبيت هذه الـ dependencies.
+3. تحديث المصفوفة (array) `imports` في `src/app/app.module.ts` بإضافة `EntityDataModule` أو `EntityDataModuleWithoutEffects`، بحسب قيمة الخيار `effects`.
 
-With the `migrateNgRxData` flag the following will also take place:
+وعند استخدام الخيار `migrateNgRxData` تُنفَّذ الخطوتان التاليتان أيضًا:
 
-1. Remove `ngrx-data` from `package.json` > `dependencies`.
-2. Rename `ngrx-data` types to the matching `@ngrx/data` types.
+1. حذف `ngrx-data` من `package.json` > `dependencies`.
+2. إعادة تسمية أنواع (types) `ngrx-data` إلى الأنواع المطابقة لها في `@ngrx/data`.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/data` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/data` يدويًا بأحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/data"></ngrx-docs-install>

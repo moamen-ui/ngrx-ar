@@ -1,19 +1,19 @@
-# Overview
+# نظرة عامة {#overview}
 
-[ESLint](https://eslint.org/) helps enforce best practices and avoid common pitfalls in applications.
+يساعد [ESLint](https://eslint.org/) على فرض أفضل الممارسات وتجنّب المزالق الشائعة في التطبيقات.
 
-The NgRx ESLint Plugin is no different and promotes the key concepts to create maintainable projects.
-It consists of [rules](#rules) that are grouped into predefined [configurations](#configurations) for each NgRx package to provide a quick starting point.
+ولا يختلف الـ plugin الخاص بـ NgRx عن ذلك، فهو يعزّز المفاهيم الأساسية لإنشاء مشاريع قابلة للصيانة.
+ويتكوّن من [قواعد](#rules) مجمّعة في [إعدادات](#configurations) جاهزة لكل package من NgRx، لتوفير نقطة بداية سريعة.
 
-By default, all rules set the severity level to `error`.
-Some rules also include a recommendation or an automatic fix using `ng lint --fix`.
+افتراضيًا، تضبط كل القواعد مستوى الخطورة على `error`.
+وتتضمن بعض القواعد أيضًا توصية أو إصلاحًا تلقائيًا باستخدام `ng lint --fix`.
 
-## Configuration and Usage
+## الإعداد والاستخدام {#configuration-and-usage}
 
-### ESLint Flat Config
+### ESLint Flat Config {#eslint-flat-config}
 
-The NgRx ESLint Plugin supports ESLint v9 and later through flat config files, for example `eslint.config.js`.
-Predefined [configurations](#configurations) can be added to the `extends` array, and rules can be overridden via the `rules` property.
+يدعم الـ plugin الخاص بـ NgRx الإصدار 9 من ESLint وما بعده عبر ملفات flat config، مثل `eslint.config.js`.
+ويمكن إضافة [الإعدادات](#configurations) الجاهزة إلى المصفوفة (array) `extends`، ويمكن تجاوز القواعد عبر الخاصية (property) `rules`.
 
 <ngrx-code-example>
 
@@ -46,7 +46,7 @@ module.exports = tseslint.config({
 
 </ngrx-code-example>
 
-Rules that require type information need `parserOptions` configuration. For more information, see the [TypeScript ESLint documentation](https://typescript-eslint.io/getting-started/typed-linting/).
+القواعد التي تتطلب معلومات الأنواع تحتاج إلى ضبط `parserOptions`. للمزيد، انظر [توثيق TypeScript ESLint](https://typescript-eslint.io/getting-started/typed-linting/).
 
 ```ts
 const tseslint = require('typescript-eslint');
@@ -68,79 +68,79 @@ module.exports = tseslint.config({
 });
 ```
 
-## Rules
+## القواعد {#rules}
 
 <!-- DO NOT EDIT, this table is automatically generated-->
 <!-- RULES-CONFIG:START -->
 
-### component-store
+### component-store {#component-store}
 
-| Name                                                                                                                    | Description                                                                             | Category   | Fixable | Has suggestions | Configurable | Requires type information |
+| الاسم                                                                                                                    | الوصف                                                                                   | الفئة      | قابلة للإصلاح | فيها اقتراحات | قابلة للضبط | تتطلب معلومات الأنواع |
 | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------- | ------- | --------------- | ------------ | ------------------------- |
-| [@ngrx/avoid-combining-component-store-selectors](/guide/eslint-plugin/rules/avoid-combining-component-store-selectors) | Prefer combining selectors at the selector level.                                       | suggestion | No      | No              | No           | No                        |
-| [@ngrx/avoid-mapping-component-store-selectors](/guide/eslint-plugin/rules/avoid-mapping-component-store-selectors)     | Avoid mapping logic outside the selector level.                                         | problem    | No      | No              | No           | No                        |
-| [@ngrx/require-super-ondestroy](/guide/eslint-plugin/rules/require-super-ondestroy)                                     | When overriding `ngOnDestroy()` in a component store, call `super.ngOnDestroy()`. | problem    | No      | No              | No           | No                        |
-| [@ngrx/updater-explicit-return-type](/guide/eslint-plugin/rules/updater-explicit-return-type)                           | `Updater` should have an explicit return type.                                          | problem    | No      | No              | No           | No                        |
+| [@ngrx/avoid-combining-component-store-selectors](/guide/eslint-plugin/rules/avoid-combining-component-store-selectors) | يُفضَّل دمج الـ selectors على مستوى الـ selector.                                       | اقتراح     | لا      | لا              | لا           | لا                        |
+| [@ngrx/avoid-mapping-component-store-selectors](/guide/eslint-plugin/rules/avoid-mapping-component-store-selectors)     | تجنّب منطق التحويل (mapping) خارج مستوى الـ selector.                                   | مشكلة      | لا      | لا              | لا           | لا                        |
+| [@ngrx/require-super-ondestroy](/guide/eslint-plugin/rules/require-super-ondestroy)                                     | عند تجاوز `ngOnDestroy()` في component store، استدعِ `super.ngOnDestroy()`.            | مشكلة      | لا      | لا              | لا           | لا                        |
+| [@ngrx/updater-explicit-return-type](/guide/eslint-plugin/rules/updater-explicit-return-type)                           | يجب أن يكون لـ `Updater` نوع إرجاع صريح.                                                | مشكلة      | لا      | لا              | لا           | لا                        |
 
-### effects
+### effects {#effects}
 
-| Name                                                                                                                    | Description                                                                                     | Category   | Fixable | Has suggestions | Configurable | Requires type information |
+| الاسم                                                                                                                    | الوصف                                                                                           | الفئة      | قابلة للإصلاح | فيها اقتراحات | قابلة للضبط | تتطلب معلومات الأنواع |
 | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------- | ------- | --------------- | ------------ | ------------------------- |
-| [@ngrx/avoid-cyclic-effects](/guide/eslint-plugin/rules/avoid-cyclic-effects)                                           | Avoid `Effect` that re-emit filtered actions.                                                   | problem    | No      | No              | No           | Yes                       |
-| [@ngrx/no-dispatch-in-effects](/guide/eslint-plugin/rules/no-dispatch-in-effects)                                       | `Effect` should not call `store.dispatch`.                                                      | suggestion | No      | Yes             | No           | No                        |
-| [@ngrx/no-effects-in-providers](/guide/eslint-plugin/rules/no-effects-in-providers)                                     | `Effect` should not be listed as a provider if it is added to the `EffectsModule`.              | problem    | Yes     | No              | No           | No                        |
-| [@ngrx/no-multiple-actions-in-effects](/guide/eslint-plugin/rules/no-multiple-actions-in-effects)                       | `Effect` should not return multiple actions.                                                    | problem    | No      | No              | No           | Yes                       |
-| [@ngrx/prefer-action-creator-in-of-type](/guide/eslint-plugin/rules/prefer-action-creator-in-of-type)                   | Using `action creator` in `ofType` is preferred over `string`.                                  | suggestion | No      | No              | No           | No                        |
-| [@ngrx/prefer-effect-callback-in-block-statement](/guide/eslint-plugin/rules/prefer-effect-callback-in-block-statement) | A block statement is easier to troubleshoot.                                                    | suggestion | Yes     | No              | No           | No                        |
-| [@ngrx/use-effects-lifecycle-interface](/guide/eslint-plugin/rules/use-effects-lifecycle-interface)                     | Ensures classes implement lifecycle interfaces corresponding to the declared lifecycle methods. | suggestion | Yes     | No              | No           | No                        |
+| [@ngrx/avoid-cyclic-effects](/guide/eslint-plugin/rules/avoid-cyclic-effects)                                           | تجنّب الـ `Effect` الذي يعيد إصدار actions تمت تصفيتها.                                         | مشكلة      | لا      | لا              | لا           | نعم                       |
+| [@ngrx/no-dispatch-in-effects](/guide/eslint-plugin/rules/no-dispatch-in-effects)                                       | يجب ألا يستدعي الـ `Effect` الدالة `store.dispatch`.                                            | اقتراح     | لا      | نعم             | لا           | لا                        |
+| [@ngrx/no-effects-in-providers](/guide/eslint-plugin/rules/no-effects-in-providers)                                     | يجب ألا يُدرج الـ `Effect` كـ provider إذا أُضيف إلى `EffectsModule`.                           | مشكلة      | نعم     | لا              | لا           | لا                        |
+| [@ngrx/no-multiple-actions-in-effects](/guide/eslint-plugin/rules/no-multiple-actions-in-effects)                       | يجب ألا يُرجع الـ `Effect` عدة actions.                                                         | مشكلة      | لا      | لا              | لا           | نعم                       |
+| [@ngrx/prefer-action-creator-in-of-type](/guide/eslint-plugin/rules/prefer-action-creator-in-of-type)                   | يُفضَّل استخدام `action creator` في `ofType` على `string`.                                      | اقتراح     | لا      | لا              | لا           | لا                        |
+| [@ngrx/prefer-effect-callback-in-block-statement](/guide/eslint-plugin/rules/prefer-effect-callback-in-block-statement) | الـ block statement أسهل في تشخيص الأخطاء.                                                      | اقتراح     | نعم     | لا              | لا           | لا                        |
+| [@ngrx/use-effects-lifecycle-interface](/guide/eslint-plugin/rules/use-effects-lifecycle-interface)                     | يضمن أن تنفّذ الأصناف واجهات دورة الحياة المقابلة لدوال دورة الحياة المصرّح عنها.               | اقتراح     | نعم     | لا              | لا           | لا                        |
 
-### operators
+### operators {#operators}
 
-| Name                                                                                    | Description                                                                                                                      | Category | Fixable | Has suggestions | Configurable | Requires type information |
+| الاسم                                                                                   | الوصف                                                                                                                            | الفئة    | قابلة للإصلاح | فيها اقتراحات | قابلة للضبط | تتطلب معلومات الأنواع |
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | --------------- | ------------ | ------------------------- |
-| [@ngrx/prefer-concat-latest-from](/guide/eslint-plugin/rules/prefer-concat-latest-from) | Use `concatLatestFrom` instead of `withLatestFrom` to prevent the selector from firing until the correct `Action` is dispatched. | problem  | Yes     | No              | Yes          | No                        |
+| [@ngrx/prefer-concat-latest-from](/guide/eslint-plugin/rules/prefer-concat-latest-from) | استخدم `concatLatestFrom` بدلًا من `withLatestFrom` لمنع الـ selector من الإطلاق حتى يُعمل dispatch للـ `Action` الصحيح. | مشكلة    | نعم     | لا              | نعم          | لا                        |
 
-### signals
+### signals {#signals}
 
-| Name                                                                                                                          | Description                                                                       | Category   | Fixable | Has suggestions | Configurable | Requires type information |
+| الاسم                                                                                                                         | الوصف                                                                             | الفئة      | قابلة للإصلاح | فيها اقتراحات | قابلة للضبط | تتطلب معلومات الأنواع |
 | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------- | ------- | --------------- | ------------ | ------------------------- |
-| [@ngrx/enforce-type-call](/guide/eslint-plugin/rules/enforce-type-call)                                                       | The `type` function must be called.                                               | problem    | Yes     | No              | No           | No                        |
-| [@ngrx/prefer-protected-state](/guide/eslint-plugin/rules/prefer-protected-state)                                             | A Signal Store prefers protected state                                            | suggestion | No      | Yes             | No           | No                        |
-| [@ngrx/signal-state-no-arrays-at-root-level](/guide/eslint-plugin/rules/signal-state-no-arrays-at-root-level)                 | signalState should accept a record or dictionary as an input argument.            | problem    | No      | No              | No           | Yes                       |
-| [@ngrx/signal-store-feature-should-use-generic-type](/guide/eslint-plugin/rules/signal-store-feature-should-use-generic-type) | A custom Signal Store feature that accepts an input should define a generic type. | problem    | Yes     | No              | No           | No                        |
-| [@ngrx/with-state-no-arrays-at-root-level](/guide/eslint-plugin/rules/with-state-no-arrays-at-root-level)                     | withState should accept a record or dictionary as an input argument.              | problem    | No      | No              | No           | Yes                       |
+| [@ngrx/enforce-type-call](/guide/eslint-plugin/rules/enforce-type-call)                                                       | يجب استدعاء الدالة `type`.                                                        | مشكلة      | نعم     | لا              | لا           | لا                        |
+| [@ngrx/prefer-protected-state](/guide/eslint-plugin/rules/prefer-protected-state)                                             | يُفضَّل أن تكون الحالة في SignalStore محمية.                                      | اقتراح     | لا      | نعم             | لا           | لا                        |
+| [@ngrx/signal-state-no-arrays-at-root-level](/guide/eslint-plugin/rules/signal-state-no-arrays-at-root-level)                 | يجب أن يقبل signalState كائنًا من نوع record أو dictionary كوسيط إدخال.         | مشكلة      | لا      | لا              | لا           | نعم                       |
+| [@ngrx/signal-store-feature-should-use-generic-type](/guide/eslint-plugin/rules/signal-store-feature-should-use-generic-type) | يجب أن يعرّف الـ feature المخصص في SignalStore الذي يقبل مدخلًا نوعًا generic.     | مشكلة      | نعم     | لا              | لا           | لا                        |
+| [@ngrx/with-state-no-arrays-at-root-level](/guide/eslint-plugin/rules/with-state-no-arrays-at-root-level)                     | يجب أن يقبل withState كائنًا من نوع record أو dictionary كوسيط إدخال.           | مشكلة      | لا      | لا              | لا           | نعم                       |
 
-### store
+### store {#store}
 
-| Name                                                                                                                                    | Description                                                                      | Category   | Fixable | Has suggestions | Configurable | Requires type information |
+| الاسم                                                                                                                                   | الوصف                                                                            | الفئة      | قابلة للإصلاح | فيها اقتراحات | قابلة للضبط | تتطلب معلومات الأنواع |
 | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ---------- | ------- | --------------- | ------------ | ------------------------- |
-| [@ngrx/avoid-combining-selectors](/guide/eslint-plugin/rules/avoid-combining-selectors)                                                 | Prefer combining selectors at the selector level.                                | suggestion | No      | No              | No           | No                        |
-| [@ngrx/avoid-dispatching-multiple-actions-sequentially](/guide/eslint-plugin/rules/avoid-dispatching-multiple-actions-sequentially)     | It is recommended to only dispatch one `Action` at a time.                       | suggestion | No      | No              | No           | No                        |
-| [@ngrx/avoid-duplicate-actions-in-reducer](/guide/eslint-plugin/rules/avoid-duplicate-actions-in-reducer)                               | A `Reducer` should handle an `Action` once.                                      | suggestion | No      | Yes             | No           | No                        |
-| [@ngrx/avoid-mapping-selectors](/guide/eslint-plugin/rules/avoid-mapping-selectors)                                                     | Avoid mapping logic outside the selector level.                                  | suggestion | No      | No              | No           | No                        |
-| [@ngrx/good-action-hygiene](/guide/eslint-plugin/rules/good-action-hygiene)                                                             | Ensures the use of good action hygiene.                                          | suggestion | No      | No              | No           | No                        |
-| [@ngrx/no-multiple-global-stores](/guide/eslint-plugin/rules/no-multiple-global-stores)                                                 | There should only be one global store injected.                                  | suggestion | No      | Yes             | No           | No                        |
-| [@ngrx/no-reducer-in-key-names](/guide/eslint-plugin/rules/no-reducer-in-key-names)                                                     | Avoid the word "reducer" in the key names.                                       | suggestion | No      | Yes             | No           | No                        |
-| [@ngrx/no-store-subscription](/guide/eslint-plugin/rules/no-store-subscription)                                                         | Using the `async` pipe is preferred over `store` subscription.                   | suggestion | No      | No              | No           | No                        |
-| [@ngrx/no-typed-global-store](/guide/eslint-plugin/rules/no-typed-global-store)                                                         | The global store should not be typed.                                            | suggestion | No      | Yes             | No           | No                        |
-| [@ngrx/on-function-explicit-return-type](/guide/eslint-plugin/rules/on-function-explicit-return-type)                                   | `On` function should have an explicit return type.                               | suggestion | No      | Yes             | No           | No                        |
-| [@ngrx/prefer-action-creator-in-dispatch](/guide/eslint-plugin/rules/prefer-action-creator-in-dispatch)                                 | Using `action creator` in `dispatch` is preferred over `object` or old `Action`. | suggestion | No      | No              | No           | No                        |
-| [@ngrx/prefer-action-creator](/guide/eslint-plugin/rules/prefer-action-creator)                                                         | Using `action creator` is preferred over `Action class`.                         | suggestion | No      | No              | No           | No                        |
-| [@ngrx/prefer-inline-action-props](/guide/eslint-plugin/rules/prefer-inline-action-props)                                               | Prefer using inline types instead of interfaces, types or classes.               | suggestion | No      | Yes             | No           | No                        |
-| [@ngrx/prefer-one-generic-in-create-for-feature-selector](/guide/eslint-plugin/rules/prefer-one-generic-in-create-for-feature-selector) | Prefer using a single generic to define the feature state.                       | suggestion | No      | Yes             | No           | No                        |
-| [@ngrx/prefer-selector-in-select](/guide/eslint-plugin/rules/prefer-selector-in-select)                                                 | Using a selector in the `select` is preferred over `string` or `props drilling`. | suggestion | No      | No              | No           | No                        |
-| [@ngrx/prefix-selectors-with-select](/guide/eslint-plugin/rules/prefix-selectors-with-select)                                           | The selector should start with "select", for example "selectEntity".             | suggestion | No      | Yes             | No           | No                        |
-| [@ngrx/select-style](/guide/eslint-plugin/rules/select-style)                                                                           | Selector can be used either with `select` as a pipeable operator or as a method. | suggestion | Yes     | No              | Yes          | No                        |
-| [@ngrx/use-consistent-global-store-name](/guide/eslint-plugin/rules/use-consistent-global-store-name)                                   | Use a consistent name for the global store.                                      | suggestion | No      | Yes             | Yes          | No                        |
+| [@ngrx/avoid-combining-selectors](/guide/eslint-plugin/rules/avoid-combining-selectors)                                                 | يُفضَّل دمج الـ selectors على مستوى الـ selector.                                | اقتراح     | لا      | لا              | لا           | لا                        |
+| [@ngrx/avoid-dispatching-multiple-actions-sequentially](/guide/eslint-plugin/rules/avoid-dispatching-multiple-actions-sequentially)     | يُوصى بعمل dispatch لـ `Action` واحد فقط في كل مرة.                              | اقتراح     | لا      | لا              | لا           | لا                        |
+| [@ngrx/avoid-duplicate-actions-in-reducer](/guide/eslint-plugin/rules/avoid-duplicate-actions-in-reducer)                               | يجب أن يعالج الـ `Reducer` الـ `Action` مرة واحدة.                               | اقتراح     | لا      | نعم             | لا           | لا                        |
+| [@ngrx/avoid-mapping-selectors](/guide/eslint-plugin/rules/avoid-mapping-selectors)                                                     | تجنّب منطق التحويل (mapping) خارج مستوى الـ selector.                            | اقتراح     | لا      | لا              | لا           | لا                        |
+| [@ngrx/good-action-hygiene](/guide/eslint-plugin/rules/good-action-hygiene)                                                             | يضمن اتباع good action hygiene.                                                  | اقتراح     | لا      | لا              | لا           | لا                        |
+| [@ngrx/no-multiple-global-stores](/guide/eslint-plugin/rules/no-multiple-global-stores)                                                 | يجب حقن store عام واحد فقط.                                                      | اقتراح     | لا      | نعم             | لا           | لا                        |
+| [@ngrx/no-reducer-in-key-names](/guide/eslint-plugin/rules/no-reducer-in-key-names)                                                     | تجنّب كلمة "reducer" في أسماء المفاتيح.                                          | اقتراح     | لا      | نعم             | لا           | لا                        |
+| [@ngrx/no-store-subscription](/guide/eslint-plugin/rules/no-store-subscription)                                                         | يُفضَّل استخدام الـ pipe `async` على الـ subscription في `store`.                | اقتراح     | لا      | لا              | لا           | لا                        |
+| [@ngrx/no-typed-global-store](/guide/eslint-plugin/rules/no-typed-global-store)                                                         | يجب ألا يُحدَّد نوع الـ store العام.                                             | اقتراح     | لا      | نعم             | لا           | لا                        |
+| [@ngrx/on-function-explicit-return-type](/guide/eslint-plugin/rules/on-function-explicit-return-type)                                   | يجب أن يكون للدالة `On` نوع إرجاع صريح.                                          | اقتراح     | لا      | نعم             | لا           | لا                        |
+| [@ngrx/prefer-action-creator-in-dispatch](/guide/eslint-plugin/rules/prefer-action-creator-in-dispatch)                                 | يُفضَّل استخدام `action creator` في `dispatch` على `object` أو `Action` القديم.  | اقتراح     | لا      | لا              | لا           | لا                        |
+| [@ngrx/prefer-action-creator](/guide/eslint-plugin/rules/prefer-action-creator)                                                         | يُفضَّل استخدام `action creator` على `Action class`.                            | اقتراح     | لا      | لا              | لا           | لا                        |
+| [@ngrx/prefer-inline-action-props](/guide/eslint-plugin/rules/prefer-inline-action-props)                                               | يُفضَّل استخدام الأنواع المضمّنة (inline) بدلًا من الواجهات أو الأنواع أو الأصناف. | اقتراح     | لا      | نعم             | لا           | لا                        |
+| [@ngrx/prefer-one-generic-in-create-for-feature-selector](/guide/eslint-plugin/rules/prefer-one-generic-in-create-for-feature-selector) | يُفضَّل استخدام generic واحد لتعريف حالة الـ feature.                            | اقتراح     | لا      | نعم             | لا           | لا                        |
+| [@ngrx/prefer-selector-in-select](/guide/eslint-plugin/rules/prefer-selector-in-select)                                                 | يُفضَّل استخدام selector في `select` على `string` أو `props drilling`.           | اقتراح     | لا      | لا              | لا           | لا                        |
+| [@ngrx/prefix-selectors-with-select](/guide/eslint-plugin/rules/prefix-selectors-with-select)                                           | يجب أن يبدأ اسم الـ selector بالكلمة "select"، مثل "selectEntity".               | اقتراح     | لا      | نعم             | لا           | لا                        |
+| [@ngrx/select-style](/guide/eslint-plugin/rules/select-style)                                                                           | يمكن استخدام الـ selector إما مع `select` كـ operator داخل pipe أو كدالة.        | اقتراح     | نعم     | لا              | نعم          | لا                        |
+| [@ngrx/use-consistent-global-store-name](/guide/eslint-plugin/rules/use-consistent-global-store-name)                                   | استخدم اسمًا متسقًا للـ store العام.                                             | اقتراح     | لا      | نعم             | نعم          | لا                        |
 
 <!-- RULES-CONFIG:END -->
 
-## Configurations
+## الإعدادات {#configurations}
 
 <!-- DO NOT EDIT, this table is automatically generated-->
 <!-- CONFIGURATIONS-CONFIG:START -->
 
-| Name                                                                                                                         |
+| الاسم                                                                                                                        |
 | ---------------------------------------------------------------------------------------------------------------------------- |
 | [all-type-checked](https://github.com/ngrx/platform/blob/main/modules/eslint-plugin/src/configs/all-type-checked.ts)         |
 | [all](https://github.com/ngrx/platform/blob/main/modules/eslint-plugin/src/configs/all.ts)                                   |

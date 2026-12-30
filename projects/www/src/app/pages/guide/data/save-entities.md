@@ -1,53 +1,52 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/data` package is in <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/data` في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+تقتصر التغييرات على هذا الـ package على إصلاح الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# Saving Multiple Entities
+# حفظ عدة entities {#saving-multiple-entities}
 
-Many apps must save several entities at the same time in the same transaction.
+تحتاج تطبيقات كثيرة إلى حفظ عدة entities في الوقت نفسه ضمن معاملة (transaction) واحدة.
 
-Multiple entity saves are a first class feature.
-By "first class" we mean that NgRx Data offers a built-in, multiple entity save solution that
-is consistent with NgRx Data itself:
+حفظ عدة entities ميزة من الدرجة الأولى (first class).
+ونقصد بذلك أن NgRx Data تقدّم حلًا مدمجًا لحفظ عدة entities،
+ويتسق مع NgRx Data نفسها:
 
-- defines a `ChangeSet`, describing `ChangeOperations` to be performed on multiple entities of multiple types.
-- has a set of `SAVE_ENTITIES...` cache-level actions.
-- has an `EntityCacheDispatcher` to dispatch those actions.
-- offers `EntityCacheEffects` that sends `SAVE_ENTITIES` async requests to the server and
-  returns results as `SAVE_ENTITIES_SUCCESS` or `SAVE_ENTITIES_ERROR` actions.
-- offers a default `EntityCacheDataService` to make those http server requests.
-- integrates with change tracking.
-- delegates each collection-level change to the (customizable) `entity-collection-reducer-methods`.
+- يعرّف `ChangeSet` الذي يصف `ChangeOperations` المطلوب تنفيذها على عدة entities من أنواع (types) مختلفة.
+- فيه مجموعة من الـ actions على مستوى الـ cache هي `SAVE_ENTITIES...`.
+- فيه `EntityCacheDispatcher` لعمل dispatch لهذه الـ actions.
+- يوفّر `EntityCacheEffects` الذي يرسل طلبات (requests) `SAVE_ENTITIES` غير المتزامنة (asynchronous) إلى الخادم (server)،
+  ويُرجع النتائج على هيئة actions من النوع `SAVE_ENTITIES_SUCCESS` أو `SAVE_ENTITIES_ERROR`.
+- يوفّر `EntityCacheDataService` افتراضيًا لتنفيذ طلبات http هذه إلى الخادم.
+- يتكامل مع تتبّع التغييرات.
+- يفوّض كل تغيير على مستوى الـ entity collection إلى `entity-collection-reducer-methods` (القابلة للتخصيص).
 
 <ngrx-docs-alert type="help">
 
-You could implement multiple-entity saves yourself by, prior to version 6.1.
-You could define your own protocol and manipulate the `EntityCache` directly by dispatching `SET_ENTITY_CACHE`
-after updating a copy of the current cache before and after save.
-The collection-level reducers in `entity-collection-reducer-methods` and the NgRx `EntityAdapters` would help.
+كان يمكنك تنفيذ حفظ عدة entities بنفسك قبل الإصدار 6.1.
+فتعرّف بروتوكولًا خاصًا بك وتتعامل مع `EntityCache` مباشرة بعمل dispatch لـ `SET_ENTITY_CACHE`
+بعد تحديث نسخة من الـ cache الحالي قبل الحفظ وبعده.
+وكانت الـ reducers على مستوى الـ collection في `entity-collection-reducer-methods` و`EntityAdapters` في NgRx ستساعدك.
 
-It wouldn't be easy and there are many steps that can be easily overlooked. But you could do it.
+لن يكون ذلك سهلًا، وفيه خطوات كثيرة يسهل إغفالها. لكن يمكنك فعله.
 
 </ngrx-docs-alert>
 
-### Save with _EntityCacheDispatcher.saveEntities()_
+### الحفظ باستخدام _EntityCacheDispatcher.saveEntities()_ {#save-with-entitycachedispatcher.saveentities()}
 
-This NgRx Data version includes a new `EntityCacheDispatcher` whose
-methods make it easier to create and dispatch all of the entity cache actions.
+يتضمن هذا الإصدار من NgRx Data الـ `EntityCacheDispatcher` الجديد، وفيه دوال (functions) تسهّل إنشاء كل actions الـ entity cache وعمل dispatch لها.
 
-Save a bunch of entity changes with the `saveEntities()` dispatcher method.
-Call it with a URL and a `ChangeSet` describing the entity changes that the server API (at the URL endpoint) should save.
+احفظ مجموعة من تغييرات الـ entities باستدعاء `saveEntities()` من الـ dispatcher.
+استدعِها مع URL وكائن (object) `ChangeSet` يصف تغييرات الـ entities التي يجب أن يحفظها الـ API في الخادم (server) عند نقطة نهاية الـ URL.
 
-The sample application demonstrates a simple `saveEntities` scenario.
-A button on the _Villains_ page deletes all of the villains.
+يعرض التطبيق التجريبي سيناريو بسيطًا لـ `saveEntities`.
+فيه زر في صفحة _Villains_ يحذف كل الـ villains.
 
-In the following example, we want to add a `Hero` and delete two `Villains` in the same transaction.
-We assume a server is ready to handle such a request.
+في المثال التالي نريد إضافة `Hero` وحذف اثنين من `Villains` في المعاملة نفسها.
+ونفترض أن لدينا خادمًا جاهزًا للتعامل مع هذا الطلب.
 
-First create the changes (each a `ChangeSetItem`) for the `ChangeSet`.
+أنشئ أولًا التغييرات (كل منها `ChangeSetItem`) الخاصة بالـ `ChangeSet`.
 
 <ngrx-code-example>
 
@@ -70,7 +69,7 @@ const changes: ChangeSetItem[] = [
 
 </ngrx-code-example>
 
-The `changeSetItemFactory` makes it easier to write these changes.
+تسهّل `changeSetItemFactory` كتابة هذه التغييرات.
 
 ```typescript
 import { changeSetItemFactory as cif } from '@ngrx/data';
@@ -81,7 +80,7 @@ const changes: ChangeSetItem[] = [
 ];
 ```
 
-Now dispatch a `saveEntities` with a `ChangeSet` for those changes.
+اعمل الآن dispatch لـ `saveEntities` مع `ChangeSet` لهذه التغييرات.
 
 ```typescript
 const changeSet: ChangeSet = { changes, tag: 'Hello World' };
@@ -91,48 +90,48 @@ cacheEntityDispatcher
   .subscribe((result) => log('Saved ChangeSet'));
 ```
 
-The `saveEntities(changeSet, saveUrl)` returns an `Observable<ChangeSet>`,
-which emits a new `ChangeSet` after the server API (at the `saveUrl` endpoint) returns a successful response.
+الدالة `saveEntities(changeSet, saveUrl)` تُرجع `Observable<ChangeSet>`،
+يُصدر `ChangeSet` جديدًا بعد أن يُرجع الـ API في الخادم (عند نقطة نهاية `saveUrl`) استجابة ناجحة.
 
-That emitted `ChangeSet` holds the server's response data for all affected entities.
+يحتوي الـ `ChangeSet` المُصدَر على البيانات التي أرجعها الخادم لكل الـ entities المتأثرة.
 
-The app can wait for the `saveEntities()` observable to terminate (either successfully or with an error), before proceeding (e.g., routing to another page).
+يمكن للتطبيق انتظار انتهاء الـ observable الذي تُرجعه `saveEntities()` (بنجاح أو بخطأ) قبل المتابعة، مثل الانتقال إلى صفحة أخرى.
 
-#### How it works
+#### آلية العمل {#how-it-works}
 
-Internally, the method creates a `SAVE_ENTITIES` action whose payload data includes the `ChangeSet`.
-The action also has the URL to which the requested save should be sent and a `correlationId` (see below).
+تنشئ الدالة (function) داخليًا action من النوع `SAVE_ENTITIES` يحتوي الـ payload الخاص به على الـ `ChangeSet`.
+ويحمل الـ action أيضًا الـ URL الذي يجب إرسال طلب (request) الحفظ إليه، و`correlationId` (انظر أدناه).
 
-The method dispatches this action to the NgRx store where it is processed by the `EntityCacheReducer`.
-If the action is "optimistic", the reducer updates the cache with changes immediately.
+تعمل الدالة dispatch لهذا الـ action إلى الـ store، حيث يعالجه `EntityCacheReducer`.
+وإذا كان الـ action متفائلًا (optimistic)، يحدّث الـ reducer الـ cache بالتغييرات فورًا.
 
-Then the `EntityCacheEffects` picks up the `SAVE_ENTITIES` action and sends a "save changes" request to
-the server's API endpoint (the URL).
+بعد ذلك يلتقط `EntityCacheEffects` الـ action `SAVE_ENTITIES` ويرسل طلب "حفظ التغييرات" إلى
+نقطة نهاية الـ API في الخادم (server) (الـ URL).
 
-If the request succeeds, the server returns data for all of the changed (and deleted) entities.
-The `EntityCacheEffects` packages that data into a `SAVE_ENTITIES_SUCCESS` action and dispatches it to the store.
+إذا نجح الطلب، يُرجع الخادم بيانات كل الـ entities التي تغيّرت (والتي حُذفت).
+ويضع `EntityCacheEffects` هذه البيانات في action من النوع `SAVE_ENTITIES_SUCCESS` ويعمل له dispatch إلى الـ store.
 
-The `EntityCacheReducer` for the `SAVE_ENTITIES_SUCCESS` action
-updates the cache with the (possibly altered) entity data from the server.
+يحدّث `EntityCacheReducer` الـ cache عند الـ action `SAVE_ENTITIES_SUCCESS`
+ببيانات الـ entities القادمة من الخادم (وقد تكون معدّلة).
 
-Meanwhile, the `Observable<ChangeSet>` from the `saveEntities()` dispatcher method is
-watching the stream of actions dispatched to the store.
-When a `SAVE_ENTITIES_SUCCESS` (or `SAVE_ENTITIES_ERROR`) action emerges and
-it has the same `correlationId` as the original `SAVE_ENTITIES` action,
-the observable emits the `ChangeSet` (or error).
+في الأثناء، يراقب الـ `Observable<ChangeSet>` الذي تُرجعه `saveEntities()` من الـ dispatcher
+الـ stream الخاص بالـ actions التي يُعمل لها dispatch في الـ store.
+وعندما يظهر action من النوع `SAVE_ENTITIES_SUCCESS` (أو `SAVE_ENTITIES_ERROR`) و
+له `correlationId` نفسه الخاص بالـ action الأصلي `SAVE_ENTITIES`،
+يُصدر الـ observable الـ `ChangeSet` (أو الخطأ).
 
-The subscriber to that observable now knows that this particular _save entities_ request is "done".
+وبذلك يعرف من يعمل subscribe في هذا الـ observable أن طلب _حفظ الـ entities_ هذا قد "انتهى".
 
 <ngrx-docs-alert type="help">
 
-This complicated dance is standard NgRx. Fortunately, all you have to know is that you can call `saveEntities()` with the `ChangeSet` and URL, then wait for the returned observable to emit.
+هذه العملية المعقدة هي الأسلوب المعتاد في NgRx. والمطلوب منك فقط أن تعرف أنك تستدعي `saveEntities()` مع الـ `ChangeSet` والـ URL، ثم تنتظر حتى يُصدر الـ observable المُرجَع.
 
 </ngrx-docs-alert>
 
-#### _ChangeSet_
+#### _ChangeSet_ {#changeset}
 
-The `ChangeSet` interface is a simple structure with only one critical property,
-`changes`, which holds the entity data to save.
+واجهة (interface) `ChangeSet` بنية بسيطة فيها خاصية (property) واحدة أساسية هي
+`changes`، وتحتوي على بيانات الـ entities المراد حفظها.
 
 <ngrx-code-example header="ChangeSet">
 
@@ -154,16 +153,16 @@ export interface ChangeSet<T = any> {
 
 </ngrx-code-example>
 
-At the heart of it is `changes`, an array of `ChangeSetItems` that describes a change operation to be performed with one or more entities of a particular type.
+في صلبها الخاصية `changes`، وهي مصفوفة (array) من `ChangeSetItems` يصف كل عنصر فيها عملية تغيير تُنفَّذ على entity واحد أو أكثر من نوع معيّن.
 
-For example,
+مثلًا:
 
-- a `ChangeSetAdd` could add 3 new `Hero` entities to the server's `Hero` collection.
-- a `ChangeSetUpdate` could update 2 existing `Villain` entities.
-- a `ChangeSetDelete` could delete a `SideKick` entity by its primary key.
-- a `ChangeSetUpsert` could add two new `SuperPower` entities and update a third `SuperPower` entity.
+- يمكن لـ `ChangeSetAdd` أن يضيف 3 entities جديدة من نوع `Hero` إلى الـ entity collection الخاص بـ `Hero` في الخادم.
+- يمكن لـ `ChangeSetUpdate` أن يحدّث اثنين من entities `Villain` الموجودة.
+- يمكن لـ `ChangeSetDelete` أن يحذف entity من نوع `SideKick` بمفتاحه الأساسي.
+- يمكن لـ `ChangeSetUpsert` أن يضيف entities جديدتين من نوع `SuperPower` ويحدّث entity ثالثًا منها.
 
-There are four `ChangeSetOperations`
+هناك أربع `ChangeSetOperations`
 
 <ngrx-code-example header="ChangeSetOperation">
 
@@ -180,11 +179,11 @@ export enum ChangeSetOperation {
 
 <ngrx-docs-alert type="help">
 
-`Upsert` is a request to treat the entities in the `ChangeSetItem` as _either_ new entities or updates to _existing_ entities.
+الـ `Upsert` طلب للتعامل مع الـ entities في `ChangeSetItem` على أنها إما entities جديدة _أو_ تحديثات لـ entities _موجودة_.
 
 </ngrx-docs-alert>
 
-Each kind of `ChangeSetItem` follows a pattern similar to `ChangeSetAdd`.
+يتبع كل نوع من `ChangeSetItem` نمطًا مشابهًا لـ `ChangeSetAdd`.
 
 <ngrx-code-example header="ChangeSetAdd">
 
@@ -198,31 +197,31 @@ export interface ChangeSetAdd<T = any> {
 
 </ngrx-code-example>
 
-The `ChangeSetItem` flavors all have `op`, `entityName` and `entities` properties.
-They differ substantively only in the nature of the `entities` array which corresponds to the change operation:
+لكل أنواع `ChangeSetItem` الخصائص `op` و`entityName` و`entities`.
+ولا تختلف جوهريًا إلا في طبيعة المصفوفة `entities` التي تقابل عملية التغيير:
 
-- Add: entities
-- Delete: primary keys of the entities to delete
-- Update: NgRx Entity `Update<T>`s
-- Upsert: entities
+- Add: الـ entities
+- Delete: المفاتيح الأساسية للـ entities المراد حذفها
+- Update: كائنات `Update<T>` من NgRx Entity
+- Upsert: الـ entities
 
-#### Pessimistic / Optimistic save
+#### الحفظ المتحفظ / المتفائل {#pessimistic---optimistic-save}
 
-The `EntityCacheDispatcher.saveEntities` dispatches the `SAVE_ENTITIES` action (with its `ChangeSet`) to the store where it is processed by the `EntityCacheReducer`.
+تعمل الدالة `EntityCacheDispatcher.saveEntities` dispatch للـ action `SAVE_ENTITIES` (مع `ChangeSet` الخاص به) إلى الـ store، حيث يعالجه `EntityCacheReducer`.
 
-If the action is "pessimistic", the reducer sets the collection `loading` flags but doesn't update the entities in cache.
-The reducer for the `SAVE_ENTITIES_SUCCESS` action, whose payload holds the successfully saved entities, will update the cached entities.
+إذا كان الـ action متحفظًا (pessimistic)، يضبط الـ reducer الـ flags `loading` للـ collection لكنه لا يحدّث الـ entities في الـ cache.
+أما الـ reducer الخاص بالـ action `SAVE_ENTITIES_SUCCESS`، الذي يحمل الـ payload الخاص به الـ entities التي حُفظت بنجاح، فيحدّث الـ entities المخزنة في الـ cache.
 
-If the action is "optimistic", the reducer applies the changes to the cache immediately, before you send them to the server.
+وإذا كان الـ action متفائلًا (optimistic)، يطبّق الـ reducer التغييرات على الـ cache فورًا، قبل إرسالها إلى الخادم (server).
 
-You can specify "optimistic" or "pessimistic" in the `options` parameter.
-If you don't specify this option, NgRx Data uses the default value in
+يمكنك تحديد "optimistic" أو "pessimistic" في المعامل (parameter) `options`.
+وإذا لم تحدد هذا الخيار، تستخدم NgRx Data القيمة الافتراضية في
 `EntityDispatcherDefaultOptions.optimisticSaveEntities`.
-It is `false` (pessimistic) by default.
+وهي `false` (متحفظ) افتراضيًا.
 
-#### Specify your own defaults
+#### تحديد القيم الافتراضية الخاصة بك {#specify-your-own-defaults}
 
-You can provide alternative defaults.
+يمكنك توفير قيم افتراضية بديلة.
 
 ```typescript
  {
@@ -231,28 +230,28 @@ You can provide alternative defaults.
 }
 ```
 
-#### Server
+#### الخادم {#server}
 
-The server API (the usual recipient of a `ChangeSet`) must be able to process the request.
-NgRx Data doesn't know if the API can or cannot process a `ChangeSet` (and that includes whether the server can or cannot handle upserts).
+يجب أن يكون الـ API في الخادم (server) (المستقبِل المعتاد لـ `ChangeSet`) قادرًا على معالجة الطلب (request).
+ولا تعرف NgRx Data إن كان الـ API يستطيع معالجة `ChangeSet` أم لا (ويشمل ذلك قدرته على التعامل مع upserts).
 
-As always, make sure only to send something that the server API can handle.
+وكما هو الحال دائمًا، احرص على ألا ترسل إلا ما يستطيع الـ API في الخادم التعامل معه.
 
-#### EntityCacheEffects
+#### EntityCacheEffects {#entitycacheeffects}
 
-You can handle the async HTTP _save changes_ request yourself, making your own calls to the server in your own way.
+يمكنك التعامل بنفسك مع طلب (request) HTTP غير المتزامن (asynchronous) _لحفظ التغييرات_، بإجراء استدعاءاتك الخاصة إلى الخادم (server) بالطريقة التي تريدها.
 
-Your solution can use the `EntityCacheDispacher` to dispatch `SAVE_ENTITIES`, `SAVE_ENTITIES_SUCCESS` and `SAVE_ENTITIES_ERROR` actions for updating the cache and managing the `ChangeState` of the entities in the `ChangeSet`.
+يمكن لحلك استخدام `EntityCacheDispacher` لعمل dispatch للـ actions `SAVE_ENTITIES` و`SAVE_ENTITIES_SUCCESS` و`SAVE_ENTITIES_ERROR` من أجل تحديث الـ cache وإدارة `ChangeState` للـ entities الموجودة في `ChangeSet`.
 
-Perhaps better, you can let the `EntityCacheEffects` handle this for you in a manner similar to the v6 `EntityEffects` for single-entity saves.
+والأفضل ربما أن تترك `EntityCacheEffects` تتولى ذلك عنك بطريقة مشابهة لـ `EntityEffects` في الإصدار 6 لحفظ entity واحد.
 
-The `EntityCacheEffects.saveEntities$` effect listens for `SAVE_ENTITIES` and makes a request to the designated URL via the (new) `EntityCacheDataService`.
-It takes the response and dispatches either a `SAVE_ENTITIES_SUCCESS` or `SAVE_ENTITIES_ERROR`, as appropriate.
+يستمع الـ effect `EntityCacheEffects.saveEntities$` إلى `SAVE_ENTITIES` ويرسل طلبًا إلى الـ URL المحدد عبر `EntityCacheDataService` (الجديد).
+ثم يأخذ الاستجابة (response) ويعمل dispatch لـ `SAVE_ENTITIES_SUCCESS` أو `SAVE_ENTITIES_ERROR` بحسب الحال.
 
 <ngrx-docs-alert type="help">
 
-If you prefer to handle server interaction yourself,
-you can disable the `EntityCacheEffects` by providing a null implementation, in your `NgModule`, e.g.,
+إذا فضّلت أن تتولى التواصل مع الخادم بنفسك،
+يمكنك تعطيل `EntityCacheEffects` بتوفير تنفيذ فارغ (null) في `NgModule`، مثلًا:
 
 ```typescript
 {
@@ -263,15 +262,15 @@ you can disable the `EntityCacheEffects` by providing a null implementation, in 
 
 </ngrx-docs-alert>
 
-#### EntityCacheDataService
+#### EntityCacheDataService {#entitycachedataservice}
 
-The `EntityCacheDataService` constructs and POSTS the actual request to the given API URL.
+يبني الـ service `EntityCacheDataService` طلب POST الفعلي ويرسله إلى الـ URL الخاص بالـ API المعطى.
 
-We anticipate that most server API implementors will not support the NgRx Entity `Update` structure within the `ChangeSet`.
-So the `EntityCacheDataService.saveEntities()` method
-extracts the `changes` from the `Updates<T>[]` and sends these to the server; it then reconstructs the `Updates<T>[]` entities in from the server response so that the NgRx Data consumer of the response sees those `Update` structures.
+نتوقع ألا يدعم معظم منفذي الـ API في الخادم (server) بنية `Update` الخاصة بـ NgRx Entity داخل `ChangeSet`.
+لذلك تستخرج الدالة `EntityCacheDataService.saveEntities()`
+الخاصية `changes` من `Updates<T>[]` وترسلها إلى الخادم؛ ثم تعيد بناء `Updates<T>[]` من استجابة (response) الخادم، حتى يرى مستهلك NgRx Data للاستجابة بنى `Update` هذه.
 
-As always, you can provide an alternative implementation:
+وكما هو الحال دائمًا، يمكنك توفير تنفيذ بديل:
 
 ```typescript
 {
@@ -279,118 +278,118 @@ As always, you can provide an alternative implementation:
 }
 ```
 
-#### Updating the store with server response data
+#### تحديث الـ store ببيانات استجابة الخادم {#updating-the-store-with-server-response-data}
 
-If the save was pessimistic, the EntityCache is unchanged until the server responds.
-You need the results from the server to update the cache.
+إذا كان الحفظ متحفظًا (pessimistic)، يبقى `EntityCache` دون تغيير حتى يستجيب الخادم (server).
+وتحتاج إلى النتائج من الخادم لتحديث الـ cache.
 
 <ngrx-docs-alert type="help">
 
-The changes are already in cache with an optimistic save.
-But the server might have made additional changes to the data,
-in which case you'd want to (re)apply the server response data to cache.
+التغييرات موجودة في الـ cache أصلًا مع الحفظ المتفائل (optimistic).
+لكن قد يكون الخادم أجرى تغييرات إضافية على البيانات،
+وفي هذه الحالة تريد (إعادة) تطبيق بيانات استجابة الخادم على الـ cache.
 
 </ngrx-docs-alert>
 
-The server API is supposed to return all changed entity data in the
-form of a `ChangeSet`.
+يُفترض أن يُرجع الـ API في الخادم بيانات كل الـ entities التي تغيّرت على
+هيئة `ChangeSet`.
 
-Often the server processes the saved entities without changing them.
-There's no real need for the server to return the data.
-The original request `ChangeSet` has all the information necessary to update the cache.
-Responding with a `"204-No Content"` instead would save time, bandwidth, and processing.
+كثيرًا ما يعالج الخادم الـ entities المحفوظة دون أن يغيّرها،
+فلا حاجة فعلية إلى أن يُرجع البيانات.
+فالـ `ChangeSet` الأصلي للطلب (request) يحتوي على كل المعلومات اللازمة لتحديث الـ cache.
+والرد بـ `"204-No Content"` بدلًا من ذلك يوفّر الوقت وعرض النطاق الترددي والمعالجة.
 
-The server can respond `"204-No Content"` and send back nothing.
-The `EntityCacheEffects` recognizes this condition and
-returns a success action _derived_ from the original request `ChangeSet`.
+يمكن للخادم أن يرد بـ `"204-No Content"` ولا يُرجع شيئًا.
+ويتعرّف `EntityCacheEffects` على هذه الحالة و
+يُرجع action للنجاح _مشتقًا_ من `ChangeSet` الطلب الأصلي.
 
-If the save was pessimistic, it returns a `SaveEntitiesSuccess` action with the original `ChangeSet` in the payload.
+إذا كان الحفظ متحفظًا، يُرجع action من النوع `SaveEntitiesSuccess` ومعه `ChangeSet` الأصلي في الـ payload.
 
-If the save was optimistic, the changes are already in the cache and there's no point in updating the cache.
-Instead, the effect returns a merge observable that clears the loading flags
-for each entity type in the original `CacheSet`.
+وإذا كان الحفظ متفائلًا، فالتغييرات موجودة في الـ cache أصلًا ولا فائدة من تحديثه.
+وبدلًا من ذلك يُرجع الـ effect observable من نوع merge يزيل الـ flags `loading`
+لكل نوع entity في `CacheSet` الأصلي.
 
-#### New _EntityOPs_ for multiple entity save
+#### _EntityOPs_ جديدة لحفظ عدة entities {#new-entityops-for-multiple-entity-save}
 
-When the server responds with a `ChangeSet`, or the effect re-uses the original request `ChangeSet`, the effect returns a `SAVE_ENTITIES_SUCCESS` action with the `ChangeSet` in the payload.
+عندما يرد الخادم (server) بـ `ChangeSet`، أو يعيد الـ effect استخدام `ChangeSet` الطلب الأصلي، يُرجع الـ effect action من النوع `SAVE_ENTITIES_SUCCESS` ومعه الـ `ChangeSet` في الـ payload.
 
-This `ChangeSet` has the same structure as the one in the `SAVE_ENTITIES` action, which was the source of the HTTP request.
+لهذا الـ `ChangeSet` البنية نفسها الخاصة بالذي في الـ action `SAVE_ENTITIES`، الذي كان مصدر طلب (request) HTTP.
 
-The `EntityCacheReducer` converts the `ChangeSet.changes` into
-a sequence of `EntityActions` to the entity collection reducers.
+يحوّل `EntityCacheReducer` الخاصية `ChangeSet.changes` إلى
+سلسلة من `EntityActions` موجهة إلى الـ reducers الخاصة بالـ entity collection.
 
-The `store` never sees these reducer calls (and you won't see them in the redux tools).
-They are applied synchronously, in succession to an instance of the `EntityCache` object.
+لا يرى الـ `store` هذه الاستدعاءات للـ reducer أبدًا (ولن تراها في أدوات redux).
+بل تُطبَّق بصورة متزامنة (synchronous) وبالتتابع على نسخة من الكائن (object) `EntityCache`.
 
-After all `ChangeSet.changes` have been reduced, the `EntityCacheReducer` returns the updated `EntityCache` and the NgRx `Store` gets the new, fully-updated cache in one shot.
+بعد اختزال كل `ChangeSet.changes`، يُرجع `EntityCacheReducer` الـ `EntityCache` المحدّث، ويحصل `Store` في NgRx على الـ cache الجديد المحدّث بالكامل دفعة واحدة.
 
-That should mean that the cache is in a stable state, with all relationships updated, before any code outside the store hears of the changes.
+وهذا يعني أن الـ cache يكون في حالة (state) مستقرة، مع تحديث كل العلاقات، قبل أن تعلم أي شيفرة خارج الـ store بالتغييرات.
 
-At that point, all affected entity `selectors$` will emit.
+عندها ستُصدر كل `selectors$` الخاصة بالـ entities المتأثرة.
 
-#### New _EntityOPs_ for multiple entity save
+#### _EntityOPs_ جديدة لحفظ عدة entities {#new-entityops-for-multiple-entity-save}
 
-As always, the entity collection reducers know what to do based on the `EntityAction.entityOp`.
+وكما هو الحال دائمًا، تعرف الـ reducers الخاصة بالـ entity collection ما تفعله بناءً على `EntityAction.entityOp`.
 
-Before v6.1, the _save_ `EntityOps` only worked for single entities.
-This version adds multi-entity save actions to `EntityOp`:
-`SAVE_ADD_MANY...`,`SAVE_DELETE_MANY...`, `SAVE_UPDATE_MANY...`,`SAVE_UPSERT_MANY...`.
+قبل الإصدار 6.1، كانت `EntityOps` الخاصة بـ _save_ تعمل مع entity واحد فقط.
+ويضيف هذا الإصدار إلى `EntityOp` actions لحفظ عدة entities:
+`SAVE_ADD_MANY...` و`SAVE_DELETE_MANY...` و`SAVE_UPDATE_MANY...` و`SAVE_UPSERT_MANY...`.
 
 <ngrx-docs-alert type="help">
 
-These ops do not have corresponding `EntityCommands` because a multi-entity save is dispatched (via `SAVE_ENTITIES..` actions) to the `EntityCache` reducer,
-not to a collection reducer (at least not in this version).
+لا توجد `EntityCommands` مقابلة لهذه الـ ops لأن حفظ عدة entities يُعمل له dispatch (عبر الـ actions `SAVE_ENTITIES..`) إلى الـ reducer الخاص بـ `EntityCache`،
+وليس إلى reducer خاص بـ collection (على الأقل في هذا الإصدار).
 
 </ngrx-docs-alert>
 
-#### Transactions
+#### المعاملات {#transactions}
 
-It is up to the server to process the `ChangeSet` as a transaction.
-That's easy if the server-side store is a relational database.
+تقع على عاتق الخادم (server) معالجة `ChangeSet` كمعاملة (transaction).
+وهذا سهل إذا كان مخزن البيانات في الخادم قاعدة بيانات علائقية.
 
-If your store doesn't support transactions, you'll have to decide if the multiple-entity save facility is right for you.
+وإذا كان مخزن البيانات لديك لا يدعم المعاملات، فعليك أن تقرر ما إذا كانت ميزة حفظ عدة entities مناسبة لك.
 
-On the NgRx Data client, it is "transactional" in the sense that a successful result returned by the server will be applied to the cache all at once.
-If the server returns an error result, the cache is not touched.
+في عميل (client) NgRx Data تكون "transactional" بمعنى أن النتيجة الناجحة التي يُرجعها الخادم تُطبَّق على الـ cache دفعة واحدة.
+وإذا أرجع الخادم نتيجة خطأ فلا يُمس الـ cache.
 
-**_Important_**: if you saved "optimisitically", NgRx Data updates the cache _before_ sending the request to the server.
+**_مهم_**: إذا حفظت بصورة متفائلة (optimistic)، تحدّث NgRx Data الـ cache _قبل_ إرسال الطلب (request) إلى الخادم.
 
-NgRx Data _does not roll back_ the `EntityCache` automatically when an _optimistic save_ fails.
+_لا تتراجع_ NgRx Data تلقائيًا عن تغييرات `EntityCache` عندما يفشل _الحفظ المتفائل_.
 
-Fortunately, the NgRx Data collection reducers updated the `ChangeState` of the affected entities _before merging_ the changes into the cache (see the NgRx Data `ChangeTracker`).
+لكن لحسن الحظ، حدّثت الـ reducers الخاصة بالـ collection في NgRx Data الـ `ChangeState` للـ entities المتأثرة _قبل دمج_ التغييرات في الـ cache (انظر `ChangeTracker` في NgRx Data).
 
-You have good options if the save fails.
+لديك خيارات جيدة إذا فشل الحفظ.
 
-- You _could_ rollback using the `ChangeTracker`.
-- You could try again.
-- You could fail the app.
+- يمكنك _التراجع_ باستخدام `ChangeTracker`.
+- يمكنك المحاولة مرة أخرى.
+- يمكنك إفشال التطبيق.
 
-Let your failure analysis and application business rules guide your decision.
+دع تحليلك للفشل وقواعد العمل في تطبيقك ترشدان قرارك.
 
-#### Cancellation
+#### الإلغاء {#cancellation}
 
-You can try to cancel a save by dispatching the `SAVE_ENTITIES_CANCEL` action with the
-**correlation id** of the _save action_ that you want to cancel.
+يمكنك محاولة إلغاء الحفظ بعمل dispatch للـ action `SAVE_ENTITIES_CANCEL` مع
+**correlation id** الخاص بـ _action الحفظ_ الذي تريد إلغاءه.
 
-An optional `EntityNames` array argument tells the `EntityCache` reducer to turn off the `loading` flags
-for the collections named in that array (these flags would have been turned on by `SAVE_ENTITIES`).
-You can also supply a cancellation "reason" and the usual action tag.
+يُخبر الوسيط (argument) الاختياري، وهو مصفوفة (array) `EntityNames`، الـ reducer الخاص بـ `EntityCache` بإيقاف الـ flags `loading`
+للـ collections المسماة في تلك المصفوفة (وكان `SAVE_ENTITIES` قد شغّلتها).
+ويمكنك أيضًا تقديم "سبب" للإلغاء والـ tag المعتاد للـ action.
 
-The `EntityCacheEffects.saveEntitiesCancel$` watches for this action and is piped into
-the `EntityCacheEffects.saveEntities$`, where it can try to cancel the save operation
-or at least prevent the server response from updating the cache.
+يراقب الـ effect `EntityCacheEffects.saveEntitiesCancel$` هذا الـ action ويُمرَّر إلى
+`EntityCacheEffects.saveEntities$`، حيث يمكنه محاولة إلغاء عملية الحفظ
+أو على الأقل منع استجابة (response) الخادم (server) من تحديث الـ cache.
 
 <ngrx-docs-alert type="help">
 
-It's not obvious that this is ever a great idea.
-You cannot tell the server to cancel this way and cannot know if the server did or did not save.
-Nor can you count on processing the cancel request before the client receives the server response
-and applies the changes on the server or to the cache.
+ليس واضحًا أن هذه فكرة جيدة في أي وقت.
+فلا يمكنك أن تطلب من الخادم الإلغاء بهذه الطريقة، ولا أن تعرف هل حفظ الخادم أم لا.
+كما لا يمكنك الاعتماد على معالجة طلب الإلغاء قبل أن يستلم العميل استجابة الخادم
+ويطبّق التغييرات في الخادم أو على الـ cache.
 
-If you cancel before the server results arrive, the `EntityCacheEffect` will not try to update
-the cache with late arriving server results.
-The effect will issue a `SAVE_ENTITIES_CANCELED` action instead.
-The `EntityCache` reducer ignores this action but you can listen for it among the store actions
-and thus know that the cancellation took effect on the client.
+إذا ألغيت قبل وصول نتائج الخادم، فلن يحاول `EntityCacheEffect` تحديث
+الـ cache بنتائج الخادم التي تصل متأخرة.
+وبدلًا من ذلك سيُصدر الـ effect الـ action `SAVE_ENTITIES_CANCELED`.
+ويتجاهل الـ reducer الخاص بـ `EntityCache` هذا الـ action، لكن يمكنك الاستماع إليه بين الـ actions في الـ store،
+وبذلك تعرف أن الإلغاء نفذ في العميل.
 
 </ngrx-docs-alert>
