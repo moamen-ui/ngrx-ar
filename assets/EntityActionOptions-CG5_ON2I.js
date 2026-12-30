@@ -1,0 +1,29 @@
+const e="EntityActionOptions",t="@ngrx/data!EntityActionOptions:interface",n="Interface",a="../../dist/modules/data/types/ngrx-data.d.ts",r=!1,s=[{kind:"Interface",canonicalReference:"@ngrx/data!EntityActionOptions:interface",docComment:`/**
+ * Options of an EntityAction
+ */
+`,excerptTokens:[{kind:"Content",text:"interface EntityActionOptions "}],fileUrlPath:"../../dist/modules/data/types/ngrx-data.d.ts",releaseTag:"Public",name:"EntityActionOptions",preserveMemberOrder:!1,members:[{kind:"PropertySignature",canonicalReference:"@ngrx/data!EntityActionOptions#correlationId:member",docComment:`/**
+ * Correlate related EntityActions, particularly related saves. Must be serializable.
+ */
+`,excerptTokens:[{kind:"Content",text:"readonly correlationId?: "},{kind:"Content",text:"any"},{kind:"Content",text:";"}],isReadonly:!0,isOptional:!0,releaseTag:"Public",name:"correlationId",propertyTypeTokenRange:{startIndex:1,endIndex:2},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Correlate related EntityActions, particularly related saves. Must be serializable.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}},{kind:"PropertySignature",canonicalReference:"@ngrx/data!EntityActionOptions#error:member",docComment:`/**
+ * The action was determined (usually by a reducer) to be in error. Downstream effects should not process but rather treat it as an error.
+ */
+`,excerptTokens:[{kind:"Content",text:"error?: "},{kind:"Reference",text:"Error",canonicalReference:"!Error:interface"},{kind:"Content",text:";"}],isReadonly:!1,isOptional:!0,releaseTag:"Public",name:"error",propertyTypeTokenRange:{startIndex:1,endIndex:2},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`The action was determined (usually by a reducer) to be in error. Downstream effects should not process but rather treat it as an error.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}},{kind:"PropertySignature",canonicalReference:"@ngrx/data!EntityActionOptions#httpOptions:member",docComment:`/**
+ * Options that will be passed to the dataService http request. Allows setting of Query Parameters and Headers
+ */
+`,excerptTokens:[{kind:"Content",text:"readonly httpOptions?: "},{kind:"Reference",text:"HttpOptions",canonicalReference:"@ngrx/data!HttpOptions:interface"},{kind:"Content",text:";"}],isReadonly:!0,isOptional:!0,releaseTag:"Public",name:"httpOptions",propertyTypeTokenRange:{startIndex:1,endIndex:2},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Options that will be passed to the dataService http request. Allows setting of Query Parameters and Headers
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}},{kind:"PropertySignature",canonicalReference:"@ngrx/data!EntityActionOptions#isOptimistic:member",docComment:`/**
+ * True if should perform action optimistically (before server responds)
+ */
+`,excerptTokens:[{kind:"Content",text:"readonly isOptimistic?: "},{kind:"Content",text:"boolean"},{kind:"Content",text:";"}],isReadonly:!0,isOptional:!0,releaseTag:"Public",name:"isOptimistic",propertyTypeTokenRange:{startIndex:1,endIndex:2},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`True if should perform action optimistically (before server responds)
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}},{kind:"PropertySignature",canonicalReference:"@ngrx/data!EntityActionOptions#mergeStrategy:member",docComment:"",excerptTokens:[{kind:"Content",text:"readonly mergeStrategy?: "},{kind:"Reference",text:"MergeStrategy",canonicalReference:"@ngrx/data!MergeStrategy:enum"},{kind:"Content",text:";"}],isReadonly:!0,isOptional:!0,releaseTag:"Public",name:"mergeStrategy",propertyTypeTokenRange:{startIndex:1,endIndex:2},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:"",usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}},{kind:"PropertySignature",canonicalReference:"@ngrx/data!EntityActionOptions#skip:member",docComment:`/**
+ * Downstream effects should skip processing this action but should return an innocuous Observable<Action> of success.
+ */
+`,excerptTokens:[{kind:"Content",text:"skip?: "},{kind:"Content",text:"boolean"},{kind:"Content",text:";"}],isReadonly:!1,isOptional:!0,releaseTag:"Public",name:"skip",propertyTypeTokenRange:{startIndex:1,endIndex:2},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Downstream effects should skip processing this action but should return an innocuous Observable<Action> of success.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}},{kind:"PropertySignature",canonicalReference:"@ngrx/data!EntityActionOptions#tag:member",docComment:`/**
+ * The tag to use in the action's type. The entityName if no tag specified.
+ */
+`,excerptTokens:[{kind:"Content",text:"readonly tag?: "},{kind:"Content",text:"string"},{kind:"Content",text:";"}],isReadonly:!0,isOptional:!0,releaseTag:"Public",name:"tag",propertyTypeTokenRange:{startIndex:1,endIndex:2},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`The tag to use in the action's type. The entityName if no tag specified.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],extendsTokenRanges:[],docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Options of an EntityAction
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],i={name:e,canonicalReference:t,kind:n,fileUrlPath:a,isDeprecated:!1,members:s};export{t as canonicalReference,i as default,a as fileUrlPath,r as isDeprecated,n as kind,s as members,e as name};

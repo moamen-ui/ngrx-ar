@@ -1,0 +1,5 @@
+const e="ROUTER_NAVIGATED",t="@ngrx/router-store!ROUTER_NAVIGATED:var",n="Variable",a="../../dist/modules/router-store/types/ngrx-router-store.d.ts",s=!1,r=[{kind:"Variable",canonicalReference:"@ngrx/router-store!ROUTER_NAVIGATED:var",docComment:`/**
+ * An action dispatched after navigation has ended and new route is active.
+ */
+`,excerptTokens:[{kind:"Content",text:"ROUTER_NAVIGATED = "},{kind:"Content",text:'"@ngrx/router-store/navigated"'}],fileUrlPath:"../../dist/modules/router-store/types/ngrx-router-store.d.ts",initializerTokenRange:{startIndex:1,endIndex:2},isReadonly:!0,releaseTag:"Public",name:"ROUTER_NAVIGATED",variableTypeTokenRange:{startIndex:0,endIndex:0},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`An action dispatched after navigation has ended and new route is active.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],i={name:e,canonicalReference:t,kind:n,fileUrlPath:a,isDeprecated:!1,members:r};export{t as canonicalReference,i as default,a as fileUrlPath,s as isDeprecated,n as kind,r as members,e as name};

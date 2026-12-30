@@ -1,0 +1,8 @@
+const e="RouterNavigatedPayload",t="@ngrx/router-store!RouterNavigatedPayload:type",a="TypeAlias",n="../../dist/modules/router-store/types/ngrx-router-store.d.ts",o=!1,r=[{kind:"TypeAlias",canonicalReference:"@ngrx/router-store!RouterNavigatedPayload:type",docComment:`/**
+ * Payload of ROUTER_NAVIGATED.
+ */
+`,excerptTokens:[{kind:"Content",text:"type RouterNavigatedPayload<T extends "},{kind:"Reference",text:"BaseRouterStoreState",canonicalReference:"@ngrx/router-store!BaseRouterStoreState:interface"},{kind:"Content",text:" = "},{kind:"Reference",text:"SerializedRouterStateSnapshot",canonicalReference:"@ngrx/router-store!SerializedRouterStateSnapshot:interface"},{kind:"Content",text:"> = "},{kind:"Content",text:`{
+    routerState: T;
+    event: `},{kind:"Reference",text:"NavigationEnd",canonicalReference:"@angular/router!NavigationEnd:class"},{kind:"Content",text:`;
+}`},{kind:"Content",text:";"}],fileUrlPath:"../../dist/modules/router-store/types/ngrx-router-store.d.ts",releaseTag:"Public",name:"RouterNavigatedPayload",typeParameters:[{typeParameterName:"T",constraintTokenRange:{startIndex:1,endIndex:2},defaultTypeTokenRange:{startIndex:3,endIndex:4}}],typeTokenRange:{startIndex:5,endIndex:8},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Payload of ROUTER_NAVIGATED.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],s={name:e,canonicalReference:t,kind:a,fileUrlPath:n,isDeprecated:!1,members:r};export{t as canonicalReference,s as default,n as fileUrlPath,o as isDeprecated,a as kind,r as members,e as name};

@@ -1,0 +1,981 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="utf-8">
+    <title>الـ&nbsp;Entity Reducer • NgRx بالعربية</title>
+    <link rel="canonical" href="https://moamen-ui.github.io/ngrx-ar/guide/data/entity-reducer/" />
+    <meta name="description" content="ترجمة عربية غير رسمية من المجتمع لتوثيق NgRx">
+    <base href="/ngrx-ar/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="/ngrx-ar/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/ngrx-ar/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/ngrx-ar/favicon-16x16.png">
+    <link rel="manifest" href="/ngrx-ar/site.webmanifest">
+    <link rel="mask-icon" href="/ngrx-ar/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#000000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+    <script type="module" crossorigin="" src="/ngrx-ar/assets/index-PVvJCPwk.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/ngrx-ar/assets/index-DJG2m1L6.css">
+  <style ng-app-id="ng">[_nghost-ng-c3311503022] {
+  display: block;
+  --top-banner-height: 40px;
+}
+@media only screen and (max-width: 600px) {
+  [_nghost-ng-c3311503022] {
+    --top-banner-height: 56px;
+  }
+}
+
+ngrx-menu[_ngcontent-ng-c3311503022] {
+  position: fixed;
+  inset-inline-start: 0;
+  top: 0;
+}
+
+.content[_ngcontent-ng-c3311503022] {
+  position: relative;
+  width: calc(100% - 270px);
+  inset-inline-start: 270px;
+}
+@media only screen and (max-width: 1280px) {
+  .content[_ngcontent-ng-c3311503022] {
+    width: 100%;
+    inset-inline-start: 0;
+    padding-top: var(--top-banner-height, 0px);
+  }
+}</style><style ng-app-id="ng">[_nghost-ng-c1235423577] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--top-banner-height);
+  margin-inline-start: 270px;
+  padding: 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ngrx-text);
+  background-color: var(--ngrx-bg-elevated);
+  border-bottom: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1235423577] {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    margin-inline-start: 0;
+    z-index: 3;
+  }
+}
+
+a[_ngcontent-ng-c1235423577] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}</style><style ng-app-id="ng">.mobile-nav-bar[_ngcontent-ng-c1386056133] {
+  position: fixed;
+  top: var(--top-banner-height, 0px);
+  display: none;
+  background-color: var(--ngrx-bg-surface);
+  width: 100%;
+  padding: 15px 20px;
+}
+.mobile-nav-bar[_ngcontent-ng-c1386056133]   .menu-toggle[_ngcontent-ng-c1386056133] {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+.mobile-nav-bar[_ngcontent-ng-c1386056133]   .menu-toggle[_ngcontent-ng-c1386056133]   img[_ngcontent-ng-c1386056133] {
+  width: 30px;
+  margin-inline-end: 8px;
+}
+@media only screen and (max-width: 1280px) {
+  .mobile-nav-bar[_ngcontent-ng-c1386056133] {
+    display: block;
+  }
+}
+
+.sidebar[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 24px;
+  border-inline-end: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar[_ngcontent-ng-c1386056133] {
+    background-color: var(--ngrx-bg-surface);
+    position: fixed;
+    top: 0;
+    inset-inline-start: -270px;
+    transition: inset-inline-start 0.3s ease-in-out;
+    width: 270px;
+    height: 100lvh;
+    overflow-y: scroll;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar.open[_ngcontent-ng-c1386056133] {
+    display: flex;
+    inset-inline-start: 0;
+  }
+}
+.sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133] {
+  display: none;
+  background-color: transparent;
+  border: none;
+  width: 25px;
+  padding: 0;
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133] {
+    display: block;
+  }
+}
+.sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133]   .close-menu-icon[_ngcontent-ng-c1386056133] {
+  cursor: pointer;
+}
+
+.logoLink[_ngcontent-ng-c1386056133] {
+  font-family: "Oxanium", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ngrx-text);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoLink[_ngcontent-ng-c1386056133]   img[_ngcontent-ng-c1386056133] {
+  width: 24px;
+}
+
+.sidebar-header[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[_nghost-ng-c1386056133] {
+  z-index: 2;
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1386056133] {
+    z-index: 4;
+  }
+}
+[_nghost-ng-c1386056133] {
+  width: 270px;
+  height: 100lvh;
+  background-color: var(--ngrx-bg-surface);
+  overflow-y: scroll;
+  border-inline-end: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1386056133] {
+    border-inline-end: none;
+    width: 0px;
+    padding: 0px;
+  }
+}
+
+.menu-link[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ngrx-text-muted);
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.menu-link[_ngcontent-ng-c1386056133]   mat-icon[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-text-faint);
+  font-size: 20px;
+  transition: color 0.2s;
+}
+
+.menu-link[_ngcontent-ng-c1386056133]:hover, 
+.menu-link.active[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-text);
+}
+
+.menu-link[_ngcontent-ng-c1386056133]:hover   mat-icon[_ngcontent-ng-c1386056133], 
+.menu-link.active[_ngcontent-ng-c1386056133]   mat-icon[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-accent);
+}
+
+hr[_ngcontent-ng-c1386056133] {
+  border: none;
+  border-top: 1px solid var(--ngrx-border-color);
+  width: 100%;
+}
+
+.guideHeader[_ngcontent-ng-c1386056133] {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding-inline-start: 8px;
+  margin: -8px;
+  color: var(--ngrx-text-muted);
+}</style><style ng-app-id="ng">[_nghost-ng-c3015642748] {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr 1fr;
+  gap: 32px;
+  padding: 32px;
+  border-top: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c3015642748] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+img[_ngcontent-ng-c3015642748] {
+  width: 80px;
+  height: auto;
+}
+
+span[_ngcontent-ng-c3015642748] {
+  opacity: 0.64;
+}
+
+.translation-note[_ngcontent-ng-c3015642748] {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ngrx-text-muted);
+}
+
+.logo-and-copyright[_ngcontent-ng-c3015642748], 
+nav[_ngcontent-ng-c3015642748] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}</style><style ng-app-id="ng">mat-icon, mat-icon.mat-primary, mat-icon.mat-accent, mat-icon.mat-warn {
+  color: var(--mat-icon-color, inherit);
+}
+
+.mat-icon {
+  -webkit-user-select: none;
+  user-select: none;
+  background-repeat: no-repeat;
+  display: inline-block;
+  fill: currentColor;
+  height: 24px;
+  width: 24px;
+  overflow: hidden;
+}
+.mat-icon.mat-icon-inline {
+  font-size: inherit;
+  height: inherit;
+  line-height: inherit;
+  width: inherit;
+}
+.mat-icon.mat-ligature-font[fontIcon]::before {
+  content: attr(fontIcon);
+}
+
+[dir=rtl] .mat-icon-rtl-mirror {
+  transform: scale(-1, 1);
+}
+
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-prefix .mat-icon,
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-suffix .mat-icon {
+  display: block;
+}
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-prefix .mat-icon-button .mat-icon,
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-suffix .mat-icon-button .mat-icon {
+  margin: auto;
+}
+</style><style ng-app-id="ng">.version-toggle-btn[_ngcontent-ng-c2291261418] {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background-color: var(--ngrx-bg-elevated);
+  color: var(--ngrx-text-faint);
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow-icon[_ngcontent-ng-c2291261418] {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  font-size: 0.6rem;
+}
+
+.arrow-icon.rotated[_ngcontent-ng-c2291261418] {
+  transform: rotate(180deg);
+}
+
+.version-toggle-btn[_ngcontent-ng-c2291261418]:hover {
+  background-color: var(--ngrx-bg-elevated-hover);
+}
+
+.version-list[_ngcontent-ng-c2291261418] {
+  background-color: var(--ngrx-bg-overlay);
+}
+
+.version-list.hidden[_ngcontent-ng-c2291261418] {
+  display: none;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   ul[_ngcontent-ng-c2291261418] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   li[_ngcontent-ng-c2291261418] {
+  border-bottom: 1px solid var(--ngrx-bg);
+  font-size: 0.9rem;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   li[_ngcontent-ng-c2291261418]:last-child {
+  border-bottom: none;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   a[_ngcontent-ng-c2291261418] {
+  display: block;
+  padding: 0.25rem 1rem;
+  text-decoration: none;
+  color: var(--ngrx-text-faint);
+  transition: background-color 0.2s ease;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   a[_ngcontent-ng-c2291261418]:hover {
+  background-color: var(--ngrx-bg-elevated-hover);
+}</style><style ng-app-id="ng">.section-content[_ngcontent-ng-c2052653824] {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+
+.collapsible[_nghost-ng-c2052653824]   .section-content[_ngcontent-ng-c2052653824] {
+  border-inline-start: 1px solid var(--ngrx-border-color);
+  padding: 4px 16px;
+  margin-inline-start: 12px;
+}
+
+.open[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > header[_ngcontent-ng-c2052653824]   mat-icon[_ngcontent-ng-c2052653824] {
+  transform: rotate(-90deg);
+}
+
+.hasActiveUrl[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > .section-content[_ngcontent-ng-c2052653824] {
+  border-color: var(--ngrx-active-border);
+}
+
+section[_ngcontent-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   button[_ngcontent-ng-c2052653824] {
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+  font-weight: 600;
+  margin: 6px 0 3px;
+  font-size: 16px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ngrx-text-secondary);
+  cursor: pointer;
+}
+
+.hasActiveUrl[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > header[_ngcontent-ng-c2052653824]    > button[_ngcontent-ng-c2052653824] {
+  color: var(--ngrx-accent, #cf8fc5);
+}
+
+section[_ngcontent-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   mat-icon[_ngcontent-ng-c2052653824] {
+  opacity: 0.56;
+  position: relative;
+  top: -2px;
+}
+
+section   [_nghost-ng-c2052653824] {
+  display: flex;
+  flex-direction: column;
+}
+
+section   [_nghost-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   button[_ngcontent-ng-c2052653824] {
+  font-size: 14px;
+}
+
+hr[_ngcontent-ng-c2052653824] {
+  border: none;
+  border-top: 1px solid var(--ngrx-border-color);
+  margin: 16px 0;
+  width: 100%;
+}</style><style ng-app-id="ng">.mat-mdc-icon-button {
+  -webkit-user-select: none;
+  user-select: none;
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  fill: currentColor;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 0;
+  overflow: visible;
+  border-radius: var(--mat-icon-button-container-shape, var(--mat-sys-corner-full, 50%));
+  flex-shrink: 0;
+  text-align: center;
+  width: var(--mat-icon-button-state-layer-size, 40px);
+  height: var(--mat-icon-button-state-layer-size, 40px);
+  padding: calc(calc(var(--mat-icon-button-state-layer-size, 40px) - var(--mat-icon-button-icon-size, 24px)) / 2);
+  font-size: var(--mat-icon-button-icon-size, 24px);
+  color: var(--mat-icon-button-icon-color, var(--mat-sys-on-surface-variant));
+  -webkit-tap-highlight-color: transparent;
+}
+.mat-mdc-icon-button .mat-mdc-button-ripple,
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple,
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.mat-mdc-icon-button .mat-mdc-button-ripple {
+  overflow: hidden;
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  content: "";
+  opacity: 0;
+}
+.mat-mdc-icon-button .mdc-button__label,
+.mat-mdc-icon-button .mat-icon {
+  z-index: 1;
+  position: relative;
+}
+.mat-mdc-icon-button .mat-focus-indicator {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  border-radius: inherit;
+}
+.mat-mdc-icon-button:focus-visible > .mat-focus-indicator::before {
+  content: "";
+  border-radius: inherit;
+}
+.mat-mdc-icon-button .mat-ripple-element {
+  background-color: var(--mat-icon-button-ripple-color, color-mix(in srgb, var(--mat-sys-on-surface-variant) calc(var(--mat-sys-pressed-state-layer-opacity) * 100%), transparent));
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  background-color: var(--mat-icon-button-state-layer-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-icon-button.mat-mdc-button-disabled .mat-mdc-button-persistent-ripple::before {
+  background-color: var(--mat-icon-button-disabled-state-layer-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-icon-button:hover > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity));
+}
+.mat-mdc-icon-button.cdk-program-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-icon-button.cdk-keyboard-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-icon-button.mat-mdc-button-disabled-interactive:focus > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity));
+}
+.mat-mdc-icon-button:active > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-pressed-state-layer-opacity, var(--mat-sys-pressed-state-layer-opacity));
+}
+.mat-mdc-icon-button .mat-mdc-button-touch-target {
+  position: absolute;
+  top: 50%;
+  height: var(--mat-icon-button-touch-target-size, 48px);
+  display: var(--mat-icon-button-touch-target-display, block);
+  left: 50%;
+  width: var(--mat-icon-button-touch-target-size, 48px);
+  transform: translate(-50%, -50%);
+}
+.mat-mdc-icon-button._mat-animation-noopable {
+  transition: none !important;
+  animation: none !important;
+}
+.mat-mdc-icon-button[disabled], .mat-mdc-icon-button.mat-mdc-button-disabled {
+  cursor: default;
+  pointer-events: none;
+  color: var(--mat-icon-button-disabled-icon-color, color-mix(in srgb, var(--mat-sys-on-surface) 38%, transparent));
+}
+.mat-mdc-icon-button.mat-mdc-button-disabled-interactive {
+  pointer-events: auto;
+}
+.mat-mdc-icon-button img,
+.mat-mdc-icon-button svg {
+  width: var(--mat-icon-button-icon-size, 24px);
+  height: var(--mat-icon-button-icon-size, 24px);
+  vertical-align: baseline;
+}
+.mat-mdc-icon-button .mat-mdc-button-progress-indicator-container .mdc-circular-progress__determinate-circle-graphic {
+  width: inherit;
+  height: inherit;
+}
+.mat-mdc-icon-button .mat-mdc-button-progress-indicator-container .mdc-circular-progress__indeterminate-circle-graphic {
+  height: 100%;
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple {
+  border-radius: var(--mat-icon-button-container-shape, var(--mat-sys-corner-full, 50%));
+}
+.mat-mdc-icon-button[hidden] {
+  display: none;
+}
+.mat-mdc-icon-button.mat-unthemed:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-primary:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-accent:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-warn:not(.mdc-ripple-upgraded):focus::before {
+  background: transparent;
+  opacity: 1;
+}
+
+.mat-mdc-button-progress-indicator-container {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.mat-mdc-button-progress-indicator-shown mat-icon {
+  visibility: hidden;
+}
+</style><style ng-app-id="ng">@media (forced-colors: active) {
+  .mat-mdc-button:not(.mdc-button--outlined),
+  .mat-mdc-unelevated-button:not(.mdc-button--outlined),
+  .mat-mdc-raised-button:not(.mdc-button--outlined),
+  .mat-mdc-outlined-button:not(.mdc-button--outlined),
+  .mat-mdc-button-base.mat-tonal-button,
+  .mat-mdc-icon-button.mat-mdc-icon-button,
+  .mat-mdc-outlined-button .mdc-button__ripple {
+    outline: solid 1px;
+  }
+}
+</style><style ng-app-id="ng">.mat-focus-indicator {
+  position: relative;
+}
+.mat-focus-indicator::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  display: var(--mat-focus-indicator-display, none);
+  border-width: var(--mat-focus-indicator-border-width, 3px);
+  border-style: var(--mat-focus-indicator-border-style, solid);
+  border-color: var(--mat-focus-indicator-border-color, transparent);
+  border-radius: var(--mat-focus-indicator-border-radius, 4px);
+}
+.mat-focus-indicator:focus-visible::before {
+  content: "";
+}
+
+@media (forced-colors: active) {
+  html {
+    --mat-focus-indicator-display: block;
+    --mat-focus-indicator-fallback-border-style: none;
+  }
+}
+</style><style ng-app-id="ng">[_nghost-ng-c3665017817] {
+  display: block;
+}
+
+a[_ngcontent-ng-c3665017817] {
+  display: block;
+  color: var(--ngrx-text-muted);
+  transition: color 0.2s;
+  font-size: 14px;
+}
+
+a.active[_ngcontent-ng-c3665017817], 
+a[_ngcontent-ng-c3665017817]:hover {
+  color: var(--ngrx-text-primary);
+}</style><style ng-app-id="ng">[_nghost-ng-c219313285] {
+  display: block;
+}</style><style ng-app-id="ng">[_nghost-ng-c3691002553] {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding-inline-end: 240px;
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c3691002553] {
+    padding-top: 40px;
+    padding-inline-end: 0px;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+}
+
+.page-menu[_ngcontent-ng-c3691002553] {
+  display: flex;
+  width: 240px;
+  flex-direction: column;
+  gap: 6px;
+  position: fixed;
+  top: calc(var(--top-banner-height, 0px) + 24px);
+  inset-inline-end: 24px;
+  margin: 0;
+  padding: 0;
+  border-inline-start: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  .page-menu[_ngcontent-ng-c3691002553] {
+    position: relative;
+    top: 0;
+    width: 100%;
+    padding: 24px 24px 0;
+    inset-inline-end: 0px;
+  }
+}
+
+.page-menu[_ngcontent-ng-c3691002553]   a[_ngcontent-ng-c3691002553] {
+  color: var(--ngrx-text-muted);
+  font-size: 13px;
+  border-inline-start: 2px solid transparent;
+}
+
+.page-menu[_ngcontent-ng-c3691002553]   a[_ngcontent-ng-c3691002553]:hover {
+  color: var(--ngrx-text-primary);
+}
+
+.page-menu[_ngcontent-ng-c3691002553]   a.active[_ngcontent-ng-c3691002553] {
+  color: var(--ngrx-text-primary);
+  border-color: var(--ngrx-accent);
+}
+
+.content-menu-holder[_ngcontent-ng-c3691002553] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+@media only screen and (max-width: 1280px) {
+  .content-menu-holder[_ngcontent-ng-c3691002553] {
+    display: none;
+  }
+  .content-menu-holder.open[_ngcontent-ng-c3691002553] {
+    display: flex;
+  }
+}
+
+.content-menu[_ngcontent-ng-c3691002553] {
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: var(--ngrx-bg-content-menu);
+  border: none;
+  border-radius: 5px;
+  color: inherit;
+  display: flex;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: none;
+}
+@media only screen and (max-width: 1280px) {
+  .content-menu[_ngcontent-ng-c3691002553] {
+    display: flex;
+  }
+}
+.content-menu[_ngcontent-ng-c3691002553]:hover {
+  background: var(--ngrx-bg-content-menu-hover);
+}
+
+article[_ngcontent-ng-c3691002553] {
+  max-width: 960px;
+  width: calc(100% - 120px);
+  padding: 24px;
+  margin: 0 auto;
+}
+@media only screen and (max-width: 1500px) {
+  article[_ngcontent-ng-c3691002553] {
+    margin: 0px;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  article[_ngcontent-ng-c3691002553] {
+    max-width: 100%;
+    width: 100%;
+    margin: 0px;
+  }
+}
+
+article[_ngcontent-ng-c3691002553]     h1 {
+  font-size: 32px;
+}
+
+
+
+article[_ngcontent-ng-c3691002553]     p:not(ngrx-alert p), 
+article[_ngcontent-ng-c3691002553]     li {
+  color: var(--ngrx-text-secondary);
+}
+
+article[_ngcontent-ng-c3691002553]     code:not(pre code) {
+  font-weight: 600;
+}
+
+article[_ngcontent-ng-c3691002553]     table {
+  border-collapse: collapse;
+  border-top: 1px solid var(--ngrx-border-color);
+  border-inline-start: 1px solid var(--ngrx-border-color);
+  border-inline-end: 1px solid var(--ngrx-border-color);
+  margin: 14px 0;
+}
+@media only screen and (max-width: 1280px) {
+  article[_ngcontent-ng-c3691002553]     table {
+    display: block;
+    overflow-x: scroll;
+  }
+}
+
+article[_ngcontent-ng-c3691002553]     table thead {
+  background-color: var(--ngrx-table-header-bg);
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+}
+
+article[_ngcontent-ng-c3691002553]     table tr {
+  border-bottom: 1px solid var(--ngrx-border-color);
+}
+
+article[_ngcontent-ng-c3691002553]     table th, 
+article[_ngcontent-ng-c3691002553]     table td {
+  padding: 16px;
+  text-align: start;
+}
+
+article[_ngcontent-ng-c3691002553]     table td code {
+  white-space: nowrap;
+}
+
+article[_ngcontent-ng-c3691002553]     pre:has(code) {
+  padding: 16px 20px;
+}</style><style ng-app-id="ng">[_nghost-ng-c2349067489] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 960px;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c2349067489] {
+    width: 100%;
+  }
+}
+@media only screen and (max-width: 480px) {
+  [_nghost-ng-c2349067489] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.linkWrapper[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489] {
+  display: grid;
+  column-gap: 16px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--ngrx-border-color);
+  align-items: center;
+  transition: border-color 200ms;
+  height: 100%;
+}
+
+.linkWrapper.previous[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489] {
+  grid-template-areas: "icon parents" "icon linkText";
+  grid-template-columns: 32px 1fr;
+}
+
+.linkWrapper.next[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489] {
+  grid-template-areas: "parents icon" "linkText icon";
+  grid-template-columns: 1fr 32px;
+  text-align: end;
+}
+
+.parents[_ngcontent-ng-c2349067489] {
+  grid-area: parents;
+  color: var(--ngrx-text-faint);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.parents[_ngcontent-ng-c2349067489]   span[_ngcontent-ng-c2349067489] {
+  display: inline-block;
+  margin-inline-end: 4px;
+}
+
+mat-icon[_ngcontent-ng-c2349067489] {
+  grid-area: icon;
+  font-size: 32px;
+  position: relative;
+  top: -2px;
+  color: var(--ngrx-text-faint);
+  transition: color 200ms;
+}
+
+.linkText[_ngcontent-ng-c2349067489] {
+  grid-area: linkText;
+}
+
+.linkWrapper[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489]:hover {
+  border-color: var(--ngrx-accent);
+}
+
+.linkWrapper[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489]:hover   mat-icon[_ngcontent-ng-c2349067489] {
+  color: var(--ngrx-accent);
+}</style></head>
+  <body class="mat-typography mat-app-background"><!--nghm-->
+    <ngrx-root ng-version="22.1.3" _nghost-ng-c3311503022="" ngh="13" ng-server-context="ssr-analog"><ngrx-translation-strip _ngcontent-ng-c3311503022="" role="note" _nghost-ng-c1235423577="" ngh="0"><span _ngcontent-ng-c1235423577=""> ترجمة عربية غير رسمية من المجتمع لنسخة 27 ديسمبر 2026 (<a _ngcontent-ng-c1235423577="" target="_blank" rel="noopener noreferrer" href="https://github.com/ngrx/platform/tree/b9d40aef01008542c46920ec9f340b6a82d2316f/projects/www"><bdi _ngcontent-ng-c1235423577="" dir="ltr">b9d40aef</bdi></a>) من <a _ngcontent-ng-c1235423577="" href="https://ngrx.io" target="_blank" rel="noopener noreferrer"><bdi _ngcontent-ng-c1235423577="" dir="ltr">ngrx.io</bdi></a></span></ngrx-translation-strip><ngrx-menu _ngcontent-ng-c3311503022="" _nghost-ng-c1386056133="" ngh="9"><div _ngcontent-ng-c1386056133="" class="mobile-nav-bar"><button _ngcontent-ng-c1386056133="" aria-label="فتح قائمة التنقل" class="menu-toggle" aria-expanded="false" jsaction="click:;"><img _ngcontent-ng-c1386056133="" src="ngrx-logo-pink.svg" alt=""><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">menu</mat-icon></button></div><nav _ngcontent-ng-c1386056133="" aria-label="الرئيسية" class="sidebar"><button _ngcontent-ng-c1386056133="" aria-label="إغلاق قائمة التنقل" class="close-menu" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate close-menu-icon material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">close</mat-icon></button><div _ngcontent-ng-c1386056133="" class="sidebar-header"><a _ngcontent-ng-c1386056133="" routerlink="" class="logoLink" href="/ngrx-ar/" jsaction="click:;"><img _ngcontent-ng-c1386056133="" src="ngrx-logo-pink.svg" alt="شعار NgRx"> NgRx </a><ngrx-theme-toggle _ngcontent-ng-c1386056133="" ngh="2"><button mat-icon-button="" type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" title="التبديل إلى الوضع الفاتح" aria-label="التبديل إلى الوضع الفاتح" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0"> light_mode </mat-icon><!----><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button></ngrx-theme-toggle></div><ngrx-version-navigation _ngcontent-ng-c1386056133="" _nghost-ng-c2291261418="" ngh="3"><div _ngcontent-ng-c2291261418="" class="version-navigation"><button _ngcontent-ng-c2291261418="" type="button" class="version-toggle-btn" aria-expanded="false" aria-label="إصدار NgRx v22، عرض الإصدارات الأخرى" jsaction="click:;"><span _ngcontent-ng-c2291261418="">v22</span><span _ngcontent-ng-c2291261418="" aria-hidden="true" class="arrow-icon">▼</span></button><div _ngcontent-ng-c2291261418="" class="version-list hidden"><ul _ngcontent-ng-c2291261418=""><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v21.ngrx.io"> v21 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v20.ngrx.io"> v20 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v19.ngrx.io"> v19 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v18.ngrx.io"> v18 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v17.ngrx.io"> v17 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v16.ngrx.io"> v16 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v15.ngrx.io"> v15 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v14.ngrx.io"> v14 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v13.ngrx.io"> v13 </a></li><!----></ul></div></div><!----></ngrx-version-navigation><hr _ngcontent-ng-c1386056133=""><a _ngcontent-ng-c1386056133="" routerlink="/api" routerlinkactive="active" class="menu-link" href="/ngrx-ar/api" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">description</mat-icon> مرجع الـ API </a><a _ngcontent-ng-c1386056133="" routerlink="/workshops" routerlinkactive="active" class="menu-link" href="/ngrx-ar/workshops" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">co_present</mat-icon> ورش العمل </a><a _ngcontent-ng-c1386056133="" href="https://github.com/sponsors/ngrx" target="_blank" rel="noopener noreferrer" class="menu-link"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">volunteer_activism</mat-icon> الرعاية </a><a _ngcontent-ng-c1386056133="" href="https://github.com/ngrx/platform" target="_blank" rel="noopener noreferrer" class="menu-link"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">code</mat-icon> GitHub </a><hr _ngcontent-ng-c1386056133=""><h2 _ngcontent-ng-c1386056133="" class="guideHeader">الدليل</h2><ngrx-guide-section _ngcontent-ng-c1386056133="" _nghost-ng-c2052653824="" class="open hasActiveUrl" ngh="8"><section _ngcontent-ng-c2052653824=""><!----><div _ngcontent-ng-c2052653824="" class="section-content"><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Store</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Effects</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Signals</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Entity</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Router Store</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Operators</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="open collapsible hasActiveUrl" ngh="7"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="true" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">مكتبات أخرى</span></button></header><!----><div _ngcontent-ng-c2052653824="" class="section-content"><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Component Store</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Component</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="open collapsible hasActiveUrl" ngh="6"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="true" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Data</span></button></header><!----><div _ngcontent-ng-c2052653824="" class="section-content"><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data" class="" jsaction="click:;">نظرة عامة</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/install" class="" jsaction="click:;">التثبيت</a></ngrx-guide-menu-link><!----><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="open collapsible hasActiveUrl" ngh="5"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="true" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">البنية</span></button></header><!----><div _ngcontent-ng-c2052653824="" class="section-content"><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/architecture-overview" class="" jsaction="click:;">نظرة عامة</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/entity-metadata" class="" jsaction="click:;">الـ Entity Metadata</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/entity-actions" class="" jsaction="click:;">الـ Entity Actions</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/entity-collection" class="" jsaction="click:;">الـ Entity Collection</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/entity-collection-service" class="" jsaction="click:;">الـ EntityCollectionService</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/entity-dataservice" class="" jsaction="click:;">الـ Entity DataService</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/entity-effects" class="" jsaction="click:;">الـ Entity Effects</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/entity-reducer" class="active" jsaction="click:;">الـ Entity Reducer</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/entity-services" class="" jsaction="click:;">الـ EntityServices</a></ngrx-guide-menu-link><!----><!----><!----><!----></div><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">مواضيع متقدمة</span></button></header><!----><!----></section></ngrx-guide-section><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/faq" class="" jsaction="click:;">الأسئلة الشائعة</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/limitations" class="" jsaction="click:;">القيود</a></ngrx-guide-menu-link><!----><!----><!----><!----></div><!----></section></ngrx-guide-section><!----><!----></div><!----></section></ngrx-guide-section><!----><!----><hr _ngcontent-ng-c2052653824=""><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Schematics</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">ESLint Plugin</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><hr _ngcontent-ng-c2052653824=""><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">موارد المطورين</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----></div><!----></section></ngrx-guide-section></nav></ngrx-menu><div _ngcontent-ng-c3311503022="" class="content"><main _ngcontent-ng-c3311503022=""><router-outlet _ngcontent-ng-c3311503022=""></router-outlet><ngrx-guide-page _nghost-ng-c219313285="" ngh="12"><ngrx-markdown-article _ngcontent-ng-c219313285="" _nghost-ng-c3691002553="" ngh="10"><article _ngcontent-ng-c3691002553=""><router-outlet _ngcontent-ng-c219313285=""></router-outlet><analog-markdown-route ngh="0" jsaction="click:;"><div><ngrx-docs-alert type="error">
+
+<p>الـ&nbsp;package <code>@ngrx/data</code> في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ&nbsp;package محدودة بإصلاحات الأخطاء الحرجة.</p></ngrx-docs-alert>
+
+<h1 id="entity-reducer" data-id="entity-reducer">الـ&nbsp;Entity Reducer</h1>
+<p>الـ&nbsp;<em>Entity Reducer</em> هو الـ&nbsp;<em>master reducer</em> لكل الـ&nbsp;entity collections في الـ&nbsp;entity cache المحفوظ في الـ&nbsp;store.</p><p><a id="reducer-factory"></a></p><p>لا يوجد في المكتبة نوع (type) مسمّى للـ&nbsp;entity reducer.
+بل تعتمد على <code>EntityCacheReducerFactory.create()</code> لإنتاج ذلك الـ&nbsp;reducer،
+وهو <code>ActionReducer<entitycache, entityaction=""></entitycache,></code> من NgRx.</p><p>تأخذ دالة (function) الـ&nbsp;reducer هذه حالة (state) <code>EntityCache</code> وaction من نوع <code>EntityAction</code>،
+وتُرجع حالة <code>EntityCache</code>.</p><p>يستجيب الـ&nbsp;reducer إما لـ&nbsp;<a href="#entity-cache-actions">action على مستوى EntityCache</a> (وهذا نادر)
+أو لـ&nbsp;<code>EntityAction</code> يستهدف entity collection (وهذا هو المعتاد).
+أما بقية أنواع <code>Action</code> فتُتجاهل، ويُرجع الـ&nbsp;reducer الحالة المعطاة كما هي.</p><ngrx-docs-alert type="help">
+
+<p>يصفّي الـ&nbsp;reducer الـ&nbsp;actions تحديدًا بحسب خاصية (property) <code>entityType</code> في الـ&nbsp;action.
+ويعامل أي action له خاصية <code>entityType</code> على أنه <code>EntityAction</code>.</p></ngrx-docs-alert>
+
+<p>المهمة الأساسية للـ&nbsp;<em>entity reducer</em> هي:</p><ul>
+<li>استخراج الـ&nbsp;<code>EntityCollection</code> الخاص بنوع الـ&nbsp;entity الذي يخصه الـ&nbsp;action من الحالة.</li>
+<li>إنشاء entity collection جديد <a href="#initialize">مُهيَّأ</a> عند الحاجة.</li>
+<li>الحصول على الـ&nbsp;<code>EntityCollectionReducer</code> لذلك النوع من الـ&nbsp;entity أو إنشاؤه.</li>
+<li>استدعاء الـ&nbsp;<em>entity collection reducer</em> مع الـ&nbsp;entity collection والـ&nbsp;action.</li>
+<li>استبدال الـ&nbsp;<em>entity collection</em> في <code>EntityCache</code> بالـ&nbsp;entity collection الجديد الذي يُرجعه الـ&nbsp;<em>entity collection reducer</em>.</li>
+</ul>
+<h2 id="entitycollectionreducers" data-id="entitycollectionreducers">الـ&nbsp;<em>EntityCollectionReducers</em></h2>
+<p>يطبّق الـ&nbsp;<code>EntityCollectionReducer</code> الـ&nbsp;<em>actions</em> على <code>EntityCollection</code> في <code>EntityCache</code> المحفوظ في الـ&nbsp;<em>store الخاص بـ&nbsp;NgRx</em>.</p><p>يوجد دائمًا reducer لكل نوع (type) entity معيّن.
+يحتفظ <code>EntityCollectionReducerFactory</code> بسجل لها.
+وإذا لم يجد reducer لنوع الـ&nbsp;entity، <a href="#collection-reducer-factory">ينشئ واحدًا</a> بمساعدة
+<code>EntityCollectionReducerFactory</code> المحقون، ويسجّله
+ليتمكن من استخدامه مرة أخرى في المرة التالية.</p><p><a id="register"></a></p><h3 id="register-custom-reducers" data-id="register-custom-reducers">تسجيل الـ&nbsp;reducers المخصصة</h3>
+<p>يمكنك إنشاء reducer مخصص لنوع (type) entity
+وتسجيله مباشرةً عبر <code>EntityCollectionReducerRegistry.registerReducer()</code>.</p><p>ويمكنك تسجيل عدة reducers مخصصة في الوقت نفسه
+باستدعاء <code>EntityCollectionReducerRegistry.registerReducers(reducerMap)</code>، حيث
+<code>reducerMap</code> كائن (object) يضم الـ&nbsp;reducers، مفتاح كل منها هو <em>اسم نوع الـ&nbsp;entity</em>.</p><p><a id="collection-reducer-factory"></a></p><h2 id="default-entitycollectionreducer" data-id="default-entitycollectionreducer">الـ&nbsp;<em>EntityCollectionReducer</em> الافتراضي</h2>
+<p>ينشئ <code>EntityCollectionReducerFactory</code> reducer افتراضيًا يستفيد من
+قدرات <code>EntityAdapter</code> في NgRx،
+ويسترشد بـ&nbsp;<a href="guide/data/entity-metadata">الـ&nbsp;entity metadata</a> الخاص بالتطبيق.</p><p>يقرر الـ&nbsp;reducer الافتراضي ما يفعله بناءً على الخاصية (property) <code>EntityAction.op</code>، ويتوقع أن تكون قيمتها السلسلة النصية (string) عضوًا في <code>EntityOp</code> enum.</p><p>تُتجاهل كثير من قيم <code>EntityOp</code>؛ إذ يُرجع الـ&nbsp;reducer
+الـ&nbsp;<em>entity collection</em> كما هو.</p><p>فبعض العمليات الخاصة بالحفظ، مثلًا،
+مقصود بها أن يعالجها <a href="guide/data/entity-effects">الـ&nbsp;effect المسمّى <code>persist$</code></a> في NgRx Data.
+وهي لا تحدّث بيانات الـ&nbsp;collection (إلا ربما لتبديل العلامة <code>loading</code>).</p><p>وبعضها الآخر يضيف الـ&nbsp;entities إلى الـ&nbsp;collection أو يحدّثها أو يزيلها منها.</p><ngrx-docs-alert type="help">
+
+<p>تذكّر أن استخدام كائنات (objects) immutable مبدأ أساسي في نمط <em>redux/NgRx</em>.
+لا تغيّر هذه الـ&nbsp;reducers فعليًا الـ&nbsp;entity collection الأصلي ولا أيًّا من الكائنات فيه.
+فهي تنشئ نسخة من الـ&nbsp;entity collection وتحدّث فقط نسخ الكائنات داخله.</p></ngrx-docs-alert>
+
+<p>راجع <a href="guide/entity/adapter#adapter-collection-methods">دوال (functions) الـ&nbsp;collection في <code>EntityAdapter</code></a> في NgRx Entity للاطلاع على دليل أساسي لعمليات
+تعديل الـ&nbsp;cache التي ينفّذها الـ&nbsp;<em>entity collection reducer</em> الافتراضي.</p><p>الصنف (class) <code>EntityCollectionReducerFactory</code> واختباراته هما المرجع الحاسم لكيفية عمل الـ&nbsp;reducer الافتراضي فعليًا.</p><p><a id="initialize"></a></p><h2 id="initializing-collection-state" data-id="initializing-collection-state">تهيئة حالة الـ&nbsp;collection</h2>
+<p>يضيف <code>NgRxDataModule</code> <code>EntityCache</code> فارغًا إلى الـ&nbsp;store الخاص بـ&nbsp;NgRx Data.
+لا توجد أي collections في هذا الـ&nbsp;cache.</p><p>إذا لم يجد الـ&nbsp;<code>EntityReducer</code> الرئيسي entity collection لنوع (type) الـ&nbsp;entity الذي يخصه الـ&nbsp;<em>action</em>،
+فإنه ينشئ entity collection جديدًا مُهيَّأً بمساعدة <code>EntityCollectionCreator</code> الذي حُقن في <code>EntityCacheReducerFactory</code>.</p><p>يُرجع الـ&nbsp;<em>creator</em> entity collection مُهيَّأً من <code>initialState</code> في <code>EntityDefinition</code> الخاص بالـ&nbsp;entity.
+وإذا لم يكن لنوع الـ&nbsp;entity تعريف (definition) أو لم تكن لتعريفه قيمة للخاصية (property) <code>initialState</code>،
+فإن الـ&nbsp;creator يُرجع <code>EntityCollection</code>.</p><p>ثم يمرّر الـ&nbsp;<em>entity reducer</em> الـ&nbsp;entity collection الجديد في الوسيط (argument) <code>state</code> الخاص بالـ&nbsp;<em>entity collection reducer</em>.</p><p><a id="customizing"></a></p><h2 id="customizing-entity-reducer-behavior" data-id="customizing-entity-reducer-behavior">تخصيص سلوك الـ&nbsp;entity reducer</h2>
+<p>يمكنك <em>استبدال</em> أي entity collection reducer عن طريق <a href="#register">تسجيل بديل مخصص</a>.</p><p>ويمكنك <em>استبدال</em> الـ&nbsp;<em>entity reducer</em> الافتراضي
+بتوفير بديل مخصص لـ&nbsp;<a href="#collection-reducer-factory" dir="ltr"><code>EntityCollectionReducerFactory</code></a>.</p><p>بل يمكنك <em>استبدال</em> الـ&nbsp;<em>entity reducer</em> الرئيسي
+بتوفير بديل مخصص لـ&nbsp;<a href="#reducer-factory" dir="ltr"><code>EntityCacheReducerFactory</code></a>.</p><p>لكنك سترغب في كثير من الأحيان في توسيع collection reducer بمنطق reducer إضافي يعمل قبله أو بعده.</p><p><a name="entity-cache-actions"></a></p><h2 id="entitycache-level-actions" data-id="entitycache-level-actions">الـ&nbsp;actions على مستوى EntityCache</h2>
+<p>بضعة actions تستهدف الـ&nbsp;entity cache ككل.</p><p>يستبدل <code>SET_ENTITY_CACHE</code> الـ&nbsp;cache بالكامل بالكائن (object) الموجود في الـ&nbsp;payload الخاص بالـ&nbsp;action،
+وهو ما يعيد تهيئة الـ&nbsp;entity cache فعليًا إلى حالة (state) معروفة.</p><p>يستبدل <code>MERGE_ENTITY_CACHE</code> entity collections محددة في الـ&nbsp;entity cache الحالي
+بنظيراتها الموجودة في الـ&nbsp;payload الخاص بالـ&nbsp;action.
+ويترك الـ&nbsp;collections الحالية الأخرى كما هي.</p><ngrx-docs-alert type="help">
+
+<p>انظر <code>entity-reducer.spec.ts</code> لأمثلة على هذه الـ&nbsp;actions.</p></ngrx-docs-alert>
+
+<p>قد تكون هذه الـ&nbsp;actions جزءًا من خطتك لدعم سيناريوهات العمل دون اتصال، أو للتراجع عن التغييرات في عدة collections في الوقت نفسه.</p><p>فمثلًا، يمكنك عمل subscribe في الـ&nbsp;selector المسمّى <code>EntityServices.entityCache$</code>.
+وعندما يتغير الـ&nbsp;cache، يمكنك
+عمل serialization للـ&nbsp;cache وحفظه في local storage في المتصفح.
+وربما تريد استخدام <em>debounce</em> لعدة ثوانٍ لتقليل كثرة التحديثات.</p><p>وفي وقت لاحق، عند إعادة تشغيل التطبيق، يمكنك عمل dispatch لـ&nbsp;action <code>SET_ENTITY_CACHE</code> لتهيئة الـ&nbsp;entity cache حتى أثناء انقطاع الاتصال.
+أو يمكنك عمل dispatch لـ&nbsp;<code>MERGE_ENTITY_CACHE</code> لإعادة collections محددة إلى حالة معروفة، كما في
+سيناريوهات التعافي من الأخطاء أو سيناريوهات "ماذا لو".</p><ngrx-docs-alert type="error">
+
+<p><strong>مهم</strong>: <em>يستبدل</em> <code>MERGE_ENTITY_CACHE</code> الـ&nbsp;collections المخزّنة حاليًا بالـ&nbsp;entity collections الموجودة في الـ&nbsp;payload الخاص به.
+وهو لا <em>يدمج</em> entities الـ&nbsp;collections الموجودة في الـ&nbsp;payload مع الـ&nbsp;collections الحالية كما قد يوحي اسمه.
+وقد نعيد النظر في ذلك ونفعله مستقبلًا.</p></ngrx-docs-alert>
+
+<p>إذا أردت إنشاء actions إضافية على مستوى الـ&nbsp;cache كله ومعالجتها،
+ففكّر في استخدام <em>EntityCache MetaReducer</em> الموصوف في القسم التالي.</p><h2 id="metareducers" data-id="metareducers">الـ&nbsp;<em>MetaReducers</em></h2>
+<p>يدعم <code>NgRx/store</code> الـ&nbsp;<a href="guide/store/metareducers" dir="ltr"><strong>MetaReducers</strong></a> التي يمكنها فحص الـ&nbsp;actions المارّة عبر الـ&nbsp;store ومعالجتها، وربما تغيير الحالة (state) في الـ&nbsp;store.</p><p>الـ&nbsp;<em>MetaReducer</em> دالة (function) تأخذ reducer وتُرجع reducer.
+يركّب NgRx هذه الـ&nbsp;reducers مع غيرها من الـ&nbsp;reducers في سلسلة مسؤوليات (chain of responsibility).</p><p>يستدعي NgRx الـ&nbsp;reducer الذي يُرجعه الـ&nbsp;MetaReducer كما يستدعي أي reducer،
+ويستدعيه بكائن (object) الحالة وبالـ&nbsp;action.</p><p>يستطيع الـ&nbsp;MetaReducer أن يفعل ما يشاء بالحالة والـ&nbsp;action.
+فيمكنه تدوين الـ&nbsp;action في السجل، أو معالجته بنفسه، أو التفويض إلى الـ&nbsp;reducer الوارد، أو إجراء معالجة لاحقة للحالة المحدّثة، أو كل ما سبق.</p><ngrx-docs-alert type="help">
+
+<p>تذكّر أن الـ&nbsp;actions نفسها immutable. لا تغيّر الـ&nbsp;action!</p></ngrx-docs-alert>
+
+<p>وكما في كل reducer، فإن الحالة الممرّرة إلى الـ&nbsp;reducer الخاص بـ&nbsp;MetaReducer هي فقط
+الجزء من الـ&nbsp;store الذي يقع ضمن نطاق ذلك الـ&nbsp;reducer.</p><p>يدعم NgRx Data مستويين من الـ&nbsp;MetaReducer:</p><ol>
+<li><em>EntityCache MetaReducer</em>، ونطاقه الـ&nbsp;entity cache بالكامل</li>
+<li><em>EntityCollection MetaReducer</em>، ونطاقه collection محدد.</li>
+</ol>
+<p><a id="cache-meta-reducers"></a></p><h3 id="entity-cache-metareducers" data-id="entity-cache-metareducers">الـ&nbsp;Entity Cache <em>MetaReducers</em></h3>
+<p>يساعدك <strong>EntityCache MetaReducer</strong> على فحص الـ&nbsp;actions التي تؤثر في <em>الـ&nbsp;entity cache بالكامل</em> وتطبيقها.
+فقد تضيف actions مخصصة و_EntityCache MetaReducer_ لتحديث عدة collections في
+الوقت نفسه.</p><p>يجب أن يستوفي الـ&nbsp;reducer الخاص بـ&nbsp;<em>EntityCache MetaReducer</em> ثلاثة شروط:</p><ol>
+<li>أن يُرجع دائمًا الـ&nbsp;entity cache بالكامل.</li>
+<li>أن يُرجع نتيجته بصورة متزامنة (synchronous)، دون انتظار استجابات الخادم (server responses).</li>
+<li>ألا يعدّل قيمة الـ&nbsp;action الأصلي نفسها (mutate)؛ استنسخه لتغييره.</li>
+</ol>
+<ngrx-docs-alert type="help">
+
+<p>ننوي شرح كيفية ذلك في تحديث للتوثيق.
+وحاليًا، انظر <code>entity-data.module.spec.ts</code> في NgRx Data للاطلاع على أمثلة.</p></ngrx-docs-alert>
+
+<h3 id="entity-collection-metareducers" data-id="entity-collection-metareducers">الـ&nbsp;Entity Collection <em>MetaReducers</em></h3>
+<p>يأخذ <strong>entity collection <em>MetaReducer</em></strong> الـ&nbsp;<em>entity collection reducer</em> كوسيط (argument) له، ويُرجع
+<em>entity collection reducer</em> جديدًا.</p><p>يستقبل الـ&nbsp;reducer الجديد وسيطي <code>EntityCollection</code> و<code>EntityAction</code> اللذين كانا سيذهبان إلى الـ&nbsp;reducer الأصلي.</p><p>ويمكنه أن يفعل بهذين الوسيطين ما يشاء، مثل:</p><ul>
+<li>تدوين الـ&nbsp;action في السجل،</li>
+<li>تحويل الـ&nbsp;action إلى action مختلف (للـ&nbsp;entity collection نفسه)،</li>
+<li>استدعاء الـ&nbsp;reducer الأصلي،</li>
+<li>إجراء معالجة لاحقة لنتائج الـ&nbsp;reducer الأصلي.</li>
+</ul>
+<p>يجب أن يستوفي الـ&nbsp;entity collection reducer الجديد ثلاثة شروط:</p><ol>
+<li>أن يُرجع دائمًا <code>EntityCollection</code> للـ&nbsp;entity نفسه.</li>
+<li>أن يُرجع نتيجته بصورة متزامنة (synchronous)، دون انتظار استجابات الخادم (server responses).</li>
+<li>ألا يعدّل قيمة الـ&nbsp;action الأصلي نفسها؛ استنسخه لتغييره.</li>
+</ol>
+<h4 id="compared-to-store-metareducers" data-id="compared-to-store-metareducers">مقارنة بالـ&nbsp;Store MetaReducers</h4>
+<p>مع أن <em>entity collection MetaReducer</em> مبني على <code>MetaReducer</code> الخاص بـ&nbsp;NgRx Store ("<em>Store MetaReducer</em>")، فإنه يختلف عنه اختلافًا جوهريًا من عدة جوانب.</p><p>يستهدف <em>Store MetaReducer</em> الـ&nbsp;<em>store reducers</em> على نطاق واسع.
+فهو يغلّف الـ&nbsp;<em>store reducers</em>، ويرى <em>كل الـ&nbsp;actions</em>، ويمكنه تحديث <em>أي حالة (state) ضمن نطاقه</em>.</p><p>لكن <em>Store MetaReducer</em> لا يرى <em>entity collection reducer</em> ولا يغلّفه.
+فهذه الـ&nbsp;<em>entity collection reducers</em> داخلية في <em>EntityCache Reducer</em> المسجّل مع الـ&nbsp;feature الخاص بـ&nbsp;NgRx Data.</p><p>أما <em>entity collection MetaReducer</em> فيركّز تركيزًا ضيقًا على التعامل مع <em>entity collection</em> واحد مستهدف.
+وهو يغلّف <em>كل الـ&nbsp;entity collection reducers</em>.</p><p>لاحظ أنه لا يستطيع الوصول إلى collections أخرى، ولا إلى الـ&nbsp;entity cache، ولا إلى أي حالة أخرى في الـ&nbsp;store.
+وإذا احتجت إلى <em>MetaReducer</em> يعمل عبر عدة collections، فجرّب <a href="#cache-meta-reducers" dir="ltr">EntityCache MetaReducer</a>
+الموصوف أعلاه.</p><h4 id="provide-entity-metareducers-to-the-factory" data-id="provide-entity-metareducers-to-the-factory">توفير الـ&nbsp;Entity <em>MetaReducers</em> للـ&nbsp;factory</h4>
+<p>أنشئ واحدًا أو أكثر من <em>entity collection MetaReducers</em>
+وأضفها إلى مصفوفة (array).</p><p>وفّر هذه المصفوفة باستخدام الـ&nbsp;injection token المسمّى <code>ENTITY_COLLECTION_META_REDUCERS</code>
+في المكان الذي تستورد فيه <code>NgRxDataModule</code>.</p><p>يحقنها <code>EntityCollectionReducerRegistry</code> ويركّب
+مصفوفة الـ&nbsp;<em>MetaReducers</em> في <em>meta-MetaReducer</em> واحد.
+وتغلّف الـ&nbsp;<em>MetaReducers</em> الأسبق في المصفوفة الـ&nbsp;<em>MetaReducers</em> التي تليها.</p><p>عندما يسجّل الـ&nbsp;factory <code>EntityCollectionReducer</code>، بما في ذلك الـ&nbsp;reducers التي ينشئها،
+فإنه يغلّف ذلك الـ&nbsp;reducer في الـ&nbsp;<em>meta-MetaReducer</em> قبل
+إضافته إلى سجله.</p><p>كل <code>EntityAction</code> بعد الـ&nbsp;dispatch إلى الـ&nbsp;store يمر عبر هذا الغلاف في طريق دخوله إلى الـ&nbsp;reducers الخاصة بكل entity وخروجه منها.</p><ngrx-docs-alert type="help">
+
+<p>ننوي شرح كيفية إنشاء الـ&nbsp;<em>entity collection MetaReducers</em> وتوفيرها في تحديث للتوثيق.
+وحاليًا، انظر <code>entity-reducer.spec.ts</code> للاطلاع على أمثلة.</p></ngrx-docs-alert>
+</div></analog-markdown-route><!----><ngrx-guide-footer _ngcontent-ng-c219313285="" role="navigation" aria-label="الصفحة السابقة والتالية" _nghost-ng-c2349067489="" ngh="11"><div _ngcontent-ng-c2349067489="" class="linkWrapper previous"><a _ngcontent-ng-c2349067489="" aria-label="الصفحة السابقة: الـ Entity Effects" href="/ngrx-ar/guide/data/entity-effects" jsaction="click:;"><mat-icon _ngcontent-ng-c2349067489="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_right</mat-icon><div _ngcontent-ng-c2349067489="" aria-hidden="true" class="parents"><span _ngcontent-ng-c2349067489="">Data</span><span _ngcontent-ng-c2349067489=""> &gt; </span><!----><span _ngcontent-ng-c2349067489="">البنية</span><!----><!----></div><span _ngcontent-ng-c2349067489="" aria-hidden="true" class="linkText">الـ Entity Effects</span></a><!----></div><div _ngcontent-ng-c2349067489="" class="linkWrapper next"><a _ngcontent-ng-c2349067489="" aria-label="الصفحة التالية: الـ EntityServices" href="/ngrx-ar/guide/data/entity-services" jsaction="click:;"><div _ngcontent-ng-c2349067489="" aria-hidden="true" class="parents"><span _ngcontent-ng-c2349067489="">Data</span><span _ngcontent-ng-c2349067489=""> &gt; </span><!----><span _ngcontent-ng-c2349067489="">البنية</span><!----><!----></div><span _ngcontent-ng-c2349067489="" aria-hidden="true" class="linkText">الـ EntityServices</span><mat-icon _ngcontent-ng-c2349067489="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon></a><!----></div></ngrx-guide-footer></article><nav _ngcontent-ng-c3691002553="" aria-label="في هذه الصفحة" class="page-menu"><button _ngcontent-ng-c3691002553="" type="button" aria-label="فهرس المحتويات" class="content-menu" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c3691002553="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">library_books</mat-icon><!----><mat-icon _ngcontent-ng-c3691002553="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">keyboard_arrow_down</mat-icon><!----></button><div _ngcontent-ng-c3691002553="" class="content-menu-holder"><!----></div></nav></ngrx-markdown-article></ngrx-guide-page><!----></main><ngrx-footer _ngcontent-ng-c3311503022="" role="contentinfo" _nghost-ng-c3015642748="" ngh="0"><div _ngcontent-ng-c3015642748="" class="logo-and-copyright"><a _ngcontent-ng-c3015642748="" routerlink="/" class="logo" href="/ngrx-ar/" jsaction="click:;"><img _ngcontent-ng-c3015642748="" src="ngrx-logo.svg" alt="شعار NgRx"></a><span _ngcontent-ng-c3015642748="">© 2026 NgRx</span><span _ngcontent-ng-c3015642748="">مرخّص بموجب رخصة MIT</span></div><nav _ngcontent-ng-c3015642748="" aria-label="تعلّم NgRx" class="learn-ngrx"><h4 _ngcontent-ng-c3015642748="">تعلّم NgRx</h4><a _ngcontent-ng-c3015642748="" routerlink="/api" href="/ngrx-ar/api" jsaction="click:;">مرجع الـ API</a><a _ngcontent-ng-c3015642748="" href="https://github.com/sponsors/ngrx" target="_blank" rel="noopener noreferrer">الرعاية</a><a _ngcontent-ng-c3015642748="" routerlink="/about" href="/ngrx-ar/about" jsaction="click:;">نبذة</a></nav><nav _ngcontent-ng-c3015642748="" aria-label="المكتبات" class="packages"><h4 _ngcontent-ng-c3015642748="">المكتبات</h4><a _ngcontent-ng-c3015642748="" routerlink="/guide/store" href="/ngrx-ar/guide/store" jsaction="click:;">Store</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/effects" href="/ngrx-ar/guide/effects" jsaction="click:;">Effects</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/signals" href="/ngrx-ar/guide/signals" jsaction="click:;">Signals</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/operators" href="/ngrx-ar/guide/operators" jsaction="click:;">Operators</a></nav><nav _ngcontent-ng-c3015642748="" aria-label="المجتمع" class="community"><h4 _ngcontent-ng-c3015642748="">المجتمع</h4><a _ngcontent-ng-c3015642748="" href="https://dev.to/ngrx" target="_blank" rel="noopener noreferrer">المدونة</a><a _ngcontent-ng-c3015642748="" href="https://github.com/ngrx/platform" target="_blank" rel="noopener noreferrer">GitHub</a><a _ngcontent-ng-c3015642748="" href="https://x.com/ngrx_io" target="_blank" rel="noopener noreferrer">X/Twitter</a><a _ngcontent-ng-c3015642748="" href="https://discord.com/invite/ngrx" target="_blank" rel="noopener noreferrer">Discord</a></nav><p _ngcontent-ng-c3015642748="" class="translation-note"> هذا الموقع ترجمة عربية غير رسمية من المجتمع، وليس تابعًا لفريق NgRx ولا معتمدًا منه. الأصل على <a _ngcontent-ng-c3015642748="" href="https://ngrx.io">ngrx.io</a> من إعداد فريق NgRx والمساهمين فيه، وهو مرخّص بموجب <a _ngcontent-ng-c3015642748="" href="https://github.com/ngrx/platform/blob/main/LICENSE">رخصة MIT</a>. التغييرات: تُرجم المحتوى إلى العربية بمساعدة أدوات الذكاء الاصطناعي، وعُدّل الموقع ليناسب الكتابة من اليمين إلى اليسار. أُنجزت الترجمة ضمن مشروع <a _ngcontent-ng-c3015642748="" href="https://github.com/moamen-ui/taareeb">تعريب</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط. </p></ngrx-footer></div></ngrx-root>
+    <script defer="" src="/ngrx-ar/stats.js"></script>
+    <script type="text/javascript" id="ng-event-dispatch-contract">(()=>{function p(t,n,r,o,e,i,f,m){return{eventType:t,event:n,targetElement:r,eic:o,timeStamp:e,eia:i,eirp:f,eiack:m}}function u(t){let n=[],r=e=>{n.push(e)};return{c:t,q:n,et:[],etc:[],d:r,h:e=>{r(p(e.type,e,e.target,t,Date.now()))}}}function s(t,n,r){for(let o=0;o<n.length;o++){let e=n[o];(r?t.etc:t.et).push(e),t.c.addEventListener(e,t.h,r)}}function c(t,n,r,o,e=window){let i=u(t);e._ejsas||(e._ejsas={}),e._ejsas[n]=i,s(i,r),s(i,o,!0)}window.__jsaction_bootstrap=c;})();
+</script><script>window.__jsaction_bootstrap(document.body,"ng",["click"],[]);</script>
+  
+
+<script id="ng-state" type="application/json">{"content-headings-443799634":[{"id":"entity-reducer","level":1,"text":"الـ Entity Reducer"},{"id":"entitycollectionreducers","level":2,"text":"الـ EntityCollectionReducers"},{"id":"register-custom-reducers","level":3,"text":"تسجيل الـ reducers المخصصة"},{"id":"default-entitycollectionreducer","level":2,"text":"الـ EntityCollectionReducer الافتراضي"},{"id":"initializing-collection-state","level":2,"text":"تهيئة حالة الـ collection"},{"id":"customizing-entity-reducer-behavior","level":2,"text":"تخصيص سلوك الـ entity reducer"},{"id":"entitycache-level-actions","level":2,"text":"الـ actions على مستوى EntityCache"},{"id":"metareducers","level":2,"text":"الـ MetaReducers"},{"id":"entity-cache-metareducers","level":3,"text":"الـ Entity Cache MetaReducers"},{"id":"entity-collection-metareducers","level":3,"text":"الـ Entity Collection MetaReducers"},{"id":"compared-to-store-metareducers","level":4,"text":"مقارنة بالـ Store MetaReducers"},{"id":"provide-entity-metareducers-to-the-factory","level":4,"text":"توفير الـ Entity MetaReducers للـ factory"}],"__nghData__":[{},{"n":{"2":"hfn2"},"t":{"2":"t0"},"c":{"2":[]}},{"n":{"1":"0fn","2":"1f"}},{"t":{"0":"t1"},"c":{"0":[{"i":"t1","r":1,"t":{"9":"t2"},"c":{"9":[{"i":"t2","r":1,"x":9}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[{"i":"t6","r":1,"n":{"1":"0f2"}}],"1":[],"2":[]},"x":9}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[{"i":"t6","r":1,"n":{"1":"0f2"}}],"1":[],"2":[]},"x":2},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":2},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[{"i":"t6","r":1,"n":{"1":"0f2"}}],"1":[],"2":[]},"x":2}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":3}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":7},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[{"i":"t7","r":1}],"2":[]}},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":2},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[{"i":"t7","r":1}],"2":[]}},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]}}]}}]}},{"n":{"5":"4f","10":"9f","20":"19f","24":"23f","28":"27f","32":"31f"}},{"n":{"6":"5f"},"t":{"7":"t18","8":"t19","11":"t20"},"c":{"7":[],"8":[{"i":"t19","r":1,"n":{"1":"0f"}}],"11":[]}},{"t":{"1":"t21","3":"t24"},"c":{"1":[{"i":"t21","r":1,"n":{"2":"1f"},"t":{"5":"t22"},"c":{"5":[{"i":"t22","r":3,"t":{"2":"t23"},"c":{"2":[{"i":"t23","r":1}]}},{"i":"t22","r":2,"t":{"2":"t23"},"c":{"2":[]}}]}}],"3":[{"i":"t24","r":1,"t":{"3":"t25"},"c":{"3":[{"i":"t25","r":3,"t":{"2":"t26"},"c":{"2":[{"i":"t26","r":1}]}},{"i":"t25","r":2,"t":{"2":"t26"},"c":{"2":[]}}]},"n":{"7":"6f"}}]}},{"n":{"1":"0f2"},"c":{"1":[{"i":"c668655105","r":1}]}},{"c":{"4":[{"i":"c219313285","r":1}]}}]}</script></body></html>

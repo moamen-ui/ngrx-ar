@@ -1,0 +1,5 @@
+const e="ACTIVE_RUNTIME_CHECKS",n="@ngrx/store!ACTIVE_RUNTIME_CHECKS:var",t="Variable",s="../../dist/modules/store/types/ngrx-store.d.ts",a=!1,r=[{kind:"Variable",canonicalReference:"@ngrx/store!ACTIVE_RUNTIME_CHECKS:var",docComment:`/**
+ * Runtime checks currently in use
+ */
+`,excerptTokens:[{kind:"Content",text:"ACTIVE_RUNTIME_CHECKS: "},{kind:"Reference",text:"InjectionToken",canonicalReference:"@angular/core!InjectionToken:class"},{kind:"Content",text:"<"},{kind:"Reference",text:"RuntimeChecks",canonicalReference:"@ngrx/store!RuntimeChecks:interface"},{kind:"Content",text:">"}],fileUrlPath:"../../dist/modules/store/types/ngrx-store.d.ts",isReadonly:!0,releaseTag:"Public",name:"ACTIVE_RUNTIME_CHECKS",variableTypeTokenRange:{startIndex:1,endIndex:5},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Runtime checks currently in use
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],c={name:e,canonicalReference:n,kind:t,fileUrlPath:s,isDeprecated:!1,members:r};export{n as canonicalReference,c as default,s as fileUrlPath,a as isDeprecated,t as kind,r as members,e as name};

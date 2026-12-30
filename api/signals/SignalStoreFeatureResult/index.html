@@ -1,0 +1,605 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="utf-8">
+    <title>SignalStoreFeatureResult • NgRx بالعربية</title>
+    <link rel="canonical" href="https://moamen-ui.github.io/ngrx-ar/api/signals/SignalStoreFeatureResult/" />
+    <meta name="description" content="ترجمة عربية غير رسمية من المجتمع لتوثيق NgRx">
+    <base href="/ngrx-ar/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="/ngrx-ar/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/ngrx-ar/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/ngrx-ar/favicon-16x16.png">
+    <link rel="manifest" href="/ngrx-ar/site.webmanifest">
+    <link rel="mask-icon" href="/ngrx-ar/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#000000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+    <script type="module" crossorigin="" src="/ngrx-ar/assets/index-PVvJCPwk.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/ngrx-ar/assets/index-DJG2m1L6.css">
+  <style ng-app-id="ng">[_nghost-ng-c3311503022] {
+  display: block;
+  --top-banner-height: 40px;
+}
+@media only screen and (max-width: 600px) {
+  [_nghost-ng-c3311503022] {
+    --top-banner-height: 56px;
+  }
+}
+
+ngrx-menu[_ngcontent-ng-c3311503022] {
+  position: fixed;
+  inset-inline-start: 0;
+  top: 0;
+}
+
+.content[_ngcontent-ng-c3311503022] {
+  position: relative;
+  width: calc(100% - 270px);
+  inset-inline-start: 270px;
+}
+@media only screen and (max-width: 1280px) {
+  .content[_ngcontent-ng-c3311503022] {
+    width: 100%;
+    inset-inline-start: 0;
+    padding-top: var(--top-banner-height, 0px);
+  }
+}</style><style ng-app-id="ng">[_nghost-ng-c1235423577] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--top-banner-height);
+  margin-inline-start: 270px;
+  padding: 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ngrx-text);
+  background-color: var(--ngrx-bg-elevated);
+  border-bottom: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1235423577] {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    margin-inline-start: 0;
+    z-index: 3;
+  }
+}
+
+a[_ngcontent-ng-c1235423577] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}</style><style ng-app-id="ng">.mobile-nav-bar[_ngcontent-ng-c1386056133] {
+  position: fixed;
+  top: var(--top-banner-height, 0px);
+  display: none;
+  background-color: var(--ngrx-bg-surface);
+  width: 100%;
+  padding: 15px 20px;
+}
+.mobile-nav-bar[_ngcontent-ng-c1386056133]   .menu-toggle[_ngcontent-ng-c1386056133] {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+.mobile-nav-bar[_ngcontent-ng-c1386056133]   .menu-toggle[_ngcontent-ng-c1386056133]   img[_ngcontent-ng-c1386056133] {
+  width: 30px;
+  margin-inline-end: 8px;
+}
+@media only screen and (max-width: 1280px) {
+  .mobile-nav-bar[_ngcontent-ng-c1386056133] {
+    display: block;
+  }
+}
+
+.sidebar[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 24px;
+  border-inline-end: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar[_ngcontent-ng-c1386056133] {
+    background-color: var(--ngrx-bg-surface);
+    position: fixed;
+    top: 0;
+    inset-inline-start: -270px;
+    transition: inset-inline-start 0.3s ease-in-out;
+    width: 270px;
+    height: 100lvh;
+    overflow-y: scroll;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar.open[_ngcontent-ng-c1386056133] {
+    display: flex;
+    inset-inline-start: 0;
+  }
+}
+.sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133] {
+  display: none;
+  background-color: transparent;
+  border: none;
+  width: 25px;
+  padding: 0;
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133] {
+    display: block;
+  }
+}
+.sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133]   .close-menu-icon[_ngcontent-ng-c1386056133] {
+  cursor: pointer;
+}
+
+.logoLink[_ngcontent-ng-c1386056133] {
+  font-family: "Oxanium", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ngrx-text);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoLink[_ngcontent-ng-c1386056133]   img[_ngcontent-ng-c1386056133] {
+  width: 24px;
+}
+
+.sidebar-header[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[_nghost-ng-c1386056133] {
+  z-index: 2;
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1386056133] {
+    z-index: 4;
+  }
+}
+[_nghost-ng-c1386056133] {
+  width: 270px;
+  height: 100lvh;
+  background-color: var(--ngrx-bg-surface);
+  overflow-y: scroll;
+  border-inline-end: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1386056133] {
+    border-inline-end: none;
+    width: 0px;
+    padding: 0px;
+  }
+}
+
+.menu-link[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ngrx-text-muted);
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.menu-link[_ngcontent-ng-c1386056133]   mat-icon[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-text-faint);
+  font-size: 20px;
+  transition: color 0.2s;
+}
+
+.menu-link[_ngcontent-ng-c1386056133]:hover, 
+.menu-link.active[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-text);
+}
+
+.menu-link[_ngcontent-ng-c1386056133]:hover   mat-icon[_ngcontent-ng-c1386056133], 
+.menu-link.active[_ngcontent-ng-c1386056133]   mat-icon[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-accent);
+}
+
+hr[_ngcontent-ng-c1386056133] {
+  border: none;
+  border-top: 1px solid var(--ngrx-border-color);
+  width: 100%;
+}
+
+.guideHeader[_ngcontent-ng-c1386056133] {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding-inline-start: 8px;
+  margin: -8px;
+  color: var(--ngrx-text-muted);
+}</style><style ng-app-id="ng">[_nghost-ng-c3015642748] {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr 1fr;
+  gap: 32px;
+  padding: 32px;
+  border-top: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c3015642748] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+img[_ngcontent-ng-c3015642748] {
+  width: 80px;
+  height: auto;
+}
+
+span[_ngcontent-ng-c3015642748] {
+  opacity: 0.64;
+}
+
+.translation-note[_ngcontent-ng-c3015642748] {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ngrx-text-muted);
+}
+
+.logo-and-copyright[_ngcontent-ng-c3015642748], 
+nav[_ngcontent-ng-c3015642748] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}</style><style ng-app-id="ng">mat-icon, mat-icon.mat-primary, mat-icon.mat-accent, mat-icon.mat-warn {
+  color: var(--mat-icon-color, inherit);
+}
+
+.mat-icon {
+  -webkit-user-select: none;
+  user-select: none;
+  background-repeat: no-repeat;
+  display: inline-block;
+  fill: currentColor;
+  height: 24px;
+  width: 24px;
+  overflow: hidden;
+}
+.mat-icon.mat-icon-inline {
+  font-size: inherit;
+  height: inherit;
+  line-height: inherit;
+  width: inherit;
+}
+.mat-icon.mat-ligature-font[fontIcon]::before {
+  content: attr(fontIcon);
+}
+
+[dir=rtl] .mat-icon-rtl-mirror {
+  transform: scale(-1, 1);
+}
+
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-prefix .mat-icon,
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-suffix .mat-icon {
+  display: block;
+}
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-prefix .mat-icon-button .mat-icon,
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-suffix .mat-icon-button .mat-icon {
+  margin: auto;
+}
+</style><style ng-app-id="ng">.version-toggle-btn[_ngcontent-ng-c2291261418] {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background-color: var(--ngrx-bg-elevated);
+  color: var(--ngrx-text-faint);
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow-icon[_ngcontent-ng-c2291261418] {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  font-size: 0.6rem;
+}
+
+.arrow-icon.rotated[_ngcontent-ng-c2291261418] {
+  transform: rotate(180deg);
+}
+
+.version-toggle-btn[_ngcontent-ng-c2291261418]:hover {
+  background-color: var(--ngrx-bg-elevated-hover);
+}
+
+.version-list[_ngcontent-ng-c2291261418] {
+  background-color: var(--ngrx-bg-overlay);
+}
+
+.version-list.hidden[_ngcontent-ng-c2291261418] {
+  display: none;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   ul[_ngcontent-ng-c2291261418] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   li[_ngcontent-ng-c2291261418] {
+  border-bottom: 1px solid var(--ngrx-bg);
+  font-size: 0.9rem;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   li[_ngcontent-ng-c2291261418]:last-child {
+  border-bottom: none;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   a[_ngcontent-ng-c2291261418] {
+  display: block;
+  padding: 0.25rem 1rem;
+  text-decoration: none;
+  color: var(--ngrx-text-faint);
+  transition: background-color 0.2s ease;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   a[_ngcontent-ng-c2291261418]:hover {
+  background-color: var(--ngrx-bg-elevated-hover);
+}</style><style ng-app-id="ng">.section-content[_ngcontent-ng-c2052653824] {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+
+.collapsible[_nghost-ng-c2052653824]   .section-content[_ngcontent-ng-c2052653824] {
+  border-inline-start: 1px solid var(--ngrx-border-color);
+  padding: 4px 16px;
+  margin-inline-start: 12px;
+}
+
+.open[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > header[_ngcontent-ng-c2052653824]   mat-icon[_ngcontent-ng-c2052653824] {
+  transform: rotate(-90deg);
+}
+
+.hasActiveUrl[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > .section-content[_ngcontent-ng-c2052653824] {
+  border-color: var(--ngrx-active-border);
+}
+
+section[_ngcontent-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   button[_ngcontent-ng-c2052653824] {
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+  font-weight: 600;
+  margin: 6px 0 3px;
+  font-size: 16px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ngrx-text-secondary);
+  cursor: pointer;
+}
+
+.hasActiveUrl[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > header[_ngcontent-ng-c2052653824]    > button[_ngcontent-ng-c2052653824] {
+  color: var(--ngrx-accent, #cf8fc5);
+}
+
+section[_ngcontent-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   mat-icon[_ngcontent-ng-c2052653824] {
+  opacity: 0.56;
+  position: relative;
+  top: -2px;
+}
+
+section   [_nghost-ng-c2052653824] {
+  display: flex;
+  flex-direction: column;
+}
+
+section   [_nghost-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   button[_ngcontent-ng-c2052653824] {
+  font-size: 14px;
+}
+
+hr[_ngcontent-ng-c2052653824] {
+  border: none;
+  border-top: 1px solid var(--ngrx-border-color);
+  margin: 16px 0;
+  width: 100%;
+}</style><style ng-app-id="ng">.mat-mdc-icon-button {
+  -webkit-user-select: none;
+  user-select: none;
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  fill: currentColor;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 0;
+  overflow: visible;
+  border-radius: var(--mat-icon-button-container-shape, var(--mat-sys-corner-full, 50%));
+  flex-shrink: 0;
+  text-align: center;
+  width: var(--mat-icon-button-state-layer-size, 40px);
+  height: var(--mat-icon-button-state-layer-size, 40px);
+  padding: calc(calc(var(--mat-icon-button-state-layer-size, 40px) - var(--mat-icon-button-icon-size, 24px)) / 2);
+  font-size: var(--mat-icon-button-icon-size, 24px);
+  color: var(--mat-icon-button-icon-color, var(--mat-sys-on-surface-variant));
+  -webkit-tap-highlight-color: transparent;
+}
+.mat-mdc-icon-button .mat-mdc-button-ripple,
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple,
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.mat-mdc-icon-button .mat-mdc-button-ripple {
+  overflow: hidden;
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  content: "";
+  opacity: 0;
+}
+.mat-mdc-icon-button .mdc-button__label,
+.mat-mdc-icon-button .mat-icon {
+  z-index: 1;
+  position: relative;
+}
+.mat-mdc-icon-button .mat-focus-indicator {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  border-radius: inherit;
+}
+.mat-mdc-icon-button:focus-visible > .mat-focus-indicator::before {
+  content: "";
+  border-radius: inherit;
+}
+.mat-mdc-icon-button .mat-ripple-element {
+  background-color: var(--mat-icon-button-ripple-color, color-mix(in srgb, var(--mat-sys-on-surface-variant) calc(var(--mat-sys-pressed-state-layer-opacity) * 100%), transparent));
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  background-color: var(--mat-icon-button-state-layer-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-icon-button.mat-mdc-button-disabled .mat-mdc-button-persistent-ripple::before {
+  background-color: var(--mat-icon-button-disabled-state-layer-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-icon-button:hover > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity));
+}
+.mat-mdc-icon-button.cdk-program-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-icon-button.cdk-keyboard-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-icon-button.mat-mdc-button-disabled-interactive:focus > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity));
+}
+.mat-mdc-icon-button:active > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-pressed-state-layer-opacity, var(--mat-sys-pressed-state-layer-opacity));
+}
+.mat-mdc-icon-button .mat-mdc-button-touch-target {
+  position: absolute;
+  top: 50%;
+  height: var(--mat-icon-button-touch-target-size, 48px);
+  display: var(--mat-icon-button-touch-target-display, block);
+  left: 50%;
+  width: var(--mat-icon-button-touch-target-size, 48px);
+  transform: translate(-50%, -50%);
+}
+.mat-mdc-icon-button._mat-animation-noopable {
+  transition: none !important;
+  animation: none !important;
+}
+.mat-mdc-icon-button[disabled], .mat-mdc-icon-button.mat-mdc-button-disabled {
+  cursor: default;
+  pointer-events: none;
+  color: var(--mat-icon-button-disabled-icon-color, color-mix(in srgb, var(--mat-sys-on-surface) 38%, transparent));
+}
+.mat-mdc-icon-button.mat-mdc-button-disabled-interactive {
+  pointer-events: auto;
+}
+.mat-mdc-icon-button img,
+.mat-mdc-icon-button svg {
+  width: var(--mat-icon-button-icon-size, 24px);
+  height: var(--mat-icon-button-icon-size, 24px);
+  vertical-align: baseline;
+}
+.mat-mdc-icon-button .mat-mdc-button-progress-indicator-container .mdc-circular-progress__determinate-circle-graphic {
+  width: inherit;
+  height: inherit;
+}
+.mat-mdc-icon-button .mat-mdc-button-progress-indicator-container .mdc-circular-progress__indeterminate-circle-graphic {
+  height: 100%;
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple {
+  border-radius: var(--mat-icon-button-container-shape, var(--mat-sys-corner-full, 50%));
+}
+.mat-mdc-icon-button[hidden] {
+  display: none;
+}
+.mat-mdc-icon-button.mat-unthemed:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-primary:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-accent:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-warn:not(.mdc-ripple-upgraded):focus::before {
+  background: transparent;
+  opacity: 1;
+}
+
+.mat-mdc-button-progress-indicator-container {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.mat-mdc-button-progress-indicator-shown mat-icon {
+  visibility: hidden;
+}
+</style><style ng-app-id="ng">@media (forced-colors: active) {
+  .mat-mdc-button:not(.mdc-button--outlined),
+  .mat-mdc-unelevated-button:not(.mdc-button--outlined),
+  .mat-mdc-raised-button:not(.mdc-button--outlined),
+  .mat-mdc-outlined-button:not(.mdc-button--outlined),
+  .mat-mdc-button-base.mat-tonal-button,
+  .mat-mdc-icon-button.mat-mdc-icon-button,
+  .mat-mdc-outlined-button .mdc-button__ripple {
+    outline: solid 1px;
+  }
+}
+</style><style ng-app-id="ng">.mat-focus-indicator {
+  position: relative;
+}
+.mat-focus-indicator::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  display: var(--mat-focus-indicator-display, none);
+  border-width: var(--mat-focus-indicator-border-width, 3px);
+  border-style: var(--mat-focus-indicator-border-style, solid);
+  border-color: var(--mat-focus-indicator-border-color, transparent);
+  border-radius: var(--mat-focus-indicator-border-radius, 4px);
+}
+.mat-focus-indicator:focus-visible::before {
+  content: "";
+}
+
+@media (forced-colors: active) {
+  html {
+    --mat-focus-indicator-display: block;
+    --mat-focus-indicator-fallback-border-style: none;
+  }
+}
+</style></head>
+  <body class="mat-typography mat-app-background"><!--nghm-->
+    <ngrx-root ng-version="22.1.3" _nghost-ng-c3311503022="" ngh="8" ng-server-context="ssr-analog"><ngrx-translation-strip _ngcontent-ng-c3311503022="" role="note" _nghost-ng-c1235423577="" ngh="0"><span _ngcontent-ng-c1235423577=""> ترجمة عربية غير رسمية من المجتمع لنسخة 27 ديسمبر 2026 (<a _ngcontent-ng-c1235423577="" target="_blank" rel="noopener noreferrer" href="https://github.com/ngrx/platform/tree/b9d40aef01008542c46920ec9f340b6a82d2316f/projects/www"><bdi _ngcontent-ng-c1235423577="" dir="ltr">b9d40aef</bdi></a>) من <a _ngcontent-ng-c1235423577="" href="https://ngrx.io" target="_blank" rel="noopener noreferrer"><bdi _ngcontent-ng-c1235423577="" dir="ltr">ngrx.io</bdi></a></span></ngrx-translation-strip><ngrx-menu _ngcontent-ng-c3311503022="" _nghost-ng-c1386056133="" ngh="6"><div _ngcontent-ng-c1386056133="" class="mobile-nav-bar"><button _ngcontent-ng-c1386056133="" aria-label="فتح قائمة التنقل" class="menu-toggle" aria-expanded="false" jsaction="click:;"><img _ngcontent-ng-c1386056133="" src="ngrx-logo-pink.svg" alt=""><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">menu</mat-icon></button></div><nav _ngcontent-ng-c1386056133="" aria-label="الرئيسية" class="sidebar"><button _ngcontent-ng-c1386056133="" aria-label="إغلاق قائمة التنقل" class="close-menu" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate close-menu-icon material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">close</mat-icon></button><div _ngcontent-ng-c1386056133="" class="sidebar-header"><a _ngcontent-ng-c1386056133="" routerlink="" class="logoLink" href="/ngrx-ar/" jsaction="click:;"><img _ngcontent-ng-c1386056133="" src="ngrx-logo-pink.svg" alt="شعار NgRx"> NgRx </a><ngrx-theme-toggle _ngcontent-ng-c1386056133="" ngh="2"><button mat-icon-button="" type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" title="التبديل إلى الوضع الفاتح" aria-label="التبديل إلى الوضع الفاتح" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0"> light_mode </mat-icon><!----><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button></ngrx-theme-toggle></div><ngrx-version-navigation _ngcontent-ng-c1386056133="" _nghost-ng-c2291261418="" ngh="3"><div _ngcontent-ng-c2291261418="" class="version-navigation"><button _ngcontent-ng-c2291261418="" type="button" class="version-toggle-btn" aria-expanded="false" aria-label="إصدار NgRx v22، عرض الإصدارات الأخرى" jsaction="click:;"><span _ngcontent-ng-c2291261418="">v22</span><span _ngcontent-ng-c2291261418="" aria-hidden="true" class="arrow-icon">▼</span></button><div _ngcontent-ng-c2291261418="" class="version-list hidden"><ul _ngcontent-ng-c2291261418=""><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v21.ngrx.io"> v21 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v20.ngrx.io"> v20 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v19.ngrx.io"> v19 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v18.ngrx.io"> v18 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v17.ngrx.io"> v17 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v16.ngrx.io"> v16 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v15.ngrx.io"> v15 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v14.ngrx.io"> v14 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v13.ngrx.io"> v13 </a></li><!----></ul></div></div><!----></ngrx-version-navigation><hr _ngcontent-ng-c1386056133=""><a _ngcontent-ng-c1386056133="" routerlink="/api" routerlinkactive="active" class="menu-link active" href="/ngrx-ar/api" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">description</mat-icon> مرجع الـ API </a><a _ngcontent-ng-c1386056133="" routerlink="/workshops" routerlinkactive="active" class="menu-link" href="/ngrx-ar/workshops" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">co_present</mat-icon> ورش العمل </a><a _ngcontent-ng-c1386056133="" href="https://github.com/sponsors/ngrx" target="_blank" rel="noopener noreferrer" class="menu-link"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">volunteer_activism</mat-icon> الرعاية </a><a _ngcontent-ng-c1386056133="" href="https://github.com/ngrx/platform" target="_blank" rel="noopener noreferrer" class="menu-link"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">code</mat-icon> GitHub </a><hr _ngcontent-ng-c1386056133=""><h2 _ngcontent-ng-c1386056133="" class="guideHeader">الدليل</h2><ngrx-guide-section _ngcontent-ng-c1386056133="" _nghost-ng-c2052653824="" class="" ngh="5"><section _ngcontent-ng-c2052653824=""><!----><div _ngcontent-ng-c2052653824="" class="section-content"><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Store</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Effects</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Signals</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Entity</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Router Store</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Operators</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">مكتبات أخرى</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><hr _ngcontent-ng-c2052653824=""><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Schematics</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">ESLint Plugin</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><hr _ngcontent-ng-c2052653824=""><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">موارد المطورين</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----></div><!----></section></ngrx-guide-section></nav></ngrx-menu><div _ngcontent-ng-c3311503022="" class="content"><main _ngcontent-ng-c3311503022=""><router-outlet _ngcontent-ng-c3311503022=""></router-outlet><ngrx-reference-symbol-page ngh="7"><!----></ngrx-reference-symbol-page><!----></main><ngrx-footer _ngcontent-ng-c3311503022="" role="contentinfo" _nghost-ng-c3015642748="" ngh="0"><div _ngcontent-ng-c3015642748="" class="logo-and-copyright"><a _ngcontent-ng-c3015642748="" routerlink="/" class="logo" href="/ngrx-ar/" jsaction="click:;"><img _ngcontent-ng-c3015642748="" src="ngrx-logo.svg" alt="شعار NgRx"></a><span _ngcontent-ng-c3015642748="">© 2026 NgRx</span><span _ngcontent-ng-c3015642748="">مرخّص بموجب رخصة MIT</span></div><nav _ngcontent-ng-c3015642748="" aria-label="تعلّم NgRx" class="learn-ngrx"><h4 _ngcontent-ng-c3015642748="">تعلّم NgRx</h4><a _ngcontent-ng-c3015642748="" routerlink="/api" href="/ngrx-ar/api" jsaction="click:;">مرجع الـ API</a><a _ngcontent-ng-c3015642748="" href="https://github.com/sponsors/ngrx" target="_blank" rel="noopener noreferrer">الرعاية</a><a _ngcontent-ng-c3015642748="" routerlink="/about" href="/ngrx-ar/about" jsaction="click:;">نبذة</a></nav><nav _ngcontent-ng-c3015642748="" aria-label="المكتبات" class="packages"><h4 _ngcontent-ng-c3015642748="">المكتبات</h4><a _ngcontent-ng-c3015642748="" routerlink="/guide/store" href="/ngrx-ar/guide/store" jsaction="click:;">Store</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/effects" href="/ngrx-ar/guide/effects" jsaction="click:;">Effects</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/signals" href="/ngrx-ar/guide/signals" jsaction="click:;">Signals</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/operators" href="/ngrx-ar/guide/operators" jsaction="click:;">Operators</a></nav><nav _ngcontent-ng-c3015642748="" aria-label="المجتمع" class="community"><h4 _ngcontent-ng-c3015642748="">المجتمع</h4><a _ngcontent-ng-c3015642748="" href="https://dev.to/ngrx" target="_blank" rel="noopener noreferrer">المدونة</a><a _ngcontent-ng-c3015642748="" href="https://github.com/ngrx/platform" target="_blank" rel="noopener noreferrer">GitHub</a><a _ngcontent-ng-c3015642748="" href="https://x.com/ngrx_io" target="_blank" rel="noopener noreferrer">X/Twitter</a><a _ngcontent-ng-c3015642748="" href="https://discord.com/invite/ngrx" target="_blank" rel="noopener noreferrer">Discord</a></nav><p _ngcontent-ng-c3015642748="" class="translation-note"> هذا الموقع ترجمة عربية غير رسمية من المجتمع، وليس تابعًا لفريق NgRx ولا معتمدًا منه. الأصل على <a _ngcontent-ng-c3015642748="" href="https://ngrx.io">ngrx.io</a> من إعداد فريق NgRx والمساهمين فيه، وهو مرخّص بموجب <a _ngcontent-ng-c3015642748="" href="https://github.com/ngrx/platform/blob/main/LICENSE">رخصة MIT</a>. التغييرات: تُرجم المحتوى إلى العربية بمساعدة أدوات الذكاء الاصطناعي، وعُدّل الموقع ليناسب الكتابة من اليمين إلى اليسار. أُنجزت الترجمة ضمن مشروع <a _ngcontent-ng-c3015642748="" href="https://github.com/moamen-ui/taareeb">تعريب</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط. </p></ngrx-footer></div></ngrx-root>
+    <script defer="" src="/ngrx-ar/stats.js"></script>
+    <script type="text/javascript" id="ng-event-dispatch-contract">(()=>{function p(t,n,r,o,e,i,f,m){return{eventType:t,event:n,targetElement:r,eic:o,timeStamp:e,eia:i,eirp:f,eiack:m}}function u(t){let n=[],r=e=>{n.push(e)};return{c:t,q:n,et:[],etc:[],d:r,h:e=>{r(p(e.type,e,e.target,t,Date.now()))}}}function s(t,n,r){for(let o=0;o<n.length;o++){let e=n[o];(r?t.etc:t.et).push(e),t.c.addEventListener(e,t.h,r)}}function c(t,n,r,o,e=window){let i=u(t);e._ejsas||(e._ejsas={}),e._ejsas[n]=i,s(i,r),s(i,o,!0)}window.__jsaction_bootstrap=c;})();
+</script><script>window.__jsaction_bootstrap(document.body,"ng",["click"],[]);</script>
+  
+
+<script id="ng-state" type="application/json">{"__nghData__":[{},{"n":{"2":"hfn2"},"t":{"2":"t0"},"c":{"2":[]}},{"n":{"1":"0fn","2":"1f"}},{"t":{"0":"t1"},"c":{"0":[{"i":"t1","r":1,"t":{"9":"t2"},"c":{"9":[{"i":"t2","r":1,"x":9}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":7},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[{"i":"t7","r":1}],"2":[]}},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":2},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[{"i":"t7","r":1}],"2":[]}},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]}}]}}]}},{"n":{"5":"4f","10":"9f","20":"19f","24":"23f","28":"27f","32":"31f"}},{"t":{"0":"t27"},"c":{"0":[]}},{"c":{"4":[{"i":"c245007088","r":1}]}}]}</script></body></html>

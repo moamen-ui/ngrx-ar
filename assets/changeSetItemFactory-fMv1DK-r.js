@@ -1,0 +1,5 @@
+const e="changeSetItemFactory",a="@ngrx/data!changeSetItemFactory:var",t="Variable",n="../../dist/modules/data/types/ngrx-data.d.ts",s=!1,r=[{kind:"Variable",canonicalReference:"@ngrx/data!changeSetItemFactory:var",docComment:`/**
+ * Instance of a factory to create a ChangeSetItem for a ChangeSetOperation
+ */
+`,excerptTokens:[{kind:"Content",text:"changeSetItemFactory: "},{kind:"Reference",text:"ChangeSetItemFactory",canonicalReference:"@ngrx/data!ChangeSetItemFactory:class"}],fileUrlPath:"../../dist/modules/data/types/ngrx-data.d.ts",isReadonly:!0,releaseTag:"Public",name:"changeSetItemFactory",variableTypeTokenRange:{startIndex:1,endIndex:2},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Instance of a factory to create a ChangeSetItem for a ChangeSetOperation
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],c={name:e,canonicalReference:a,kind:t,fileUrlPath:n,isDeprecated:!1,members:r};export{a as canonicalReference,c as default,n as fileUrlPath,s as isDeprecated,t as kind,r as members,e as name};

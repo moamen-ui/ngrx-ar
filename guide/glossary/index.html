@@ -1,0 +1,1598 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="utf-8">
+    <title>المصطلحات • NgRx بالعربية</title>
+    <link rel="canonical" href="https://moamen-ui.github.io/ngrx-ar/guide/glossary/" />
+    <meta name="description" content="ترجمة عربية غير رسمية من المجتمع لتوثيق NgRx">
+    <base href="/ngrx-ar/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="/ngrx-ar/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/ngrx-ar/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/ngrx-ar/favicon-16x16.png">
+    <link rel="manifest" href="/ngrx-ar/site.webmanifest">
+    <link rel="mask-icon" href="/ngrx-ar/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#000000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+    <script type="module" crossorigin="" src="/ngrx-ar/assets/index-PVvJCPwk.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/ngrx-ar/assets/index-DJG2m1L6.css">
+  <style ng-app-id="ng">[_nghost-ng-c3311503022] {
+  display: block;
+  --top-banner-height: 40px;
+}
+@media only screen and (max-width: 600px) {
+  [_nghost-ng-c3311503022] {
+    --top-banner-height: 56px;
+  }
+}
+
+ngrx-menu[_ngcontent-ng-c3311503022] {
+  position: fixed;
+  inset-inline-start: 0;
+  top: 0;
+}
+
+.content[_ngcontent-ng-c3311503022] {
+  position: relative;
+  width: calc(100% - 270px);
+  inset-inline-start: 270px;
+}
+@media only screen and (max-width: 1280px) {
+  .content[_ngcontent-ng-c3311503022] {
+    width: 100%;
+    inset-inline-start: 0;
+    padding-top: var(--top-banner-height, 0px);
+  }
+}</style><style ng-app-id="ng">[_nghost-ng-c1235423577] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--top-banner-height);
+  margin-inline-start: 270px;
+  padding: 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ngrx-text);
+  background-color: var(--ngrx-bg-elevated);
+  border-bottom: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1235423577] {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    margin-inline-start: 0;
+    z-index: 3;
+  }
+}
+
+a[_ngcontent-ng-c1235423577] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}</style><style ng-app-id="ng">.mobile-nav-bar[_ngcontent-ng-c1386056133] {
+  position: fixed;
+  top: var(--top-banner-height, 0px);
+  display: none;
+  background-color: var(--ngrx-bg-surface);
+  width: 100%;
+  padding: 15px 20px;
+}
+.mobile-nav-bar[_ngcontent-ng-c1386056133]   .menu-toggle[_ngcontent-ng-c1386056133] {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+.mobile-nav-bar[_ngcontent-ng-c1386056133]   .menu-toggle[_ngcontent-ng-c1386056133]   img[_ngcontent-ng-c1386056133] {
+  width: 30px;
+  margin-inline-end: 8px;
+}
+@media only screen and (max-width: 1280px) {
+  .mobile-nav-bar[_ngcontent-ng-c1386056133] {
+    display: block;
+  }
+}
+
+.sidebar[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 24px;
+  border-inline-end: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar[_ngcontent-ng-c1386056133] {
+    background-color: var(--ngrx-bg-surface);
+    position: fixed;
+    top: 0;
+    inset-inline-start: -270px;
+    transition: inset-inline-start 0.3s ease-in-out;
+    width: 270px;
+    height: 100lvh;
+    overflow-y: scroll;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar.open[_ngcontent-ng-c1386056133] {
+    display: flex;
+    inset-inline-start: 0;
+  }
+}
+.sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133] {
+  display: none;
+  background-color: transparent;
+  border: none;
+  width: 25px;
+  padding: 0;
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133] {
+    display: block;
+  }
+}
+.sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133]   .close-menu-icon[_ngcontent-ng-c1386056133] {
+  cursor: pointer;
+}
+
+.logoLink[_ngcontent-ng-c1386056133] {
+  font-family: "Oxanium", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ngrx-text);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoLink[_ngcontent-ng-c1386056133]   img[_ngcontent-ng-c1386056133] {
+  width: 24px;
+}
+
+.sidebar-header[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[_nghost-ng-c1386056133] {
+  z-index: 2;
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1386056133] {
+    z-index: 4;
+  }
+}
+[_nghost-ng-c1386056133] {
+  width: 270px;
+  height: 100lvh;
+  background-color: var(--ngrx-bg-surface);
+  overflow-y: scroll;
+  border-inline-end: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1386056133] {
+    border-inline-end: none;
+    width: 0px;
+    padding: 0px;
+  }
+}
+
+.menu-link[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ngrx-text-muted);
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.menu-link[_ngcontent-ng-c1386056133]   mat-icon[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-text-faint);
+  font-size: 20px;
+  transition: color 0.2s;
+}
+
+.menu-link[_ngcontent-ng-c1386056133]:hover, 
+.menu-link.active[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-text);
+}
+
+.menu-link[_ngcontent-ng-c1386056133]:hover   mat-icon[_ngcontent-ng-c1386056133], 
+.menu-link.active[_ngcontent-ng-c1386056133]   mat-icon[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-accent);
+}
+
+hr[_ngcontent-ng-c1386056133] {
+  border: none;
+  border-top: 1px solid var(--ngrx-border-color);
+  width: 100%;
+}
+
+.guideHeader[_ngcontent-ng-c1386056133] {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding-inline-start: 8px;
+  margin: -8px;
+  color: var(--ngrx-text-muted);
+}</style><style ng-app-id="ng">[_nghost-ng-c3015642748] {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr 1fr;
+  gap: 32px;
+  padding: 32px;
+  border-top: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c3015642748] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+img[_ngcontent-ng-c3015642748] {
+  width: 80px;
+  height: auto;
+}
+
+span[_ngcontent-ng-c3015642748] {
+  opacity: 0.64;
+}
+
+.translation-note[_ngcontent-ng-c3015642748] {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ngrx-text-muted);
+}
+
+.logo-and-copyright[_ngcontent-ng-c3015642748], 
+nav[_ngcontent-ng-c3015642748] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}</style><style ng-app-id="ng">mat-icon, mat-icon.mat-primary, mat-icon.mat-accent, mat-icon.mat-warn {
+  color: var(--mat-icon-color, inherit);
+}
+
+.mat-icon {
+  -webkit-user-select: none;
+  user-select: none;
+  background-repeat: no-repeat;
+  display: inline-block;
+  fill: currentColor;
+  height: 24px;
+  width: 24px;
+  overflow: hidden;
+}
+.mat-icon.mat-icon-inline {
+  font-size: inherit;
+  height: inherit;
+  line-height: inherit;
+  width: inherit;
+}
+.mat-icon.mat-ligature-font[fontIcon]::before {
+  content: attr(fontIcon);
+}
+
+[dir=rtl] .mat-icon-rtl-mirror {
+  transform: scale(-1, 1);
+}
+
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-prefix .mat-icon,
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-suffix .mat-icon {
+  display: block;
+}
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-prefix .mat-icon-button .mat-icon,
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-suffix .mat-icon-button .mat-icon {
+  margin: auto;
+}
+</style><style ng-app-id="ng">.version-toggle-btn[_ngcontent-ng-c2291261418] {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background-color: var(--ngrx-bg-elevated);
+  color: var(--ngrx-text-faint);
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow-icon[_ngcontent-ng-c2291261418] {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  font-size: 0.6rem;
+}
+
+.arrow-icon.rotated[_ngcontent-ng-c2291261418] {
+  transform: rotate(180deg);
+}
+
+.version-toggle-btn[_ngcontent-ng-c2291261418]:hover {
+  background-color: var(--ngrx-bg-elevated-hover);
+}
+
+.version-list[_ngcontent-ng-c2291261418] {
+  background-color: var(--ngrx-bg-overlay);
+}
+
+.version-list.hidden[_ngcontent-ng-c2291261418] {
+  display: none;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   ul[_ngcontent-ng-c2291261418] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   li[_ngcontent-ng-c2291261418] {
+  border-bottom: 1px solid var(--ngrx-bg);
+  font-size: 0.9rem;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   li[_ngcontent-ng-c2291261418]:last-child {
+  border-bottom: none;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   a[_ngcontent-ng-c2291261418] {
+  display: block;
+  padding: 0.25rem 1rem;
+  text-decoration: none;
+  color: var(--ngrx-text-faint);
+  transition: background-color 0.2s ease;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   a[_ngcontent-ng-c2291261418]:hover {
+  background-color: var(--ngrx-bg-elevated-hover);
+}</style><style ng-app-id="ng">.section-content[_ngcontent-ng-c2052653824] {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+
+.collapsible[_nghost-ng-c2052653824]   .section-content[_ngcontent-ng-c2052653824] {
+  border-inline-start: 1px solid var(--ngrx-border-color);
+  padding: 4px 16px;
+  margin-inline-start: 12px;
+}
+
+.open[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > header[_ngcontent-ng-c2052653824]   mat-icon[_ngcontent-ng-c2052653824] {
+  transform: rotate(-90deg);
+}
+
+.hasActiveUrl[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > .section-content[_ngcontent-ng-c2052653824] {
+  border-color: var(--ngrx-active-border);
+}
+
+section[_ngcontent-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   button[_ngcontent-ng-c2052653824] {
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+  font-weight: 600;
+  margin: 6px 0 3px;
+  font-size: 16px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ngrx-text-secondary);
+  cursor: pointer;
+}
+
+.hasActiveUrl[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > header[_ngcontent-ng-c2052653824]    > button[_ngcontent-ng-c2052653824] {
+  color: var(--ngrx-accent, #cf8fc5);
+}
+
+section[_ngcontent-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   mat-icon[_ngcontent-ng-c2052653824] {
+  opacity: 0.56;
+  position: relative;
+  top: -2px;
+}
+
+section   [_nghost-ng-c2052653824] {
+  display: flex;
+  flex-direction: column;
+}
+
+section   [_nghost-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   button[_ngcontent-ng-c2052653824] {
+  font-size: 14px;
+}
+
+hr[_ngcontent-ng-c2052653824] {
+  border: none;
+  border-top: 1px solid var(--ngrx-border-color);
+  margin: 16px 0;
+  width: 100%;
+}</style><style ng-app-id="ng">.mat-mdc-icon-button {
+  -webkit-user-select: none;
+  user-select: none;
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  fill: currentColor;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 0;
+  overflow: visible;
+  border-radius: var(--mat-icon-button-container-shape, var(--mat-sys-corner-full, 50%));
+  flex-shrink: 0;
+  text-align: center;
+  width: var(--mat-icon-button-state-layer-size, 40px);
+  height: var(--mat-icon-button-state-layer-size, 40px);
+  padding: calc(calc(var(--mat-icon-button-state-layer-size, 40px) - var(--mat-icon-button-icon-size, 24px)) / 2);
+  font-size: var(--mat-icon-button-icon-size, 24px);
+  color: var(--mat-icon-button-icon-color, var(--mat-sys-on-surface-variant));
+  -webkit-tap-highlight-color: transparent;
+}
+.mat-mdc-icon-button .mat-mdc-button-ripple,
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple,
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.mat-mdc-icon-button .mat-mdc-button-ripple {
+  overflow: hidden;
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  content: "";
+  opacity: 0;
+}
+.mat-mdc-icon-button .mdc-button__label,
+.mat-mdc-icon-button .mat-icon {
+  z-index: 1;
+  position: relative;
+}
+.mat-mdc-icon-button .mat-focus-indicator {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  border-radius: inherit;
+}
+.mat-mdc-icon-button:focus-visible > .mat-focus-indicator::before {
+  content: "";
+  border-radius: inherit;
+}
+.mat-mdc-icon-button .mat-ripple-element {
+  background-color: var(--mat-icon-button-ripple-color, color-mix(in srgb, var(--mat-sys-on-surface-variant) calc(var(--mat-sys-pressed-state-layer-opacity) * 100%), transparent));
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  background-color: var(--mat-icon-button-state-layer-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-icon-button.mat-mdc-button-disabled .mat-mdc-button-persistent-ripple::before {
+  background-color: var(--mat-icon-button-disabled-state-layer-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-icon-button:hover > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity));
+}
+.mat-mdc-icon-button.cdk-program-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-icon-button.cdk-keyboard-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-icon-button.mat-mdc-button-disabled-interactive:focus > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity));
+}
+.mat-mdc-icon-button:active > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-pressed-state-layer-opacity, var(--mat-sys-pressed-state-layer-opacity));
+}
+.mat-mdc-icon-button .mat-mdc-button-touch-target {
+  position: absolute;
+  top: 50%;
+  height: var(--mat-icon-button-touch-target-size, 48px);
+  display: var(--mat-icon-button-touch-target-display, block);
+  left: 50%;
+  width: var(--mat-icon-button-touch-target-size, 48px);
+  transform: translate(-50%, -50%);
+}
+.mat-mdc-icon-button._mat-animation-noopable {
+  transition: none !important;
+  animation: none !important;
+}
+.mat-mdc-icon-button[disabled], .mat-mdc-icon-button.mat-mdc-button-disabled {
+  cursor: default;
+  pointer-events: none;
+  color: var(--mat-icon-button-disabled-icon-color, color-mix(in srgb, var(--mat-sys-on-surface) 38%, transparent));
+}
+.mat-mdc-icon-button.mat-mdc-button-disabled-interactive {
+  pointer-events: auto;
+}
+.mat-mdc-icon-button img,
+.mat-mdc-icon-button svg {
+  width: var(--mat-icon-button-icon-size, 24px);
+  height: var(--mat-icon-button-icon-size, 24px);
+  vertical-align: baseline;
+}
+.mat-mdc-icon-button .mat-mdc-button-progress-indicator-container .mdc-circular-progress__determinate-circle-graphic {
+  width: inherit;
+  height: inherit;
+}
+.mat-mdc-icon-button .mat-mdc-button-progress-indicator-container .mdc-circular-progress__indeterminate-circle-graphic {
+  height: 100%;
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple {
+  border-radius: var(--mat-icon-button-container-shape, var(--mat-sys-corner-full, 50%));
+}
+.mat-mdc-icon-button[hidden] {
+  display: none;
+}
+.mat-mdc-icon-button.mat-unthemed:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-primary:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-accent:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-warn:not(.mdc-ripple-upgraded):focus::before {
+  background: transparent;
+  opacity: 1;
+}
+
+.mat-mdc-button-progress-indicator-container {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.mat-mdc-button-progress-indicator-shown mat-icon {
+  visibility: hidden;
+}
+</style><style ng-app-id="ng">@media (forced-colors: active) {
+  .mat-mdc-button:not(.mdc-button--outlined),
+  .mat-mdc-unelevated-button:not(.mdc-button--outlined),
+  .mat-mdc-raised-button:not(.mdc-button--outlined),
+  .mat-mdc-outlined-button:not(.mdc-button--outlined),
+  .mat-mdc-button-base.mat-tonal-button,
+  .mat-mdc-icon-button.mat-mdc-icon-button,
+  .mat-mdc-outlined-button .mdc-button__ripple {
+    outline: solid 1px;
+  }
+}
+</style><style ng-app-id="ng">.mat-focus-indicator {
+  position: relative;
+}
+.mat-focus-indicator::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  display: var(--mat-focus-indicator-display, none);
+  border-width: var(--mat-focus-indicator-border-width, 3px);
+  border-style: var(--mat-focus-indicator-border-style, solid);
+  border-color: var(--mat-focus-indicator-border-color, transparent);
+  border-radius: var(--mat-focus-indicator-border-radius, 4px);
+}
+.mat-focus-indicator:focus-visible::before {
+  content: "";
+}
+
+@media (forced-colors: active) {
+  html {
+    --mat-focus-indicator-display: block;
+    --mat-focus-indicator-fallback-border-style: none;
+  }
+}
+</style><style ng-app-id="ng">[_nghost-ng-c3665017817] {
+  display: block;
+}
+
+a[_ngcontent-ng-c3665017817] {
+  display: block;
+  color: var(--ngrx-text-muted);
+  transition: color 0.2s;
+  font-size: 14px;
+}
+
+a.active[_ngcontent-ng-c3665017817], 
+a[_ngcontent-ng-c3665017817]:hover {
+  color: var(--ngrx-text-primary);
+}</style><style ng-app-id="ng">[_nghost-ng-c219313285] {
+  display: block;
+}</style><style ng-app-id="ng">[_nghost-ng-c3691002553] {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding-inline-end: 240px;
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c3691002553] {
+    padding-top: 40px;
+    padding-inline-end: 0px;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+}
+
+.page-menu[_ngcontent-ng-c3691002553] {
+  display: flex;
+  width: 240px;
+  flex-direction: column;
+  gap: 6px;
+  position: fixed;
+  top: calc(var(--top-banner-height, 0px) + 24px);
+  inset-inline-end: 24px;
+  margin: 0;
+  padding: 0;
+  border-inline-start: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  .page-menu[_ngcontent-ng-c3691002553] {
+    position: relative;
+    top: 0;
+    width: 100%;
+    padding: 24px 24px 0;
+    inset-inline-end: 0px;
+  }
+}
+
+.page-menu[_ngcontent-ng-c3691002553]   a[_ngcontent-ng-c3691002553] {
+  color: var(--ngrx-text-muted);
+  font-size: 13px;
+  border-inline-start: 2px solid transparent;
+}
+
+.page-menu[_ngcontent-ng-c3691002553]   a[_ngcontent-ng-c3691002553]:hover {
+  color: var(--ngrx-text-primary);
+}
+
+.page-menu[_ngcontent-ng-c3691002553]   a.active[_ngcontent-ng-c3691002553] {
+  color: var(--ngrx-text-primary);
+  border-color: var(--ngrx-accent);
+}
+
+.content-menu-holder[_ngcontent-ng-c3691002553] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+@media only screen and (max-width: 1280px) {
+  .content-menu-holder[_ngcontent-ng-c3691002553] {
+    display: none;
+  }
+  .content-menu-holder.open[_ngcontent-ng-c3691002553] {
+    display: flex;
+  }
+}
+
+.content-menu[_ngcontent-ng-c3691002553] {
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: var(--ngrx-bg-content-menu);
+  border: none;
+  border-radius: 5px;
+  color: inherit;
+  display: flex;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: none;
+}
+@media only screen and (max-width: 1280px) {
+  .content-menu[_ngcontent-ng-c3691002553] {
+    display: flex;
+  }
+}
+.content-menu[_ngcontent-ng-c3691002553]:hover {
+  background: var(--ngrx-bg-content-menu-hover);
+}
+
+article[_ngcontent-ng-c3691002553] {
+  max-width: 960px;
+  width: calc(100% - 120px);
+  padding: 24px;
+  margin: 0 auto;
+}
+@media only screen and (max-width: 1500px) {
+  article[_ngcontent-ng-c3691002553] {
+    margin: 0px;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  article[_ngcontent-ng-c3691002553] {
+    max-width: 100%;
+    width: 100%;
+    margin: 0px;
+  }
+}
+
+article[_ngcontent-ng-c3691002553]     h1 {
+  font-size: 32px;
+}
+
+
+
+article[_ngcontent-ng-c3691002553]     p:not(ngrx-alert p), 
+article[_ngcontent-ng-c3691002553]     li {
+  color: var(--ngrx-text-secondary);
+}
+
+article[_ngcontent-ng-c3691002553]     code:not(pre code) {
+  font-weight: 600;
+}
+
+article[_ngcontent-ng-c3691002553]     table {
+  border-collapse: collapse;
+  border-top: 1px solid var(--ngrx-border-color);
+  border-inline-start: 1px solid var(--ngrx-border-color);
+  border-inline-end: 1px solid var(--ngrx-border-color);
+  margin: 14px 0;
+}
+@media only screen and (max-width: 1280px) {
+  article[_ngcontent-ng-c3691002553]     table {
+    display: block;
+    overflow-x: scroll;
+  }
+}
+
+article[_ngcontent-ng-c3691002553]     table thead {
+  background-color: var(--ngrx-table-header-bg);
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+}
+
+article[_ngcontent-ng-c3691002553]     table tr {
+  border-bottom: 1px solid var(--ngrx-border-color);
+}
+
+article[_ngcontent-ng-c3691002553]     table th, 
+article[_ngcontent-ng-c3691002553]     table td {
+  padding: 16px;
+  text-align: start;
+}
+
+article[_ngcontent-ng-c3691002553]     table td code {
+  white-space: nowrap;
+}
+
+article[_ngcontent-ng-c3691002553]     pre:has(code) {
+  padding: 16px 20px;
+}</style><style ng-app-id="ng">[_nghost-ng-c2349067489] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 960px;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c2349067489] {
+    width: 100%;
+  }
+}
+@media only screen and (max-width: 480px) {
+  [_nghost-ng-c2349067489] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.linkWrapper[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489] {
+  display: grid;
+  column-gap: 16px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--ngrx-border-color);
+  align-items: center;
+  transition: border-color 200ms;
+  height: 100%;
+}
+
+.linkWrapper.previous[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489] {
+  grid-template-areas: "icon parents" "icon linkText";
+  grid-template-columns: 32px 1fr;
+}
+
+.linkWrapper.next[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489] {
+  grid-template-areas: "parents icon" "linkText icon";
+  grid-template-columns: 1fr 32px;
+  text-align: end;
+}
+
+.parents[_ngcontent-ng-c2349067489] {
+  grid-area: parents;
+  color: var(--ngrx-text-faint);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.parents[_ngcontent-ng-c2349067489]   span[_ngcontent-ng-c2349067489] {
+  display: inline-block;
+  margin-inline-end: 4px;
+}
+
+mat-icon[_ngcontent-ng-c2349067489] {
+  grid-area: icon;
+  font-size: 32px;
+  position: relative;
+  top: -2px;
+  color: var(--ngrx-text-faint);
+  transition: color 200ms;
+}
+
+.linkText[_ngcontent-ng-c2349067489] {
+  grid-area: linkText;
+}
+
+.linkWrapper[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489]:hover {
+  border-color: var(--ngrx-accent);
+}
+
+.linkWrapper[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489]:hover   mat-icon[_ngcontent-ng-c2349067489] {
+  color: var(--ngrx-accent);
+}</style></head>
+  <body class="mat-typography mat-app-background"><!--nghm-->
+    <ngrx-root ng-version="22.1.3" _nghost-ng-c3311503022="" ngh="11" ng-server-context="ssr-analog"><ngrx-translation-strip _ngcontent-ng-c3311503022="" role="note" _nghost-ng-c1235423577="" ngh="0"><span _ngcontent-ng-c1235423577=""> ترجمة عربية غير رسمية من المجتمع لنسخة 27 ديسمبر 2026 (<a _ngcontent-ng-c1235423577="" target="_blank" rel="noopener noreferrer" href="https://github.com/ngrx/platform/tree/b9d40aef01008542c46920ec9f340b6a82d2316f/projects/www"><bdi _ngcontent-ng-c1235423577="" dir="ltr">b9d40aef</bdi></a>) من <a _ngcontent-ng-c1235423577="" href="https://ngrx.io" target="_blank" rel="noopener noreferrer"><bdi _ngcontent-ng-c1235423577="" dir="ltr">ngrx.io</bdi></a></span></ngrx-translation-strip><ngrx-menu _ngcontent-ng-c3311503022="" _nghost-ng-c1386056133="" ngh="7"><div _ngcontent-ng-c1386056133="" class="mobile-nav-bar"><button _ngcontent-ng-c1386056133="" aria-label="فتح قائمة التنقل" class="menu-toggle" aria-expanded="false" jsaction="click:;"><img _ngcontent-ng-c1386056133="" src="ngrx-logo-pink.svg" alt=""><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">menu</mat-icon></button></div><nav _ngcontent-ng-c1386056133="" aria-label="الرئيسية" class="sidebar"><button _ngcontent-ng-c1386056133="" aria-label="إغلاق قائمة التنقل" class="close-menu" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate close-menu-icon material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">close</mat-icon></button><div _ngcontent-ng-c1386056133="" class="sidebar-header"><a _ngcontent-ng-c1386056133="" routerlink="" class="logoLink" href="/ngrx-ar/" jsaction="click:;"><img _ngcontent-ng-c1386056133="" src="ngrx-logo-pink.svg" alt="شعار NgRx"> NgRx </a><ngrx-theme-toggle _ngcontent-ng-c1386056133="" ngh="2"><button mat-icon-button="" type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" title="التبديل إلى الوضع الفاتح" aria-label="التبديل إلى الوضع الفاتح" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0"> light_mode </mat-icon><!----><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button></ngrx-theme-toggle></div><ngrx-version-navigation _ngcontent-ng-c1386056133="" _nghost-ng-c2291261418="" ngh="3"><div _ngcontent-ng-c2291261418="" class="version-navigation"><button _ngcontent-ng-c2291261418="" type="button" class="version-toggle-btn" aria-expanded="false" aria-label="إصدار NgRx v22، عرض الإصدارات الأخرى" jsaction="click:;"><span _ngcontent-ng-c2291261418="">v22</span><span _ngcontent-ng-c2291261418="" aria-hidden="true" class="arrow-icon">▼</span></button><div _ngcontent-ng-c2291261418="" class="version-list hidden"><ul _ngcontent-ng-c2291261418=""><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v21.ngrx.io"> v21 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v20.ngrx.io"> v20 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v19.ngrx.io"> v19 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v18.ngrx.io"> v18 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v17.ngrx.io"> v17 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v16.ngrx.io"> v16 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v15.ngrx.io"> v15 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v14.ngrx.io"> v14 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v13.ngrx.io"> v13 </a></li><!----></ul></div></div><!----></ngrx-version-navigation><hr _ngcontent-ng-c1386056133=""><a _ngcontent-ng-c1386056133="" routerlink="/api" routerlinkactive="active" class="menu-link" href="/ngrx-ar/api" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">description</mat-icon> مرجع الـ API </a><a _ngcontent-ng-c1386056133="" routerlink="/workshops" routerlinkactive="active" class="menu-link" href="/ngrx-ar/workshops" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">co_present</mat-icon> ورش العمل </a><a _ngcontent-ng-c1386056133="" href="https://github.com/sponsors/ngrx" target="_blank" rel="noopener noreferrer" class="menu-link"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">volunteer_activism</mat-icon> الرعاية </a><a _ngcontent-ng-c1386056133="" href="https://github.com/ngrx/platform" target="_blank" rel="noopener noreferrer" class="menu-link"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">code</mat-icon> GitHub </a><hr _ngcontent-ng-c1386056133=""><h2 _ngcontent-ng-c1386056133="" class="guideHeader">الدليل</h2><ngrx-guide-section _ngcontent-ng-c1386056133="" _nghost-ng-c2052653824="" class="open hasActiveUrl" ngh="6"><section _ngcontent-ng-c2052653824=""><!----><div _ngcontent-ng-c2052653824="" class="section-content"><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Store</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Effects</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Signals</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Entity</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Router Store</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Operators</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">مكتبات أخرى</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><hr _ngcontent-ng-c2052653824=""><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Schematics</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">ESLint Plugin</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><hr _ngcontent-ng-c2052653824=""><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="open collapsible hasActiveUrl" ngh="5"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="true" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">موارد المطورين</span></button></header><!----><div _ngcontent-ng-c2052653824="" class="section-content"><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/glossary" class="active" jsaction="click:;">المصطلحات</a></ngrx-guide-menu-link><!----><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">الـ migrations</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----></div><!----></section></ngrx-guide-section><!----><!----></div><!----></section></ngrx-guide-section></nav></ngrx-menu><div _ngcontent-ng-c3311503022="" class="content"><main _ngcontent-ng-c3311503022=""><router-outlet _ngcontent-ng-c3311503022=""></router-outlet><ngrx-guide-page _nghost-ng-c219313285="" ngh="10"><ngrx-markdown-article _ngcontent-ng-c219313285="" _nghost-ng-c3691002553="" ngh="8"><article _ngcontent-ng-c3691002553=""><router-outlet _ngcontent-ng-c219313285=""></router-outlet><analog-markdown-route ngh="0" jsaction="click:;"><div><h1 id="glossary" data-id="glossary">المصطلحات</h1>
+<p>تبقى المصطلحات التقنية في هذا التوثيق بالإنجليزية، أما كلمات البرمجة العامة فتُكتب بالعربية مع الإنجليزية بين قوسين عند أول استخدام لها في كل قسم. تعطيك هذه الصفحة المقابل العربي للنوعين مع معنى مختصر لكل مصطلح، لتربط المصطلح الذي اعتدت عليه بكلمته العربية.</p><p>هذه الصفحة جزء من الترجمة العربية وليست من توثيق NgRx الأصلي.</p><h2 id="ngrx-terms" data-id="ngrx-terms">مصطلحات NgRx</h2>
+<table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>المقابل العربي</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>action</td>
+<td>إجراء</td>
+<td>كائن يصف حدثًا وقع في التطبيق ويُرسل إلى الـ&nbsp;store.</td>
+</tr>
+<tr>
+<td>action creator</td>
+<td>دالة منشئة للـ&nbsp;action</td>
+<td>دالة تُرجع action جاهزًا بنوعه وبياناته.</td>
+</tr>
+<tr>
+<td>action group</td>
+<td>مجموعة actions</td>
+<td>تعريف عدة actions مرتبطة بمصدر واحد في استدعاء واحد.</td>
+</tr>
+<tr>
+<td>adapter</td>
+<td>مهايئ</td>
+<td>كائن يوفّر دوالًا جاهزة لإدارة الـ&nbsp;entities في الحالة.</td>
+</tr>
+<tr>
+<td>devtools</td>
+<td>أدوات المطوّر</td>
+<td>أدوات تعرض الـ&nbsp;actions والحالة وتسمح بالتنقل بينها.</td>
+</tr>
+<tr>
+<td>dispatcher</td>
+<td>مرسل</td>
+<td>كائن يستقبل الـ&nbsp;actions ويمررها إلى الـ&nbsp;reducers.</td>
+</tr>
+<tr>
+<td>effect</td>
+<td>تأثير</td>
+<td>منطق يستجيب لـ&nbsp;action ويتعامل مع العمليات الخارجية كطلبات الخادم.</td>
+</tr>
+<tr>
+<td>entity</td>
+<td>كيان</td>
+<td>كائن له معرّف فريد، مثل مستخدم أو منتج.</td>
+</tr>
+<tr>
+<td>entity collection</td>
+<td>مجموعة كيانات</td>
+<td>الـ&nbsp;entities من نوع واحد مع بيانات مساعدة كالتحميل والتصفية.</td>
+</tr>
+<tr>
+<td>feature</td>
+<td>ميزة</td>
+<td>جزء مستقل من التطبيق له حالته الخاصة.</td>
+</tr>
+<tr>
+<td>feature state</td>
+<td>حالة الميزة</td>
+<td>الجزء من حالة التطبيق الذي تملكه feature واحدة.</td>
+</tr>
+<tr>
+<td>meta-reducer</td>
+<td>مخفّض فوقي</td>
+<td>دالة تلتف حول الـ&nbsp;reducers وتعالج كل action قبل وصوله إليها.</td>
+</tr>
+<tr>
+<td>payload</td>
+<td>حمولة</td>
+<td>البيانات الإضافية التي يحملها الـ&nbsp;action.</td>
+</tr>
+<tr>
+<td>props</td>
+<td>خصائص</td>
+<td>دالة تحدد شكل البيانات الإضافية التي يحملها الـ&nbsp;action.</td>
+</tr>
+<tr>
+<td>reducer</td>
+<td>مخفّض</td>
+<td>دالة نقية تأخذ الحالة الحالية والـ&nbsp;action وتُرجع الحالة الجديدة.</td>
+</tr>
+<tr>
+<td>runtime checks</td>
+<td>فحوصات وقت التشغيل</td>
+<td>فحوصات تكشف أخطاء الحالة، مثل التعديل المباشر، أثناء التطوير.</td>
+</tr>
+<tr>
+<td>selector</td>
+<td>محدِّد</td>
+<td>دالة نقية تستخرج جزءًا من الحالة وتحفظ نتيجتها مؤقتًا.</td>
+</tr>
+<tr>
+<td>SignalState</td>
+<td>حالة الإشارات</td>
+<td>دالة تنشئ حالة خفيفة مبنية على الـ&nbsp;signals دون store.</td>
+</tr>
+<tr>
+<td>SignalStore</td>
+<td>مخزن الإشارات</td>
+<td>store مبني على الـ&nbsp;signals يجمع الحالة والـ&nbsp;computed والدوال.</td>
+</tr>
+<tr>
+<td>state slice</td>
+<td>شريحة الحالة</td>
+<td>جزء من الحالة الكاملة يخص مجالًا واحدًا.</td>
+</tr>
+<tr>
+<td>store</td>
+<td>مخزن</td>
+<td>الحاوية التي تحفظ حالة التطبيق في مكان واحد.</td>
+</tr>
+<tr>
+<td>updater</td>
+<td>دالة تحديث</td>
+<td>دالة تغيّر الحالة في الـ&nbsp;ComponentStore.</td>
+</tr>
+<tr>
+<td>view model</td>
+<td>نموذج العرض</td>
+<td>كائن يجمع البيانات التي يحتاجها الـ&nbsp;component ليعرضها.</td>
+</tr>
+</tbody></table>
+<h2 id="angular-terms" data-id="angular-terms">مصطلحات Angular</h2>
+<table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>المقابل العربي</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>change detection</td>
+<td>اكتشاف التغييرات</td>
+<td>آلية Angular لتحديث الواجهة عند تغيّر البيانات.</td>
+</tr>
+<tr>
+<td>component</td>
+<td>مكوّن</td>
+<td>وحدة واجهة لها template وسلوك.</td>
+</tr>
+<tr>
+<td>computed</td>
+<td>قيمة محسوبة</td>
+<td>signal يُحسب من signals أخرى ويتحدث تلقائيًا.</td>
+</tr>
+<tr>
+<td>decorator</td>
+<td>مزخرف</td>
+<td>علامة بصيغة @ تضيف معلومات إلى صنف أو خاصية.</td>
+</tr>
+<tr>
+<td>dependency injection</td>
+<td>حقن الاعتماديات</td>
+<td>نمط يوفّر فيه Angular الكائنات التي يحتاجها الصنف.</td>
+</tr>
+<tr>
+<td>directive</td>
+<td>توجيه</td>
+<td>صنف يضيف سلوكًا إلى عنصر في الـ&nbsp;template.</td>
+</tr>
+<tr>
+<td>guard</td>
+<td>حارس</td>
+<td>دالة تقرر هل يُسمح بالانتقال إلى route.</td>
+</tr>
+<tr>
+<td>injection context</td>
+<td>سياق الحقن</td>
+<td>المكان في الشيفرة الذي يسمح باستدعاء inject.</td>
+</tr>
+<tr>
+<td>injector</td>
+<td>حاقن</td>
+<td>كائن ينشئ الـ&nbsp;dependencies ويوفّرها.</td>
+</tr>
+<tr>
+<td>lazy loading</td>
+<td>تحميل كسول</td>
+<td>تحميل جزء من التطبيق عند الحاجة فقط.</td>
+</tr>
+<tr>
+<td>lifecycle hook</td>
+<td>خطّاف دورة الحياة</td>
+<td>دالة يستدعيها Angular في مراحل حياة الـ&nbsp;component.</td>
+</tr>
+<tr>
+<td>metadata</td>
+<td>بيانات وصفية</td>
+<td>بيانات تصف الصنف، كإعدادات الـ&nbsp;decorator.</td>
+</tr>
+<tr>
+<td>module</td>
+<td>وحدة</td>
+<td>صنف يجمع الـ&nbsp;components والـ&nbsp;services وغيرها في مجموعة.</td>
+</tr>
+<tr>
+<td>pipe</td>
+<td>أنبوب</td>
+<td>دالة تحوّل قيمة قبل عرضها في الـ&nbsp;template.</td>
+</tr>
+<tr>
+<td>provider</td>
+<td>مزوّد</td>
+<td>تعريف يوضح لـ&nbsp;Angular كيف ينشئ dependency معينة.</td>
+</tr>
+<tr>
+<td>resolver</td>
+<td>محلِّل</td>
+<td>دالة تجلب البيانات قبل تفعيل الـ&nbsp;route.</td>
+</tr>
+<tr>
+<td>resource</td>
+<td>مورد</td>
+<td>تحمّل بيانات غير متزامنة وتعرض نتيجتها وحالتها كـ&nbsp;signals.</td>
+</tr>
+<tr>
+<td>route</td>
+<td>مسار</td>
+<td>عنوان في التطبيق مرتبط بـ&nbsp;component.</td>
+</tr>
+<tr>
+<td>router</td>
+<td>موجّه</td>
+<td>الجزء الذي ينقل المستخدم بين الصفحات حسب الـ&nbsp;routes.</td>
+</tr>
+<tr>
+<td>schematic</td>
+<td>مولّد شيفرة</td>
+<td>أمر يولّد ملفات أو يعدّل المشروع تلقائيًا.</td>
+</tr>
+<tr>
+<td>service</td>
+<td>خدمة</td>
+<td>صنف يحمل منطقًا مشتركًا ويُحقن عند الحاجة.</td>
+</tr>
+<tr>
+<td>signal</td>
+<td>إشارة</td>
+<td>قيمة تفاعلية تُعلم من يعتمد عليها عند تغيّرها.</td>
+</tr>
+<tr>
+<td>standalone</td>
+<td>مستقل</td>
+<td>component أو directive أو pipe لا يحتاج إلى module ليعمل.</td>
+</tr>
+<tr>
+<td>template</td>
+<td>قالب</td>
+<td>شيفرة HTML التي تحدد واجهة الـ&nbsp;component.</td>
+</tr>
+</tbody></table>
+<h2 id="rxjs-and-general-terms" data-id="rxjs-and-general-terms">مصطلحات RxJS ومصطلحات عامة</h2>
+<table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>المقابل العربي</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API</td>
+<td>واجهة برمجية</td>
+<td>مجموعة دوال وقواعد يستخدمها برنامج للتعامل مع آخر.</td>
+</tr>
+<tr>
+<td>backend</td>
+<td>الخلفية</td>
+<td>الجزء من النظام الذي يعمل على الخادم.</td>
+</tr>
+<tr>
+<td>boilerplate</td>
+<td>شيفرة متكررة</td>
+<td>شيفرة جاهزة تتكرر في أماكن كثيرة دون إضافة منطق جديد.</td>
+</tr>
+<tr>
+<td>cache</td>
+<td>ذاكرة مؤقتة</td>
+<td>مكان يحفظ نتائج جاهزة لتسريع الوصول إليها.</td>
+</tr>
+<tr>
+<td>callback</td>
+<td>دالة رد النداء</td>
+<td>دالة تُمرَّر إلى دالة أخرى لتستدعيها لاحقًا.</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td>واجهة سطر الأوامر</td>
+<td>أداة تُستخدم بكتابة الأوامر في الطرفية.</td>
+</tr>
+<tr>
+<td>container component</td>
+<td>مكوّن حاوٍ</td>
+<td>component يجلب البيانات ويمررها إلى components العرض.</td>
+</tr>
+<tr>
+<td>debounce</td>
+<td>تأخير الإطلاق</td>
+<td>تأجيل التنفيذ حتى تتوقف الأحداث المتتابعة.</td>
+</tr>
+<tr>
+<td>dependency</td>
+<td>اعتمادية</td>
+<td>شيء يحتاجه جزء من البرنامج ليعمل، كمكتبة أو service.</td>
+</tr>
+<tr>
+<td>dispatch</td>
+<td>إرسال</td>
+<td>إرسال action إلى الـ&nbsp;store.</td>
+</tr>
+<tr>
+<td>eager</td>
+<td>فوري</td>
+<td>ينفَّذ أو يُحمَّل مباشرة دون انتظار الحاجة.</td>
+</tr>
+<tr>
+<td>factory</td>
+<td>مصنع</td>
+<td>دالة تنشئ كائنًا أو قيمة جاهزة.</td>
+</tr>
+<tr>
+<td>generic</td>
+<td>نوع عام</td>
+<td>نوع يقبل نوعًا آخر كمعامل، مثل <code>Array<t></t></code>.</td>
+</tr>
+<tr>
+<td>hook</td>
+<td>خطّاف</td>
+<td>نقطة يمكن ربط شيفرتك بها لتُنفَّذ في وقت معين.</td>
+</tr>
+<tr>
+<td>IDE</td>
+<td>بيئة تطوير متكاملة</td>
+<td>برنامج لكتابة الشيفرة وتشغيلها وتصحيحها.</td>
+</tr>
+<tr>
+<td>immutability</td>
+<td>عدم القابلية للتغيير</td>
+<td>ألا تتغير القيمة بعد إنشائها.</td>
+</tr>
+<tr>
+<td>immutable</td>
+<td>غير قابل للتغيير</td>
+<td>لا يمكن تعديله بعد إنشائه.</td>
+</tr>
+<tr>
+<td>injectable</td>
+<td>قابل للحقن</td>
+<td>صنف يمكن لـ&nbsp;Angular حقنه في أماكن أخرى.</td>
+</tr>
+<tr>
+<td>injection token</td>
+<td>رمز الحقن</td>
+<td>مفتاح يعرّف dependency ليست صنفًا.</td>
+</tr>
+<tr>
+<td>lazy</td>
+<td>كسول</td>
+<td>لا ينفَّذ أو يُحمَّل إلا عند الحاجة.</td>
+</tr>
+<tr>
+<td>marble</td>
+<td>رسم الكرات</td>
+<td>رسم نصي يمثل تدفق القيم عبر الزمن في اختبارات RxJS.</td>
+</tr>
+<tr>
+<td>memoization</td>
+<td>التخزين المؤقت للنتائج</td>
+<td>حفظ نتيجة الدالة لإعادة استخدامها عند تكرار المدخلات.</td>
+</tr>
+<tr>
+<td>memoized</td>
+<td>مخزَّن النتيجة</td>
+<td>دالة تحفظ نتيجة آخر استدعاء لتعيدها عند تكرار المدخلات.</td>
+</tr>
+<tr>
+<td>memoized value</td>
+<td>قيمة مخزَّنة النتيجة</td>
+<td>قيمة حُسبت مرة وحُفظت لإعادة استخدامها.</td>
+</tr>
+<tr>
+<td>migration</td>
+<td>ترحيل</td>
+<td>الانتقال من إصدار أو بنية إلى أحدث منها.</td>
+</tr>
+<tr>
+<td>mock</td>
+<td>كائن محاكاة</td>
+<td>كائن بديل يحاكي جزءًا حقيقيًا في الاختبار.</td>
+</tr>
+<tr>
+<td>observable</td>
+<td>قابل للملاحظة</td>
+<td>كائن يبث قيمًا عبر الزمن لمن يشترك فيه.</td>
+</tr>
+<tr>
+<td>operator</td>
+<td>مشغِّل</td>
+<td>دالة تحوّل الـ&nbsp;observable أو تدمجه أو تصفّيه.</td>
+</tr>
+<tr>
+<td>package</td>
+<td>حزمة</td>
+<td>مكتبة تُثبَّت من مدير الحزم.</td>
+</tr>
+<tr>
+<td>plugin</td>
+<td>إضافة</td>
+<td>برنامج يضيف إمكانات إلى أداة موجودة.</td>
+</tr>
+<tr>
+<td>projector</td>
+<td>دالة الإسقاط</td>
+<td>دالة في الـ&nbsp;selector تحسب النتيجة من نتائج الـ&nbsp;selectors الأخرى.</td>
+</tr>
+<tr>
+<td>root</td>
+<td>الجذر</td>
+<td>المستوى الأعلى في التطبيق أو الشجرة.</td>
+</tr>
+<tr>
+<td>serializable</td>
+<td>قابل للتسلسل</td>
+<td>يمكن تحويله إلى نص وإعادته كما كان.</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>التسلسل</td>
+<td>تحويل البيانات إلى نص لحفظها أو نقلها.</td>
+</tr>
+<tr>
+<td>side effect</td>
+<td>أثر جانبي</td>
+<td>عمل يغيّر شيئًا خارج الدالة، كطلب شبكة.</td>
+</tr>
+<tr>
+<td>stream</td>
+<td>تدفق</td>
+<td>تتابع قيم تصل عبر الزمن.</td>
+</tr>
+<tr>
+<td>strict mode</td>
+<td>الوضع الصارم</td>
+<td>إعدادات تفرض فحوصات أشد على الشيفرة.</td>
+</tr>
+<tr>
+<td>subscribe</td>
+<td>يشترك</td>
+<td>يبدأ استقبال القيم من observable.</td>
+</tr>
+<tr>
+<td>subscription</td>
+<td>اشتراك</td>
+<td>الاتصال الذي ينشئه subscribe ويمكن إلغاؤه.</td>
+</tr>
+<tr>
+<td>unsubscribe</td>
+<td>يلغي الاشتراك</td>
+<td>يوقف استقبال القيم من observable.</td>
+</tr>
+</tbody></table>
+<h2 id="programming-words" data-id="programming-words">كلمات البرمجة العامة</h2>
+<table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>المقابل العربي</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>argument</td>
+<td>وسيط</td>
+<td>قيمة تُمرَّر إلى دالة عند استدعائها.</td>
+</tr>
+<tr>
+<td>array</td>
+<td>مصفوفة</td>
+<td>قائمة مرتبة من القيم.</td>
+</tr>
+<tr>
+<td>asynchronous</td>
+<td>غير متزامن</td>
+<td>ينفَّذ دون أن يوقف باقي البرنامج عن العمل.</td>
+</tr>
+<tr>
+<td>breaking change</td>
+<td>تغيير كاسر</td>
+<td>تغيير قد يعطّل شيفرة تعمل مع الإصدار السابق.</td>
+</tr>
+<tr>
+<td>class</td>
+<td>صنف</td>
+<td>قالب لإنشاء كائنات بخصائص ودوال.</td>
+</tr>
+<tr>
+<td>client</td>
+<td>العميل</td>
+<td>البرنامج الذي يطلب الخدمة، كالمتصفح.</td>
+</tr>
+<tr>
+<td>collection</td>
+<td>مجموعة</td>
+<td>عناصر مجمّعة معًا في وحدة واحدة.</td>
+</tr>
+<tr>
+<td>command</td>
+<td>أمر</td>
+<td>تعليمة تُكتب في الطرفية لتنفيذ مهمة.</td>
+</tr>
+<tr>
+<td>compile time</td>
+<td>وقت التصريف</td>
+<td>المرحلة التي تُحوَّل فيها الشيفرة قبل تشغيلها.</td>
+</tr>
+<tr>
+<td>concurrent</td>
+<td>في الوقت نفسه</td>
+<td>يعمل مع غيره في الفترة نفسها.</td>
+</tr>
+<tr>
+<td>constant</td>
+<td>ثابت</td>
+<td>اسم لقيمة لا تتغير.</td>
+</tr>
+<tr>
+<td>declarative</td>
+<td>تصريحي</td>
+<td>يصف النتيجة المطلوبة لا خطوات الوصول إليها.</td>
+</tr>
+<tr>
+<td>deprecated</td>
+<td>مهمل</td>
+<td>لا يُنصح باستخدامه وقد يُحذف لاحقًا.</td>
+</tr>
+<tr>
+<td>derived state</td>
+<td>الحالة المشتقة</td>
+<td>حالة تُحسب من حالة أخرى.</td>
+</tr>
+<tr>
+<td>event</td>
+<td>حدث</td>
+<td>شيء يقع ويمكن للبرنامج الاستجابة له.</td>
+</tr>
+<tr>
+<td>event handler</td>
+<td>معالج الحدث</td>
+<td>دالة تُنفَّذ عند وقوع حدث.</td>
+</tr>
+<tr>
+<td>flag</td>
+<td>خيار سطر الأوامر</td>
+<td>علامة تُضاف إلى الأمر لتغيير سلوكه.</td>
+</tr>
+<tr>
+<td>function</td>
+<td>دالة</td>
+<td>كتلة شيفرة تُستدعى لتنفيذ مهمة.</td>
+</tr>
+<tr>
+<td>global state</td>
+<td>الحالة العامة</td>
+<td>حالة يصل إليها التطبيق كله.</td>
+</tr>
+<tr>
+<td>imperative</td>
+<td>أمري</td>
+<td>يصف خطوات التنفيذ واحدة بعد الأخرى.</td>
+</tr>
+<tr>
+<td>initial state</td>
+<td>الحالة الابتدائية</td>
+<td>الحالة عند بدء التطبيق قبل أي تغيير.</td>
+</tr>
+<tr>
+<td>interface</td>
+<td>واجهة</td>
+<td>تعريف يحدد شكل كائن دون تنفيذه.</td>
+</tr>
+<tr>
+<td>lifecycle</td>
+<td>دورة الحياة</td>
+<td>مراحل وجود الكائن من إنشائه حتى إزالته.</td>
+</tr>
+<tr>
+<td>listener</td>
+<td>مستمع</td>
+<td>دالة تنتظر حدثًا لتستجيب له.</td>
+</tr>
+<tr>
+<td>local state</td>
+<td>الحالة المحلية</td>
+<td>حالة يملكها جزء واحد من التطبيق.</td>
+</tr>
+<tr>
+<td>method</td>
+<td>دالة الصنف</td>
+<td>دالة تنتمي إلى صنف أو كائن.</td>
+</tr>
+<tr>
+<td>mutate</td>
+<td>يعدّل القيمة نفسها</td>
+<td>يغيّر القيمة الأصلية بدل إنشاء نسخة جديدة.</td>
+</tr>
+<tr>
+<td>nested</td>
+<td>متداخل</td>
+<td>موجود داخل بنية أخرى من النوع نفسه.</td>
+</tr>
+<tr>
+<td>normalized</td>
+<td>مسطّحة البنية</td>
+<td>بيانات مخزنة دون تداخل ومربوطة بمعرّفات.</td>
+</tr>
+<tr>
+<td>object</td>
+<td>كائن</td>
+<td>مجموعة خصائص ودوال في وحدة واحدة.</td>
+</tr>
+<tr>
+<td>optimistic update</td>
+<td>تحديث متفائل</td>
+<td>تحديث الواجهة فورًا قبل تأكيد الخادم للنجاح.</td>
+</tr>
+<tr>
+<td>option</td>
+<td>خيار</td>
+<td>إعداد يغيّر سلوك أداة أو دالة.</td>
+</tr>
+<tr>
+<td>parameter</td>
+<td>معامل</td>
+<td>اسم في تعريف الدالة يستقبل القيمة الممررة.</td>
+</tr>
+<tr>
+<td>pessimistic update</td>
+<td>تحديث متحفظ</td>
+<td>تحديث الواجهة بعد تأكيد الخادم للنجاح.</td>
+</tr>
+<tr>
+<td>property</td>
+<td>خاصية</td>
+<td>قيمة مسماة داخل كائن.</td>
+</tr>
+<tr>
+<td>pure function</td>
+<td>دالة نقية</td>
+<td>دالة تُرجع النتيجة نفسها للمدخلات نفسها ولا تُحدث أثرًا جانبيًا.</td>
+</tr>
+<tr>
+<td>reactive</td>
+<td>تفاعلي</td>
+<td>يستجيب تلقائيًا لتغيّر البيانات.</td>
+</tr>
+<tr>
+<td>request</td>
+<td>طلب</td>
+<td>رسالة يرسلها العميل إلى الخادم.</td>
+</tr>
+<tr>
+<td>response</td>
+<td>استجابة</td>
+<td>ما يردّ به الخادم على الطلب.</td>
+</tr>
+<tr>
+<td>root state</td>
+<td>حالة الـ&nbsp;root</td>
+<td>الحالة الكاملة للتطبيق في أعلى المستوى.</td>
+</tr>
+<tr>
+<td>rule</td>
+<td>قاعدة</td>
+<td>شرط تتحقق منه أداة مثل ESLint.</td>
+</tr>
+<tr>
+<td>runtime</td>
+<td>وقت التشغيل</td>
+<td>المرحلة التي يعمل فيها البرنامج فعليًا.</td>
+</tr>
+<tr>
+<td>server</td>
+<td>الخادم</td>
+<td>البرنامج الذي يستقبل الطلبات ويردّ عليها.</td>
+</tr>
+<tr>
+<td>shared state</td>
+<td>الحالة المشتركة</td>
+<td>حالة يستخدمها عدة أجزاء من التطبيق.</td>
+</tr>
+<tr>
+<td>state</td>
+<td>الحالة</td>
+<td>البيانات التي تصف التطبيق في لحظة معينة.</td>
+</tr>
+<tr>
+<td>string</td>
+<td>سلسلة نصية</td>
+<td>قيمة تمثل نصًا.</td>
+</tr>
+<tr>
+<td>strongly typed</td>
+<td>محدد الأنواع</td>
+<td>كل قيمة فيه لها نوع واضح تتحقق منه الأداة.</td>
+</tr>
+<tr>
+<td>synchronous</td>
+<td>متزامن</td>
+<td>ينفَّذ خطوة بعد أخرى وينتظر كل خطوة.</td>
+</tr>
+<tr>
+<td>type</td>
+<td>نوع</td>
+<td>يحدد ما تحمله القيمة، كنص أو رقم.</td>
+</tr>
+<tr>
+<td>type inference</td>
+<td>استنتاج الأنواع</td>
+<td>استنتاج المترجم للنوع دون كتابته.</td>
+</tr>
+<tr>
+<td>type safety</td>
+<td>أمان الأنواع</td>
+<td>منع أخطاء استخدام القيم بنوع خاطئ.</td>
+</tr>
+<tr>
+<td>type-safe</td>
+<td>آمن الأنواع</td>
+<td>لا يسمح باستخدام قيمة بنوع خاطئ.</td>
+</tr>
+<tr>
+<td>value</td>
+<td>قيمة</td>
+<td>البيانات التي يحملها متغير أو خاصية.</td>
+</tr>
+<tr>
+<td>variable</td>
+<td>متغير</td>
+<td>اسم يحمل قيمة قابلة للتغيير.</td>
+</tr>
+</tbody></table>
+</div></analog-markdown-route><!----><ngrx-guide-footer _ngcontent-ng-c219313285="" role="navigation" aria-label="الصفحة السابقة والتالية" _nghost-ng-c2349067489="" ngh="9"><div _ngcontent-ng-c2349067489="" class="linkWrapper previous"><a _ngcontent-ng-c2349067489="" aria-label="الصفحة السابقة: التثبيت" href="/ngrx-ar/guide/eslint-plugin/install" jsaction="click:;"><mat-icon _ngcontent-ng-c2349067489="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_right</mat-icon><div _ngcontent-ng-c2349067489="" aria-hidden="true" class="parents"><span _ngcontent-ng-c2349067489="">ESLint Plugin</span><!----><!----></div><span _ngcontent-ng-c2349067489="" aria-hidden="true" class="linkText">التثبيت</span></a><!----></div><div _ngcontent-ng-c2349067489="" class="linkWrapper next"><a _ngcontent-ng-c2349067489="" aria-label="الصفحة التالية: الإصدار V22" href="/ngrx-ar/guide/migration/v22" jsaction="click:;"><div _ngcontent-ng-c2349067489="" aria-hidden="true" class="parents"><span _ngcontent-ng-c2349067489="">موارد المطورين</span><span _ngcontent-ng-c2349067489=""> &gt; </span><!----><span _ngcontent-ng-c2349067489="">الـ migrations</span><!----><!----></div><span _ngcontent-ng-c2349067489="" aria-hidden="true" class="linkText">الإصدار V22</span><mat-icon _ngcontent-ng-c2349067489="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon></a><!----></div></ngrx-guide-footer></article><nav _ngcontent-ng-c3691002553="" aria-label="في هذه الصفحة" class="page-menu"><button _ngcontent-ng-c3691002553="" type="button" aria-label="فهرس المحتويات" class="content-menu" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c3691002553="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">library_books</mat-icon><!----><mat-icon _ngcontent-ng-c3691002553="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">keyboard_arrow_down</mat-icon><!----></button><div _ngcontent-ng-c3691002553="" class="content-menu-holder"><!----></div></nav></ngrx-markdown-article></ngrx-guide-page><!----></main><ngrx-footer _ngcontent-ng-c3311503022="" role="contentinfo" _nghost-ng-c3015642748="" ngh="0"><div _ngcontent-ng-c3015642748="" class="logo-and-copyright"><a _ngcontent-ng-c3015642748="" routerlink="/" class="logo" href="/ngrx-ar/" jsaction="click:;"><img _ngcontent-ng-c3015642748="" src="ngrx-logo.svg" alt="شعار NgRx"></a><span _ngcontent-ng-c3015642748="">© 2026 NgRx</span><span _ngcontent-ng-c3015642748="">مرخّص بموجب رخصة MIT</span></div><nav _ngcontent-ng-c3015642748="" aria-label="تعلّم NgRx" class="learn-ngrx"><h4 _ngcontent-ng-c3015642748="">تعلّم NgRx</h4><a _ngcontent-ng-c3015642748="" routerlink="/api" href="/ngrx-ar/api" jsaction="click:;">مرجع الـ API</a><a _ngcontent-ng-c3015642748="" href="https://github.com/sponsors/ngrx" target="_blank" rel="noopener noreferrer">الرعاية</a><a _ngcontent-ng-c3015642748="" routerlink="/about" href="/ngrx-ar/about" jsaction="click:;">نبذة</a></nav><nav _ngcontent-ng-c3015642748="" aria-label="المكتبات" class="packages"><h4 _ngcontent-ng-c3015642748="">المكتبات</h4><a _ngcontent-ng-c3015642748="" routerlink="/guide/store" href="/ngrx-ar/guide/store" jsaction="click:;">Store</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/effects" href="/ngrx-ar/guide/effects" jsaction="click:;">Effects</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/signals" href="/ngrx-ar/guide/signals" jsaction="click:;">Signals</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/operators" href="/ngrx-ar/guide/operators" jsaction="click:;">Operators</a></nav><nav _ngcontent-ng-c3015642748="" aria-label="المجتمع" class="community"><h4 _ngcontent-ng-c3015642748="">المجتمع</h4><a _ngcontent-ng-c3015642748="" href="https://dev.to/ngrx" target="_blank" rel="noopener noreferrer">المدونة</a><a _ngcontent-ng-c3015642748="" href="https://github.com/ngrx/platform" target="_blank" rel="noopener noreferrer">GitHub</a><a _ngcontent-ng-c3015642748="" href="https://x.com/ngrx_io" target="_blank" rel="noopener noreferrer">X/Twitter</a><a _ngcontent-ng-c3015642748="" href="https://discord.com/invite/ngrx" target="_blank" rel="noopener noreferrer">Discord</a></nav><p _ngcontent-ng-c3015642748="" class="translation-note"> هذا الموقع ترجمة عربية غير رسمية من المجتمع، وليس تابعًا لفريق NgRx ولا معتمدًا منه. الأصل على <a _ngcontent-ng-c3015642748="" href="https://ngrx.io">ngrx.io</a> من إعداد فريق NgRx والمساهمين فيه، وهو مرخّص بموجب <a _ngcontent-ng-c3015642748="" href="https://github.com/ngrx/platform/blob/main/LICENSE">رخصة MIT</a>. التغييرات: تُرجم المحتوى إلى العربية بمساعدة أدوات الذكاء الاصطناعي، وعُدّل الموقع ليناسب الكتابة من اليمين إلى اليسار. أُنجزت الترجمة ضمن مشروع <a _ngcontent-ng-c3015642748="" href="https://github.com/moamen-ui/taareeb">تعريب</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط. </p></ngrx-footer></div></ngrx-root>
+    <script defer="" src="/ngrx-ar/stats.js"></script>
+    <script type="text/javascript" id="ng-event-dispatch-contract">(()=>{function p(t,n,r,o,e,i,f,m){return{eventType:t,event:n,targetElement:r,eic:o,timeStamp:e,eia:i,eirp:f,eiack:m}}function u(t){let n=[],r=e=>{n.push(e)};return{c:t,q:n,et:[],etc:[],d:r,h:e=>{r(p(e.type,e,e.target,t,Date.now()))}}}function s(t,n,r){for(let o=0;o<n.length;o++){let e=n[o];(r?t.etc:t.et).push(e),t.c.addEventListener(e,t.h,r)}}function c(t,n,r,o,e=window){let i=u(t);e._ejsas||(e._ejsas={}),e._ejsas[n]=i,s(i,r),s(i,o,!0)}window.__jsaction_bootstrap=c;})();
+</script><script>window.__jsaction_bootstrap(document.body,"ng",["click"],[]);</script>
+  
+
+<script id="ng-state" type="application/json">{"content-headings-1881230616":[{"id":"glossary","level":1,"text":"المصطلحات"},{"id":"ngrx-terms","level":2,"text":"مصطلحات NgRx"},{"id":"angular-terms","level":2,"text":"مصطلحات Angular"},{"id":"rxjs-and-general-terms","level":2,"text":"مصطلحات RxJS ومصطلحات عامة"},{"id":"programming-words","level":2,"text":"كلمات البرمجة العامة"}],"__nghData__":[{},{"n":{"2":"hfn2"},"t":{"2":"t0"},"c":{"2":[]}},{"n":{"1":"0fn","2":"1f"}},{"t":{"0":"t1"},"c":{"0":[{"i":"t1","r":1,"t":{"9":"t2"},"c":{"9":[{"i":"t2","r":1,"x":9}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[{"i":"t6","r":1,"n":{"1":"0f2"}}],"1":[],"2":[]}},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]}}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":7},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[{"i":"t7","r":1}],"2":[]}},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":2},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[{"i":"t7","r":1}],"2":[]}},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]}}]}}]}},{"n":{"5":"4f","10":"9f","20":"19f","24":"23f","28":"27f","32":"31f"}},{"n":{"6":"5f"},"t":{"7":"t18","8":"t19","11":"t20"},"c":{"7":[],"8":[{"i":"t19","r":1,"n":{"1":"0f"}}],"11":[]}},{"t":{"1":"t21","3":"t24"},"c":{"1":[{"i":"t21","r":1,"n":{"2":"1f"},"t":{"5":"t22"},"c":{"5":[{"i":"t22","r":2,"t":{"2":"t23"},"c":{"2":[]}}]}}],"3":[{"i":"t24","r":1,"t":{"3":"t25"},"c":{"3":[{"i":"t25","r":3,"t":{"2":"t26"},"c":{"2":[{"i":"t26","r":1}]}},{"i":"t25","r":2,"t":{"2":"t26"},"c":{"2":[]}}]},"n":{"7":"6f"}}]}},{"n":{"1":"0f2"},"c":{"1":[{"i":"c668655105","r":1}]}},{"c":{"4":[{"i":"c219313285","r":1}]}}]}</script></body></html>

@@ -1,0 +1,5 @@
+const e="ROUTER_CANCEL",t="@ngrx/router-store!ROUTER_CANCEL:var",n="Variable",r="../../dist/modules/router-store/types/ngrx-router-store.d.ts",a=!1,s=[{kind:"Variable",canonicalReference:"@ngrx/router-store!ROUTER_CANCEL:var",docComment:`/**
+ * An action dispatched when the router cancels navigation.
+ */
+`,excerptTokens:[{kind:"Content",text:"ROUTER_CANCEL = "},{kind:"Content",text:'"@ngrx/router-store/cancel"'}],fileUrlPath:"../../dist/modules/router-store/types/ngrx-router-store.d.ts",initializerTokenRange:{startIndex:1,endIndex:2},isReadonly:!0,releaseTag:"Public",name:"ROUTER_CANCEL",variableTypeTokenRange:{startIndex:0,endIndex:0},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`An action dispatched when the router cancels navigation.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],o={name:e,canonicalReference:t,kind:n,fileUrlPath:r,isDeprecated:!1,members:s};export{t as canonicalReference,o as default,r as fileUrlPath,a as isDeprecated,n as kind,s as members,e as name};

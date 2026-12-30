@@ -1,0 +1,15 @@
+const t=`<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NgRx Example</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/src/styles.scss" />
+  </head>
+  <body class="mat-typography mat-app-background">
+    <app-root>Loading...</app-root>
+    <script type="module" src="/src/main.ts"><\/script>
+  </body>
+</html>
+`;export{t as default};

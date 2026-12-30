@@ -1,0 +1,1060 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="utf-8">
+    <title>حفظ عدة entities • NgRx بالعربية</title>
+    <link rel="canonical" href="https://moamen-ui.github.io/ngrx-ar/guide/data/save-entities/" />
+    <meta name="description" content="ترجمة عربية غير رسمية من المجتمع لتوثيق NgRx">
+    <base href="/ngrx-ar/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="/ngrx-ar/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/ngrx-ar/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/ngrx-ar/favicon-16x16.png">
+    <link rel="manifest" href="/ngrx-ar/site.webmanifest">
+    <link rel="mask-icon" href="/ngrx-ar/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#000000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+    <script type="module" crossorigin="" src="/ngrx-ar/assets/index-PVvJCPwk.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/ngrx-ar/assets/index-DJG2m1L6.css">
+  <style ng-app-id="ng">[_nghost-ng-c3311503022] {
+  display: block;
+  --top-banner-height: 40px;
+}
+@media only screen and (max-width: 600px) {
+  [_nghost-ng-c3311503022] {
+    --top-banner-height: 56px;
+  }
+}
+
+ngrx-menu[_ngcontent-ng-c3311503022] {
+  position: fixed;
+  inset-inline-start: 0;
+  top: 0;
+}
+
+.content[_ngcontent-ng-c3311503022] {
+  position: relative;
+  width: calc(100% - 270px);
+  inset-inline-start: 270px;
+}
+@media only screen and (max-width: 1280px) {
+  .content[_ngcontent-ng-c3311503022] {
+    width: 100%;
+    inset-inline-start: 0;
+    padding-top: var(--top-banner-height, 0px);
+  }
+}</style><style ng-app-id="ng">[_nghost-ng-c1235423577] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--top-banner-height);
+  margin-inline-start: 270px;
+  padding: 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ngrx-text);
+  background-color: var(--ngrx-bg-elevated);
+  border-bottom: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1235423577] {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    margin-inline-start: 0;
+    z-index: 3;
+  }
+}
+
+a[_ngcontent-ng-c1235423577] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}</style><style ng-app-id="ng">.mobile-nav-bar[_ngcontent-ng-c1386056133] {
+  position: fixed;
+  top: var(--top-banner-height, 0px);
+  display: none;
+  background-color: var(--ngrx-bg-surface);
+  width: 100%;
+  padding: 15px 20px;
+}
+.mobile-nav-bar[_ngcontent-ng-c1386056133]   .menu-toggle[_ngcontent-ng-c1386056133] {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+.mobile-nav-bar[_ngcontent-ng-c1386056133]   .menu-toggle[_ngcontent-ng-c1386056133]   img[_ngcontent-ng-c1386056133] {
+  width: 30px;
+  margin-inline-end: 8px;
+}
+@media only screen and (max-width: 1280px) {
+  .mobile-nav-bar[_ngcontent-ng-c1386056133] {
+    display: block;
+  }
+}
+
+.sidebar[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 24px;
+  border-inline-end: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar[_ngcontent-ng-c1386056133] {
+    background-color: var(--ngrx-bg-surface);
+    position: fixed;
+    top: 0;
+    inset-inline-start: -270px;
+    transition: inset-inline-start 0.3s ease-in-out;
+    width: 270px;
+    height: 100lvh;
+    overflow-y: scroll;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar.open[_ngcontent-ng-c1386056133] {
+    display: flex;
+    inset-inline-start: 0;
+  }
+}
+.sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133] {
+  display: none;
+  background-color: transparent;
+  border: none;
+  width: 25px;
+  padding: 0;
+}
+@media only screen and (max-width: 1280px) {
+  .sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133] {
+    display: block;
+  }
+}
+.sidebar[_ngcontent-ng-c1386056133]   .close-menu[_ngcontent-ng-c1386056133]   .close-menu-icon[_ngcontent-ng-c1386056133] {
+  cursor: pointer;
+}
+
+.logoLink[_ngcontent-ng-c1386056133] {
+  font-family: "Oxanium", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ngrx-text);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoLink[_ngcontent-ng-c1386056133]   img[_ngcontent-ng-c1386056133] {
+  width: 24px;
+}
+
+.sidebar-header[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[_nghost-ng-c1386056133] {
+  z-index: 2;
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1386056133] {
+    z-index: 4;
+  }
+}
+[_nghost-ng-c1386056133] {
+  width: 270px;
+  height: 100lvh;
+  background-color: var(--ngrx-bg-surface);
+  overflow-y: scroll;
+  border-inline-end: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c1386056133] {
+    border-inline-end: none;
+    width: 0px;
+    padding: 0px;
+  }
+}
+
+.menu-link[_ngcontent-ng-c1386056133] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ngrx-text-muted);
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.menu-link[_ngcontent-ng-c1386056133]   mat-icon[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-text-faint);
+  font-size: 20px;
+  transition: color 0.2s;
+}
+
+.menu-link[_ngcontent-ng-c1386056133]:hover, 
+.menu-link.active[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-text);
+}
+
+.menu-link[_ngcontent-ng-c1386056133]:hover   mat-icon[_ngcontent-ng-c1386056133], 
+.menu-link.active[_ngcontent-ng-c1386056133]   mat-icon[_ngcontent-ng-c1386056133] {
+  color: var(--ngrx-accent);
+}
+
+hr[_ngcontent-ng-c1386056133] {
+  border: none;
+  border-top: 1px solid var(--ngrx-border-color);
+  width: 100%;
+}
+
+.guideHeader[_ngcontent-ng-c1386056133] {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding-inline-start: 8px;
+  margin: -8px;
+  color: var(--ngrx-text-muted);
+}</style><style ng-app-id="ng">[_nghost-ng-c3015642748] {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr 1fr;
+  gap: 32px;
+  padding: 32px;
+  border-top: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c3015642748] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+img[_ngcontent-ng-c3015642748] {
+  width: 80px;
+  height: auto;
+}
+
+span[_ngcontent-ng-c3015642748] {
+  opacity: 0.64;
+}
+
+.translation-note[_ngcontent-ng-c3015642748] {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ngrx-text-muted);
+}
+
+.logo-and-copyright[_ngcontent-ng-c3015642748], 
+nav[_ngcontent-ng-c3015642748] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}</style><style ng-app-id="ng">mat-icon, mat-icon.mat-primary, mat-icon.mat-accent, mat-icon.mat-warn {
+  color: var(--mat-icon-color, inherit);
+}
+
+.mat-icon {
+  -webkit-user-select: none;
+  user-select: none;
+  background-repeat: no-repeat;
+  display: inline-block;
+  fill: currentColor;
+  height: 24px;
+  width: 24px;
+  overflow: hidden;
+}
+.mat-icon.mat-icon-inline {
+  font-size: inherit;
+  height: inherit;
+  line-height: inherit;
+  width: inherit;
+}
+.mat-icon.mat-ligature-font[fontIcon]::before {
+  content: attr(fontIcon);
+}
+
+[dir=rtl] .mat-icon-rtl-mirror {
+  transform: scale(-1, 1);
+}
+
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-prefix .mat-icon,
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-suffix .mat-icon {
+  display: block;
+}
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-prefix .mat-icon-button .mat-icon,
+.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-suffix .mat-icon-button .mat-icon {
+  margin: auto;
+}
+</style><style ng-app-id="ng">.version-toggle-btn[_ngcontent-ng-c2291261418] {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background-color: var(--ngrx-bg-elevated);
+  color: var(--ngrx-text-faint);
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow-icon[_ngcontent-ng-c2291261418] {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  font-size: 0.6rem;
+}
+
+.arrow-icon.rotated[_ngcontent-ng-c2291261418] {
+  transform: rotate(180deg);
+}
+
+.version-toggle-btn[_ngcontent-ng-c2291261418]:hover {
+  background-color: var(--ngrx-bg-elevated-hover);
+}
+
+.version-list[_ngcontent-ng-c2291261418] {
+  background-color: var(--ngrx-bg-overlay);
+}
+
+.version-list.hidden[_ngcontent-ng-c2291261418] {
+  display: none;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   ul[_ngcontent-ng-c2291261418] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   li[_ngcontent-ng-c2291261418] {
+  border-bottom: 1px solid var(--ngrx-bg);
+  font-size: 0.9rem;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   li[_ngcontent-ng-c2291261418]:last-child {
+  border-bottom: none;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   a[_ngcontent-ng-c2291261418] {
+  display: block;
+  padding: 0.25rem 1rem;
+  text-decoration: none;
+  color: var(--ngrx-text-faint);
+  transition: background-color 0.2s ease;
+}
+
+.version-list[_ngcontent-ng-c2291261418]   a[_ngcontent-ng-c2291261418]:hover {
+  background-color: var(--ngrx-bg-elevated-hover);
+}</style><style ng-app-id="ng">.section-content[_ngcontent-ng-c2052653824] {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+
+.collapsible[_nghost-ng-c2052653824]   .section-content[_ngcontent-ng-c2052653824] {
+  border-inline-start: 1px solid var(--ngrx-border-color);
+  padding: 4px 16px;
+  margin-inline-start: 12px;
+}
+
+.open[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > header[_ngcontent-ng-c2052653824]   mat-icon[_ngcontent-ng-c2052653824] {
+  transform: rotate(-90deg);
+}
+
+.hasActiveUrl[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > .section-content[_ngcontent-ng-c2052653824] {
+  border-color: var(--ngrx-active-border);
+}
+
+section[_ngcontent-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   button[_ngcontent-ng-c2052653824] {
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+  font-weight: 600;
+  margin: 6px 0 3px;
+  font-size: 16px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ngrx-text-secondary);
+  cursor: pointer;
+}
+
+.hasActiveUrl[_nghost-ng-c2052653824]    > section[_ngcontent-ng-c2052653824]    > header[_ngcontent-ng-c2052653824]    > button[_ngcontent-ng-c2052653824] {
+  color: var(--ngrx-accent, #cf8fc5);
+}
+
+section[_ngcontent-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   mat-icon[_ngcontent-ng-c2052653824] {
+  opacity: 0.56;
+  position: relative;
+  top: -2px;
+}
+
+section   [_nghost-ng-c2052653824] {
+  display: flex;
+  flex-direction: column;
+}
+
+section   [_nghost-ng-c2052653824]   header[_ngcontent-ng-c2052653824]   button[_ngcontent-ng-c2052653824] {
+  font-size: 14px;
+}
+
+hr[_ngcontent-ng-c2052653824] {
+  border: none;
+  border-top: 1px solid var(--ngrx-border-color);
+  margin: 16px 0;
+  width: 100%;
+}</style><style ng-app-id="ng">.mat-mdc-icon-button {
+  -webkit-user-select: none;
+  user-select: none;
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  fill: currentColor;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 0;
+  overflow: visible;
+  border-radius: var(--mat-icon-button-container-shape, var(--mat-sys-corner-full, 50%));
+  flex-shrink: 0;
+  text-align: center;
+  width: var(--mat-icon-button-state-layer-size, 40px);
+  height: var(--mat-icon-button-state-layer-size, 40px);
+  padding: calc(calc(var(--mat-icon-button-state-layer-size, 40px) - var(--mat-icon-button-icon-size, 24px)) / 2);
+  font-size: var(--mat-icon-button-icon-size, 24px);
+  color: var(--mat-icon-button-icon-color, var(--mat-sys-on-surface-variant));
+  -webkit-tap-highlight-color: transparent;
+}
+.mat-mdc-icon-button .mat-mdc-button-ripple,
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple,
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.mat-mdc-icon-button .mat-mdc-button-ripple {
+  overflow: hidden;
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  content: "";
+  opacity: 0;
+}
+.mat-mdc-icon-button .mdc-button__label,
+.mat-mdc-icon-button .mat-icon {
+  z-index: 1;
+  position: relative;
+}
+.mat-mdc-icon-button .mat-focus-indicator {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  border-radius: inherit;
+}
+.mat-mdc-icon-button:focus-visible > .mat-focus-indicator::before {
+  content: "";
+  border-radius: inherit;
+}
+.mat-mdc-icon-button .mat-ripple-element {
+  background-color: var(--mat-icon-button-ripple-color, color-mix(in srgb, var(--mat-sys-on-surface-variant) calc(var(--mat-sys-pressed-state-layer-opacity) * 100%), transparent));
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+  background-color: var(--mat-icon-button-state-layer-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-icon-button.mat-mdc-button-disabled .mat-mdc-button-persistent-ripple::before {
+  background-color: var(--mat-icon-button-disabled-state-layer-color, var(--mat-sys-on-surface-variant));
+}
+.mat-mdc-icon-button:hover > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-hover-state-layer-opacity, var(--mat-sys-hover-state-layer-opacity));
+}
+.mat-mdc-icon-button.cdk-program-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-icon-button.cdk-keyboard-focused > .mat-mdc-button-persistent-ripple::before, .mat-mdc-icon-button.mat-mdc-button-disabled-interactive:focus > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity));
+}
+.mat-mdc-icon-button:active > .mat-mdc-button-persistent-ripple::before {
+  opacity: var(--mat-icon-button-pressed-state-layer-opacity, var(--mat-sys-pressed-state-layer-opacity));
+}
+.mat-mdc-icon-button .mat-mdc-button-touch-target {
+  position: absolute;
+  top: 50%;
+  height: var(--mat-icon-button-touch-target-size, 48px);
+  display: var(--mat-icon-button-touch-target-display, block);
+  left: 50%;
+  width: var(--mat-icon-button-touch-target-size, 48px);
+  transform: translate(-50%, -50%);
+}
+.mat-mdc-icon-button._mat-animation-noopable {
+  transition: none !important;
+  animation: none !important;
+}
+.mat-mdc-icon-button[disabled], .mat-mdc-icon-button.mat-mdc-button-disabled {
+  cursor: default;
+  pointer-events: none;
+  color: var(--mat-icon-button-disabled-icon-color, color-mix(in srgb, var(--mat-sys-on-surface) 38%, transparent));
+}
+.mat-mdc-icon-button.mat-mdc-button-disabled-interactive {
+  pointer-events: auto;
+}
+.mat-mdc-icon-button img,
+.mat-mdc-icon-button svg {
+  width: var(--mat-icon-button-icon-size, 24px);
+  height: var(--mat-icon-button-icon-size, 24px);
+  vertical-align: baseline;
+}
+.mat-mdc-icon-button .mat-mdc-button-progress-indicator-container .mdc-circular-progress__determinate-circle-graphic {
+  width: inherit;
+  height: inherit;
+}
+.mat-mdc-icon-button .mat-mdc-button-progress-indicator-container .mdc-circular-progress__indeterminate-circle-graphic {
+  height: 100%;
+}
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple {
+  border-radius: var(--mat-icon-button-container-shape, var(--mat-sys-corner-full, 50%));
+}
+.mat-mdc-icon-button[hidden] {
+  display: none;
+}
+.mat-mdc-icon-button.mat-unthemed:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-primary:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-accent:not(.mdc-ripple-upgraded):focus::before, .mat-mdc-icon-button.mat-warn:not(.mdc-ripple-upgraded):focus::before {
+  background: transparent;
+  opacity: 1;
+}
+
+.mat-mdc-button-progress-indicator-container {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.mat-mdc-button-progress-indicator-shown mat-icon {
+  visibility: hidden;
+}
+</style><style ng-app-id="ng">@media (forced-colors: active) {
+  .mat-mdc-button:not(.mdc-button--outlined),
+  .mat-mdc-unelevated-button:not(.mdc-button--outlined),
+  .mat-mdc-raised-button:not(.mdc-button--outlined),
+  .mat-mdc-outlined-button:not(.mdc-button--outlined),
+  .mat-mdc-button-base.mat-tonal-button,
+  .mat-mdc-icon-button.mat-mdc-icon-button,
+  .mat-mdc-outlined-button .mdc-button__ripple {
+    outline: solid 1px;
+  }
+}
+</style><style ng-app-id="ng">.mat-focus-indicator {
+  position: relative;
+}
+.mat-focus-indicator::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  display: var(--mat-focus-indicator-display, none);
+  border-width: var(--mat-focus-indicator-border-width, 3px);
+  border-style: var(--mat-focus-indicator-border-style, solid);
+  border-color: var(--mat-focus-indicator-border-color, transparent);
+  border-radius: var(--mat-focus-indicator-border-radius, 4px);
+}
+.mat-focus-indicator:focus-visible::before {
+  content: "";
+}
+
+@media (forced-colors: active) {
+  html {
+    --mat-focus-indicator-display: block;
+    --mat-focus-indicator-fallback-border-style: none;
+  }
+}
+</style><style ng-app-id="ng">[_nghost-ng-c3665017817] {
+  display: block;
+}
+
+a[_ngcontent-ng-c3665017817] {
+  display: block;
+  color: var(--ngrx-text-muted);
+  transition: color 0.2s;
+  font-size: 14px;
+}
+
+a.active[_ngcontent-ng-c3665017817], 
+a[_ngcontent-ng-c3665017817]:hover {
+  color: var(--ngrx-text-primary);
+}</style><style ng-app-id="ng">[_nghost-ng-c219313285] {
+  display: block;
+}</style><style ng-app-id="ng">[_nghost-ng-c3691002553] {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding-inline-end: 240px;
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c3691002553] {
+    padding-top: 40px;
+    padding-inline-end: 0px;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+}
+
+.page-menu[_ngcontent-ng-c3691002553] {
+  display: flex;
+  width: 240px;
+  flex-direction: column;
+  gap: 6px;
+  position: fixed;
+  top: calc(var(--top-banner-height, 0px) + 24px);
+  inset-inline-end: 24px;
+  margin: 0;
+  padding: 0;
+  border-inline-start: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  .page-menu[_ngcontent-ng-c3691002553] {
+    position: relative;
+    top: 0;
+    width: 100%;
+    padding: 24px 24px 0;
+    inset-inline-end: 0px;
+  }
+}
+
+.page-menu[_ngcontent-ng-c3691002553]   a[_ngcontent-ng-c3691002553] {
+  color: var(--ngrx-text-muted);
+  font-size: 13px;
+  border-inline-start: 2px solid transparent;
+}
+
+.page-menu[_ngcontent-ng-c3691002553]   a[_ngcontent-ng-c3691002553]:hover {
+  color: var(--ngrx-text-primary);
+}
+
+.page-menu[_ngcontent-ng-c3691002553]   a.active[_ngcontent-ng-c3691002553] {
+  color: var(--ngrx-text-primary);
+  border-color: var(--ngrx-accent);
+}
+
+.content-menu-holder[_ngcontent-ng-c3691002553] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+@media only screen and (max-width: 1280px) {
+  .content-menu-holder[_ngcontent-ng-c3691002553] {
+    display: none;
+  }
+  .content-menu-holder.open[_ngcontent-ng-c3691002553] {
+    display: flex;
+  }
+}
+
+.content-menu[_ngcontent-ng-c3691002553] {
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: var(--ngrx-bg-content-menu);
+  border: none;
+  border-radius: 5px;
+  color: inherit;
+  display: flex;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: none;
+}
+@media only screen and (max-width: 1280px) {
+  .content-menu[_ngcontent-ng-c3691002553] {
+    display: flex;
+  }
+}
+.content-menu[_ngcontent-ng-c3691002553]:hover {
+  background: var(--ngrx-bg-content-menu-hover);
+}
+
+article[_ngcontent-ng-c3691002553] {
+  max-width: 960px;
+  width: calc(100% - 120px);
+  padding: 24px;
+  margin: 0 auto;
+}
+@media only screen and (max-width: 1500px) {
+  article[_ngcontent-ng-c3691002553] {
+    margin: 0px;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  article[_ngcontent-ng-c3691002553] {
+    max-width: 100%;
+    width: 100%;
+    margin: 0px;
+  }
+}
+
+article[_ngcontent-ng-c3691002553]     h1 {
+  font-size: 32px;
+}
+
+
+
+article[_ngcontent-ng-c3691002553]     p:not(ngrx-alert p), 
+article[_ngcontent-ng-c3691002553]     li {
+  color: var(--ngrx-text-secondary);
+}
+
+article[_ngcontent-ng-c3691002553]     code:not(pre code) {
+  font-weight: 600;
+}
+
+article[_ngcontent-ng-c3691002553]     table {
+  border-collapse: collapse;
+  border-top: 1px solid var(--ngrx-border-color);
+  border-inline-start: 1px solid var(--ngrx-border-color);
+  border-inline-end: 1px solid var(--ngrx-border-color);
+  margin: 14px 0;
+}
+@media only screen and (max-width: 1280px) {
+  article[_ngcontent-ng-c3691002553]     table {
+    display: block;
+    overflow-x: scroll;
+  }
+}
+
+article[_ngcontent-ng-c3691002553]     table thead {
+  background-color: var(--ngrx-table-header-bg);
+  font-family: "Thmanyah Sans", "Oxanium", sans-serif;
+}
+
+article[_ngcontent-ng-c3691002553]     table tr {
+  border-bottom: 1px solid var(--ngrx-border-color);
+}
+
+article[_ngcontent-ng-c3691002553]     table th, 
+article[_ngcontent-ng-c3691002553]     table td {
+  padding: 16px;
+  text-align: start;
+}
+
+article[_ngcontent-ng-c3691002553]     table td code {
+  white-space: nowrap;
+}
+
+article[_ngcontent-ng-c3691002553]     pre:has(code) {
+  padding: 16px 20px;
+}</style><style ng-app-id="ng">[_nghost-ng-c2349067489] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 960px;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--ngrx-border-color);
+}
+@media only screen and (max-width: 1280px) {
+  [_nghost-ng-c2349067489] {
+    width: 100%;
+  }
+}
+@media only screen and (max-width: 480px) {
+  [_nghost-ng-c2349067489] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.linkWrapper[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489] {
+  display: grid;
+  column-gap: 16px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--ngrx-border-color);
+  align-items: center;
+  transition: border-color 200ms;
+  height: 100%;
+}
+
+.linkWrapper.previous[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489] {
+  grid-template-areas: "icon parents" "icon linkText";
+  grid-template-columns: 32px 1fr;
+}
+
+.linkWrapper.next[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489] {
+  grid-template-areas: "parents icon" "linkText icon";
+  grid-template-columns: 1fr 32px;
+  text-align: end;
+}
+
+.parents[_ngcontent-ng-c2349067489] {
+  grid-area: parents;
+  color: var(--ngrx-text-faint);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.parents[_ngcontent-ng-c2349067489]   span[_ngcontent-ng-c2349067489] {
+  display: inline-block;
+  margin-inline-end: 4px;
+}
+
+mat-icon[_ngcontent-ng-c2349067489] {
+  grid-area: icon;
+  font-size: 32px;
+  position: relative;
+  top: -2px;
+  color: var(--ngrx-text-faint);
+  transition: color 200ms;
+}
+
+.linkText[_ngcontent-ng-c2349067489] {
+  grid-area: linkText;
+}
+
+.linkWrapper[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489]:hover {
+  border-color: var(--ngrx-accent);
+}
+
+.linkWrapper[_ngcontent-ng-c2349067489]   a[_ngcontent-ng-c2349067489]:hover   mat-icon[_ngcontent-ng-c2349067489] {
+  color: var(--ngrx-accent);
+}</style></head>
+  <body class="mat-typography mat-app-background"><!--nghm-->
+    <ngrx-root ng-version="22.1.3" _nghost-ng-c3311503022="" ngh="13" ng-server-context="ssr-analog"><ngrx-translation-strip _ngcontent-ng-c3311503022="" role="note" _nghost-ng-c1235423577="" ngh="0"><span _ngcontent-ng-c1235423577=""> ترجمة عربية غير رسمية من المجتمع لنسخة 27 ديسمبر 2026 (<a _ngcontent-ng-c1235423577="" target="_blank" rel="noopener noreferrer" href="https://github.com/ngrx/platform/tree/b9d40aef01008542c46920ec9f340b6a82d2316f/projects/www"><bdi _ngcontent-ng-c1235423577="" dir="ltr">b9d40aef</bdi></a>) من <a _ngcontent-ng-c1235423577="" href="https://ngrx.io" target="_blank" rel="noopener noreferrer"><bdi _ngcontent-ng-c1235423577="" dir="ltr">ngrx.io</bdi></a></span></ngrx-translation-strip><ngrx-menu _ngcontent-ng-c3311503022="" _nghost-ng-c1386056133="" ngh="9"><div _ngcontent-ng-c1386056133="" class="mobile-nav-bar"><button _ngcontent-ng-c1386056133="" aria-label="فتح قائمة التنقل" class="menu-toggle" aria-expanded="false" jsaction="click:;"><img _ngcontent-ng-c1386056133="" src="ngrx-logo-pink.svg" alt=""><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">menu</mat-icon></button></div><nav _ngcontent-ng-c1386056133="" aria-label="الرئيسية" class="sidebar"><button _ngcontent-ng-c1386056133="" aria-label="إغلاق قائمة التنقل" class="close-menu" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate close-menu-icon material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">close</mat-icon></button><div _ngcontent-ng-c1386056133="" class="sidebar-header"><a _ngcontent-ng-c1386056133="" routerlink="" class="logoLink" href="/ngrx-ar/" jsaction="click:;"><img _ngcontent-ng-c1386056133="" src="ngrx-logo-pink.svg" alt="شعار NgRx"> NgRx </a><ngrx-theme-toggle _ngcontent-ng-c1386056133="" ngh="2"><button mat-icon-button="" type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-unthemed _mat-animation-noopable" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" title="التبديل إلى الوضع الفاتح" aria-label="التبديل إلى الوضع الفاتح" ngh="1" jsaction="click:;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span><mat-icon role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0"> light_mode </mat-icon><!----><span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button></ngrx-theme-toggle></div><ngrx-version-navigation _ngcontent-ng-c1386056133="" _nghost-ng-c2291261418="" ngh="3"><div _ngcontent-ng-c2291261418="" class="version-navigation"><button _ngcontent-ng-c2291261418="" type="button" class="version-toggle-btn" aria-expanded="false" aria-label="إصدار NgRx v22، عرض الإصدارات الأخرى" jsaction="click:;"><span _ngcontent-ng-c2291261418="">v22</span><span _ngcontent-ng-c2291261418="" aria-hidden="true" class="arrow-icon">▼</span></button><div _ngcontent-ng-c2291261418="" class="version-list hidden"><ul _ngcontent-ng-c2291261418=""><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v21.ngrx.io"> v21 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v20.ngrx.io"> v20 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v19.ngrx.io"> v19 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v18.ngrx.io"> v18 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v17.ngrx.io"> v17 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v16.ngrx.io"> v16 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v15.ngrx.io"> v15 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v14.ngrx.io"> v14 </a></li><li _ngcontent-ng-c2291261418=""><a _ngcontent-ng-c2291261418="" href="https://v13.ngrx.io"> v13 </a></li><!----></ul></div></div><!----></ngrx-version-navigation><hr _ngcontent-ng-c1386056133=""><a _ngcontent-ng-c1386056133="" routerlink="/api" routerlinkactive="active" class="menu-link" href="/ngrx-ar/api" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">description</mat-icon> مرجع الـ API </a><a _ngcontent-ng-c1386056133="" routerlink="/workshops" routerlinkactive="active" class="menu-link" href="/ngrx-ar/workshops" jsaction="click:;"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">co_present</mat-icon> ورش العمل </a><a _ngcontent-ng-c1386056133="" href="https://github.com/sponsors/ngrx" target="_blank" rel="noopener noreferrer" class="menu-link"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">volunteer_activism</mat-icon> الرعاية </a><a _ngcontent-ng-c1386056133="" href="https://github.com/ngrx/platform" target="_blank" rel="noopener noreferrer" class="menu-link"><mat-icon _ngcontent-ng-c1386056133="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">code</mat-icon> GitHub </a><hr _ngcontent-ng-c1386056133=""><h2 _ngcontent-ng-c1386056133="" class="guideHeader">الدليل</h2><ngrx-guide-section _ngcontent-ng-c1386056133="" _nghost-ng-c2052653824="" class="open hasActiveUrl" ngh="8"><section _ngcontent-ng-c2052653824=""><!----><div _ngcontent-ng-c2052653824="" class="section-content"><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Store</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Effects</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Signals</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Entity</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Router Store</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Operators</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="open collapsible hasActiveUrl" ngh="7"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="true" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">مكتبات أخرى</span></button></header><!----><div _ngcontent-ng-c2052653824="" class="section-content"><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Component Store</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Component</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="open collapsible hasActiveUrl" ngh="6"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="true" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Data</span></button></header><!----><div _ngcontent-ng-c2052653824="" class="section-content"><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data" class="" jsaction="click:;">نظرة عامة</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/install" class="" jsaction="click:;">التثبيت</a></ngrx-guide-menu-link><!----><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">البنية</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="open collapsible hasActiveUrl" ngh="5"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="true" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">مواضيع متقدمة</span></button></header><!----><div _ngcontent-ng-c2052653824="" class="section-content"><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/save-entities" class="active" jsaction="click:;">حفظ عدة entities</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/entity-change-tracker" class="" jsaction="click:;">الـ EntityChangeTracker</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/extension-points" class="" jsaction="click:;">نقاط الامتداد</a></ngrx-guide-menu-link><!----><!----><!----><!----></div><!----></section></ngrx-guide-section><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/faq" class="" jsaction="click:;">الأسئلة الشائعة</a></ngrx-guide-menu-link><!----><!----><!----><ngrx-guide-menu-link _ngcontent-ng-c2052653824="" _nghost-ng-c3665017817="" ngh="0"><a _ngcontent-ng-c3665017817="" routerlinkactive="active" href="/ngrx-ar/guide/data/limitations" class="" jsaction="click:;">القيود</a></ngrx-guide-menu-link><!----><!----><!----><!----></div><!----></section></ngrx-guide-section><!----><!----></div><!----></section></ngrx-guide-section><!----><!----><hr _ngcontent-ng-c2052653824=""><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">Schematics</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">ESLint Plugin</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----><hr _ngcontent-ng-c2052653824=""><!----><!----><!----><!----><ngrx-guide-section _ngcontent-ng-c2052653824="" _nghost-ng-c2052653824="" class="collapsible" ngh="4"><section _ngcontent-ng-c2052653824=""><header _ngcontent-ng-c2052653824=""><button _ngcontent-ng-c2052653824="" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c2052653824="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon><span _ngcontent-ng-c2052653824="">موارد المطورين</span></button></header><!----><!----></section></ngrx-guide-section><!----><!----></div><!----></section></ngrx-guide-section></nav></ngrx-menu><div _ngcontent-ng-c3311503022="" class="content"><main _ngcontent-ng-c3311503022=""><router-outlet _ngcontent-ng-c3311503022=""></router-outlet><ngrx-guide-page _nghost-ng-c219313285="" ngh="12"><ngrx-markdown-article _ngcontent-ng-c219313285="" _nghost-ng-c3691002553="" ngh="10"><article _ngcontent-ng-c3691002553=""><router-outlet _ngcontent-ng-c219313285=""></router-outlet><analog-markdown-route ngh="0" jsaction="click:;"><div><ngrx-docs-alert type="error">
+
+<p>الـ&nbsp;package <code>@ngrx/data</code> في <a href="https://github.com/ngrx/platform/issues/4011" target="_blank">وضع الصيانة</a>.
+التغييرات على هذا الـ&nbsp;package محدودة بإصلاحات الأخطاء الحرجة.</p></ngrx-docs-alert>
+
+<h1 id="saving-multiple-entities" data-id="saving-multiple-entities">حفظ عدة entities</h1>
+<p>تحتاج تطبيقات كثيرة إلى حفظ عدة entities في الوقت نفسه ضمن معاملة (transaction) واحدة.</p><p>حفظ عدة entities ميزة من الدرجة الأولى (first class).
+ونقصد بذلك أن NgRx Data تقدّم حلًا مدمجًا لحفظ عدة entities،
+ويتسق مع NgRx Data نفسها:</p><ul>
+<li>يعرّف <code>ChangeSet</code> الذي يصف <code>ChangeOperations</code> المطلوب تنفيذها على عدة entities من أنواع (types) مختلفة.</li>
+<li>فيه مجموعة من الـ&nbsp;actions على مستوى الـ&nbsp;cache هي <code>SAVE_ENTITIES...</code>.</li>
+<li>فيه <code>EntityCacheDispatcher</code> لعمل dispatch لهذه الـ&nbsp;actions.</li>
+<li>يوفّر <code>EntityCacheEffects</code> الذي يرسل طلبات (requests) <code>SAVE_ENTITIES</code> غير المتزامنة (asynchronous) إلى الخادم (server)،
+ويُرجع النتائج على هيئة actions من النوع <code>SAVE_ENTITIES_SUCCESS</code> أو <code>SAVE_ENTITIES_ERROR</code>.</li>
+<li>يوفّر <code>EntityCacheDataService</code> افتراضيًا لتنفيذ طلبات http هذه إلى الخادم.</li>
+<li>يتكامل مع تتبّع التغييرات.</li>
+<li>يفوّض كل تغيير على مستوى الـ&nbsp;entity collection إلى <code>entity-collection-reducer-methods</code> (القابلة للتخصيص).</li>
+</ul>
+<ngrx-docs-alert type="help">
+
+<p>كان يمكنك تنفيذ حفظ عدة entities بنفسك قبل الإصدار 6.1.
+فتعرّف بروتوكولًا خاصًا بك وتتعامل مع <code>EntityCache</code> مباشرة بعمل dispatch لـ&nbsp;<code>SET_ENTITY_CACHE</code>
+بعد تحديث نسخة من الـ&nbsp;cache الحالي قبل الحفظ وبعده.
+وكانت الـ&nbsp;reducers على مستوى الـ&nbsp;collection في <code>entity-collection-reducer-methods</code> و<code>EntityAdapters</code> في NgRx ستساعدك.</p><p>لن يكون ذلك سهلًا، وفيه خطوات كثيرة يسهل إغفالها. لكن يمكنك فعله.</p></ngrx-docs-alert>
+
+<h3 id="save-with-entitycachedispatcher.saveentities()" data-id="save-with-entitycachedispatcher.saveentities()">الحفظ باستخدام <em>EntityCacheDispatcher.saveEntities()</em></h3>
+<p>يتضمن هذا الإصدار من NgRx Data الـ&nbsp;<code>EntityCacheDispatcher</code> الجديد، وفيه دوال (functions) تسهّل إنشاء كل actions الـ&nbsp;entity cache وعمل dispatch لها.</p><p>احفظ مجموعة من تغييرات الـ&nbsp;entities باستدعاء <code>saveEntities()</code> من الـ&nbsp;dispatcher.
+استدعِها مع URL وكائن (object) <code>ChangeSet</code> يصف تغييرات الـ&nbsp;entities التي يجب أن يحفظها الـ&nbsp;API في الخادم (server) عند نقطة نهاية الـ&nbsp;URL.</p><p>يعرض التطبيق التجريبي سيناريو بسيطًا لـ&nbsp;<code>saveEntities</code>.
+فيه زر في صفحة <em>Villains</em> يحذف كل الـ&nbsp;villains.</p><p>في المثال التالي نريد إضافة <code>Hero</code> وحذف اثنين من <code>Villains</code> في المعاملة نفسها.
+ونفترض أن لدينا خادمًا جاهزًا للتعامل مع هذا الطلب.</p><p>أنشئ أولًا التغييرات (كل منها <code>ChangeSetItem</code>) الخاصة بالـ&nbsp;<code>ChangeSet</code>.</p><ngrx-code-example>
+
+<pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">import</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> { </span><span style="color:#FFB871;--shiki-light:#986801">ChangeSetOperation</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> } </span><span style="color:#FFACE6;--shiki-light:#A626A4">from</span><span style="color:#98C379;--shiki-light:#2F7D2E"> '@ngrx/data'</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">...</span></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">const</span><span style="color:#FFB871;--shiki-light:#986801"> changes</span><span style="color:#FFACE6;--shiki-light:#A626A4">:</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> ChangeSetItem</span><span style="color:#ABB2BF;--shiki-light:#383A42">[] </span><span style="color:#FFACE6;--shiki-light:#A626A4">=</span><span style="color:#ABB2BF;--shiki-light:#383A42"> [</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  {</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">    op: ChangeSetOperation.Add,</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">    entityName: </span><span style="color:#98C379;--shiki-light:#2F7D2E">'Hero'</span><span style="color:#ABB2BF;--shiki-light:#383A42">,</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">    entities: [</span><span style="color:#FFB871;--shiki-light:#986801">hero</span><span style="color:#ABB2BF;--shiki-light:#383A42">]</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  },</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  {</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">    op: ChangeSetOperation.Delete,</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">    entityName: </span><span style="color:#98C379;--shiki-light:#2F7D2E">'Villain'</span><span style="color:#ABB2BF;--shiki-light:#383A42">,</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">    entities: [</span><span style="color:#FFB871;--shiki-light:#986801">2</span><span style="color:#ABB2BF;--shiki-light:#383A42">, </span><span style="color:#FFB871;--shiki-light:#986801">3</span><span style="color:#ABB2BF;--shiki-light:#383A42">] </span><span style="color:#7D8595;font-style:italic;--shiki-light:#656670;--shiki-light-font-style:italic">// delete by their ids</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  }</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">];</span></span></code></pre>
+</ngrx-code-example>
+
+<p>تسهّل <code>changeSetItemFactory</code> كتابة هذه التغييرات.</p><pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">import</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> { </span><span style="color:#FFB871;--shiki-light:#986801">changeSetItemFactory</span><span style="color:#FFACE6;--shiki-light:#A626A4"> as</span><span style="color:#FFB871;--shiki-light:#986801"> cif</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> } </span><span style="color:#FFACE6;--shiki-light:#A626A4">from</span><span style="color:#98C379;--shiki-light:#2F7D2E"> '@ngrx/data'</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">...</span></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">const</span><span style="color:#FFB871;--shiki-light:#986801"> changes</span><span style="color:#FFACE6;--shiki-light:#A626A4">:</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> ChangeSetItem</span><span style="color:#ABB2BF;--shiki-light:#383A42">[] </span><span style="color:#FFACE6;--shiki-light:#A626A4">=</span><span style="color:#ABB2BF;--shiki-light:#383A42"> [</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  cif.</span><span style="color:#E06C75;--shiki-light:#8A5C00">add</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#98C379;--shiki-light:#2F7D2E">'Hero'</span><span style="color:#ABB2BF;--shiki-light:#383A42">, </span><span style="color:#FFB871;--shiki-light:#986801">hero</span><span style="color:#ABB2BF;--shiki-light:#383A42">),</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  cif.</span><span style="color:#E06C75;--shiki-light:#8A5C00">delete</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#98C379;--shiki-light:#2F7D2E">'Villain'</span><span style="color:#ABB2BF;--shiki-light:#383A42">, [</span><span style="color:#FFB871;--shiki-light:#986801">2</span><span style="color:#ABB2BF;--shiki-light:#383A42">, </span><span style="color:#FFB871;--shiki-light:#986801">3</span><span style="color:#ABB2BF;--shiki-light:#383A42">])</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">];</span></span></code></pre>
+<p>اعمل الآن dispatch لـ&nbsp;<code>saveEntities</code> مع <code>ChangeSet</code> لهذه التغييرات.</p><pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">const</span><span style="color:#FFB871;--shiki-light:#986801"> changeSet</span><span style="color:#FFACE6;--shiki-light:#A626A4">:</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> ChangeSet</span><span style="color:#FFACE6;--shiki-light:#A626A4"> =</span><span style="color:#ABB2BF;--shiki-light:#383A42"> { </span><span style="color:#FFB871;--shiki-light:#986801">changes</span><span style="color:#ABB2BF;--shiki-light:#383A42">, tag: </span><span style="color:#98C379;--shiki-light:#2F7D2E">'Hello World'</span><span style="color:#ABB2BF;--shiki-light:#383A42"> };</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FFB871;--shiki-light:#986801">cacheEntityDispatcher</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  .</span><span style="color:#E06C75;--shiki-light:#8A5C00">saveEntities</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#FFB871;--shiki-light:#986801">changeSet</span><span style="color:#ABB2BF;--shiki-light:#383A42">, </span><span style="color:#FFB871;--shiki-light:#986801">saveUrl</span><span style="color:#ABB2BF;--shiki-light:#383A42">)</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  .</span><span style="color:#E06C75;--shiki-light:#8A5C00">subscribe</span><span style="color:#ABB2BF;--shiki-light:#383A42">((result) </span><span style="color:#FFACE6;--shiki-light:#A626A4">=&gt;</span><span style="color:#E06C75;--shiki-light:#8A5C00"> log</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#98C379;--shiki-light:#2F7D2E">'Saved ChangeSet'</span><span style="color:#ABB2BF;--shiki-light:#383A42">));</span></span></code></pre>
+<p>الدالة <code>saveEntities(changeSet, saveUrl)</code> تُرجع <code>Observable<changeset></changeset></code>،
+يُصدر <code>ChangeSet</code> جديدًا بعد أن يُرجع الـ&nbsp;API في الخادم (عند نقطة نهاية <code>saveUrl</code>) استجابة ناجحة.</p><p>يحتوي الـ&nbsp;<code>ChangeSet</code> المُصدَر على البيانات التي أرجعها الخادم لكل الـ&nbsp;entities المتأثرة.</p><p>يمكن للتطبيق انتظار انتهاء الـ&nbsp;observable الذي تُرجعه <code>saveEntities()</code> (بنجاح أو بخطأ) قبل المتابعة، مثل الانتقال إلى صفحة أخرى.</p><h4 id="how-it-works" data-id="how-it-works">آلية العمل</h4>
+<p>تنشئ الدالة (function) داخليًا action من النوع <code>SAVE_ENTITIES</code> يحتوي الـ&nbsp;payload الخاص به على الـ&nbsp;<code>ChangeSet</code>.
+ويحمل الـ&nbsp;action أيضًا الـ&nbsp;URL الذي يجب إرسال طلب (request) الحفظ إليه، و<code>correlationId</code> (انظر أدناه).</p><p>تعمل الدالة dispatch لهذا الـ&nbsp;action إلى الـ&nbsp;store، حيث يعالجه <code>EntityCacheReducer</code>.
+وإذا كان الـ&nbsp;action متفائلًا (optimistic)، يحدّث الـ&nbsp;reducer الـ&nbsp;cache بالتغييرات فورًا.</p><p>بعد ذلك يلتقط <code>EntityCacheEffects</code> الـ&nbsp;action <code>SAVE_ENTITIES</code> ويرسل طلب "حفظ التغييرات" إلى
+نقطة نهاية الـ&nbsp;API في الخادم (server) (الـ&nbsp;URL).</p><p>إذا نجح الطلب، يُرجع الخادم بيانات كل الـ&nbsp;entities التي تغيّرت (والتي حُذفت).
+ويضع <code>EntityCacheEffects</code> هذه البيانات في action من النوع <code>SAVE_ENTITIES_SUCCESS</code> ويعمل له dispatch إلى الـ&nbsp;store.</p><p>يحدّث <code>EntityCacheReducer</code> الـ&nbsp;cache عند الـ&nbsp;action <code>SAVE_ENTITIES_SUCCESS</code>
+ببيانات الـ&nbsp;entities القادمة من الخادم (وقد تكون معدّلة).</p><p>في الأثناء، يراقب الـ&nbsp;<code>Observable<changeset></changeset></code> الذي تُرجعه <code>saveEntities()</code> من الـ&nbsp;dispatcher
+الـ&nbsp;stream الخاص بالـ&nbsp;actions التي يُعمل لها dispatch في الـ&nbsp;store.
+وعندما يظهر action من النوع <code>SAVE_ENTITIES_SUCCESS</code> (أو <code>SAVE_ENTITIES_ERROR</code>) و
+له <code>correlationId</code> نفسه الخاص بالـ&nbsp;action الأصلي <code>SAVE_ENTITIES</code>،
+يُصدر الـ&nbsp;observable الـ&nbsp;<code>ChangeSet</code> (أو الخطأ).</p><p>وبذلك يعرف من يعمل subscribe في هذا الـ&nbsp;observable أن طلب <em>حفظ الـ&nbsp;entities</em> هذا قد "انتهى".</p><ngrx-docs-alert type="help">
+
+<p>هذه العملية المعقدة هي الأسلوب المعتاد في NgRx. والمطلوب منك فقط أن تعرف أنك تستدعي <code>saveEntities()</code> مع الـ&nbsp;<code>ChangeSet</code> والـ&nbsp;URL، ثم تنتظر حتى يُصدر الـ&nbsp;observable المُرجَع.</p></ngrx-docs-alert>
+
+<h4 id="changeset" data-id="changeset"><em>ChangeSet</em></h4>
+<p>واجهة (interface) <code>ChangeSet</code> بنية بسيطة فيها خاصية (property) واحدة أساسية هي
+<code>changes</code>، وتحتوي على بيانات الـ&nbsp;entities المراد حفظها.</p><ngrx-code-example header="ChangeSet">
+
+<pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">export</span><span style="color:#FFACE6;--shiki-light:#A626A4"> interface</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> ChangeSet</span><span style="color:#ABB2BF;--shiki-light:#383A42">&lt;</span><span style="color:#61AEEE;--shiki-light:#2B5DD7">T</span><span style="color:#FFACE6;--shiki-light:#A626A4"> =</span><span style="color:#FFB871;--shiki-light:#986801"> any</span><span style="color:#ABB2BF;--shiki-light:#383A42">&gt; {</span></span>
+<span class="line"><span style="color:#7D8595;font-style:italic;--shiki-light:#656670;--shiki-light-font-style:italic">  /** An array of ChangeSetItems to be processed in the array order */</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  changes</span><span style="color:#FFACE6;--shiki-light:#A626A4">:</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> ChangeSetItem</span><span style="color:#ABB2BF;--shiki-light:#383A42">[];</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7D8595;font-style:italic;--shiki-light:#656670;--shiki-light-font-style:italic">  /**</span></span>
+<span class="line"><span style="color:#7D8595;font-style:italic;--shiki-light:#656670;--shiki-light-font-style:italic">   * An arbitrary, serializable object that should travel with the ChangeSet.</span></span>
+<span class="line"><span style="color:#7D8595;font-style:italic;--shiki-light:#656670;--shiki-light-font-style:italic">   * Meaningful to the ChangeSet producer and consumer. Ignored by NgRx Data.</span></span>
+<span class="line"><span style="color:#7D8595;font-style:italic;--shiki-light:#656670;--shiki-light-font-style:italic">   */</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  extras</span><span style="color:#FFACE6;--shiki-light:#A626A4">?:</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> T</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7D8595;font-style:italic;--shiki-light:#656670;--shiki-light-font-style:italic">  /** An arbitrary string, identifying the ChangeSet and perhaps its purpose */</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  tag</span><span style="color:#FFACE6;--shiki-light:#A626A4">?:</span><span style="color:#FFB871;--shiki-light:#986801"> string</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">}</span></span></code></pre>
+</ngrx-code-example>
+
+<p>في صلبها الخاصية <code>changes</code>، وهي مصفوفة (array) من <code>ChangeSetItems</code> يصف كل عنصر فيها عملية تغيير تُنفَّذ على entity واحد أو أكثر من نوع معيّن.</p><p>مثلًا:</p><ul>
+<li>يمكن لـ&nbsp;<code>ChangeSetAdd</code> أن يضيف 3 entities جديدة من نوع <code>Hero</code> إلى الـ&nbsp;entity collection الخاص بـ&nbsp;<code>Hero</code> في الخادم.</li>
+<li>يمكن لـ&nbsp;<code>ChangeSetUpdate</code> أن يحدّث اثنين من entities <code>Villain</code> الموجودة.</li>
+<li>يمكن لـ&nbsp;<code>ChangeSetDelete</code> أن يحذف entity من نوع <code>SideKick</code> بمفتاحه الأساسي.</li>
+<li>يمكن لـ&nbsp;<code>ChangeSetUpsert</code> أن يضيف entities جديدتين من نوع <code>SuperPower</code> ويحدّث entity ثالثًا منها.</li>
+</ul>
+<p>هناك أربع <code>ChangeSetOperations</code></p><ngrx-code-example header="ChangeSetOperation">
+
+<pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">export</span><span style="color:#FFACE6;--shiki-light:#A626A4"> enum</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> ChangeSetOperation</span><span style="color:#ABB2BF;--shiki-light:#383A42"> {</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  Add </span><span style="color:#FFACE6;--shiki-light:#A626A4">=</span><span style="color:#98C379;--shiki-light:#2F7D2E"> 'Add'</span><span style="color:#ABB2BF;--shiki-light:#383A42">,</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  Delete </span><span style="color:#FFACE6;--shiki-light:#A626A4">=</span><span style="color:#98C379;--shiki-light:#2F7D2E"> 'Delete'</span><span style="color:#ABB2BF;--shiki-light:#383A42">,</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  Update </span><span style="color:#FFACE6;--shiki-light:#A626A4">=</span><span style="color:#98C379;--shiki-light:#2F7D2E"> 'Update'</span><span style="color:#ABB2BF;--shiki-light:#383A42">,</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  Upsert </span><span style="color:#FFACE6;--shiki-light:#A626A4">=</span><span style="color:#98C379;--shiki-light:#2F7D2E"> 'Upsert'</span><span style="color:#ABB2BF;--shiki-light:#383A42">,</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">}</span></span></code></pre>
+</ngrx-code-example>
+
+<ngrx-docs-alert type="help">
+
+<p>الـ&nbsp;<code>Upsert</code> طلب للتعامل مع الـ&nbsp;entities في <code>ChangeSetItem</code> على أنها إما entities جديدة <em>أو</em> تحديثات لـ&nbsp;entities <em>موجودة</em>.</p></ngrx-docs-alert>
+
+<p>يتبع كل نوع من <code>ChangeSetItem</code> نمطًا مشابهًا لـ&nbsp;<code>ChangeSetAdd</code>.</p><ngrx-code-example header="ChangeSetAdd">
+
+<pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">export</span><span style="color:#FFACE6;--shiki-light:#A626A4"> interface</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> ChangeSetAdd</span><span style="color:#ABB2BF;--shiki-light:#383A42">&lt;</span><span style="color:#61AEEE;--shiki-light:#2B5DD7">T</span><span style="color:#FFACE6;--shiki-light:#A626A4"> =</span><span style="color:#FFB871;--shiki-light:#986801"> any</span><span style="color:#ABB2BF;--shiki-light:#383A42">&gt; {</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  op</span><span style="color:#FFACE6;--shiki-light:#A626A4">:</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> ChangeSetOperation</span><span style="color:#ABB2BF;--shiki-light:#383A42">.</span><span style="color:#61AEEE;--shiki-light:#2B5DD7">Add</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  entityName</span><span style="color:#FFACE6;--shiki-light:#A626A4">:</span><span style="color:#FFB871;--shiki-light:#986801"> string</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  entities</span><span style="color:#FFACE6;--shiki-light:#A626A4">:</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> T</span><span style="color:#ABB2BF;--shiki-light:#383A42">[];</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">}</span></span></code></pre>
+</ngrx-code-example>
+
+<p>لكل أنواع <code>ChangeSetItem</code> الخصائص <code>op</code> و<code>entityName</code> و<code>entities</code>.
+ولا تختلف جوهريًا إلا في طبيعة المصفوفة <code>entities</code> التي تقابل عملية التغيير:</p><ul>
+<li>Add: الـ&nbsp;entities</li>
+<li>Delete: المفاتيح الأساسية للـ&nbsp;entities المراد حذفها</li>
+<li>Update: كائنات <code>Update<t></t></code> من NgRx Entity</li>
+<li>Upsert: الـ&nbsp;entities</li>
+</ul>
+<h4 id="pessimistic---optimistic-save" data-id="pessimistic---optimistic-save">الحفظ المتحفظ / المتفائل</h4>
+<p>تعمل الدالة <code>EntityCacheDispatcher.saveEntities</code> dispatch للـ&nbsp;action <code>SAVE_ENTITIES</code> (مع <code>ChangeSet</code> الخاص به) إلى الـ&nbsp;store، حيث يعالجه <code>EntityCacheReducer</code>.</p><p>إذا كان الـ&nbsp;action متحفظًا (pessimistic)، يضبط الـ&nbsp;reducer الـ&nbsp;flags <code>loading</code> للـ&nbsp;collection لكنه لا يحدّث الـ&nbsp;entities في الـ&nbsp;cache.
+أما الـ&nbsp;reducer الخاص بالـ&nbsp;action <code>SAVE_ENTITIES_SUCCESS</code>، الذي يحمل الـ&nbsp;payload الخاص به الـ&nbsp;entities التي حُفظت بنجاح، فيحدّث الـ&nbsp;entities المخزنة في الـ&nbsp;cache.</p><p>وإذا كان الـ&nbsp;action متفائلًا (optimistic)، يطبّق الـ&nbsp;reducer التغييرات على الـ&nbsp;cache فورًا، قبل إرسالها إلى الخادم (server).</p><p>يمكنك تحديد "optimistic" أو "pessimistic" في المعامل (parameter) <code>options</code>.
+وإذا لم تحدد هذا الخيار، تستخدم NgRx Data القيمة الافتراضية في
+<code>EntityDispatcherDefaultOptions.optimisticSaveEntities</code>.
+وهي <code>false</code> (متحفظ) افتراضيًا.</p><h4 id="specify-your-own-defaults" data-id="specify-your-own-defaults">تحديد القيم الافتراضية الخاصة بك</h4>
+<p>يمكنك توفير قيم افتراضية بديلة.</p><pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42"> {</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  provide: </span><span style="color:#FFB871;--shiki-light:#986801">EntityDispatcherDefaultOptions</span><span style="color:#ABB2BF;--shiki-light:#383A42">,</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  useValue: </span><span style="color:#FFB871;--shiki-light:#986801">myDispatcherDefaultOptions</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">}</span></span></code></pre>
+<h4 id="server" data-id="server">الخادم</h4>
+<p>يجب أن يكون الـ&nbsp;API في الخادم (server) (المستقبِل المعتاد لـ&nbsp;<code>ChangeSet</code>) قادرًا على معالجة الطلب (request).
+ولا تعرف NgRx Data إن كان الـ&nbsp;API يستطيع معالجة <code>ChangeSet</code> أم لا (ويشمل ذلك قدرته على التعامل مع upserts).</p><p>وكما هو الحال دائمًا، احرص على ألا ترسل إلا ما يستطيع الـ&nbsp;API في الخادم التعامل معه.</p><h4 id="entitycacheeffects" data-id="entitycacheeffects">EntityCacheEffects</h4>
+<p>يمكنك التعامل بنفسك مع طلب (request) HTTP غير المتزامن (asynchronous) <em>لحفظ التغييرات</em>، بإجراء استدعاءاتك الخاصة إلى الخادم (server) بالطريقة التي تريدها.</p><p>يمكن لحلك استخدام <code>EntityCacheDispacher</code> لعمل dispatch للـ&nbsp;actions <code>SAVE_ENTITIES</code> و<code>SAVE_ENTITIES_SUCCESS</code> و<code>SAVE_ENTITIES_ERROR</code> من أجل تحديث الـ&nbsp;cache وإدارة <code>ChangeState</code> للـ&nbsp;entities الموجودة في <code>ChangeSet</code>.</p><p>والأفضل ربما أن تترك <code>EntityCacheEffects</code> تتولى ذلك عنك بطريقة مشابهة لـ&nbsp;<code>EntityEffects</code> في الإصدار 6 لحفظ entity واحد.</p><p>يستمع الـ&nbsp;effect <code>EntityCacheEffects.saveEntities$</code> إلى <code>SAVE_ENTITIES</code> ويرسل طلبًا إلى الـ&nbsp;URL المحدد عبر <code>EntityCacheDataService</code> (الجديد).
+ثم يأخذ الاستجابة (response) ويعمل dispatch لـ&nbsp;<code>SAVE_ENTITIES_SUCCESS</code> أو <code>SAVE_ENTITIES_ERROR</code> بحسب الحال.</p><ngrx-docs-alert type="help">
+
+<p>إذا فضّلت أن تتولى التواصل مع الخادم بنفسك،
+يمكنك تعطيل <code>EntityCacheEffects</code> بتوفير تنفيذ فارغ (null) في <code>NgModule</code>، مثلًا:</p><pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">{</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  provide: EntityCacheEffects: useValue: {</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  }</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">}</span></span></code></pre>
+</ngrx-docs-alert>
+
+<h4 id="entitycachedataservice" data-id="entitycachedataservice">EntityCacheDataService</h4>
+<p>يبني الـ&nbsp;service <code>EntityCacheDataService</code> طلب POST الفعلي ويرسله إلى الـ&nbsp;URL الخاص بالـ&nbsp;API المعطى.</p><p>نتوقع ألا يدعم معظم منفذي الـ&nbsp;API في الخادم (server) بنية <code>Update</code> الخاصة بـ&nbsp;NgRx Entity داخل <code>ChangeSet</code>.
+لذلك تستخرج الدالة <code>EntityCacheDataService.saveEntities()</code>
+الخاصية <code>changes</code> من <code>Updates<t>[]</t></code> وترسلها إلى الخادم؛ ثم تعيد بناء <code>Updates<t>[]</t></code> من استجابة (response) الخادم، حتى يرى مستهلك NgRx Data للاستجابة بنى <code>Update</code> هذه.</p><p>وكما هو الحال دائمًا، يمكنك توفير تنفيذ بديل:</p><pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">{</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  provide: EntityCacheDataService: useClass: </span><span style="color:#FFB871;--shiki-light:#986801">MyCacheDataService</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">}</span></span></code></pre>
+<h4 id="updating-the-store-with-server-response-data" data-id="updating-the-store-with-server-response-data">تحديث الـ&nbsp;store ببيانات استجابة الخادم</h4>
+<p>إذا كان الحفظ متحفظًا (pessimistic)، يبقى <code>EntityCache</code> دون تغيير حتى يستجيب الخادم (server).
+وتحتاج إلى النتائج من الخادم لتحديث الـ&nbsp;cache.</p><ngrx-docs-alert type="help">
+
+<p>التغييرات موجودة في الـ&nbsp;cache أصلًا مع الحفظ المتفائل (optimistic).
+لكن قد يكون الخادم أجرى تغييرات إضافية على البيانات،
+وفي هذه الحالة تريد (إعادة) تطبيق بيانات استجابة الخادم على الـ&nbsp;cache.</p></ngrx-docs-alert>
+
+<p>يُفترض أن يُرجع الـ&nbsp;API في الخادم بيانات كل الـ&nbsp;entities التي تغيّرت على
+هيئة <code>ChangeSet</code>.</p><p>كثيرًا ما يعالج الخادم الـ&nbsp;entities المحفوظة دون أن يغيّرها،
+فلا حاجة فعلية إلى أن يُرجع البيانات.
+فالـ&nbsp;<code>ChangeSet</code> الأصلي للطلب (request) يحتوي على كل المعلومات اللازمة لتحديث الـ&nbsp;cache.
+والرد بـ&nbsp;<code>"204-No Content"</code> بدلًا من ذلك يوفّر الوقت وعرض النطاق الترددي والمعالجة.</p><p>يمكن للخادم أن يرد بـ&nbsp;<code>"204-No Content"</code> ولا يُرجع شيئًا.
+ويتعرّف <code>EntityCacheEffects</code> على هذه الحالة و
+يُرجع action للنجاح <em>مشتقًا</em> من <code>ChangeSet</code> الطلب الأصلي.</p><p>إذا كان الحفظ متحفظًا، يُرجع action من النوع <code>SaveEntitiesSuccess</code> ومعه <code>ChangeSet</code> الأصلي في الـ&nbsp;payload.</p><p>وإذا كان الحفظ متفائلًا، فالتغييرات موجودة في الـ&nbsp;cache أصلًا ولا فائدة من تحديثه.
+وبدلًا من ذلك يُرجع الـ&nbsp;effect observable من نوع merge يزيل الـ&nbsp;flags <code>loading</code>
+لكل نوع entity في <code>CacheSet</code> الأصلي.</p><h4 id="new-entityops-for-multiple-entity-save" data-id="new-entityops-for-multiple-entity-save"><em>EntityOPs</em> جديدة لحفظ عدة entities</h4>
+<p>عندما يرد الخادم (server) بـ&nbsp;<code>ChangeSet</code>، أو يعيد الـ&nbsp;effect استخدام <code>ChangeSet</code> الطلب الأصلي، يُرجع الـ&nbsp;effect action من النوع <code>SAVE_ENTITIES_SUCCESS</code> ومعه الـ&nbsp;<code>ChangeSet</code> في الـ&nbsp;payload.</p><p>لهذا الـ&nbsp;<code>ChangeSet</code> البنية نفسها الخاصة بالذي في الـ&nbsp;action <code>SAVE_ENTITIES</code>، الذي كان مصدر طلب (request) HTTP.</p><p>يحوّل <code>EntityCacheReducer</code> الخاصية <code>ChangeSet.changes</code> إلى
+سلسلة من <code>EntityActions</code> موجهة إلى الـ&nbsp;reducers الخاصة بالـ&nbsp;entity collection.</p><p>لا يرى الـ&nbsp;<code>store</code> هذه الاستدعاءات للـ&nbsp;reducer أبدًا (ولن تراها في أدوات redux).
+بل تُطبَّق بصورة متزامنة (synchronous) وبالتتابع على نسخة من الكائن (object) <code>EntityCache</code>.</p><p>بعد اختزال كل <code>ChangeSet.changes</code>، يُرجع <code>EntityCacheReducer</code> الـ&nbsp;<code>EntityCache</code> المحدّث، ويحصل <code>Store</code> في NgRx على الـ&nbsp;cache الجديد المحدّث بالكامل دفعة واحدة.</p><p>وهذا يعني أن الـ&nbsp;cache يكون في حالة (state) مستقرة، مع تحديث كل العلاقات، قبل أن تعلم أي شيفرة خارج الـ&nbsp;store بالتغييرات.</p><p>عندها ستُصدر كل <code>selectors$</code> الخاصة بالـ&nbsp;entities المتأثرة.</p><h4 id="new-entityops-for-multiple-entity-save" data-id="new-entityops-for-multiple-entity-save"><em>EntityOPs</em> جديدة لحفظ عدة entities</h4>
+<p>وكما هو الحال دائمًا، تعرف الـ&nbsp;reducers الخاصة بالـ&nbsp;entity collection ما تفعله بناءً على <code>EntityAction.entityOp</code>.</p><p>قبل الإصدار 6.1، كانت <code>EntityOps</code> الخاصة بـ&nbsp;<em>save</em> تعمل مع entity واحد فقط.
+ويضيف هذا الإصدار إلى <code>EntityOp</code> actions لحفظ عدة entities:
+<code>SAVE_ADD_MANY...</code> و<code>SAVE_DELETE_MANY...</code> و<code>SAVE_UPDATE_MANY...</code> و<code>SAVE_UPSERT_MANY...</code>.</p><ngrx-docs-alert type="help">
+
+<p>لا توجد <code>EntityCommands</code> مقابلة لهذه الـ&nbsp;ops لأن حفظ عدة entities يُعمل له dispatch (عبر الـ&nbsp;actions <code>SAVE_ENTITIES..</code>) إلى الـ&nbsp;reducer الخاص بـ&nbsp;<code>EntityCache</code>،
+وليس إلى reducer خاص بـ&nbsp;collection (على الأقل في هذا الإصدار).</p></ngrx-docs-alert>
+
+<h4 id="transactions" data-id="transactions">المعاملات</h4>
+<p>تقع على عاتق الخادم (server) معالجة <code>ChangeSet</code> كمعاملة (transaction).
+وهذا سهل إذا كان مخزن البيانات في الخادم قاعدة بيانات علائقية.</p><p>وإذا كان مخزن البيانات لديك لا يدعم المعاملات، فعليك أن تقرر ما إذا كانت ميزة حفظ عدة entities مناسبة لك.</p><p>في عميل (client) NgRx Data تكون "transactional" بمعنى أن النتيجة الناجحة التي يُرجعها الخادم تُطبَّق على الـ&nbsp;cache دفعة واحدة.
+وإذا أرجع الخادم نتيجة خطأ فلا يُمس الـ&nbsp;cache.</p><p><strong><em>مهم</em></strong>: إذا حفظت بصورة متفائلة (optimistic)، تحدّث NgRx Data الـ&nbsp;cache <em>قبل</em> إرسال الطلب (request) إلى الخادم.</p><p><em>لا تتراجع</em> NgRx Data تلقائيًا عن تغييرات <code>EntityCache</code> عندما يفشل <em>الحفظ المتفائل</em>.</p><p>لكن لحسن الحظ، حدّثت الـ&nbsp;reducers الخاصة بالـ&nbsp;collection في NgRx Data الـ&nbsp;<code>ChangeState</code> للـ&nbsp;entities المتأثرة <em>قبل دمج</em> التغييرات في الـ&nbsp;cache (انظر <code>ChangeTracker</code> في NgRx Data).</p><p>لديك خيارات جيدة إذا فشل الحفظ.</p><ul>
+<li>يمكنك <em>التراجع</em> باستخدام <code>ChangeTracker</code>.</li>
+<li>يمكنك المحاولة مرة أخرى.</li>
+<li>يمكنك إفشال التطبيق.</li>
+</ul>
+<p>دع تحليلك للفشل وقواعد العمل في تطبيقك ترشدان قرارك.</p><h4 id="cancellation" data-id="cancellation">الإلغاء</h4>
+<p>يمكنك محاولة إلغاء الحفظ بعمل dispatch للـ&nbsp;action <code>SAVE_ENTITIES_CANCEL</code> مع
+<strong>correlation id</strong> الخاص بـ&nbsp;<em>action الحفظ</em> الذي تريد إلغاءه.</p><p>يُخبر الوسيط (argument) الاختياري، وهو مصفوفة (array) <code>EntityNames</code>، الـ&nbsp;reducer الخاص بـ&nbsp;<code>EntityCache</code> بإيقاف الـ&nbsp;flags <code>loading</code>
+للـ&nbsp;collections المسمّاة في تلك المصفوفة (وكان <code>SAVE_ENTITIES</code> قد شغّلتها).
+ويمكنك أيضًا تقديم "سبب" للإلغاء والـ&nbsp;tag المعتاد للـ&nbsp;action.</p><p>يراقب الـ&nbsp;effect <code>EntityCacheEffects.saveEntitiesCancel$</code> هذا الـ&nbsp;action ويُمرَّر إلى
+<code>EntityCacheEffects.saveEntities$</code>، حيث يمكنه محاولة إلغاء عملية الحفظ
+أو على الأقل منع استجابة (response) الخادم (server) من تحديث الـ&nbsp;cache.</p><ngrx-docs-alert type="help">
+
+<p>ليس واضحًا أن هذه فكرة جيدة في أي وقت.
+فلا يمكنك أن تطلب من الخادم الإلغاء بهذه الطريقة، ولا أن تعرف هل حفظ الخادم أم لا.
+كما لا يمكنك الاعتماد على معالجة طلب الإلغاء قبل أن يستلم العميل استجابة الخادم
+ويطبّق التغييرات في الخادم أو على الـ&nbsp;cache.</p><p>إذا ألغيت قبل وصول نتائج الخادم، فلن يحاول <code>EntityCacheEffect</code> تحديث
+الـ&nbsp;cache بنتائج الخادم التي تصل متأخرة.
+وبدلًا من ذلك سيُصدر الـ&nbsp;effect الـ&nbsp;action <code>SAVE_ENTITIES_CANCELED</code>.
+ويتجاهل الـ&nbsp;reducer الخاص بـ&nbsp;<code>EntityCache</code> هذا الـ&nbsp;action، لكن يمكنك الاستماع إليه بين الـ&nbsp;actions في الـ&nbsp;store،
+وبذلك تعرف أن الإلغاء نفذ في العميل.</p></ngrx-docs-alert>
+</div></analog-markdown-route><!----><ngrx-guide-footer _ngcontent-ng-c219313285="" role="navigation" aria-label="الصفحة السابقة والتالية" _nghost-ng-c2349067489="" ngh="11"><div _ngcontent-ng-c2349067489="" class="linkWrapper previous"><a _ngcontent-ng-c2349067489="" aria-label="الصفحة السابقة: الـ EntityServices" href="/ngrx-ar/guide/data/entity-services" jsaction="click:;"><mat-icon _ngcontent-ng-c2349067489="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_right</mat-icon><div _ngcontent-ng-c2349067489="" aria-hidden="true" class="parents"><span _ngcontent-ng-c2349067489="">Data</span><span _ngcontent-ng-c2349067489=""> &gt; </span><!----><span _ngcontent-ng-c2349067489="">البنية</span><!----><!----></div><span _ngcontent-ng-c2349067489="" aria-hidden="true" class="linkText">الـ EntityServices</span></a><!----></div><div _ngcontent-ng-c2349067489="" class="linkWrapper next"><a _ngcontent-ng-c2349067489="" aria-label="الصفحة التالية: الـ EntityChangeTracker" href="/ngrx-ar/guide/data/entity-change-tracker" jsaction="click:;"><div _ngcontent-ng-c2349067489="" aria-hidden="true" class="parents"><span _ngcontent-ng-c2349067489="">Data</span><span _ngcontent-ng-c2349067489=""> &gt; </span><!----><span _ngcontent-ng-c2349067489="">مواضيع متقدمة</span><!----><!----></div><span _ngcontent-ng-c2349067489="" aria-hidden="true" class="linkText">الـ EntityChangeTracker</span><mat-icon _ngcontent-ng-c2349067489="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">chevron_left</mat-icon></a><!----></div></ngrx-guide-footer></article><nav _ngcontent-ng-c3691002553="" aria-label="في هذه الصفحة" class="page-menu"><button _ngcontent-ng-c3691002553="" type="button" aria-label="فهرس المحتويات" class="content-menu" aria-expanded="false" jsaction="click:;"><mat-icon _ngcontent-ng-c3691002553="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">library_books</mat-icon><!----><mat-icon _ngcontent-ng-c3691002553="" role="img" class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" ngh="0">keyboard_arrow_down</mat-icon><!----></button><div _ngcontent-ng-c3691002553="" class="content-menu-holder"><!----></div></nav></ngrx-markdown-article></ngrx-guide-page><!----></main><ngrx-footer _ngcontent-ng-c3311503022="" role="contentinfo" _nghost-ng-c3015642748="" ngh="0"><div _ngcontent-ng-c3015642748="" class="logo-and-copyright"><a _ngcontent-ng-c3015642748="" routerlink="/" class="logo" href="/ngrx-ar/" jsaction="click:;"><img _ngcontent-ng-c3015642748="" src="ngrx-logo.svg" alt="شعار NgRx"></a><span _ngcontent-ng-c3015642748="">© 2026 NgRx</span><span _ngcontent-ng-c3015642748="">مرخّص بموجب رخصة MIT</span></div><nav _ngcontent-ng-c3015642748="" aria-label="تعلّم NgRx" class="learn-ngrx"><h4 _ngcontent-ng-c3015642748="">تعلّم NgRx</h4><a _ngcontent-ng-c3015642748="" routerlink="/api" href="/ngrx-ar/api" jsaction="click:;">مرجع الـ API</a><a _ngcontent-ng-c3015642748="" href="https://github.com/sponsors/ngrx" target="_blank" rel="noopener noreferrer">الرعاية</a><a _ngcontent-ng-c3015642748="" routerlink="/about" href="/ngrx-ar/about" jsaction="click:;">نبذة</a></nav><nav _ngcontent-ng-c3015642748="" aria-label="المكتبات" class="packages"><h4 _ngcontent-ng-c3015642748="">المكتبات</h4><a _ngcontent-ng-c3015642748="" routerlink="/guide/store" href="/ngrx-ar/guide/store" jsaction="click:;">Store</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/effects" href="/ngrx-ar/guide/effects" jsaction="click:;">Effects</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/signals" href="/ngrx-ar/guide/signals" jsaction="click:;">Signals</a><a _ngcontent-ng-c3015642748="" routerlink="/guide/operators" href="/ngrx-ar/guide/operators" jsaction="click:;">Operators</a></nav><nav _ngcontent-ng-c3015642748="" aria-label="المجتمع" class="community"><h4 _ngcontent-ng-c3015642748="">المجتمع</h4><a _ngcontent-ng-c3015642748="" href="https://dev.to/ngrx" target="_blank" rel="noopener noreferrer">المدونة</a><a _ngcontent-ng-c3015642748="" href="https://github.com/ngrx/platform" target="_blank" rel="noopener noreferrer">GitHub</a><a _ngcontent-ng-c3015642748="" href="https://x.com/ngrx_io" target="_blank" rel="noopener noreferrer">X/Twitter</a><a _ngcontent-ng-c3015642748="" href="https://discord.com/invite/ngrx" target="_blank" rel="noopener noreferrer">Discord</a></nav><p _ngcontent-ng-c3015642748="" class="translation-note"> هذا الموقع ترجمة عربية غير رسمية من المجتمع، وليس تابعًا لفريق NgRx ولا معتمدًا منه. الأصل على <a _ngcontent-ng-c3015642748="" href="https://ngrx.io">ngrx.io</a> من إعداد فريق NgRx والمساهمين فيه، وهو مرخّص بموجب <a _ngcontent-ng-c3015642748="" href="https://github.com/ngrx/platform/blob/main/LICENSE">رخصة MIT</a>. التغييرات: تُرجم المحتوى إلى العربية بمساعدة أدوات الذكاء الاصطناعي، وعُدّل الموقع ليناسب الكتابة من اليمين إلى اليسار. أُنجزت الترجمة ضمن مشروع <a _ngcontent-ng-c3015642748="" href="https://github.com/moamen-ui/taareeb">تعريب</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط. </p></ngrx-footer></div></ngrx-root>
+    <script defer="" src="/ngrx-ar/stats.js"></script>
+    <script type="text/javascript" id="ng-event-dispatch-contract">(()=>{function p(t,n,r,o,e,i,f,m){return{eventType:t,event:n,targetElement:r,eic:o,timeStamp:e,eia:i,eirp:f,eiack:m}}function u(t){let n=[],r=e=>{n.push(e)};return{c:t,q:n,et:[],etc:[],d:r,h:e=>{r(p(e.type,e,e.target,t,Date.now()))}}}function s(t,n,r){for(let o=0;o<n.length;o++){let e=n[o];(r?t.etc:t.et).push(e),t.c.addEventListener(e,t.h,r)}}function c(t,n,r,o,e=window){let i=u(t);e._ejsas||(e._ejsas={}),e._ejsas[n]=i,s(i,r),s(i,o,!0)}window.__jsaction_bootstrap=c;})();
+</script><script>window.__jsaction_bootstrap(document.body,"ng",["click"],[]);</script>
+  
+
+<script id="ng-state" type="application/json">{"content-headings-1801271135":[{"id":"saving-multiple-entities","level":1,"text":"حفظ عدة entities"},{"id":"save-with-entitycachedispatcher.saveentities()","level":3,"text":"الحفظ باستخدام EntityCacheDispatcher.saveEntities()"},{"id":"how-it-works","level":4,"text":"آلية العمل"},{"id":"changeset","level":4,"text":"ChangeSet"},{"id":"pessimistic---optimistic-save","level":4,"text":"الحفظ المتحفظ \u002F المتفائل"},{"id":"specify-your-own-defaults","level":4,"text":"تحديد القيم الافتراضية الخاصة بك"},{"id":"server","level":4,"text":"الخادم"},{"id":"entitycacheeffects","level":4,"text":"EntityCacheEffects"},{"id":"entitycachedataservice","level":4,"text":"EntityCacheDataService"},{"id":"updating-the-store-with-server-response-data","level":4,"text":"تحديث الـ store ببيانات استجابة الخادم"},{"id":"new-entityops-for-multiple-entity-save","level":4,"text":"EntityOPs جديدة لحفظ عدة entities"},{"id":"new-entityops-for-multiple-entity-save","level":4,"text":"EntityOPs جديدة لحفظ عدة entities"},{"id":"transactions","level":4,"text":"المعاملات"},{"id":"cancellation","level":4,"text":"الإلغاء"}],"__nghData__":[{},{"n":{"2":"hfn2"},"t":{"2":"t0"},"c":{"2":[]}},{"n":{"1":"0fn","2":"1f"}},{"t":{"0":"t1"},"c":{"0":[{"i":"t1","r":1,"t":{"9":"t2"},"c":{"9":[{"i":"t2","r":1,"x":9}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[{"i":"t6","r":1,"n":{"1":"0f2"}}],"1":[],"2":[]},"x":3}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[{"i":"t6","r":1,"n":{"1":"0f2"}}],"1":[],"2":[]},"x":2},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":2},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[{"i":"t6","r":1,"n":{"1":"0f2"}}],"1":[],"2":[]},"x":2}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[{"i":"t3","r":1,"n":{"3":"2f"}}],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":3}]}}]}},{"t":{"1":"t3","2":"t4"},"c":{"1":[],"2":[{"i":"t4","r":1,"t":{"2":"t5"},"c":{"2":[{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":7},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[{"i":"t7","r":1}],"2":[]}},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]},"x":2},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[{"i":"t7","r":1}],"2":[]}},{"i":"t5","r":4,"t":{"0":"t6","1":"t7","2":"t8"},"c":{"0":[],"1":[],"2":[{"i":"t8","r":1}]}}]}}]}},{"n":{"5":"4f","10":"9f","20":"19f","24":"23f","28":"27f","32":"31f"}},{"n":{"6":"5f"},"t":{"7":"t18","8":"t19","11":"t20"},"c":{"7":[],"8":[{"i":"t19","r":1,"n":{"1":"0f"}}],"11":[]}},{"t":{"1":"t21","3":"t24"},"c":{"1":[{"i":"t21","r":1,"n":{"2":"1f"},"t":{"5":"t22"},"c":{"5":[{"i":"t22","r":3,"t":{"2":"t23"},"c":{"2":[{"i":"t23","r":1}]}},{"i":"t22","r":2,"t":{"2":"t23"},"c":{"2":[]}}]}}],"3":[{"i":"t24","r":1,"t":{"3":"t25"},"c":{"3":[{"i":"t25","r":3,"t":{"2":"t26"},"c":{"2":[{"i":"t26","r":1}]}},{"i":"t25","r":2,"t":{"2":"t26"},"c":{"2":[]}}]},"n":{"7":"6f"}}]}},{"n":{"1":"0f2"},"c":{"1":[{"i":"c668655105","r":1}]}},{"c":{"4":[{"i":"c219313285","r":1}]}}]}</script></body></html>

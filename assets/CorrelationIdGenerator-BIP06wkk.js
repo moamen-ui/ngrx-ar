@@ -1,0 +1,17 @@
+const e="CorrelationIdGenerator",t="@ngrx/data!CorrelationIdGenerator:class",a="Class",n="../../dist/modules/data/types/ngrx-data.d.ts",r=!1,s=[{kind:"Class",canonicalReference:"@ngrx/data!CorrelationIdGenerator:class",docComment:`/**
+ * Generates a string id beginning 'CRID', followed by a monotonically increasing integer for use as a correlation id. As they are produced locally by a singleton service, these ids are guaranteed to be unique only for the duration of a single client browser instance. Ngrx entity dispatcher query and save methods call this service to generate default correlation ids. Do NOT use for entity keys.
+ */
+`,excerptTokens:[{kind:"Content",text:"declare class CorrelationIdGenerator "}],fileUrlPath:"../../dist/modules/data/types/ngrx-data.d.ts",releaseTag:"Public",isAbstract:!1,name:"CorrelationIdGenerator",preserveMemberOrder:!1,members:[{kind:"Method",canonicalReference:"@ngrx/data!CorrelationIdGenerator#next:member(1)",docComment:`/**
+ * Return the next correlation id
+ */
+`,excerptTokens:[{kind:"Content",text:"next(): "},{kind:"Content",text:"string"},{kind:"Content",text:";"}],isStatic:!1,returnTypeTokenRange:{startIndex:1,endIndex:2},releaseTag:"Public",isProtected:!1,overloadIndex:1,parameters:[],isOptional:!1,isAbstract:!1,name:"next",docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Return the next correlation id
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}},{kind:"Property",canonicalReference:"@ngrx/data!CorrelationIdGenerator#prefix:member",docComment:`/**
+ * Prefix of the id, 'CRID;
+ */
+`,excerptTokens:[{kind:"Content",text:"protected prefix: "},{kind:"Content",text:"string"},{kind:"Content",text:";"}],isReadonly:!1,isOptional:!1,releaseTag:"Public",name:"prefix",propertyTypeTokenRange:{startIndex:1,endIndex:2},isStatic:!1,isProtected:!0,isAbstract:!1,docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Prefix of the id, 'CRID;
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}},{kind:"Property",canonicalReference:"@ngrx/data!CorrelationIdGenerator#seed:member",docComment:`/**
+ * Seed for the ids
+ */
+`,excerptTokens:[{kind:"Content",text:"protected seed: "},{kind:"Content",text:"number"},{kind:"Content",text:";"}],isReadonly:!1,isOptional:!1,releaseTag:"Public",name:"seed",propertyTypeTokenRange:{startIndex:1,endIndex:2},isStatic:!1,isProtected:!0,isAbstract:!1,docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Seed for the ids
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],implementsTokenRanges:[],docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Generates a string id beginning 'CRID', followed by a monotonically increasing integer for use as a correlation id. As they are produced locally by a singleton service, these ids are guaranteed to be unique only for the duration of a single client browser instance. Ngrx entity dispatcher query and save methods call this service to generate default correlation ids. Do NOT use for entity keys.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],i={name:e,canonicalReference:t,kind:a,fileUrlPath:n,isDeprecated:!1,members:s};export{t as canonicalReference,i as default,n as fileUrlPath,r as isDeprecated,a as kind,s as members,e as name};

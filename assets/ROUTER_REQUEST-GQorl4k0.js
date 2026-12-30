@@ -1,0 +1,5 @@
+const e="ROUTER_REQUEST",r="@ngrx/router-store!ROUTER_REQUEST:var",t="Variable",n="../../dist/modules/router-store/types/ngrx-router-store.d.ts",a=!1,s=[{kind:"Variable",canonicalReference:"@ngrx/router-store!ROUTER_REQUEST:var",docComment:`/**
+ * An action dispatched when a router navigation request is fired.
+ */
+`,excerptTokens:[{kind:"Content",text:"ROUTER_REQUEST = "},{kind:"Content",text:'"@ngrx/router-store/request"'}],fileUrlPath:"../../dist/modules/router-store/types/ngrx-router-store.d.ts",initializerTokenRange:{startIndex:1,endIndex:2},isReadonly:!0,releaseTag:"Public",name:"ROUTER_REQUEST",variableTypeTokenRange:{startIndex:0,endIndex:0},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`An action dispatched when a router navigation request is fired.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],i={name:e,canonicalReference:r,kind:t,fileUrlPath:n,isDeprecated:!1,members:s};export{r as canonicalReference,i as default,n as fileUrlPath,a as isDeprecated,t as kind,s as members,e as name};

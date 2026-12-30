@@ -1,0 +1,5 @@
+const e="SignalStoreFeatureResult",t="@ngrx/signals!SignalStoreFeatureResult:type",s="TypeAlias",n="../../dist/modules/signals/types/ngrx-signals.d.ts",i=!1,a=[{kind:"TypeAlias",canonicalReference:"@ngrx/signals!SignalStoreFeatureResult:type",docComment:"",excerptTokens:[{kind:"Content",text:"type SignalStoreFeatureResult = "},{kind:"Content",text:`{
+    state: object;
+    props: object;
+    methods: `},{kind:"Reference",text:"MethodsDictionary",canonicalReference:"@ngrx/signals!~MethodsDictionary:type"},{kind:"Content",text:`;
+}`},{kind:"Content",text:";"}],fileUrlPath:"../../dist/modules/signals/types/ngrx-signals.d.ts",releaseTag:"Public",name:"SignalStoreFeatureResult",typeTokenRange:{startIndex:1,endIndex:4},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:"",usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],r={name:e,canonicalReference:t,kind:s,fileUrlPath:n,isDeprecated:!1,members:a};export{t as canonicalReference,r as default,n as fileUrlPath,i as isDeprecated,s as kind,a as members,e as name};

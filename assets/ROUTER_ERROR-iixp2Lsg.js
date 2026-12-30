@@ -1,0 +1,5 @@
+const e="ROUTER_ERROR",r="@ngrx/router-store!ROUTER_ERROR:var",t="Variable",s="../../dist/modules/router-store/types/ngrx-router-store.d.ts",a=!1,n=[{kind:"Variable",canonicalReference:"@ngrx/router-store!ROUTER_ERROR:var",docComment:`/**
+ * An action dispatched when the router errors.
+ */
+`,excerptTokens:[{kind:"Content",text:"ROUTER_ERROR = "},{kind:"Content",text:'"@ngrx/router-store/error"'}],fileUrlPath:"../../dist/modules/router-store/types/ngrx-router-store.d.ts",initializerTokenRange:{startIndex:1,endIndex:2},isReadonly:!0,releaseTag:"Public",name:"ROUTER_ERROR",variableTypeTokenRange:{startIndex:0,endIndex:0},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`An action dispatched when the router errors.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],o={name:e,canonicalReference:r,kind:t,fileUrlPath:s,isDeprecated:!1,members:n};export{r as canonicalReference,o as default,s as fileUrlPath,a as isDeprecated,t as kind,n as members,e as name};

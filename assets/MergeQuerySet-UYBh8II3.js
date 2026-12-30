@@ -1,0 +1,24 @@
+const e="MergeQuerySet",t="@ngrx/data!MergeQuerySet:class",a="Class",n="../../dist/modules/data/types/ngrx-data.d.ts",s=!1,r=[{kind:"Class",canonicalReference:"@ngrx/data!MergeQuerySet:class",docComment:`/**
+ * Create entity cache action that merges entities from a query result that returned entities from multiple collections. Corresponding entity cache reducer should add and update all collections at the same time, before any selectors$ observables emit.
+ *
+ * @param querySet - The result of the query in the form of a map of entity collections. These are the entity data to merge into the respective collections.
+ *
+ * @param mergeStrategy - How to merge a queried entity when it is already in the collection. The default is MergeStrategy.PreserveChanges
+ *
+ * @param tag - Optional tag to identify the operation from the app perspective.
+ */
+`,excerptTokens:[{kind:"Content",text:"declare class MergeQuerySet implements "},{kind:"Reference",text:"Action",canonicalReference:"@ngrx/store!Action:interface"},{kind:"Content",text:" "}],fileUrlPath:"../../dist/modules/data/types/ngrx-data.d.ts",releaseTag:"Public",isAbstract:!1,name:"MergeQuerySet",preserveMemberOrder:!1,members:[{kind:"Constructor",canonicalReference:"@ngrx/data!MergeQuerySet:constructor(1)",docComment:`/**
+ * Constructs a new instance of the \`MergeQuerySet\` class
+ */
+`,excerptTokens:[{kind:"Content",text:"constructor(querySet: "},{kind:"Reference",text:"EntityCacheQuerySet",canonicalReference:"@ngrx/data!EntityCacheQuerySet:interface"},{kind:"Content",text:", mergeStrategy?: "},{kind:"Reference",text:"MergeStrategy",canonicalReference:"@ngrx/data!MergeStrategy:enum"},{kind:"Content",text:", tag?: "},{kind:"Content",text:"string"},{kind:"Content",text:");"}],releaseTag:"Public",isProtected:!1,overloadIndex:1,parameters:[{parameterName:"querySet",parameterTypeTokenRange:{startIndex:1,endIndex:2},isOptional:!1},{parameterName:"mergeStrategy",parameterTypeTokenRange:{startIndex:3,endIndex:4},isOptional:!0},{parameterName:"tag",parameterTypeTokenRange:{startIndex:5,endIndex:6},isOptional:!0}],docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:"Constructs a new instance of the `MergeQuerySet` class\n",usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}},{kind:"Property",canonicalReference:"@ngrx/data!MergeQuerySet#payload:member",docComment:"",excerptTokens:[{kind:"Content",text:"readonly payload: "},{kind:"Content",text:`{
+        querySet: `},{kind:"Reference",text:"EntityCacheQuerySet",canonicalReference:"@ngrx/data!EntityCacheQuerySet:interface"},{kind:"Content",text:`;
+        mergeStrategy?: `},{kind:"Reference",text:"MergeStrategy",canonicalReference:"@ngrx/data!MergeStrategy:enum"},{kind:"Content",text:`;
+        tag?: string;
+    }`},{kind:"Content",text:";"}],isReadonly:!0,isOptional:!1,releaseTag:"Public",name:"payload",propertyTypeTokenRange:{startIndex:1,endIndex:6},isStatic:!1,isProtected:!1,isAbstract:!1,docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:"",usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}},{kind:"Property",canonicalReference:"@ngrx/data!MergeQuerySet#type:member",docComment:"",excerptTokens:[{kind:"Content",text:"readonly type = "},{kind:"Reference",text:"EntityCacheAction.MERGE_QUERY_SET",canonicalReference:"@ngrx/data!EntityCacheAction.MERGE_QUERY_SET:member"},{kind:"Content",text:";"}],isReadonly:!0,isOptional:!1,releaseTag:"Public",name:"type",propertyTypeTokenRange:{startIndex:0,endIndex:0},initializerTokenRange:{startIndex:1,endIndex:2},isStatic:!1,isProtected:!1,isAbstract:!1,docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:"",usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],implementsTokenRanges:[{startIndex:1,endIndex:2}],docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Create entity cache action that merges entities from a query result that returned entities from multiple collections. Corresponding entity cache reducer should add and update all collections at the same time, before any selectors$ observables emit.
+
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[{name:"querySet",description:`The result of the query in the form of a map of entity collections. These are the entity data to merge into the respective collections.
+
+`},{name:"mergeStrategy",description:`How to merge a queried entity when it is already in the collection. The default is MergeStrategy.PreserveChanges
+
+`},{name:"tag",description:`Optional tag to identify the operation from the app perspective.
+`}]}}],i={name:e,canonicalReference:t,kind:a,fileUrlPath:n,isDeprecated:!1,members:r};export{t as canonicalReference,i as default,n as fileUrlPath,s as isDeprecated,a as kind,r as members,e as name};

@@ -1,0 +1,5 @@
+const e="ROUTER_NAVIGATION",t="@ngrx/router-store!ROUTER_NAVIGATION:var",r="Variable",n="../../dist/modules/router-store/types/ngrx-router-store.d.ts",a=!1,s=[{kind:"Variable",canonicalReference:"@ngrx/router-store!ROUTER_NAVIGATION:var",docComment:`/**
+ * An action dispatched when the router navigates.
+ */
+`,excerptTokens:[{kind:"Content",text:"ROUTER_NAVIGATION = "},{kind:"Content",text:'"@ngrx/router-store/navigation"'}],fileUrlPath:"../../dist/modules/router-store/types/ngrx-router-store.d.ts",initializerTokenRange:{startIndex:1,endIndex:2},isReadonly:!0,releaseTag:"Public",name:"ROUTER_NAVIGATION",variableTypeTokenRange:{startIndex:0,endIndex:0},docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`An action dispatched when the router navigates.
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],o={name:e,canonicalReference:t,kind:r,fileUrlPath:n,isDeprecated:!1,members:s};export{t as canonicalReference,o as default,n as fileUrlPath,a as isDeprecated,r as kind,s as members,e as name};

@@ -1,0 +1,5 @@
+const e="normalizeRoot",n="@ngrx/data!normalizeRoot:function",t="Function",a="../../dist/modules/data/types/ngrx-data.d.ts",o=!1,s=[{kind:"Function",canonicalReference:"@ngrx/data!normalizeRoot:function(1)",docComment:`/**
+ * Remove leading & trailing spaces or slashes
+ */
+`,excerptTokens:[{kind:"Content",text:"declare function normalizeRoot(root: "},{kind:"Content",text:"string"},{kind:"Content",text:"): "},{kind:"Content",text:"string"},{kind:"Content",text:";"}],fileUrlPath:"../../dist/modules/data/types/ngrx-data.d.ts",returnTypeTokenRange:{startIndex:3,endIndex:4},releaseTag:"Public",overloadIndex:1,parameters:[{parameterName:"root",parameterTypeTokenRange:{startIndex:1,endIndex:2},isOptional:!1}],name:"normalizeRoot",docs:{modifiers:{isInternal:!1,isPublic:!1,isAlpha:!1,isBeta:!1,isOverride:!1,isExperimental:!1},summary:`Remove leading & trailing spaces or slashes
+`,usageNotes:"",remarks:"",deprecated:"",returns:"",see:[],params:[]}}],r={name:e,canonicalReference:n,kind:t,fileUrlPath:a,isDeprecated:!1,members:s};export{n as canonicalReference,r as default,a as fileUrlPath,o as isDeprecated,t as kind,s as members,e as name};

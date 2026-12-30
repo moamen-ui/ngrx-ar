@@ -1,0 +1,66 @@
+const s=`---
+undefined
+---
+
+<h1 id="lifecycle-hooks" data-id="lifecycle-hooks">الـ lifecycle hooks</h1>
+<p>يوفّر الـ package <code>@ngrx/signals</code> الـ feature المسمّى <code>withHooks</code> لإضافة الـ lifecycle hooks إلى SignalStore.
+ويتيح هذا الـ feature تنفيذ منطق إضافي عند تهيئة الـ store أو إتلافه.</p><p>للـ feature المسمّى <code>withHooks</code> صيغتان.
+تتوقع الصيغة الأولى كائنًا (object) فيه الدالتان <code>onInit</code> و/أو <code>onDestroy</code>.
+وتستقبل كلتا الدالتين نسخة الـ store وسيطًا (argument).</p><ngrx-code-example header="counter-store.ts">
+
+<pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">import</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> { </span><span style="color:#FFB871;--shiki-light:#986801">computed</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> } </span><span style="color:#FFACE6;--shiki-light:#A626A4">from</span><span style="color:#98C379;--shiki-light:#2F7D2E"> '@angular/core'</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">import</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> { </span><span style="color:#FFB871;--shiki-light:#986801">takeUntilDestroyed</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> } </span><span style="color:#FFACE6;--shiki-light:#A626A4">from</span><span style="color:#98C379;--shiki-light:#2F7D2E"> '@angular/core/rxjs-interop'</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">import</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> { </span><span style="color:#FFB871;--shiki-light:#986801">interval</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> } </span><span style="color:#FFACE6;--shiki-light:#A626A4">from</span><span style="color:#98C379;--shiki-light:#2F7D2E"> 'rxjs'</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">import</span><span style="color:#61AEEE;--shiki-light:#2B5DD7"> {</span></span>
+<span class="line"><span style="color:#FFB871;--shiki-light:#986801">  patchState</span><span style="color:#61AEEE;--shiki-light:#2B5DD7">,</span></span>
+<span class="line"><span style="color:#FFB871;--shiki-light:#986801">  signalStore</span><span style="color:#61AEEE;--shiki-light:#2B5DD7">,</span></span>
+<span class="line"><span style="color:#FFB871;--shiki-light:#986801">  withState</span><span style="color:#61AEEE;--shiki-light:#2B5DD7">,</span></span>
+<span class="line"><span style="color:#FFB871;--shiki-light:#986801">  withHooks</span><span style="color:#61AEEE;--shiki-light:#2B5DD7">,</span></span>
+<span class="line"><span style="color:#FFB871;--shiki-light:#986801">  withMethods</span><span style="color:#61AEEE;--shiki-light:#2B5DD7">,</span></span>
+<span class="line"><span style="color:#61AEEE;--shiki-light:#2B5DD7">} </span><span style="color:#FFACE6;--shiki-light:#A626A4">from</span><span style="color:#98C379;--shiki-light:#2F7D2E"> '@ngrx/signals'</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">export</span><span style="color:#FFACE6;--shiki-light:#A626A4"> const</span><span style="color:#FFB871;--shiki-light:#986801"> CounterStore</span><span style="color:#FFACE6;--shiki-light:#A626A4"> =</span><span style="color:#E06C75;--shiki-light:#8A5C00"> signalStore</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">  withState</span><span style="color:#ABB2BF;--shiki-light:#383A42">({ count: </span><span style="color:#FFB871;--shiki-light:#986801">0</span><span style="color:#ABB2BF;--shiki-light:#383A42"> }),</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">  withMethods</span><span style="color:#ABB2BF;--shiki-light:#383A42">((store) </span><span style="color:#FFACE6;--shiki-light:#A626A4">=></span><span style="color:#ABB2BF;--shiki-light:#383A42"> ({</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">    increment</span><span style="color:#ABB2BF;--shiki-light:#383A42">()</span><span style="color:#FFACE6;--shiki-light:#A626A4">:</span><span style="color:#FFB871;--shiki-light:#986801"> void</span><span style="color:#ABB2BF;--shiki-light:#383A42"> {</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">      patchState</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#FFB871;--shiki-light:#986801">store</span><span style="color:#ABB2BF;--shiki-light:#383A42">, (state) </span><span style="color:#FFACE6;--shiki-light:#A626A4">=></span><span style="color:#ABB2BF;--shiki-light:#383A42"> ({ count: state.count </span><span style="color:#FFACE6;--shiki-light:#A626A4">+</span><span style="color:#FFB871;--shiki-light:#986801"> 1</span><span style="color:#ABB2BF;--shiki-light:#383A42"> }));</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">    },</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  })),</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">  withHooks</span><span style="color:#ABB2BF;--shiki-light:#383A42">({</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">    onInit</span><span style="color:#ABB2BF;--shiki-light:#383A42">(store) {</span></span>
+<span class="line"><span style="color:#7D8595;font-style:italic;--shiki-light:#656670;--shiki-light-font-style:italic">      // 👇 Increment the \`count\` every 2 seconds.</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">      interval</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#FFB871;--shiki-light:#986801">2_000</span><span style="color:#ABB2BF;--shiki-light:#383A42">)</span></span>
+<span class="line"><span style="color:#7D8595;font-style:italic;--shiki-light:#656670;--shiki-light-font-style:italic">        // 👇 Automatically unsubscribe when the store is destroyed.</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">        .</span><span style="color:#E06C75;--shiki-light:#8A5C00">pipe</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#E06C75;--shiki-light:#8A5C00">takeUntilDestroyed</span><span style="color:#ABB2BF;--shiki-light:#383A42">())</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">        .</span><span style="color:#E06C75;--shiki-light:#8A5C00">subscribe</span><span style="color:#ABB2BF;--shiki-light:#383A42">(() </span><span style="color:#FFACE6;--shiki-light:#A626A4">=></span><span style="color:#ABB2BF;--shiki-light:#383A42"> store.</span><span style="color:#E06C75;--shiki-light:#8A5C00">increment</span><span style="color:#ABB2BF;--shiki-light:#383A42">());</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">    },</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">    onDestroy</span><span style="color:#ABB2BF;--shiki-light:#383A42">(store) {</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">      console.</span><span style="color:#E06C75;--shiki-light:#8A5C00">log</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#98C379;--shiki-light:#2F7D2E">'count on destroy'</span><span style="color:#ABB2BF;--shiki-light:#383A42">, store.</span><span style="color:#E06C75;--shiki-light:#8A5C00">count</span><span style="color:#ABB2BF;--shiki-light:#383A42">());</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">    },</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  })</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">);</span></span></code></pre>
+</ngrx-code-example>
+
+<p>يُنفَّذ الـ hook المسمّى <code>onInit</code> داخل الـ injection context، ما يتيح حقن الـ dependencies أو استخدام الدوال (functions) التي يجب استدعاؤها داخل الـ injection context، مثل <code>takeUntilDestroyed</code>.</p><p>إذا احتجت إلى مشاركة الشيفرة بين الـ lifecycle hooks، أو إلى استخدام الـ dependencies المحقونة داخل الـ hook المسمّى <code>onDestroy</code>، فاستخدم الصيغة الثانية.
+وكما في الـ features المسمّاة <code>withMethods</code> و<code>withComputed</code>، تتوقع الصيغة الثانية من <code>withHooks</code> دالة factory.
+تستقبل هذه الدالة نسخة الـ store وسيطًا، وتُرجع كائنًا فيه الدالتان <code>onInit</code> و/أو <code>onDestroy</code>، وتُنفَّذ داخل الـ injection context.</p><ngrx-code-example header="counter-store.ts">
+
+<pre class="shiki shiki-themes ngrx-theme ngrx-theme-light" style="background-color:#rgba(0, 0, 0, 0.24);--shiki-light-bg:#f6f8fa;color:#abb2bf;--shiki-light:#383a42" tabindex="0"><code><span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">export</span><span style="color:#FFACE6;--shiki-light:#A626A4"> const</span><span style="color:#FFB871;--shiki-light:#986801"> CounterStore</span><span style="color:#FFACE6;--shiki-light:#A626A4"> =</span><span style="color:#E06C75;--shiki-light:#8A5C00"> signalStore</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span></span>
+<span class="line"><span style="color:#7D8595;font-style:italic;--shiki-light:#656670;--shiki-light-font-style:italic">  /* ... */</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">  withHooks</span><span style="color:#ABB2BF;--shiki-light:#383A42">((store) </span><span style="color:#FFACE6;--shiki-light:#A626A4">=></span><span style="color:#ABB2BF;--shiki-light:#383A42"> {</span></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">    const</span><span style="color:#FFB871;--shiki-light:#986801"> logger</span><span style="color:#FFACE6;--shiki-light:#A626A4"> =</span><span style="color:#E06C75;--shiki-light:#8A5C00"> inject</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#FFB871;--shiki-light:#986801">Logger</span><span style="color:#ABB2BF;--shiki-light:#383A42">);</span></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">    let</span><span style="color:#FFB871;--shiki-light:#986801"> interval</span><span style="color:#FFACE6;--shiki-light:#A626A4"> =</span><span style="color:#FFB871;--shiki-light:#986801"> 0</span><span style="color:#ABB2BF;--shiki-light:#383A42">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FFACE6;--shiki-light:#A626A4">    return</span><span style="color:#ABB2BF;--shiki-light:#383A42"> {</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">      onInit</span><span style="color:#ABB2BF;--shiki-light:#383A42">() {</span></span>
+<span class="line"><span style="color:#FFB871;--shiki-light:#986801">        interval</span><span style="color:#FFACE6;--shiki-light:#A626A4"> =</span><span style="color:#E06C75;--shiki-light:#8A5C00"> setInterval</span><span style="color:#ABB2BF;--shiki-light:#383A42">(() </span><span style="color:#FFACE6;--shiki-light:#A626A4">=></span><span style="color:#ABB2BF;--shiki-light:#383A42"> store.</span><span style="color:#E06C75;--shiki-light:#8A5C00">increment</span><span style="color:#ABB2BF;--shiki-light:#383A42">(), </span><span style="color:#FFB871;--shiki-light:#986801">2_000</span><span style="color:#ABB2BF;--shiki-light:#383A42">);</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">      },</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">      onDestroy</span><span style="color:#ABB2BF;--shiki-light:#383A42">() {</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">        logger.</span><span style="color:#E06C75;--shiki-light:#8A5C00">info</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#98C379;--shiki-light:#2F7D2E">'count on destroy'</span><span style="color:#ABB2BF;--shiki-light:#383A42">, store.</span><span style="color:#E06C75;--shiki-light:#8A5C00">count</span><span style="color:#ABB2BF;--shiki-light:#383A42">());</span></span>
+<span class="line"><span style="color:#E06C75;--shiki-light:#8A5C00">        clearInterval</span><span style="color:#ABB2BF;--shiki-light:#383A42">(</span><span style="color:#FFB871;--shiki-light:#986801">interval</span><span style="color:#ABB2BF;--shiki-light:#383A42">);</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">      },</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">    };</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">  })</span></span>
+<span class="line"><span style="color:#ABB2BF;--shiki-light:#383A42">);</span></span></code></pre>
+</ngrx-code-example>
+`;export{s as default};

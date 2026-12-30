@@ -1,0 +1,8 @@
+const a=`<ol *ngIf="cars$ | async as cars">
+  <a *ngFor="let car of cars" [routerLink]="car.id">
+    <li>{{ car.make }} | {{ car.model }} | {{ car.year }}</li></a
+  >
+</ol>
+
+<router-outlet></router-outlet>
+`;export{a as default};
