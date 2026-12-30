@@ -1,29 +1,26 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> is the new default.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
-The NgRx team recommends using the `@ngrx/signals` library for local state management in Angular.
-While ComponentStore remains supported, we encourage using `@ngrx/signals` for new projects and considering migration for existing ones.
+يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
+ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
-# Effects
+# الـ Effects {#effects}
 
-Effects are designed to extract any side-effects (such as Network calls) from components and
-handle potential race conditions.
+صُممت الـ effects لإخراج أي side effects (مثل استدعاءات الشبكة) من الـ components، ولمعالجة حالات التسابق (race conditions) المحتملة.
 
-## Key Concepts
+## المفاهيم الأساسية {#key-concepts}
 
-- Effects isolate side effects from components, allowing for more pure components that select state and trigger updates and/or effects in ComponentStore(s).
-- Effects are Observables listening for the inputs and piping them through the "prescription".
-- Those inputs can either be values or Observables of values.
-- Effects perform tasks, which are synchronous or asynchronous.
+- تعزل الـ effects الـ side effects عن الـ components، فتصبح الـ components أنقى: تختار الحالة (state) وتُطلق التحديثات و/أو الـ effects في الـ ComponentStore (أو في عدة ComponentStores).
+- الـ effects هي observables تستمع إلى المدخلات وتمرّرها عبر "الوصفة" المحددة لها.
+- يمكن أن تكون هذه المدخلات قيمًا، أو observables لقيم.
+- تنفّذ الـ effects مهامّ متزامنة (synchronous) أو غير متزامنة (asynchronous).
 
-## `effect` method
+## الدالة `effect` {#effect-method}
 
-The `effect` method takes a callback with an Observable of values, that describes HOW new
-incoming values should be handled. Each new call of the effect would push the value into that
-Observable.
+تستقبل الدالة `effect` callback يحصل على observable للقيم، ويصف كيف تُعالَج القيم الجديدة الواردة. وكل استدعاء جديد للـ effect يدفع القيمة إلى ذلك الـ observable.
 
 <ngrx-code-example header="movies.store.ts">
 
@@ -66,7 +63,7 @@ export class MoviesStore extends ComponentStore<MoviesState> {
 
 </ngrx-code-example>
 
-The `getMovie` effect could then be used within a component.
+يمكن بعد ذلك استخدام الـ effect المسمّى `getMovie` داخل الـ component.
 
 <ngrx-code-example header="movie.component.ts">
 
@@ -91,10 +88,10 @@ export class MovieComponent {
 
 </ngrx-code-example>
 
-## Calling an `effect` without parameters
+## استدعاء `effect` دون معاملات {#calling-an-effect-without-parameters}
 
-A common use case is to call the `effect` method without any parameters.
-To make this possible set the generic type of the `effect` method to `void`.
+من حالات الاستخدام الشائعة استدعاء الدالة `effect` دون أي معاملات (parameters).
+ولتمكين ذلك اضبط الـ generic type للدالة `effect` على `void`.
 
 <ngrx-code-example header="movies.store.ts">
 

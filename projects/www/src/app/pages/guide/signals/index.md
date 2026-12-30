@@ -1,24 +1,24 @@
-# @ngrx/signals
+# @ngrx/signals {#ngrx-signals}
 
-NgRx Signals is a standalone library that provides a reactive state management solution and a set of utilities for Angular Signals.
+NgRx Signals مكتبة standalone توفّر حلًا تفاعليًا (reactive) لإدارة الحالة (state)، ومجموعة من الأدوات المساعدة للـ signals في Angular.
 
-## Key Principles
+## المبادئ الأساسية {#key-principles}
 
-- **Simple and Intuitive:** Designed with ease of use in mind, NgRx Signals provides a straightforward and intuitive API for developers to efficiently work with Angular Signals.
-- **Lightweight and Performant:** Keep your application size optimal with a lightweight library that adds minimal overhead to your projects and performs efficiently.
-- **Declarative:** NgRx Signals is built around the concept of declarative programming, ensuring clean and concise code.
-- **Modular, Extensible, and Scalable:** Modularity and extensibility are the guiding principles of this library. NgRx Signals enables the creation of independent building blocks that can be easily combined for flexible and scalable implementations.
-- **Opinionated, but Flexible:** Strike a balance between flexibility and opinionation, offering customization where needed while providing thoughtful conventions for a smooth development experience.
-- **Type-safe:** NgRx Signals is designed with a strong focus on type safety, ensuring the prevention of errors and misuse at compile time.
+- **بسيطة وبديهية:** صُمّمت NgRx Signals لتكون سهلة الاستخدام، وتوفّر API مباشرًا وبديهيًا يتيح للمطورين العمل بكفاءة مع Angular Signals.
+- **خفيفة وسريعة الأداء:** حافظ على حجم تطبيقك مثاليًا بمكتبة خفيفة لا تضيف إلى مشاريعك إلا أقل قدر من العبء، وتعمل بكفاءة.
+- **تصريحية (declarative):** بُنيت NgRx Signals حول مفهوم البرمجة التصريحية، مما يضمن شيفرة نظيفة وموجزة.
+- **معيارية وقابلة للتوسعة والنمو:** المعيارية وقابلية التوسعة هما المبدآن اللذان تقوم عليهما هذه المكتبة. تتيح NgRx Signals إنشاء لبنات مستقلة يسهل دمجها للحصول على حلول مرنة وقابلة للنمو.
+- **ذات رأي، لكن مرنة:** توازن بين المرونة والتوجيه، فتتيح التخصيص حيث يلزم، وتقدّم في الوقت نفسه اصطلاحات مدروسة لتجربة تطوير سلسة.
+- **آمنة الأنواع (type-safe):** صُمّمت NgRx Signals مع تركيز كبير على أمان الأنواع (type safety)، لمنع الأخطاء وسوء الاستخدام وقت التصريف (compile time).
 
-## Installation
+## التثبيت {#installation}
 
-Detailed installation instructions can be found on the [Installation](guide/signals/install) page.
+تجد تعليمات التثبيت التفصيلية في صفحة [التثبيت](guide/signals/install).
 
-## Main Features
+## الميزات الرئيسية {#main-features}
 
-- [SignalStore](guide/signals/signal-store): A fully-featured state management solution that provides native support for Angular Signals and offers a robust way to manage application state.
-- [SignalState](guide/signals/signal-state): A lightweight utility for managing signal-based state in Angular components and services in a concise and minimalistic manner.
-- [RxJS Integration](guide/signals/rxjs-integration): A plugin for opt-in integration with RxJS, enabling easier handling of asynchronous side effects.
-- [Entities](guide/signals/signal-store/entity-management): A plugin for manipulating and querying entity collections in a simple and performant way.
-- [Events](guide/signals/signal-store/events): A plugin for event-based state management.
+- [SignalStore](guide/signals/signal-store): حل متكامل لإدارة الحالة، يدعم Angular Signals أصلًا ويوفّر طريقة قوية لإدارة حالة التطبيق.
+- [SignalState](guide/signals/signal-state): أداة خفيفة لإدارة الحالة المبنية على الـ signals داخل الـ components والـ services في Angular بطريقة موجزة وبسيطة.
+- [تكامل RxJS](guide/signals/rxjs-integration): plugin للتكامل الاختياري مع RxJS، يسهّل التعامل مع الـ side effects غير المتزامنة.
+- [Entities](guide/signals/signal-store/entity-management): plugin لتعديل مجموعات الـ entities والاستعلام عنها بطريقة بسيطة وسريعة الأداء.
+- [Events](guide/signals/signal-store/events): plugin لإدارة الحالة القائمة على الأحداث (events).

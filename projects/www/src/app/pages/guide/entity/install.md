@@ -1,20 +1,20 @@
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can install the Entity package to your project with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك تثبيت Entity في مشروعك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/entity@latest
 ```
 
-This command will automate the following steps:
+سينفّذ هذا الأمر الخطوات التالية تلقائيًا:
 
-1. Update `package.json` > `dependencies` with `@ngrx/entity`.
-2. Run `npm install` to install those dependencies.
+1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/entity`.
+2. تشغيل `npm install` لتثبيت هذه الـ dependencies.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/entity` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/entity` يدويًا بأحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/entity"></ngrx-docs-install>

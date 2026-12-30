@@ -1,20 +1,20 @@
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can install the `@ngrx/operators` to your project with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك تثبيت `@ngrx/operators` في مشروعك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/operators@latest
 ```
 
-This command will automate the following steps:
+يؤتمت هذا الأمر الخطوات التالية:
 
-1. Update `package.json` > `dependencies` with `@ngrx/operators`.
-2. Run the package manager to install the added dependency.
+1. تحديث `dependencies` في `package.json` بإضافة `@ngrx/operators`.
+2. تشغيل مدير الـ packages لتثبيت الـ dependency المضاف.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/operators` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/operators` يدويًا بأحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/operators"></ngrx-docs-install>

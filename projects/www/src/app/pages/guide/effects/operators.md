@@ -1,19 +1,19 @@
-# Effects operators
+# الـ operators في Effects {#effects-operators}
 
-As part of the `Effects` library, NgRx provides some useful operators that are frequently
-used.
+توفّر NgRx ضمن مكتبة `Effects` بعض الـ operators المفيدة التي تُستخدم
+كثيرًا.
 
-## `ofType`
+## `ofType` {#oftype}
 
-The `ofType` operator filters the stream of actions based on either string
-values (that represent `type`s of actions) or Action Creators.
+يرشّح الـ operator `ofType` الـ stream الخاص بالـ actions بحسب قيم نصية
+(تمثّل `type` الخاص بالـ actions) أو بحسب الـ action creators.
 
-The generic for the `Actions<TypeUnion>` must be provided in order for type
-inference to work properly with string values. Action Creators that are based on
-`createAction` function do not have the same limitation.
+يجب تحديد الـ generic الخاص بـ `Actions<TypeUnion>` حتى يعمل استنتاج الأنواع (type inference)
+بصورة صحيحة مع القيم النصية. أما الـ action creators المبنية على
+الدالة `createAction` فلا تخضع لهذا القيد.
 
-The `ofType` operator takes up to 5 arguments with proper type inference. It can
-take even more, however the type would be inferred as an `Action` interface.
+يقبل الـ operator `ofType` حتى 5 وسائط (arguments) مع استنتاج صحيح للأنواع. ويمكنه
+قبول أكثر من ذلك، لكن النوع سيُستنتج حينها على أنه الواجهة (interface) `Action`.
 
 <ngrx-code-example header="auth.effects.ts">
 

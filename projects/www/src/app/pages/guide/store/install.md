@@ -1,45 +1,45 @@
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can install the Store to your project with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك تثبيت Store في مشروعك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/store@latest
 ```
 
-### Optional `ng add` flags
+### خيارات `ng add` الإضافية {#optional-ng-add-flags}
 
-| flag               | description                                                                                                                                                                         | value type | default value |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------- |
-| `--path`           | Path to the module that you wish to add the import for the StoreModule to.                                                                                                          | `string`   |
-| `--project`        | Name of the project defined in your `angular.json` to help locating the module to add the `StoreModule` to.                                                                         | `string`   |
-| `--module`         | Name of file containing the module that you wish to add the import for the `StoreModule` to. Can also include the relative path to the file. For example, `src/app/app.module.ts`.  | `string`   | `app`         |
-| `--minimal`        | Flag to only provide minimal setup for the root state management. Only registers `StoreModule.forRoot()` in the provided `module` with an empty object, and default runtime checks. | `boolean`  | `true`        |
-| `--statePath`      | The file path to create the state in.                                                                                                                                               | `string`   | `reducers`    |
-| `--stateInterface` | The type literal of the defined interface for the state.                                                                                                                            | `string`   | `State`       |
+| الخيار             | الوصف                                                                                                                                                                                | نوع القيمة | القيمة الافتراضية |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ----------------- |
+| `--path`           | مسار الـ module الذي تريد إضافة استيراد `StoreModule` إليه.                                                                                                                         | `string`   |
+| `--project`        | اسم المشروع المعرَّف في `angular.json`، لمساعدة الأمر على تحديد موقع الـ module الذي سيُضاف إليه `StoreModule`.                                                                      | `string`   |
+| `--module`         | اسم الملف الذي يحتوي على الـ module الذي تريد إضافة استيراد `StoreModule` إليه. ويمكن أن يتضمن المسار النسبي للملف. مثال: `src/app/app.module.ts`.                                     | `string`   | `app`             |
+| `--minimal`        | خيار لتوفير الإعداد الأدنى فقط لإدارة حالة الـ root. يسجّل `StoreModule.forRoot()` فقط في الـ `module` المحدد مع كائن فارغ، ومع الـ runtime checks الافتراضية.                        | `boolean`  | `true`            |
+| `--statePath`      | مسار الملف الذي تُنشأ فيه الحالة.                                                                                                                                                    | `string`   | `reducers`        |
+| `--stateInterface` | الـ type literal للواجهة المعرَّفة للحالة.                                                                                                                                           | `string`   | `State`           |
 
-This command will automate the following steps:
+سيؤتمت هذا الأمر الخطوات التالية:
 
-1. Update `package.json` > `dependencies` with `@ngrx/store`.
-2. Run `npm install` to install those dependencies.
-3. Update your `src/app/app.module.ts` > `imports` array with `StoreModule.forRoot({})`
-4. If the project is using a `standalone bootstrap`, it adds `provideStore()` into the application config.
+1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/store`.
+2. تشغيل `npm install` لتثبيت هذه الـ dependencies.
+3. تحديث المصفوفة `imports` في `src/app/app.module.ts` بإضافة `StoreModule.forRoot({})`
+4. إذا كان المشروع يستخدم `standalone bootstrap` فيضيف `provideStore()` إلى إعدادات التطبيق.
 
 ```sh
 ng add @ngrx/store@latest --no-minimal
 ```
 
-This command will automate the following steps:
+سيؤتمت هذا الأمر الخطوات التالية:
 
-1. Update `package.json` > `dependencies` with `@ngrx/store`.
-2. Run `npm install` to install those dependencies.
-3. Create a `src/app/reducers` folder, unless the `statePath` flag is provided, in which case this would be created based on the flag.
-4. Create a `src/app/reducers/index.ts` file with an empty `State` interface, an empty `reducers` map, and an empty `metaReducers` array. This may be created under a different directory if the `statePath` flag is provided.
-5. Update your `src/app/app.module.ts` > `imports` array with `StoreModule.forRoot(reducers, { metaReducers })`. If you provided flags then the command will attempt to locate and update module found by the flags.
+1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/store`.
+2. تشغيل `npm install` لتثبيت هذه الـ dependencies.
+3. إنشاء مجلد `src/app/reducers`، إلا إذا أُعطي خيار سطر الأوامر (flag) `statePath`، فيُنشأ المجلد بحسب قيمته.
+4. إنشاء ملف `src/app/reducers/index.ts` يحتوي على واجهة `State` فارغة، وخريطة `reducers` فارغة، ومصفوفة `metaReducers` فارغة. وقد يُنشأ في مجلد آخر إذا أُعطي الخيار `statePath`.
+5. تحديث المصفوفة `imports` في `src/app/app.module.ts` بإضافة `StoreModule.forRoot(reducers, { metaReducers })`. وإذا أعطيت خيارات فسيحاول الأمر تحديد موقع الـ module الذي تشير إليه الخيارات وتحديثه.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/store` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/store` يدويًا بأحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/store"></ngrx-docs-install>

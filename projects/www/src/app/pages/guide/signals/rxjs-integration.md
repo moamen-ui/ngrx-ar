@@ -1,13 +1,13 @@
-# RxJS Integration
+# تكامل RxJS {#rxjs-integration}
 
-RxJS is still a major part of NgRx and the Angular ecosystem, and the `@ngrx/signals` package provides **opt-in** integration with RxJS APIs through the `rxjs-interop` plugin.
+لا يزال RxJS جزءًا رئيسيًا من NgRx ومن منظومة Angular، ويوفّر الـ package `@ngrx/signals` تكاملًا **اختياريًا** مع الـ APIs الخاصة بـ RxJS عبر الـ plugin المسمّى `rxjs-interop`.
 
-## RxMethod
+## RxMethod {#rxmethod}
 
-The `rxMethod` is a standalone factory function designed for managing side effects by utilizing RxJS APIs.
-It takes a chain of RxJS operators as input and returns a reactive method.
-The reactive method can accept a static value, a signal, a computation function, or an observable as an input argument.
-Input can be typed by providing a generic argument to the `rxMethod` function.
+الدالة `rxMethod` هي دالة (function) factory من نوع standalone، صُمّمت لإدارة الـ side effects باستخدام الـ APIs الخاصة بـ RxJS.
+تأخذ سلسلة من الـ operators في RxJS مُدخلًا، وتُرجع دالة تفاعلية (reactive).
+ويمكن لهذه الدالة التفاعلية أن تقبل قيمة ثابتة، أو signal، أو دالة حساب (computation)، أو observable مُدخلًا.
+ويمكن تحديد نوع المُدخل بتمرير generic إلى الدالة `rxMethod`.
 
 <ngrx-code-example>
 
@@ -34,8 +34,8 @@ export class Numbers {
 
 </ngrx-code-example>
 
-Each invocation of the reactive method pushes the input value through the reactive chain.
-When called with a static value, the reactive chain executes once.
+كل استدعاء للدالة التفاعلية يمرّر قيمة المُدخل عبر السلسلة التفاعلية.
+وعند الاستدعاء بقيمة ثابتة، تُنفَّذ السلسلة التفاعلية مرة واحدة.
 
 ```ts
 import { Component } from '@angular/core';
@@ -63,7 +63,7 @@ export class Numbers {
 }
 ```
 
-When a reactive method is called with a signal the reactive chain is executed every time the signal value changes.
+وعند استدعاء الدالة التفاعلية بـ signal، تُنفَّذ السلسلة التفاعلية في كل مرة تتغير فيها قيمة الـ signal.
 
 ```ts
 import { Component, signal } from '@angular/core';
@@ -92,7 +92,7 @@ export class Numbers {
 }
 ```
 
-In addition to providing a signal, it is also possible to provide a computation function and combine multiple signals within it.
+وإلى جانب تمرير signal، يمكن تمرير دالة حساب ودمج عدة signals داخلها.
 
 ```ts
 import { Component, signal } from '@angular/core';
@@ -123,7 +123,7 @@ export class Numbers {
 }
 ```
 
-When a reactive method is called with an observable, the reactive chain is executed every time the observable emits a new value.
+وعند استدعاء الدالة التفاعلية بـ observable، تُنفَّذ السلسلة التفاعلية في كل مرة يُصدر فيها الـ observable قيمة جديدة.
 
 ```ts
 import { Component } from '@angular/core';
@@ -153,13 +153,13 @@ export class Numbers {
 }
 ```
 
-By default, the `rxMethod` needs to be executed within an injection context.
-It's tied to its lifecycle and is automatically cleaned up when the injector is destroyed.
+افتراضيًا، يجب تنفيذ `rxMethod` داخل injection context.
+وهي مرتبطة بدورة حياته (lifecycle)، وتُنظَّف تلقائيًا عند تدمير الـ injector.
 
-### Handling API Calls
+### التعامل مع استدعاءات الـ API {#handling-api-calls}
 
-The `rxMethod` is a great choice for handling API calls in a reactive manner.
-The subsequent example demonstrates how to use `rxMethod` to fetch the book by id whenever the `selectedBookId` signal value changes.
+تُعدّ `rxMethod` خيارًا ممتازًا للتعامل مع استدعاءات الـ API بطريقة تفاعلية.
+يوضح المثال التالي كيفية استخدام `rxMethod` لجلب الكتاب بمعرّفه كلما تغيرت قيمة الـ signal المسمّى `selectedBookId`.
 
 ```ts
 import { Component, inject, signal } from '@angular/core';
@@ -208,17 +208,17 @@ export class BookList {
 
 <ngrx-docs-alert type="inform">
 
-For safe handling of API responses, it is recommended to use the `tapResponse` operator from the `@ngrx/operators` package.
-Learn more about it in the [tapResponse](guide/operators/operators#tapresponse) guide.
+للتعامل الآمن مع استجابات (responses) الـ API، يُوصى باستخدام الـ operator المسمّى `tapResponse` من الـ package `@ngrx/operators`.
+اعرف المزيد عنه في دليل [tapResponse](guide/operators/operators#tapresponse).
 
 </ngrx-docs-alert>
 
-The `rxMethod` function can also be utilized to define reactive methods for SignalStore.
-Further details can be found in the [Reactive Store Methods](guide/signals/signal-store#reactive-store-methods) guide.
+ويمكن أيضًا استخدام الدالة `rxMethod` لتعريف دوال (functions) تفاعلية للـ SignalStore.
+تجد المزيد من التفاصيل في دليل [دوال الـ Store التفاعلية](guide/signals/signal-store#reactive-store-methods).
 
-### Reactive Methods without Arguments
+### دوال تفاعلية بلا وسائط {#reactive-methods-without-arguments}
 
-To create a reactive method without arguments, the `void` type should be specified as a generic argument to the `rxMethod` function.
+لإنشاء دالة تفاعلية بلا وسائط (arguments)، يجب تحديد النوع `void` كـ generic للدالة `rxMethod`.
 
 ```ts
 import { Component, inject, signal } from '@angular/core';
@@ -253,12 +253,12 @@ export class BookList {
 }
 ```
 
-### Reactive Methods and Injector Hierarchies
+### الدوال التفاعلية والتسلسلات الهرمية للـ injectors {#reactive-methods-and-injector-hierarchies}
 
-The cleanup behavior of reactive methods differs when they're created and called across different injector hierarchies.
+يختلف سلوك التنظيف في الدوال (functions) التفاعلية عندما تُنشأ وتُستدعى عبر تسلسلات injector مختلفة.
 
-If the reactive method is called within the descendant injection context, the call will be automatically cleaned up when the descendant injector is destroyed.
-However, when the call is made outside of the descendant injection context, it's necessary to explicitly provide the descendant injector reference to ensure proper cleanup. Otherwise, the cleanup occurs when the ascendant injector where the reactive method is initialized gets destroyed.
+إذا استُدعيت الدالة التفاعلية داخل injection context تابع، يُنظَّف الاستدعاء تلقائيًا عند تدمير الـ injector التابع.
+أما إذا جرى الاستدعاء خارج injection context التابع، فيلزم تمرير مرجع الـ injector التابع صراحةً لضمان التنظيف الصحيح. وإلا فسيحدث التنظيف عند تدمير الـ injector الأعلى الذي هُيّئت فيه الدالة التفاعلية.
 
 ```ts
 import {
@@ -299,13 +299,13 @@ export class Numbers implements OnInit {
 
 <ngrx-docs-alert type="warn">
 
-Calling a reactive method with a signal, a computation function, or an observable outside of an injection context without providing an explicit injector is deprecated. In a future version, this will throw an error. Either call it within an injection context (e.g. in a constructor or field initializer) or pass an injector explicitly via the config parameter.
+استدعاء دالة تفاعلية بـ signal أو بدالة حساب أو بـ observable خارج injection context دون تمرير injector صراحةً أمر مهمل (deprecated). وفي إصدار مستقبلي سيرمي هذا الاستدعاء خطأ. إما أن تستدعيها داخل injection context (مثل الـ constructor أو مُهيّئ الحقل)، وإما أن تمرّر injector صراحةً عبر معامل (parameter) الإعدادات.
 
 </ngrx-docs-alert>
 
-### Manual Cleanup
+### التنظيف اليدوي {#manual-cleanup}
 
-If a reactive method needs to be cleaned up before the injector is destroyed, manual cleanup can be performed by calling the `destroy` method.
+إذا احتاجت دالة (function) تفاعلية إلى التنظيف قبل تدمير الـ injector، يمكن إجراء التنظيف يدويًا باستدعاء `destroy`.
 
 ```ts
 import { Component } from '@angular/core';
@@ -333,8 +333,8 @@ export class Numbers {
 }
 ```
 
-When invoked, the reactive method returns the object with the `destroy` method.
-This allows manual cleanup of a specific call, preserving the activity of other reactive method calls until the corresponding injector is destroyed.
+عند الاستدعاء، تُرجع الدالة التفاعلية كائنًا (object) فيه `destroy`.
+وهذا يتيح تنظيف استدعاء محدد يدويًا، مع بقاء الاستدعاءات الأخرى للدالة التفاعلية نشطة إلى أن يُدمَّر الـ injector المقابل.
 
 ```ts
 import { Component } from '@angular/core';
@@ -362,9 +362,9 @@ export class Numbers {
 }
 ```
 
-### Initialization Outside of Injection Context
+### التهيئة خارج injection context {#initialization-outside-of-injection-context}
 
-Initialization of the reactive method outside an injection context is possible by providing an injector as the second argument to the `rxMethod` function.
+يمكن تهيئة الدالة (function) التفاعلية خارج injection context بتمرير injector وسيطًا (argument) ثانيًا إلى الدالة `rxMethod`.
 
 <ngrx-code-example>
 

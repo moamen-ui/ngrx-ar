@@ -1,13 +1,13 @@
-# Using Store in AngularJS
+# استخدام Store في AngularJS {#using-store-in-angularjs}
 
-If you are working on an AngularJS to Angular conversion, you can use
-`@ngrx/store` to provide global state to your hybrid application.
+إذا كنت تعمل على تحويل تطبيق من AngularJS إلى Angular، يمكنك استخدام
+`@ngrx/store` لتوفير الحالة (state) العامة لتطبيقك الهجين (hybrid).
 
-## Downgrading Store service
+## تخفيض الـ service الخاص بـ Store {#downgrading-store-service}
 
-If you want to **dispatch** an action or **select** some slice of your store
-state, you will need to downgrade the Store service to use it in the AngularJS
-parts of your application.
+إذا أردت عمل **dispatch** لـ action أو **select** لجزء من حالة (state)
+الـ store، فعليك تخفيض (downgrade) الـ service الخاص بـ Store لاستخدامه في أجزاء
+AngularJS من تطبيقك.
 
 <ngrx-code-example header="app.module.js">
 

@@ -1,27 +1,27 @@
-# @ngrx/effects
+# @ngrx/effects {#ngrx-effects}
 
-Effects are an RxJS powered side effect model for [Store](guide/store). Effects use streams to provide [new sources](https://martinfowler.com/eaaDev/EventSourcing.html) of actions to reduce state based on external interactions such as network requests, web socket messages and time-based events.
+الـ Effects نموذج للـ side effects مبني على RxJS لـ [Store](guide/store). تستخدم الـ effects الـ streams لتوفير [مصادر جديدة](https://martinfowler.com/eaaDev/EventSourcing.html) للـ actions، من أجل تحديث الحالة (state) بناءً على تفاعلات خارجية مثل طلبات (requests) الشبكة ورسائل الـ web socket والأحداث (events) المرتبطة بالوقت.
 
-## Introduction
+## مقدمة {#introduction}
 
-In a service-based Angular application, components are responsible for interacting with external resources directly through services. Instead, effects provide a way to interact with those services and isolate them from the components. Effects are where you handle tasks such as fetching data, long-running tasks that produce multiple events, and other external interactions where your components don't need explicit knowledge of these interactions.
+في تطبيق Angular قائم على الـ services، تتولى الـ components التفاعل مع الموارد الخارجية مباشرةً عبر الـ services. أما الـ effects فتوفّر طريقة للتفاعل مع تلك الـ services وعزلها عن الـ components. وفي الـ effects تعالج مهام مثل جلب البيانات، والمهام طويلة الأمد التي تنتج أحداثًا (events) متعددة، وغيرها من التفاعلات الخارجية التي لا تحتاج فيها الـ components إلى معرفة صريحة بها.
 
-## Key Concepts
+## المفاهيم الأساسية {#key-concepts}
 
-- Effects isolate side effects from components, allowing for more _pure_ components that select state and dispatch actions.
-- Effects are long-running services that listen to an observable of _every_ action dispatched from the [Store](guide/store).
-- Effects filter those actions based on the type of action they are interested in. This is done by using an operator.
-- Effects perform tasks, which are synchronous or asynchronous and return a new action.
+- تعزل الـ effects الـ side effects عن الـ components، فتصبح الـ components _نقية_ أكثر، تكتفي باختيار الحالة (state) وعمل dispatch للـ actions.
+- الـ effects هي services طويلة الأمد تستمع إلى observable يضم _كل_ action يُعمل له dispatch من [Store](guide/store).
+- ترشّح الـ effects هذه الـ actions بحسب نوع الـ action الذي تهتم به، وذلك باستخدام operator.
+- تنفّذ الـ effects مهامّ متزامنة (synchronous) أو غير متزامنة (asynchronous)، وتُرجع action جديدًا.
 
-## Installation
+## التثبيت {#installation}
 
-Detailed installation instructions can be found on the [Installation](guide/effects/install) page.
+يمكنك العثور على تعليمات التثبيت التفصيلية في صفحة [التثبيت](guide/effects/install).
 
-## Comparison with Component-Based Side Effects
+## المقارنة مع الـ side effects القائمة على الـ components {#comparison-with-component-based-side-effects}
 
-In a service-based application, your components interact with data through many different services that expose data through properties and methods. These services may depend on other services that manage other sets of data. Your components consume these services to perform tasks, giving your components many responsibilities.
+في تطبيق قائم على الـ services، تتعامل الـ components مع البيانات عبر services كثيرة مختلفة تعرض البيانات من خلال خصائص (properties) ودوال. وقد تعتمد هذه الـ services على services أخرى تدير مجموعات أخرى من البيانات. وتستهلك الـ components هذه الـ services لتنفيذ المهام، فتتحمل الـ components مسؤوليات كثيرة.
 
-Imagine that your application manages movies. Here is a component that fetches and displays a list of movies.
+تخيّل أن تطبيقك يدير أفلامًا. إليك component يجلب قائمة من الأفلام ويعرضها.
 
 <ngrx-code-example header="movies-page.component.ts">
 
@@ -51,7 +51,7 @@ export class MoviesPageComponent implements OnInit {
 
 </ngrx-code-example>
 
-You also have the corresponding service that handles the fetching of movies.
+ولديك أيضًا الـ service المقابل الذي يتولى جلب الأفلام.
 
 <ngrx-code-example header="movies.service.ts">
 
@@ -74,15 +74,15 @@ export class MoviesService {
 
 </ngrx-code-example>
 
-The component has multiple responsibilities:
+للـ component مسؤوليات متعددة:
 
-- Managing the _state_ of the movies.
-- Using the service to perform a _side effect_, reaching out to an external API to fetch the movies.
-- Changing the _state_ of the movies within the component.
+- إدارة _حالة_ (state) الأفلام.
+- استخدام الـ service لتنفيذ _side effect_، أي الوصول إلى API خارجي لجلب الأفلام.
+- تغيير _حالة_ الأفلام داخل الـ component.
 
-`Effects` when used along with `Store`, decrease the responsibility of the component. In a larger application, this becomes more important because you have multiple sources of data, with multiple services required to fetch those pieces of data, and services potentially relying on other services.
+حين تُستخدم `Effects` مع `Store`، تقل مسؤولية الـ component. ويزداد ذلك أهمية في التطبيقات الأكبر، لأن لديك عدة مصادر للبيانات، وعدة services لازمة لجلب هذه البيانات، وقد تعتمد services على services أخرى.
 
-Effects handle external data and interactions, allowing your services to be less stateful and only perform tasks related to external interactions. Next, refactor the component to put the shared movie data in the `Store`. Effects handle the fetching of movie data.
+تعالج الـ effects البيانات والتفاعلات الخارجية، فتصبح الـ services أقل احتفاظًا بالحالة، وتقتصر على المهام المتعلقة بالتفاعلات الخارجية. لنعد الآن كتابة الـ component بحيث توضع بيانات الأفلام المشتركة في `Store`، وتتولى الـ effects جلب بيانات الأفلام.
 
 <ngrx-code-example header="movies-page.component.ts">
 
@@ -110,27 +110,27 @@ export class MoviesPageComponent implements OnInit {
 
 </ngrx-code-example>
 
-The movies are still fetched through the `MoviesService`, but the component is no longer concerned with how the movies are fetched and loaded. It's only responsible for declaring its _intent_ to load movies and using selectors to access movie list data. Effects are where the asynchronous activity of fetching movies happens. Your component becomes easier to test and less responsible for the data it needs.
+ما زالت الأفلام تُجلب عبر `MoviesService`، لكن الـ component لم يعد معنيًا بكيفية جلب الأفلام وتحميلها. فمسؤوليته تقتصر على التصريح بـ _نيّته_ في تحميل الأفلام، واستخدام الـ selectors للوصول إلى بيانات قائمة الأفلام. أما النشاط غير المتزامن (asynchronous) لجلب الأفلام فيحدث في الـ effects. وهكذا يصبح الـ component أسهل في الاختبار وأقل مسؤولية عن البيانات التي يحتاج إليها.
 
-## Writing Effects
+## كتابة الـ effects {#writing-effects}
 
-To isolate side effects from your component, you can create NgRx effects to listen for events and perform tasks.
+لعزل الـ side effects عن الـ component، يمكنك إنشاء NgRx effects تستمع إلى الأحداث (events) وتنفّذ المهام.
 
-Effects are injectable service classes with distinct parts:
+الـ effects أصناف (classes) من نوع service قابلة للحقن (injectable)، وتتكون من أجزاء مميزة:
 
-- An injectable `Actions` service that provides an observable stream of _each_ action dispatched _after_ the latest state has been reduced.
-- Metadata is attached to the observable streams using the `createEffect` function. The metadata is used to register the streams that are subscribed to the store. Any action returned from the effect stream is then dispatched back to the `Store`.
-- Actions are filtered using a pipeable [`ofType` operator](guide/effects/operators#oftype). The `ofType` operator takes one or more action types as arguments to filter on which actions to act upon.
-- Effects are subscribed to the `Store` observable.
-- Services are injected into effects to interact with external APIs and handle streams.
+- service قابل للحقن اسمه `Actions` يوفّر observable stream لـ _كل_ action يُعمل له dispatch _بعد_ أن تُحدَّث الحالة (state) بواسطة الـ reducers.
+- تُرفق الـ metadata بالـ observable streams باستخدام الدالة `createEffect`. وتُستخدم الـ metadata لتسجيل الـ streams التي يُعمل لها subscribe في الـ store. ثم يُعمل dispatch في `Store` لأي action يُرجعه الـ effect stream.
+- تُرشَّح الـ actions باستخدام [الـ operator `ofType`](guide/effects/operators#oftype) المخصص للاستخدام داخل الـ pipe. ويأخذ `ofType` نوعًا واحدًا أو أكثر من أنواع الـ actions وسائطَ (arguments) لتحديد الـ actions التي سيتصرف بناءً عليها.
+- يُعمل subscribe للـ effects في الـ observable الخاص بـ `Store`.
+- تُحقن الـ services في الـ effects للتفاعل مع الـ APIs الخارجية والتعامل مع الـ streams.
 
 <ngrx-docs-alert type="help">
 
-**Note:** Since NgRx v15.2, classes are not required to create effects. Learn more about functional effects [here](#functional-effects).
+**ملاحظة:** منذ NgRx v15.2 لم تعد الأصناف لازمة لإنشاء الـ effects. اطّلع على المزيد عن الـ functional effects [هنا](#functional-effects).
 
 </ngrx-docs-alert>
 
-To show how you handle loading movies from the example above, let's look at `MoviesEffects`.
+لنرَ `MoviesEffects` لنوضح كيف تعالج تحميل الأفلام في المثال أعلاه.
 
 <ngrx-code-example header="movies.effects.ts">
 
@@ -165,17 +165,17 @@ export class MoviesEffects {
 
 </ngrx-code-example>
 
-The `loadMovies$` effect is listening for all dispatched actions through the `Actions` stream, but is only interested in the `[Movies Page] Load Movies` event using the `ofType` operator. The stream of actions is then flattened and mapped into a new observable using the `exhaustMap` operator. The `MoviesService#getAll()` method returns an observable that maps the movies to a new action on success, and currently returns an empty observable if an error occurs. The action is dispatched to the `Store` where it can be handled by reducers when a state change is needed. It's also important to [handle errors](#handling-errors) when dealing with observable streams so that the effects continue running.
+يستمع الـ effect المسمى `loadMovies$` إلى كل الـ actions التي يُعمل لها dispatch عبر الـ stream المسمى `Actions`، لكنه لا يهتم إلا بالحدث `[Movies Page] Load Movies` باستخدام الـ operator `ofType`. ثم يُسطَّح الـ stream الخاص بالـ actions ويُحوَّل إلى observable جديد باستخدام الـ operator `exhaustMap`. وتُرجع `MoviesService#getAll()` observable يحوّل الأفلام إلى action جديد عند النجاح، ويُرجع حاليًا observable فارغًا عند حدوث خطأ. ثم يُعمل dispatch للـ action في `Store`، حيث يمكن للـ reducers معالجته عند الحاجة إلى تغيير الحالة. ومن المهم أيضًا [معالجة الأخطاء](#handling-errors) عند التعامل مع الـ observable streams حتى تواصل الـ effects عملها.
 
 <ngrx-docs-alert type="inform">
 
-**Note:** Event streams are not limited to dispatched actions, but can be _any_ observable that produces new actions, such as observables from the Angular Router, observables created from browser events, and other observable streams.
+**ملاحظة:** لا تقتصر الـ event streams على الـ actions التي يُعمل لها dispatch، بل يمكن أن تكون _أي_ observable ينتج actions جديدة، مثل الـ observables القادمة من Angular Router، والـ observables المنشأة من أحداث المتصفح، وغيرها من الـ observable streams.
 
 </ngrx-docs-alert>
 
-## Handling Errors
+## معالجة الأخطاء {#handling-errors}
 
-Effects are built on top of observable streams provided by RxJS. Effects are listeners of observable streams that continue until an error or completion occurs. In order for effects to continue running in the event of an error in the observable, or completion of the observable stream, they must be nested within a "flattening" operator, such as `mergeMap`, `concatMap`, `exhaustMap`, and `switchMap`. The example below shows the `loadMovies$` effect handling errors when fetching movies.
+الـ effects مبنية على observable streams توفّرها RxJS. وهي مستمعات (listeners) إلى observable streams تستمر إلى أن يحدث خطأ أو اكتمال. ولكي تواصل الـ effects عملها عند حدوث خطأ في الـ observable أو اكتمال الـ observable stream، يجب أن تكون متداخلة (nested) داخل operator من نوع "التسطيح" (flattening)، مثل `mergeMap` و`concatMap` و`exhaustMap` و`switchMap`. يوضح المثال التالي كيف يعالج الـ effect المسمى `loadMovies$` الأخطاء عند جلب الأفلام.
 
 <ngrx-code-example header="movies.effects.ts">
 
@@ -212,13 +212,13 @@ export class MoviesEffects {
 
 </ngrx-code-example>
 
-The `loadMovies$` effect returns a new observable in case an error occurs while fetching movies. The inner observable handles any errors or completions and returns a new observable so that the outer stream does not die. You still use the `catchError` operator to handle error events, but return an observable of a new action that is dispatched to the `Store`.
+يُرجع الـ effect المسمى `loadMovies$` observable جديدًا في حال حدوث خطأ أثناء جلب الأفلام. ويعالج الـ observable الداخلي أي أخطاء أو اكتمال، ويُرجع observable جديدًا حتى لا يموت الـ stream الخارجي. وما زلت تستخدم الـ operator `catchError` لمعالجة أحداث (events) الخطأ، لكنك تُرجع observable لـ action جديد يُعمل له dispatch إلى `Store`.
 
-## Functional Effects
+## الـ functional effects {#functional-effects}
 
-Functional effects are also created by using the `createEffect` function. They provide the ability to create effects outside the effect classes.
+تُنشأ الـ functional effects أيضًا باستخدام الدالة `createEffect`. وهي تتيح إنشاء effects خارج أصناف (classes) الـ effects.
 
-To create a functional effect, add the `functional: true` flag to the effect config. Then, to inject services into the effect, use the [`inject` function](https://angular.dev/api/core/inject).
+لإنشاء functional effect، أضف الخيار `functional: true` إلى إعدادات الـ effect. ثم استخدم [الدالة `inject`](https://angular.dev/api/core/inject) لحقن الـ services في الـ effect.
 
 <ngrx-code-example header="actors.effects.ts">
 
@@ -272,20 +272,20 @@ export const displayErrorAlert = createEffect(
 
 <ngrx-docs-alert type="inform">
 
-It's recommended to inject all dependencies as effect function arguments for easier testing. However, it's also possible to inject dependencies in the effect function body. In that case, the [`inject` function](https://angular.dev/api/core/inject) must be called within the synchronous context.
+يُنصح بحقن كل الـ dependencies وسائطَ (arguments) لدالة (function) الـ effect لتسهيل الاختبار. لكن يمكن أيضًا حقن الـ dependencies داخل جسم دالة الـ effect. وفي هذه الحالة يجب استدعاء [الدالة `inject`](https://angular.dev/api/core/inject) داخل سياق متزامن (synchronous).
 
 </ngrx-docs-alert>
 
-## Registering Effects
+## تسجيل الـ effects {#registering-effects}
 
-Effect classes and functional effects are registered using the `provideEffects` method.
+تُسجَّل أصناف (classes) الـ effects والـ functional effects باستخدام الدالة `provideEffects`.
 
-At the root level, effects are registered in the `providers` array of the application configuration.
+على مستوى الـ root، تُسجَّل الـ effects في المصفوفة (array) `providers` الخاصة بإعدادات التطبيق.
 
 <ngrx-docs-alert type="inform">
 
-Effects start running **immediately** after instantiation to ensure they are listening for all relevant actions as soon as possible.
-Services used in root-level effects are **not** recommended to be used with services that are used with the `APP_INITIALIZER` token.
+تبدأ الـ effects عملها **فور** إنشاء نسختها، لتضمن أنها تستمع إلى كل الـ actions ذات الصلة في أبكر وقت ممكن.
+ويُنصح **بعدم** استخدام الـ services المستخدمة في الـ effects على مستوى الـ root مع الـ services المستخدمة مع الـ token المسمى `APP_INITIALIZER`.
 
 </ngrx-docs-alert>
 
@@ -310,12 +310,12 @@ bootstrapApplication(AppComponent, {
 
 </ngrx-code-example>
 
-Feature-level effects are registered in the `providers` array of the route config.
-The same `provideEffects()` method is used to register effects for a feature.
+تُسجَّل الـ effects على مستوى الـ feature في المصفوفة `providers` الخاصة بإعدادات الـ route.
+وتُستخدم الدالة `provideEffects()` نفسها لتسجيل الـ effects الخاصة بـ feature.
 
 <ngrx-docs-alert type="inform">
 
-Registering an effects class multiple times (for example in different lazy loaded features) does not cause the effects to run multiple times.
+لا يؤدي تسجيل صنف effects أكثر من مرة (مثلًا في features مختلفة محمّلة بطريقة lazy) إلى تشغيل الـ effects أكثر من مرة.
 
 </ngrx-docs-alert>
 
@@ -338,9 +338,9 @@ export const routes: Route[] = [
 
 </ngrx-code-example>
 
-### Alternative Way of Registering Effects
+### طريقة بديلة لتسجيل الـ effects {#alternative-way-of-registering-effects}
 
-You can provide root-/feature-level effects with the provider `USER_PROVIDED_EFFECTS`.
+يمكنك توفير الـ effects على مستوى الـ root أو الـ feature باستخدام الـ provider المسمى `USER_PROVIDED_EFFECTS`.
 
 <ngrx-code-example>
 
@@ -357,11 +357,11 @@ providers: [
 
 </ngrx-code-example>
 
-## Incorporating State
+## الاستعانة بالحالة {#incorporating-state}
 
-If additional metadata is needed to perform an effect besides the initiating action's `type`, we should rely on passed metadata from an action creator's `props` method.
+إذا احتاج تنفيذ الـ effect إلى metadata إضافية غير `type` الخاص بالـ action الذي بدأه، فعلينا الاعتماد على الـ metadata الممرَّرة من الدالة `props` الخاصة بالـ action creator.
 
-Let's look at an example of an action initiating a login request using an effect with additional passed metadata:
+لنرَ مثالًا على action يبدأ طلب (request) تسجيل الدخول عبر effect مع metadata إضافية ممرَّرة:
 
 <ngrx-code-example header="login-page.actions.ts">
 
@@ -411,11 +411,11 @@ export class AuthEffects {
 
 </ngrx-code-example>
 
-The `login` action has additional `credentials` metadata which is passed to a service to log the specific user into the application.
+للـ action المسمى `login` metadata إضافية هي `credentials`، تُمرَّر إلى service لتسجيل دخول المستخدم المعني إلى التطبيق.
 
-However, there may be cases when the required metadata is only accessible from state. When state is needed, the RxJS `withLatestFrom` or the @ngrx/operators `concatLatestFrom` operators can be used to provide it.
+لكن قد توجد حالات لا تتوفر فيها الـ metadata المطلوبة إلا من الحالة (state). وعند الحاجة إليها من الحالة، يمكن استخدام الـ operator المسمى `withLatestFrom` من RxJS أو `concatLatestFrom` من @ngrx/operators لتوفيرها.
 
-The example below shows the `addBookToCollectionSuccess$` effect displaying a different alert depending on the number of books in the collection state.
+يوضح المثال التالي الـ effect المسمى `addBookToCollectionSuccess$` وهو يعرض تنبيهًا مختلفًا بحسب عدد الكتب في حالة المجموعة (collection).
 
 <ngrx-code-example header="collection.effects.ts">
 
@@ -460,17 +460,17 @@ export class CollectionEffects {
 
 <ngrx-docs-alert type="inform">
 
-For performance reasons, use a flattening operator like `concatLatestFrom` to prevent the selector from firing until the correct action is dispatched.
+لأسباب تتعلق بالأداء، استخدم operator من نوع التسطيح مثل `concatLatestFrom` لمنع تشغيل الـ selector إلى أن يُعمل dispatch للـ action الصحيح.
 
 </ngrx-docs-alert>
 
-To learn about testing effects that incorporate state, see the [Effects that use State](guide/effects/testing#effect-that-uses-state) section in the testing guide.
+لمعرفة كيفية اختبار الـ effects التي تستعين بالحالة، انظر قسم [effect يستخدم الحالة](guide/effects/testing#effect-that-uses-state) في دليل الاختبار.
 
-## Using Other Observable Sources for Effects
+## استخدام مصادر observable أخرى للـ effects {#using-other-observable-sources-for-effects}
 
-Because effects are merely consumers of observables, they can be used without actions and the `ofType` operator. This is useful for effects that don't need to listen to some specific actions, but rather to some other observable source.
+بما أن الـ effects مجرد مستهلكة لـ observables، فيمكن استخدامها دون actions ودون الـ operator `ofType`. ويفيد هذا في الـ effects التي لا تحتاج إلى الاستماع إلى actions محددة، بل إلى مصدر observable آخر.
 
-For example, imagine we want to track click events and send that data to our monitoring server. This can be done by creating an effect that listens to the `document` `click` event and emits the event data to our server.
+فمثلًا، لنفترض أننا نريد تتبع أحداث (events) النقر وإرسال هذه البيانات إلى خادم (server) المراقبة لدينا. يمكن ذلك بإنشاء effect يستمع إلى الحدث `click` على `document` ويرسل بيانات الحدث إلى الخادم.
 
 <ngrx-code-example header="user-activity.effects.ts">
 
@@ -503,6 +503,6 @@ export class UserActivityEffects {
 
 <ngrx-docs-alert type="help">
 
-An example of the `@ngrx/effects` in module-based applications is available at the [following link](https://v17.ngrx.io/guide/effects).
+يتوفر مثال على `@ngrx/effects` في التطبيقات المبنية على الـ modules عبر [الرابط التالي](https://v17.ngrx.io/guide/effects).
 
 </ngrx-docs-alert>

@@ -1,14 +1,14 @@
-# Linked State
+# الحالة المرتبطة {#linked-state}
 
-The `withLinkedState` feature enables the creation of state slices that depend on other signals.
-This feature accepts a factory function as an input argument, which is executed within the injection context.
-The factory should return a dictionary containing linked state slices, defined as either computation functions or `WritableSignal` instances.
-These linked state slices become an integral part of the SignalStore's state and are treated the same as regular state slices - `DeepSignal`s are created for each of them, and they can be updated using `patchState`.
+تتيح الميزة `withLinkedState` إنشاء state slices تعتمد على signals أخرى.
+تقبل هذه الميزة دالة (function) factory وسيطًا (argument)، وتُنفَّذ داخل الـ injection context.
+ينبغي أن تُرجع الـ factory كائنًا (object) يحتوي على الـ state slices المرتبطة، وتُعرَّف كل منها إما دالة حساب (computation) وإما نسخة `WritableSignal`.
+تصبح هذه الـ state slices المرتبطة جزءًا أصيلًا من حالة (state) SignalStore، وتُعامل كالـ state slices العادية: يُنشأ `DeepSignal` لكل منها، ويمكن تحديثها بالدالة `patchState`.
 
-## Implicit Linking
+## الربط الضمني {#implicit-linking}
 
-When a computation function is provided, the SignalStore wraps it in a `linkedSignal()`.
-As a result, the linked state slice is updated automatically whenever any of its dependent signals change.
+عند تمرير دالة (function) حساب، يغلّفها SignalStore في `linkedSignal()`.
+ونتيجة لذلك، تُحدَّث الـ state slice المرتبطة تلقائيًا كلما تغيّرت أي signal تعتمد عليها.
 
 <ngrx-code-tabs>
 
@@ -69,11 +69,11 @@ export class OptionList {
 
 </ngrx-code-tabs>
 
-## Explicit Linking
+## الربط الصريح {#explicit-linking}
 
-The `withLinkedState` feature also supports providing `WritableSignal` instances as linked state slices.
-This can include signals created using `linkedSignal()` with `source` and `computation` options, as well as any other `WritableSignal` instances.
-In both cases, the SignalStore and the original signal remain fully synchronized - updating one immediately reflects in the other.
+تدعم الميزة `withLinkedState` أيضًا تمرير نسخ `WritableSignal` على أنها state slices مرتبطة.
+ويشمل ذلك الـ signals المنشأة بالدالة `linkedSignal()` مع الخيارين `source` و`computation`، وأي نسخة `WritableSignal` أخرى.
+وفي الحالتين يبقى SignalStore والـ signal الأصلي متزامنين تمامًا: فأي تحديث لأحدهما ينعكس فورًا على الآخر.
 
 <ngrx-code-example header="options-store.ts">
 

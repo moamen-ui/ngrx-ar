@@ -1,31 +1,31 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> is the new default.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
-The NgRx team recommends using the `@ngrx/signals` library for local state management in Angular.
-While ComponentStore remains supported, we encourage using `@ngrx/signals` for new projects and considering migration for existing ones.
+يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
+ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
-# Lifecycle
+# دورة الحياة {#lifecycle}
 
-NgRx ComponentStore comes with lifecycle hooks and observables for performing tasks after the ComponentStore is initially instantiated, after the initial state is first set, and when the ComponentStore is destroyed. You can use these lifecycle hooks to set up long-running effects, wire up additional logic, and other tasks outside the constructor of the ComponentStore.
+يأتي NgRx ComponentStore مع lifecycle hooks وobservables لتنفيذ مهام بعد إنشاء الـ ComponentStore لأول مرة، وبعد ضبط الحالة الابتدائية (initial state) لأول مرة، وعند تدمير الـ ComponentStore. يمكنك استخدام هذه الـ hooks لإعداد effects طويلة التشغيل، وربط منطق إضافي، وتنفيذ مهام أخرى خارج الـ constructor الخاص بالـ ComponentStore.
 
-## Setup
+## الإعداد {#setup}
 
-Both lifecycle hooks are enabled by providing the ComponentStore through the `provideComponentStore()` function. This function registers the ComponentStore as a provider, sets up a factory provider to instantiate the ComponentStore instance, and calls the implemented lifecycle hooks.
+يُفعَّل كلا الـ hooks بتوفير الـ ComponentStore عبر الدالة (function) `provideComponentStore()`. تسجّل هذه الدالة الـ ComponentStore كـ provider، وتُعدّ factory provider لإنشاء نسخة من الـ ComponentStore، ثم تستدعي الـ hooks التي نُفّذت.
 
-Currently, Angular provides initializer tokens in a few areas. The `APP_INITIALIZER` and `BOOTSTRAP_INITIALIZER` for application/bootstrap init logic, and the `ENVIRONMENT_INITIALIZER` for environment injector init logic. The `provideComponentStore()` mimics this behavior to run the lifecycle hooks. The function is required because there aren't any provided tokens at the component level injector to allow initialization tasks.
+يوفّر Angular حاليًا tokens للتهيئة في عدة مواضع: `APP_INITIALIZER` و`BOOTSTRAP_INITIALIZER` لمنطق التهيئة على مستوى التطبيق/الـ bootstrap، و`ENVIRONMENT_INITIALIZER` لمنطق التهيئة على مستوى الـ environment injector. وتحاكي `provideComponentStore()` هذا السلوك لتشغيل الـ lifecycle hooks. والدالة مطلوبة لأنه لا توجد tokens مُوفَّرة على مستوى الـ injector الخاص بالـ component تتيح تنفيذ مهام التهيئة.
 
 <ngrx-docs-alert type="inform">
 
-**Note:** If you implement the lifecycle hooks in the ComponentStore, and register it with `providers` without using `provideComponentStore()`, in development mode, a warning is logged to the browser console.
+**ملاحظة:** إذا نفّذت الـ lifecycle hooks في الـ ComponentStore وسجّلته في `providers` دون استخدام `provideComponentStore()`، فسيُسجَّل تحذير في الـ console الخاص بالمتصفح في بيئة التطوير.
 
 </ngrx-docs-alert>
 
-## OnStoreInit
+## OnStoreInit {#onstoreinit}
 
-The `OnStoreInit` interface is used to implement the `ngrxOnStoreInit` method in the ComponentStore class. This lifecycle method is called immediately after the ComponentStore class is instantiated.
+تُستخدم الواجهة (interface) `OnStoreInit` لتنفيذ `ngrxOnStoreInit` في صنف (class) الـ ComponentStore. ويُستدعى `ngrxOnStoreInit` مباشرةً بعد إنشاء نسخة من هذا الصنف.
 
 <ngrx-code-example header="books.store.ts">
 
@@ -69,11 +69,11 @@ export class BooksPageComponent {
 
 </ngrx-code-example>
 
-## OnStateInit
+## OnStateInit {#onstateinit}
 
-The `OnStateInit` interface is used to implement the `ngrxOnStateInit` method in the ComponentStore class. This lifecycle method is called **only once** after the ComponentStore state is initially set. ComponentStore supports eager and lazy initialization of state, and the lifecycle hook is called appropriately in either scenario.
+تُستخدم الواجهة (interface) `OnStateInit` لتنفيذ `ngrxOnStateInit` في صنف (class) الـ ComponentStore. ويُستدعى `ngrxOnStateInit` **مرة واحدة فقط** بعد ضبط الحالة (state) في الـ ComponentStore لأول مرة. يدعم الـ ComponentStore تهيئة الحالة بشكل eager وبشكل lazy، ويُستدعى الـ hook بالطريقة المناسبة في الحالتين.
 
-### Eager State Init
+### التهيئة eager للحالة {#eager-state-init}
 
 <ngrx-code-example header="books.store.ts">
 
@@ -118,7 +118,7 @@ export class BooksPageComponent {
 
 </ngrx-code-example>
 
-### Lazy State Init
+### التهيئة lazy للحالة {#lazy-state-init}
 
 <ngrx-code-example header="books.store.ts">
 
@@ -167,15 +167,15 @@ export class BooksPageComponent implements OnInit {
 
 </ngrx-code-example>
 
-## OnDestroy
+## OnDestroy {#ondestroy}
 
-ComponentStore also implements the `OnDestroy` interface from `@angular/core` to complete any internally created observables.
+ينفّذ الـ ComponentStore أيضًا الواجهة `OnDestroy` من `@angular/core` لإكمال أي observables أنشأها داخليًا.
 
-It also exposes a `destroy$` property on the ComponentStore class that can be used instead of manually creating a `Subject` to unsubscribe from any observables created in the component.
+كما يوفّر الخاصية (property) `destroy$` في صنف (class) الـ ComponentStore، ويمكن استخدامها بدلًا من إنشاء `Subject` يدويًا لإلغاء الـ subscription في أي observables أُنشئت في الـ component.
 
 <ngrx-docs-alert type="inform">
 
-**Note:** If you override the `ngOnDestroy` method in your component store, you need to call `super.ngOnDestroy()`. Otherwise a memory leak may occur.
+**ملاحظة:** إذا أعدت تعريف `ngOnDestroy` في الـ component store لديك، فعليك استدعاء `super.ngOnDestroy()`، وإلا فقد يحدث تسرّب في الذاكرة.
 
 </ngrx-docs-alert>
 
@@ -222,4 +222,4 @@ export class BooksPageComponent implements OnInit {
 
 </ngrx-code-example>
 
-The `provideComponentStore()` function is not required to listen to the `destroy$` property on the ComponentStore.
+لا تُشترط الدالة `provideComponentStore()` للاستماع إلى الخاصية `destroy$` في الـ ComponentStore.

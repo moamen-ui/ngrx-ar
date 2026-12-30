@@ -1,8 +1,8 @@
-# Using Dependency Injection
+# استخدام الـ Dependency Injection {#using-dependency-injection}
 
-## Injecting Reducers
+## حقن الـ Reducers {#injecting-reducers}
 
-To inject the root reducers into your application, use an `InjectionToken` and a `Provider` to register the reducers through dependency injection.
+لحقن الـ root reducers في تطبيقك، استخدم `InjectionToken` و`Provider` لتسجيل الـ reducers عبر الـ dependency injection.
 
 <ngrx-code-example header="app.module.ts">
 
@@ -31,7 +31,7 @@ export class AppModule {}
 
 </ngrx-code-example>
 
-Reducers are also injected when composing state through feature modules.
+وتُحقن الـ reducers أيضًا عند تركيب الحالة (state) عبر الـ feature modules.
 
 <ngrx-code-example header="feature.module.ts">
 
@@ -69,10 +69,10 @@ export class FeatureModule {}
 
 </ngrx-code-example>
 
-## Injecting Meta-Reducers
+## حقن الـ Meta-Reducers {#injecting-meta-reducers}
 
-To inject 'middleware' meta reducers, use the `META_REDUCERS` injection token exported in
-the Store API and a `Provider` to register the meta reducers through dependency
+لحقن الـ meta reducers من نوع 'middleware'، استخدم الـ injection token المسمى `META_REDUCERS` المُصدَّر في
+الـ Store API و`Provider` لتسجيل الـ meta reducers عبر الـ dependency
 injection.
 
 <ngrx-code-example header="app.module.ts">
@@ -111,17 +111,17 @@ export class AppModule {}
 
 <ngrx-docs-alert type="inform">
 
-Careful attention should be called to the use of the `multi`
-property in the provider here for `META_REDUCERS`. As this injection token may be utilized
-by many libraries concurrently, specifying `multi: true` is critical to ensuring that all
-library meta reducers are applied to any project that consumes multiple NgRx libraries with
-registered meta reducers.
+يجب الانتباه جيدًا إلى استخدام الخاصية (property) `multi`
+في الـ provider هنا للـ `META_REDUCERS`. فبما أن هذا الـ injection token قد تستخدمه
+مكتبات كثيرة في الوقت نفسه، فإن تحديد `multi: true` أمر حاسم لضمان تطبيق كل
+الـ meta reducers الخاصة بالمكتبات على أي مشروع يستهلك عدة مكتبات من NgRx
+لها meta reducers مسجّلة.
 
 </ngrx-docs-alert>
 
-## Injecting Feature Config
+## حقن إعدادات الـ Feature {#injecting-feature-config}
 
-To inject the feature store configuration into your module, use an `InjectionToken` and a `Provider` to register the feature config object through dependency injection.
+لحقن إعدادات الـ feature store في الـ module لديك، استخدم `InjectionToken` و`Provider` لتسجيل كائن (object) إعدادات الـ feature عبر الـ dependency injection.
 
 <ngrx-code-example header="feature.module.ts">
 

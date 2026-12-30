@@ -1,11 +1,11 @@
-# Lifecycle Hooks
+# الـ lifecycle hooks {#lifecycle-hooks}
 
-The `@ngrx/signals` package provides the `withHooks` feature for incorporating lifecycle hooks into a SignalStore.
-This feature enables performing additional logic when the store is initialized or destroyed.
+توفّر الـ package `@ngrx/signals` الميزة `withHooks` لإضافة الـ lifecycle hooks إلى SignalStore.
+وتتيح هذه الميزة تنفيذ منطق إضافي عند تهيئة الـ store أو إتلافه.
 
-The `withHooks` feature has two signatures.
-The first signature expects an object with `onInit` and/or `onDestroy` methods.
-Both methods receive the store instance as input arguments.
+للميزة `withHooks` صيغتان.
+تتوقع الصيغة الأولى كائنًا (object) فيه الدالتان `onInit` و/أو `onDestroy`.
+وتستقبل كلتا الدالتين نسخة الـ store وسيطًا (argument).
 
 <ngrx-code-example header="counter-store.ts">
 
@@ -45,11 +45,11 @@ export const CounterStore = signalStore(
 
 </ngrx-code-example>
 
-The `onInit` hook is executed within the injection context, enabling the injection of dependencies or the utilization of functions that must be invoked within the injection context, such as `takeUntilDestroyed`.
+يُنفَّذ الـ hook المسمى `onInit` داخل الـ injection context، ما يتيح حقن الـ dependencies أو استخدام الدوال (functions) التي يجب استدعاؤها داخل الـ injection context، مثل `takeUntilDestroyed`.
 
-If there is a need to share code between lifecycle hooks or use injected dependencies within the `onDestroy` hook, the second signature can be utilized.
-Similar to the `withMethods` and `withComputed` features, the second signature of the `withHooks` feature expects a factory function.
-This function receives a store instance as an input argument, returns an object with `onInit` and/or `onDestroy` methods, and is executed within the injection context.
+إذا احتجت إلى مشاركة الشيفرة بين الـ lifecycle hooks، أو إلى استخدام الـ dependencies المحقونة داخل الـ hook المسمى `onDestroy`، فاستخدم الصيغة الثانية.
+وكما في الميزتين `withMethods` و`withComputed`، تتوقع الصيغة الثانية من `withHooks` دالة factory.
+تستقبل هذه الدالة نسخة الـ store وسيطًا، وتُرجع كائنًا فيه الدالتان `onInit` و/أو `onDestroy`، وتُنفَّذ داخل الـ injection context.
 
 <ngrx-code-example header="counter-store.ts">
 

@@ -1,17 +1,17 @@
-# Testing
+# الاختبار {#testing}
 
-### Using a Mock Store
+### استخدام Mock Store {#using-a-mock-store}
 
-The `provideMockStore()` function registers providers that allow you to mock out the `Store` for testing functionality that has a dependency on `Store` without setting up reducers.
-You can write tests validating behaviors corresponding to the specific state snapshot easily.
+تسجّل الدالة (function) `provideMockStore()` providers تتيح لك عمل mock للـ `Store` عند اختبار وظائف لها dependency على `Store` دون إعداد reducers.
+ويمكنك بسهولة كتابة اختبارات تتحقق من السلوك المقابل للقطة (snapshot) معينة من الحالة (state).
 
 <ngrx-docs-alert type="help">
 
-**Note:** All dispatched actions don't affect the state, but you can see them in the `scannedActions$` stream.
+**ملاحظة:** كل الـ actions التي يُعمل لها dispatch لا تؤثر في الحالة، لكن يمكنك رؤيتها في الـ stream المسمى `scannedActions$`.
 
 </ngrx-docs-alert>
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="auth.guard.spec.ts">
 
@@ -66,15 +66,15 @@ describe('Auth Guard', () => {
 
 </ngrx-code-example>
 
-### Using Mock Selectors
+### استخدام Mock Selectors {#using-mock-selectors}
 
-`MockStore` also provides the ability to mock individual selectors to return a passed value using the `overrideSelector()` method. When the selector is invoked by the `select` method, the returned value is overridden by the passed value, regardless of the current state in the store.
+يتيح `MockStore` أيضًا عمل mock لـ selectors منفردة بحيث تُرجع قيمة تمررها، وذلك باستدعاء `overrideSelector()`. فعندما يستدعي `select` الـ selector، تُستبدل القيمة المُرجَعة بالقيمة التي مرّرتها، أيًّا كانت الحالة (state) الحالية في الـ store.
 
-`overrideSelector()` returns a `MemoizedSelector`. To update the mock selector to return a different value, use the `MemoizedSelector`'s `setResult()` method. Updating a selector's mock value will not cause it to emit automatically. To trigger an emission from all selectors, use the `MockStore.refreshState()` method after updating the desired selectors.
+تُرجع `overrideSelector()` كائنًا (object) من النوع `MemoizedSelector`. ولتحديث الـ mock selector بحيث يُرجع قيمة مختلفة، استخدم الدالة `setResult()` الخاصة بالـ `MemoizedSelector`. وتحديث قيمة الـ mock لـ selector لا يجعله يصدر قيمة تلقائيًا. ولجعل كل الـ selectors تصدر قيمة من جديد استدعِ `MockStore.refreshState()` بعد تحديث الـ selectors المطلوبة.
 
-`overrideSelector()` supports mocking the `select` method (used in RxJS pipe) and the `Store` `select` instance method using a string or selector.
+تدعم `overrideSelector()` عمل mock لـ `select` (المستخدمة في RxJS pipe) ولدالة `select` الخاصة بنسخة `Store`، باستخدام سلسلة نصية (string) أو selector.
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="src/app/state/books.selectors.ts" path="testing-store/src/app/state/books.selectors.ts">
 
@@ -84,47 +84,47 @@ Usage:
 
 </ngrx-code-example>
 
-In this example based on the [walkthrough](guide/store/walkthrough), we mock the `selectBooks` selector by using `overrideSelector`, passing in the `selectBooks` selector with a default mocked return value of an array of books. Similarly, we mock the `selectBookCollection` selector and pass the selector together with another array. In the test, we use `setResult()` to update the mock selectors to return new array values, then we use `MockStore.refreshState()` to trigger an emission from the `selectBooks` and `selectBookCollection` selectors.
+في هذا المثال المبني على [الدليل التفصيلي](guide/store/walkthrough)، نعمل mock للـ selector المسمى `selectBooks` باستخدام `overrideSelector`، ونمرر إليها الـ selector `selectBooks` مع قيمة mock افتراضية مُرجَعة هي مصفوفة (array) من الكتب. وبالمثل نعمل mock للـ selector `selectBookCollection` ونمرره مع مصفوفة أخرى. وفي الاختبار نستخدم `setResult()` لتحديث الـ mock selectors كي تُرجع مصفوفات جديدة، ثم نستخدم `MockStore.refreshState()` لجعل الـ selectors `selectBooks` و`selectBookCollection` تصدر قيمة من جديد.
 
-You can reset selectors by calling the `MockStore.resetSelectors()` method in the `afterEach()` hook.
+يمكنك إعادة ضبط الـ selectors باستدعاء `MockStore.resetSelectors()` في الـ hook المسمى `afterEach()`.
 
 <ngrx-code-example header="src/app/app.component.spec.ts (Reset Mock Selector)" path="testing-store/src/app/app.component.spec.ts" region="resetMockSelector">
 
 </ngrx-code-example>
 
-### Integration Testing
+### اختبار التكامل {#integration-testing}
 
-An integration test should verify that the `Store` coherently works together with our components and services that inject `Store`. An integration test will not mock the store or individual selectors, as unit tests do, but will instead integrate a `Store` by using `StoreModule.forRoot` in your `TestBed` configuration. Here is part of an integration test for the `AppComponent` introduced in the [walkthrough](guide/store/walkthrough).
+يجب أن يتحقق اختبار التكامل (integration test) من أن الـ `Store` يعمل بتناسق مع الـ components والـ services التي تحقن `Store`. ولا يعمل اختبار التكامل mock للـ store ولا لـ selectors منفردة كما تفعل اختبارات الوحدة (unit tests)، بل يدمج `Store` فعليًا باستخدام `StoreModule.forRoot` في إعدادات `TestBed`. فيما يلي جزء من اختبار تكامل للـ `AppComponent` الذي قُدّم في [الدليل التفصيلي](guide/store/walkthrough).
 
 <ngrx-code-example header="src/app/tests/integration.spec.ts (Integrate Store)" path="testing-store/src/app/integration.spec.ts" region="integrate">
 
 </ngrx-code-example>
 
-The integration test sets up the dependent `Store` by importing the `StoreModule`. In this part of the example, we assert that clicking the `add` button dispatches the corresponding action and is correctly emitted by the `collection` selector.
+يجهّز اختبار التكامل الـ `Store` المطلوب باستيراد `StoreModule`. وفي هذا الجزء من المثال نتحقق من أن النقر على الزر `add` يعمل dispatch للـ action المقابل، وأن الـ selector المسمى `collection` يُصدر القيمة الصحيحة.
 
 <ngrx-code-example header="src/app/tests/integration.spec.ts (addButton Test)" path="testing-store/src/app/integration.spec.ts" region="addTest">
 
 </ngrx-code-example>
 
-### Testing selectors
+### اختبار الـ selectors {#testing-selectors}
 
-You can use the projector function used by the selector by accessing the `.projector` property. The following example tests the `books` selector from the [walkthrough](guide/store/walkthrough).
+يمكنك استخدام دالة (function) الـ projector التي يستخدمها الـ selector بالوصول إلى الخاصية (property) `.projector`. يختبر المثال التالي الـ selector المسمى `books` من [الدليل التفصيلي](guide/store/walkthrough).
 
 <ngrx-code-example header="src/app/state/books.selectors.spec.ts" path="testing-store/src/app/state/books.selectors.spec.ts">
 
 </ngrx-code-example>
 
-### Testing reducers
+### اختبار الـ reducers {#testing-reducers}
 
-The following example tests the `booksReducer` from the [walkthrough](guide/store/walkthrough). In the first test we check that the state returns the same reference when the reducer is not supposed to handle the action (unknown action). The second test checks that `retrievedBookList` action updates the state and returns the new instance of it.
+يختبر المثال التالي الـ reducer المسمى `booksReducer` من [الدليل التفصيلي](guide/store/walkthrough). في الاختبار الأول نتحقق من أن الحالة (state) تُرجع المرجع نفسه عندما لا يفترض أن يعالج الـ reducer الـ action (action غير معروف). ويتحقق الاختبار الثاني من أن الـ action المسمى `retrievedBookList` يحدّث الحالة ويُرجع نسخة جديدة منها.
 
 <ngrx-code-example header="src/app/state/books.reducer.spec.ts" path="testing-store/src/app/state/books.reducer.spec.ts">
 
 </ngrx-code-example>
 
-### Testing without `TestBed`
+### الاختبار بدون `TestBed` {#testing-without-testbed}
 
-The `provideMockStore()` function can be also used with `Injector.create`:
+يمكن أيضًا استخدام الدالة `provideMockStore()` مع `Injector.create`:
 
 <ngrx-code-example header="books.component.spec.ts">
 
@@ -148,7 +148,7 @@ describe('Books Component', () => {
 
 </ngrx-code-example>
 
-Another option to create the `MockStore` without `TestBed` is by calling the `createMockStore()` function:
+وثمة خيار آخر لإنشاء `MockStore` بدون `TestBed`، وهو استدعاء الدالة `createMockStore()`:
 
 <ngrx-code-example header="books.component.spec.ts">
 

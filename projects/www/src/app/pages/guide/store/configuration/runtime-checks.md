@@ -1,23 +1,23 @@
-# Runtime checks
+# Runtime checks {#runtime-checks}
 
-Runtime checks are here to guide developers to follow the NgRx and Redux core concepts and best practices. They are here to shorten the feedback loop of easy-to-make mistakes when you're starting to use NgRx, or even a well-seasoned developer might make. During development, when a rule is violated, an error is thrown notifying you what and where something went wrong.
+وُجدت الـ runtime checks لتوجيه المطورين إلى اتباع المفاهيم الأساسية وأفضل الممارسات في NgRx وRedux. وهي تختصر دورة التغذية الراجعة للأخطاء التي يسهل الوقوع فيها عند بدء استخدام NgRx، وقد يقع فيها حتى المطور المتمرس. أثناء التطوير، عند مخالفة قاعدة، يُرمى خطأ يخبرك بما حدث وبمكان الخلل.
 
-`@ngrx/store` ships with six (6) built-in runtime checks:
+يأتي `@ngrx/store` بست (6) runtime checks مدمجة:
 
-- Default On:
-  - [`strictStateImmutability`](#strictstateimmutability): verifies that the state isn't mutated.
-  - [`strictActionImmutability`](#strictactionimmutability): verifies that actions aren't mutated
-- Default Off:
-  - [`strictStateSerializability`](#strictstateserializability): verifies if the state is serializable
-  - [`strictActionSerializability`](#strictactionserializability): verifies if the actions are serializable
-  - [`strictActionWithinNgZone`](#strictactionwithinngzone): verifies if actions are dispatched within NgZone
-  - [`strictActionTypeUniqueness`](#strictactiontypeuniqueness): verifies if registered action types are unique
+- مفعّلة افتراضيًا:
+  - [`strictStateImmutability`](#strictstateimmutability): تتحقق من أن قيمة الحالة (state) نفسها لا تُعدَّل (mutate).
+  - [`strictActionImmutability`](#strictactionimmutability): تتحقق من أن قيمة الـ actions نفسها لا تُعدَّل
+- معطّلة افتراضيًا:
+  - [`strictStateSerializability`](#strictstateserializability): تتحقق من أن الحالة serializable
+  - [`strictActionSerializability`](#strictactionserializability): تتحقق من أن الـ actions serializable
+  - [`strictActionWithinNgZone`](#strictactionwithinngzone): تتحقق من أن الـ actions يُعمل لها dispatch داخل NgZone
+  - [`strictActionTypeUniqueness`](#strictactiontypeuniqueness): تتحقق من أن أنواع الـ actions المسجّلة فريدة
 
-All checks will automatically be disabled in production builds.
+تُعطَّل كل هذه الفحوص تلقائيًا في نسخ بيئة الإنتاج.
 
-## Configuring runtime checks
+## ضبط الـ runtime checks {#configuring-runtime-checks}
 
-It's possible to override the default configuration of runtime checks. To do so, use the `runtimeChecks` property on the root store's config object. For each runtime check you can toggle the check with a `boolean`, `true` to enable the check, `false` to disable the check.
+يمكنك تجاوز الإعدادات الافتراضية للـ runtime checks. ولفعل ذلك استخدم الخاصية (property) `runtimeChecks` في كائن (object) الإعدادات الخاص بالـ root store. ويمكنك تبديل كل فحص بقيمة `boolean`: القيمة `true` لتفعيل الفحص، والقيمة `false` لتعطيله.
 
 <ngrx-code-example>
 
@@ -43,15 +43,15 @@ export class AppModule {}
 
 <ngrx-docs-alert type="inform">
 
-The serializability runtime checks cannot be enabled if you use `@ngrx/router-store` with the `FullRouterStateSerializer`. The [full serializer](guide/router-store/configuration) has an unserializable router state and actions that are not serializable. To use the serializability runtime checks either use the `MinimalRouterStateSerializer` or implement a custom router state serializer.
+لا يمكن تفعيل فحوص الـ serializability إذا كنت تستخدم `@ngrx/router-store` مع `FullRouterStateSerializer`. فالـ [serializer الكامل](guide/router-store/configuration) ينتج حالة (state) للـ router غير serializable، وينتج actions غير serializable. لاستخدام فحوص الـ serializability استخدم `MinimalRouterStateSerializer`، أو نفّذ serializer مخصصًا لحالة الـ router.
 
 </ngrx-docs-alert>
 
-### strictStateImmutability
+### strictStateImmutability {#strictstateimmutability}
 
-The number one rule of NgRx, immutability. This `strictStateImmutability` check verifies if a developer tries to modify the state object. This check is important to be able to work with the state in a predictable way, it should always be possible to recreate the state.
+القاعدة الأولى في NgRx هي الـ immutability. يتحقق الفحص `strictStateImmutability` مما إذا كان المطور يحاول تعديل كائن (object) الحالة (state). وهذا الفحص مهم لنتمكن من التعامل مع الحالة بطريقة يمكن التنبؤ بها، فيجب أن يظل ممكنًا دائمًا إعادة بناء الحالة.
 
-Example violation of the rule:
+مثال على مخالفة القاعدة:
 
 ```ts
 export const reducer = createReducer(
@@ -65,7 +65,7 @@ export const reducer = createReducer(
 );
 ```
 
-To fix the above violation, a new reference to the state has to be created:
+ولإصلاح المخالفة السابقة، يجب إنشاء مرجع جديد للحالة:
 
 ```ts
 export const reducer = createReducer(
@@ -78,11 +78,11 @@ export const reducer = createReducer(
 );
 ```
 
-### strictActionImmutability
+### strictActionImmutability {#strictactionimmutability}
 
-Uses the same check as `strictStateImmutability`, but for actions. An action should not be modified.
+يستخدم الفحص نفسه الذي يستخدمه `strictStateImmutability`، لكن للـ actions. فلا ينبغي تعديل الـ action.
 
-Example violation of the rule:
+مثال على مخالفة القاعدة:
 
 ```ts
 export const reducer = createReducer(
@@ -98,7 +98,7 @@ export const reducer = createReducer(
 );
 ```
 
-To fix the above violation, the todo's id should be set in the action creator or should be set in an immutable way. That way we can simply append the todo to the current `todos`:
+ولإصلاح المخالفة السابقة، يجب تعيين id المهمة (todo) داخل الـ action creator، أو تعيينه بطريقة immutable. وبذلك يمكننا ببساطة إضافة المهمة إلى `todos` الحالية:
 
 ```ts
 export const addTodo = createAction(
@@ -114,11 +114,11 @@ export const reducer = createReducer(
 );
 ```
 
-### strictStateSerializability
+### strictStateSerializability {#strictstateserializability}
 
-This check verifies if the state is serializable. A serializable state is important to be able to persist the current state to be able to rehydrate the state in the future.
+يتحقق هذا الفحص مما إذا كانت الحالة (state) serializable. والحالة التي تكون serializable مهمة لنتمكن من حفظ الحالة الحالية وإعادة تحميلها (rehydrate) مستقبلًا.
 
-Example violation of the rule:
+مثال على مخالفة القاعدة:
 
 ```ts
 export const reducer = createReducer(
@@ -137,7 +137,7 @@ export const reducer = createReducer(
 );
 ```
 
-As a fix of the above violation the `Date` object must be made serializable:
+ولإصلاح المخالفة السابقة يجب جعل الكائن `Date` serializable:
 
 ```ts
 export const reducer = createReducer(
@@ -155,11 +155,11 @@ export const reducer = createReducer(
 );
 ```
 
-### strictActionSerializability
+### strictActionSerializability {#strictactionserializability}
 
-The `strictActionSerializability` check resembles `strictStateSerializability` but as the name says, it verifies if the action is serializable. An action must be serializable to be replayed, this can be helpful during development while using the Redux DevTools and in production to be able to debug errors.
+يشبه الفحص `strictActionSerializability` الفحص `strictStateSerializability`، لكنه كما يدل اسمه يتحقق مما إذا كان الـ action serializable. فيجب أن يكون الـ action serializable لكي يمكن إعادة تشغيله (replay)، وهذا قد يفيد أثناء التطوير عند استخدام Redux DevTools، وفي بيئة الإنتاج لتصحيح الأخطاء.
 
-Example violation of the rule:
+مثال على مخالفة القاعدة:
 
 ```ts
 const createTodo = createAction(
@@ -174,7 +174,7 @@ const createTodo = createAction(
 );
 ```
 
-The fix for this violation is to not add functions on actions, as a replacement a function can be created:
+ولإصلاح هذه المخالفة لا تضف دوال (functions) إلى الـ actions، وبدلًا من ذلك يمكن إنشاء دالة:
 
 ```ts
 const createTodo = createAction(
@@ -189,15 +189,15 @@ function logTodo(todo: Todo) {
 
 <ngrx-docs-alert type="inform">
 
-Please note, you may not need to set `strictActionSerializability` to `true` unless you are storing/replaying actions using external resources, for example `localStorage`.
+لاحظ أنك قد لا تحتاج إلى ضبط `strictActionSerializability` على `true` ما لم تكن تخزّن الـ actions أو تعيد تشغيلها باستخدام موارد خارجية، مثل `localStorage`.
 
 </ngrx-docs-alert>
 
-### strictActionWithinNgZone
+### strictActionWithinNgZone {#strictactionwithinngzone}
 
-The `strictActionWithinNgZone` check verifies that Actions are dispatched by asynchronous tasks running within `NgZone`. Actions dispatched by tasks, running outside of `NgZone`, will not trigger ChangeDetection upon completion and may result in a stale view.
+يتحقق الفحص `strictActionWithinNgZone` من أن الـ actions يُعمل لها dispatch بواسطة مهام غير متزامنة (asynchronous) تعمل داخل `NgZone`. فالـ actions التي يُعمل لها dispatch بواسطة مهام تعمل خارج `NgZone` لن تُطلق change detection عند اكتمالها، وقد ينتج عن ذلك عرض قديم (stale view).
 
-Example violation of the rule:
+مثال على مخالفة القاعدة:
 
 ```ts
 // Callback running outside of NgZone
@@ -206,7 +206,7 @@ function callbackOutsideNgZone() {
 }
 ```
 
-To fix ensure actions are running within `NgZone`. Identify the event trigger and then verify if the code can be updated to use a `NgZone` aware feature. If this is not possible use the `NgZone.run` method to explicitly run the asynchronous task within NgZone.
+للإصلاح، تأكد من أن الـ actions تعمل داخل `NgZone`. حدّد مصدر الحدث (event)، ثم تحقق مما إذا كان يمكن تحديث الشيفرة لاستخدام ميزة تدعم `NgZone`. وإن لم يكن ذلك ممكنًا فاستخدم `NgZone.run` لتشغيل المهمة غير المتزامنة داخل NgZone صراحةً.
 
 ```ts
 import { NgZone } from '@angular/core';
@@ -221,11 +221,11 @@ function callbackOutsideNgZone(){
 }
 ```
 
-### strictActionTypeUniqueness
+### strictActionTypeUniqueness {#strictactiontypeuniqueness}
 
-The `strictActionTypeUniqueness` guards you against registering the same action type more than once.
+يحميك الفحص `strictActionTypeUniqueness` من تسجيل نوع الـ action نفسه أكثر من مرة.
 
-Example violation of the rule:
+مثال على مخالفة القاعدة:
 
 ```ts
 export const customerPageLoaded = createAction(
@@ -236,7 +236,7 @@ export const customerPageRefreshed = createAction(
 );
 ```
 
-The fix of the violation is to create unique action types:
+وإصلاح المخالفة هو إنشاء أنواع فريدة للـ actions:
 
 <ngrx-code-example>
 

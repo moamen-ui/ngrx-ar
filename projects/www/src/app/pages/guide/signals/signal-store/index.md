@@ -1,17 +1,17 @@
-# SignalStore
+# SignalStore {#signalstore}
 
-NgRx SignalStore is a fully-featured state management solution that offers a robust way to manage application state.
-With its native support for Signals, it provides the ability to define stores in a clear and declarative manner.
-The simplicity and flexibility of SignalStore, coupled with its opinionated and extensible design, establish it as a versatile solution for effective state management in Angular.
+NgRx SignalStore حل متكامل لإدارة الحالة يوفّر طريقة قوية لإدارة حالة (state) التطبيق.
+وبفضل دعمه الأصيل للـ Signals، يتيح تعريف الـ stores بطريقة واضحة وتصريحية (declarative).
+وتجعل بساطة SignalStore ومرونته، مع تصميمه الموجَّه برأي واضح (opinionated) وقابليته للتوسعة، منه حلًا متعدد الاستخدامات لإدارة الحالة بفعالية في Angular.
 
-## Creating a Store
+## إنشاء الـ store {#creating-a-store}
 
-A SignalStore is created using the `signalStore` function. This function accepts a sequence of store features.
-Through the combination of store features, the SignalStore gains state, properties, and methods, allowing for a flexible and extensible store implementation.
-Based on the utilized features, the `signalStore` function returns an injectable service that can be provided and injected where needed.
+يُنشأ SignalStore باستخدام الدالة `signalStore`، وهي تقبل سلسلة من الـ store features.
+وبدمج هذه الـ store features، يكتسب SignalStore حالة (state) وخصائص (properties) ودوال، ما يتيح بناء store مرنًا وقابلًا للتوسعة.
+وبحسب الميزات المستخدمة، تُرجع الدالة `signalStore` service من نوع injectable يمكن توفيره وحقنه حيثما لزم.
 
-The `withState` feature is used to add state slices to the SignalStore.
-This feature accepts initial state as an input argument. As with `signalState`, the state's type must be a record/object literal.
+تُستخدم الميزة `withState` لإضافة الـ state slices إلى SignalStore.
+تقبل هذه الميزة الحالة الابتدائية وسيطًا (argument). وكما في `signalState`، يجب أن يكون نوع (type) الحالة سجلًّا/كائنًا حرفيًا (object literal).
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -36,10 +36,10 @@ export const BookSearchStore = signalStore(withState(initialState));
 
 </ngrx-code-example>
 
-For each state slice, a corresponding signal is automatically created.
-The same applies to nested state properties, with all deeply nested signals being generated lazily on demand.
+يُنشأ تلقائيًا signal مقابل لكل state slice.
+وينطبق الأمر نفسه على خصائص الحالة المتداخلة (nested)، إذ تُولَّد جميع الـ signals العميقة التداخل بصورة lazy عند الطلب.
 
-The `BookSearchStore` instance will contain the following properties:
+ستحتوي نسخة `BookSearchStore` على الخصائص الآتية:
 
 - `books: Signal&lt;Book[]&gt;`
 - `isLoading: Signal&lt;boolean&gt;`
@@ -49,7 +49,7 @@ The `BookSearchStore` instance will contain the following properties:
 
 <ngrx-docs-alert type="help">
 
-When a state slice's type is a union, `signalStore` creates a `DeepSignal` for each object literal member. The remaining members (primitives, dynamic records, etc.) stay a regular `Signal`.
+عندما يكون نوع الـ state slice نوع اتحاد (union)، ينشئ `signalStore` نسخة `DeepSignal` لكل عضو من أعضائه يكون كائنًا حرفيًا. أما بقية الأعضاء (القيم الأولية، والسجلات الديناميكية، وغيرها) فتبقى `Signal` عادية.
 
 ```ts
 type Book = { id: number; title: string };
@@ -83,8 +83,8 @@ if ('message' in store.status) {
 
 <ngrx-docs-alert type="help">
 
-The `withState` feature also has a signature that takes the initial state factory as an input argument.
-The factory is executed within the injection context, allowing initial state to be obtained from a service or injection token.
+للميزة `withState` صيغة أخرى تقبل دالة (function) factory للحالة الابتدائية وسيطًا.
+تُنفَّذ الـ factory داخل الـ injection context، ما يتيح الحصول على الحالة الابتدائية من service أو من injection token.
 
 ```ts
 const BOOK_SEARCH_STATE = new InjectionToken<BookSearchState>(
@@ -99,10 +99,10 @@ const BookSearchStore = signalStore(
 
 </ngrx-docs-alert>
 
-## Providing and Injecting the Store
+## توفير الـ store وحقنه {#providing-and-injecting-the-store}
 
-SignalStore can be provided locally and globally.
-By default, a SignalStore is not registered with any injectors and must be included in a providers array at the component, route, or root level before injection.
+يمكن توفير SignalStore محليًا أو عامًا.
+افتراضيًا، لا يكون SignalStore مسجّلًا في أي injector، ويجب تضمينه في مصفوفة (array) الـ providers على مستوى الـ component أو الـ route أو الـ root قبل حقنه.
 
 <ngrx-code-example header="book-search.ts">
 
@@ -122,8 +122,8 @@ export class BookSearch {
 
 </ngrx-code-example>
 
-When provided at the component level, the store is tied to the component lifecycle, making it useful for managing local/component state.
-Alternatively, a SignalStore can be globally registered by setting the `providedIn` property to `root` when defining the store.
+عند توفير الـ store على مستوى الـ component يرتبط بدورة حياة (lifecycle) الـ component، ما يجعله مفيدًا لإدارة الحالة (state) المحلية أو حالة الـ component.
+وبدلًا من ذلك، يمكن تسجيل SignalStore عامًا بضبط الخاصية `providedIn` على `root` عند تعريف الـ store.
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -148,12 +148,12 @@ export const BookSearchStore = signalStore(
 
 </ngrx-code-example>
 
-When provided globally, the store is registered with the root injector and becomes accessible anywhere in the application.
-This is beneficial for managing global state, as it ensures a single shared instance of the store across the entire application.
+عند التوفير العام يُسجَّل الـ store في الـ root injector ويصبح متاحًا في أي مكان من التطبيق.
+وهذا مفيد لإدارة الحالة العامة، إذ يضمن وجود نسخة واحدة مشتركة من الـ store في التطبيق كله.
 
-## Reading State
+## قراءة الحالة {#reading-state}
 
-Signals generated for state slices can be utilized to access state values, as demonstrated below.
+يمكن استخدام الـ signals المولَّدة للـ state slices للوصول إلى قيم الحالة (state)، كما يوضح المثال الآتي.
 
 <ngrx-code-example header="book-search.ts">
 
@@ -184,11 +184,11 @@ export class BookSearch {
 
 </ngrx-code-example>
 
-## Defining Store Properties
+## تعريف خصائص الـ store {#defining-store-properties}
 
-Computed signals can be added to the store using the `withComputed` feature.
-This feature accepts a factory function as an input argument, which is executed within the injection context.
-The factory should return a dictionary containing either computed signals or functions that return values (which are automatically wrapped in computed signals), utilizing previously defined state signals, properties, and methods that are accessible through its input argument.
+يمكن إضافة computed signals إلى الـ store باستخدام الميزة `withComputed`.
+تقبل هذه الميزة دالة (function) factory وسيطًا (argument)، وتُنفَّذ داخل الـ injection context.
+ينبغي أن تُرجع الـ factory كائنًا (object) يحتوي على computed signals، أو على دوال تُرجع قيمًا (تُغلَّف تلقائيًا في computed signals)، مستفيدةً من الـ state signals والخصائص (properties) والدوال المعرَّفة سابقًا، وهي متاحة عبر وسيط الـ factory.
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -226,17 +226,17 @@ export const BookSearchStore = signalStore(
 
 <ngrx-docs-alert type="help">
 
-The `withProps` feature can be used to add static properties, observables, dependencies, and any other custom properties to a SignalStore.
-For more details, see the [Custom Store Properties](/guide/signals/signal-store/custom-store-properties) guide.
+يمكن استخدام الميزة `withProps` لإضافة خصائص ثابتة، وobservables، والـ dependencies، وأي خصائص مخصصة أخرى إلى SignalStore.
+وللمزيد من التفاصيل، انظر دليل [خصائص الـ store المخصصة](/guide/signals/signal-store/custom-store-properties).
 
 </ngrx-docs-alert>
 
-## Defining Store Methods
+## تعريف دوال الـ store {#defining-store-methods}
 
-Methods can be added to the store using the `withMethods` feature.
-This feature takes a factory function as an input argument and returns a dictionary of methods.
-Similar to `withComputed`, the `withMethods` factory is also executed within the injection context.
-The store instance, including previously defined state signals, properties, and methods, is accessible through the factory input.
+يمكن إضافة دوال (functions) إلى الـ store باستخدام الميزة `withMethods`.
+تأخذ هذه الميزة دالة factory وسيطًا (argument) وتُرجع كائنًا (object) يحتوي على الدوال.
+وكما في `withComputed`، تُنفَّذ الـ factory الخاصة بـ `withMethods` أيضًا داخل الـ injection context.
+وتتاح نسخة الـ store، بما فيها الـ state signals والخصائص (properties) والدوال المعرَّفة سابقًا، عبر وسيط الـ factory.
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -284,16 +284,16 @@ export const BookSearchStore = signalStore(
 
 <ngrx-docs-alert type="help">
 
-The state of the SignalStore is updated using the `patchState` function.
-For more details on the `patchState` function, refer to the [Updating State](/guide/signals/signal-state#updating-state) guide.
+تُحدَّث حالة (state) SignalStore باستخدام الدالة `patchState`.
+وللمزيد من التفاصيل عن الدالة `patchState`، راجع دليل [تحديث الحالة](/guide/signals/signal-state#updating-state).
 
 </ngrx-docs-alert>
 
 <ngrx-docs-alert type="inform">
 
-By default, SignalStore's state is protected from external modifications, ensuring a consistent and predictable data flow.
-This is the recommended approach.
-However, external updates to the state can be enabled by setting the `protectedState` option to `false` when creating a SignalStore.
+افتراضيًا، تكون حالة SignalStore محمية من التعديلات الخارجية، ما يضمن تدفق بيانات متسقًا ويمكن التنبؤ به.
+وهذا هو النهج الموصى به.
+ومع ذلك، يمكن تفعيل التحديثات الخارجية للحالة بضبط الخيار `protectedState` على `false` عند إنشاء SignalStore.
 
 ```ts
 export const BookSearchStore = signalStore(
@@ -318,8 +318,8 @@ export class BookSearch {
 
 </ngrx-docs-alert>
 
-In addition to methods for updating state, the `withMethods` feature can also be used to create methods for performing side effects.
-Asynchronous side effects can be executed using Promise-based APIs, as demonstrated below.
+بالإضافة إلى دوال تحديث الحالة، يمكن استخدام الميزة `withMethods` أيضًا لإنشاء دوال تنفّذ side effects.
+ويمكن تنفيذ الـ side effects غير المتزامنة (asynchronous) باستخدام الـ APIs المبنية على Promise، كما يوضح المثال الآتي.
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -356,10 +356,10 @@ export const BookSearchStore = signalStore(
 
 </ngrx-code-example>
 
-### Reactive Store Methods
+### دوال الـ store التفاعلية {#reactive-store-methods}
 
-In more complex scenarios, opting for RxJS to handle asynchronous side effects is advisable.
-To create a reactive SignalStore method that harnesses RxJS APIs, use the `rxMethod` function from the `rxjs-interop` plugin.
+في السيناريوهات الأكثر تعقيدًا، يُفضَّل استخدام RxJS للتعامل مع الـ side effects غير المتزامنة (asynchronous).
+ولإنشاء دالة تفاعلية (reactive) في SignalStore تستفيد من RxJS APIs، استخدم الدالة `rxMethod` من الـ plugin المسمى `rxjs-interop`.
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -419,13 +419,13 @@ export const BookSearchStore = signalStore(
 
 <ngrx-docs-alert type="help">
 
-To learn more about the `rxMethod` function, visit the [RxJS Integration](/guide/signals/rxjs-integration) page.
+لمعرفة المزيد عن الدالة `rxMethod`، زر صفحة [التكامل مع RxJS](/guide/signals/rxjs-integration).
 
 </ngrx-docs-alert>
 
-## Putting It All Together
+## جمع كل شيء معًا {#putting-it-all-together}
 
-The final `BookSearchStore` implementation with state, computed signals, and methods from this guide is shown below.
+فيما يلي التنفيذ النهائي لـ `BookSearchStore` بالحالة (state) والـ computed signals والدوال (functions) المعروضة في هذا الدليل.
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -507,30 +507,30 @@ export const BookSearchStore = signalStore(
 
 </ngrx-code-example>
 
-The `BookSearchStore` instance will contain the following properties and methods:
+ستحتوي نسخة `BookSearchStore` على الخصائص (properties) والدوال الآتية:
 
-- State signals:
+- الـ state signals:
   - `books: Signal&lt;Book[]&gt;`
   - `isLoading: Signal&lt;boolean&gt;`
   - `filter: DeepSignal&lt;{ query: string; order: 'asc' | 'desc' }&gt;`
   - `filter.query: Signal&lt;string&gt;`
   - `filter.order: Signal&lt;'asc' | 'desc'&gt;`
-- Computed signals:
+- الـ computed signals:
   - `booksCount: Signal&lt;number&gt;`
   - `sortedBooks: Signal&lt;Book[]&gt;`
-- Methods:
+- الدوال:
   - `updateQuery(query: string): void`
   - `updateOrder(order: 'asc' | 'desc'): void`
   - `loadByQuery: RxMethod&lt;string&gt;`
 
 <ngrx-docs-alert type="help">
 
-The `BookSearchStore` implementation can be enhanced further by utilizing the `entities` plugin and creating custom SignalStore features.
-For more details, refer to the [Entity Management](guide/signals/signal-store/entity-management) and [Custom Store Features](guide/signals/signal-store/custom-store-features) guides.
+يمكن تحسين تنفيذ `BookSearchStore` أكثر باستخدام الـ plugin المسمى `entities` وإنشاء ميزات SignalStore مخصصة.
+وللمزيد من التفاصيل، راجع دليلي [إدارة الـ entities](guide/signals/signal-store/entity-management) و[ميزات الـ store المخصصة](guide/signals/signal-store/custom-store-features).
 
 </ngrx-docs-alert>
 
-The `BookSearch` component can use the `BookSearchStore` to manage the state, as demonstrated below.
+يمكن للـ component المسمى `BookSearch` استخدام `BookSearchStore` لإدارة الحالة، كما يوضح المثال الآتي.
 
 <ngrx-code-example header="book-search.ts">
 
@@ -574,7 +574,7 @@ export class BookSearch {
 
 <ngrx-docs-alert type="help">
 
-In addition to component lifecycle hooks, SignalStore also offers the ability to define them at the store level.
-Learn more about SignalStore lifecycle hooks [here](/guide/signals/signal-store/lifecycle-hooks).
+بالإضافة إلى الـ lifecycle hooks الخاصة بالـ component، يتيح SignalStore تعريفها على مستوى الـ store أيضًا.
+تعرّف على المزيد عن الـ lifecycle hooks في SignalStore [هنا](/guide/signals/signal-store/lifecycle-hooks).
 
 </ngrx-docs-alert>

@@ -1,20 +1,20 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> is the new default.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
-The NgRx team recommends using the `@ngrx/signals` library for local state management in Angular.
-While ComponentStore remains supported, we encourage using `@ngrx/signals` for new projects and considering migration for existing ones.
+يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
+ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
-# Reading state
+# قراءة الحالة {#reading-state}
 
-## `select` method
+## الدالة `select` {#select-method}
 
-Reading state is done with the `select` method, which takes a projector that describes HOW the state is retrieved and/or transformed.
-Selectors emit new values when those values "change" - the new value is no longer distinct by comparison from the previous value.
+تُقرأ الحالة (state) بالدالة `select`، وهي تستقبل projector يصف كيف تُسترجع الحالة و/أو تُحوَّل.
+تُصدر الـ selectors قيمًا جديدة عندما "تتغير" تلك القيم، أي حين تختلف القيمة الجديدة عن السابقة عند المقارنة.
 
-Another performance benefit of selectors is that they are "shared" - they multicast the value to each subscriber.
+ومن فوائد الـ selectors في الأداء أيضًا أنها "مشتركة" (shared): فهي تبثّ القيمة نفسها إلى كل من يعمل لها subscribe.
 
 <ngrx-code-example header="movies.store.ts">
 
@@ -57,9 +57,9 @@ export class MoviesPageComponent {
 
 </ngrx-code-example>
 
-## Combining selectors
+## دمج الـ selectors {#combining-selectors}
 
-Selectors can be used to combine other Selectors or Observables.
+يمكن استخدام الـ selectors لدمج selectors أخرى أو observables.
 
 <ngrx-code-example header="movies.store.ts">
 
@@ -90,10 +90,10 @@ export class MoviesStore extends ComponentStore<MoviesState> {
 
 </ngrx-code-example>
 
-## Creating a View Model
+## إنشاء view model {#creating-a-view-model}
 
-Creating view models is a recommended way to consolidate multiple streams in a clean API to provide to your component template.
-The `select` method accepts a dictionary of observables as input and returns an observable of the dictionary of values as output. View models can be written in the following way:
+يُوصى بإنشاء الـ view models لتجميع عدة streams في API نظيف تقدّمه إلى الـ template الخاص بالـ component.
+تقبل الدالة `select` كائنًا (object) من الـ observables مُدخلًا، وتُرجع observable لكائن القيم مُخرجًا. ويمكن كتابة الـ view models بالطريقة التالية:
 
 <ngrx-code-example header="movies.store.ts">
 
@@ -107,15 +107,15 @@ private readonly vm$ = this.select({
 
 </ngrx-code-example>
 
-## Debounce selectors
+## عمل debounce للـ selectors {#debounce-selectors}
 
-Selectors are synchronous by default, meaning that they emit the value immediately when subscribed to, and on every state change.
-Sometimes the preferred behavior would be to wait (or debounce) until the state "settles" (meaning all the changes within the current microtask occur)
-and only then emit the final value.
-In many cases, this would be the most performant way to read data from the ComponentStore, however its behavior might be surprising sometimes, as it won't emit a value until later on.
-This makes it harder to test such selectors.
+الـ selectors متزامنة (synchronous) افتراضيًا، أي أنها تُصدر القيمة فور عمل subscribe لها، ومع كل تغيّر في الحالة (state).
+وأحيانًا يكون السلوك المفضّل هو الانتظار (أو عمل debounce) حتى "تستقر" الحالة، أي حتى تقع كل التغييرات داخل الـ microtask الحالي،
+ثم تُصدر القيمة النهائية فقط.
+وفي حالات كثيرة يكون هذا أفضل أسلوب من حيث الأداء لقراءة البيانات من الـ ComponentStore، لكن سلوكه قد يكون مفاجئًا أحيانًا لأنه لا يُصدر القيمة إلا لاحقًا.
+وهذا يجعل اختبار هذه الـ selectors أصعب.
 
-Adding the debounce to a selector is done by passing `{debounce: true}` as the last argument.
+يُضاف الـ debounce إلى الـ selector بتمرير `{debounce: true}` وسيطًا (argument) أخيرًا.
 
 <ngrx-code-example header="movies.store.ts">
 
@@ -182,9 +182,9 @@ export class MoviesStore extends ComponentStore<MoviesState> {
 
 </ngrx-code-example>
 
-## Using a custom equality function
+## استخدام دالة مقارنة مخصصة {#using-a-custom-equality-function}
 
-The observable created by the `select` method compares the newly emitted value with the previous one using the default equality check (`===`) and emits only if the value has changed. However, the default behavior can be overridden by passing a custom equality function to the `select` method config.
+يقارن الـ observable الذي تنشئه الدالة `select` القيمة المُصدَرة حديثًا بالقيمة السابقة باستخدام فحص المساواة الافتراضي (`===`)، ولا يُصدر إلا إذا تغيّرت القيمة. ويمكن مع ذلك تغيير هذا السلوك الافتراضي بتمرير دالة (function) مقارنة مخصصة في إعدادات الدالة `select`.
 
 <ngrx-code-example header="movies.store.ts">
 
@@ -208,9 +208,9 @@ export class MoviesStore extends ComponentStore<MoviesState> {
 
 </ngrx-code-example>
 
-## Selecting from global `@ngrx/store`
+## الاختيار من `@ngrx/store` العام {#selecting-from-global-ngrx-store}
 
-ComponentStore is an independent library, however it can easily consume data from `@ngrx/store` or from any other global state management library.
+الـ ComponentStore مكتبة مستقلة، لكنها تستطيع بسهولة استهلاك البيانات من `@ngrx/store` أو من أي مكتبة أخرى لإدارة الحالة (state) العامة.
 
 <ngrx-code-example header="movies.store.ts">
 
@@ -225,11 +225,11 @@ private readonly fetchMoviesData$ = this.select(
 
 </ngrx-code-example>
 
-## `selectSignal` method
+## الدالة `selectSignal` {#selectsignal-method}
 
-ComponentStore also provides the `selectSignal` method, which has two signatures.
-The first signature creates a signal from the provided state projector function.
-The second signature creates a signal by combining the provided signals, this is similar to the `select` method that combines the provided observables.
+يوفّر الـ ComponentStore أيضًا الدالة `selectSignal`، ولها صيغتان (signatures).
+تنشئ الصيغة الأولى signal من دالة (function) projector للحالة (state) التي تُمرَّر إليها.
+وتنشئ الصيغة الثانية signal بدمج الـ signals المُمرَّرة، وهذا يشبه الدالة `select` التي تدمج الـ observables المُمرَّرة.
 
 <ngrx-code-example header="users.store.ts">
 
@@ -258,13 +258,13 @@ export class UsersStore extends ComponentStore<UsersState> {
 
 </ngrx-code-example>
 
-The `selectSignal` method also accepts an equality function to stop the recomputation of the deeper dependency chain if two values are determined to be equal.
+تقبل الدالة `selectSignal` أيضًا دالة مقارنة لإيقاف إعادة حساب سلسلة الـ dependencies الأعمق إذا تبيّن أن قيمتين متساويتان.
 
-## `state` signal
+## الـ signal المسمّى `state` {#state-signal}
 
-The `state` signal returns the entire state of the ComponentStore.
+يُرجع الـ signal المسمّى `state` الحالة (state) الكاملة للـ ComponentStore.
 
-Use the `state` signal to create computed signals that derives its value from the state.
+استخدم الـ signal المسمّى `state` لإنشاء computed signals تشتق قيمتها من الحالة.
 
 <ngrx-code-example header="users.store.ts">
 
@@ -289,14 +289,13 @@ export class UsersStore extends ComponentStore<UsersState> {
 
 </ngrx-code-example>
 
-## `get` method
+## الدالة `get` {#get-method}
 
-While a selector provides a reactive way to read the state from ComponentStore via Observable, sometimes an imperative read is needed.
-One of such use cases is accessing the state within an `effect`s and that's where `get` method could be used.
+يوفّر الـ selector طريقة تفاعلية (reactive) لقراءة الحالة (state) من الـ ComponentStore عبر observable، لكن الحاجة تدعو أحيانًا إلى قراءة أمرية (imperative).
+ومن ذلك الوصول إلى الحالة داخل `effect`، وهنا يمكن استخدام الدالة `get`.
 
 <ngrx-docs-alert type="error">
 
-The `get` method is ComponentStore-private, meaning it's accessible only within the ComponentStore. It's done to discourage frequent imperative reads
-from the state as the NgRx team is in a consensus that such reads promote further potentially harmful architectural decisions.
+الدالة `get` خاصة (private) بالـ ComponentStore، أي أنها متاحة داخله فقط. وقد صُمّمت هكذا لتثبيط القراءات الأمرية المتكررة من الحالة، لأن فريق NgRx متفق على أن هذه القراءات تشجّع على قرارات معمارية أخرى قد تكون ضارة.
 
 </ngrx-docs-alert>

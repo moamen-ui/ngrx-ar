@@ -1,37 +1,37 @@
-# Events
+# الأحداث {#events}
 
-The Events plugin extends SignalStore with an event-based state management layer.
-It takes inspiration from the original Flux architecture and incorporates the best practices and patterns from NgRx Store, NgRx Effects, and RxJS.
+يوسّع الـ plugin المسمى Events SignalStore بطبقة لإدارة الحالة (state) قائمة على الأحداث (events).
+وهو مستوحى من بنية Flux الأصلية، ويجمع أفضل الممارسات والأنماط من NgRx Store وNgRx Effects وRxJS.
 
 <figure>
-  <img src="images/guide/signals/app-architecture-with-events-plugin.png" alt="Application Architecture with Events Plugin" width="100%" height="100%" />
+  <img src="images/guide/signals/app-architecture-with-events-plugin.png" alt="بنية التطبيق مع الـ plugin المسمى Events" width="100%" height="100%" />
 </figure>
 
-The application architecture with the Events plugin is composed of the following building blocks:
+تتكوّن بنية التطبيق مع الـ plugin المسمى Events من اللبنات الآتية:
 
-1. **Event:** Describes an occurrence within the system. Events are dispatched to trigger state changes and/or side effects.
-2. **Dispatcher:** An event bus that forwards events to their corresponding handlers in the stores.
-3. **Store:** Contains event handlers that manage state transitions and handle side effects, maintaining a clean and predictable application flow.
-4. **View:** Reflects state changes and dispatches new events, enabling continuous interaction between the user interface and the underlying system.
+1. **الحدث (Event):** يصف واقعة تحدث داخل النظام. يُعمل dispatch للأحداث لإطلاق تغييرات الحالة و/أو الـ side effects.
+2. **الـ Dispatcher:** event bus يمرّر الأحداث إلى معالجاتها المقابلة في الـ stores.
+3. **الـ Store:** يحتوي على معالجات الأحداث التي تدير انتقالات الحالة وتتعامل مع الـ side effects، فيحافظ على تدفق نظيف يمكن التنبؤ به في التطبيق.
+4. **العرض (View):** يعكس تغييرات الحالة ويعمل dispatch لأحداث جديدة، ما يتيح تفاعلًا مستمرًا بين واجهة المستخدم والنظام الكامن خلفها.
 
-By dispatching events and reacting to them, the _what_ (the event that occurred) is decoupled from the _how_ (the state changes or side effects that result), leading to predictable data flow and more maintainable code.
+وبعمل dispatch للأحداث والتفاعل معها، ينفصل الـ _ماذا_ (الحدث الذي وقع) عن الـ _كيف_ (تغييرات الحالة أو الـ side effects الناتجة عنه)، ما يؤدي إلى تدفق بيانات يمكن التنبؤ به وشيفرة أسهل في الصيانة.
 
 <ngrx-docs-alert type="help">
 
-While the default SignalStore approach is sufficient for most use cases, the Events plugin excels in more advanced scenarios that involve inter-store coordination or benefit from a decoupled architecture.
+يكفي أسلوب SignalStore الافتراضي لأغلب حالات الاستخدام، لكن الـ plugin المسمى Events يتفوق في السيناريوهات الأكثر تقدمًا، التي تتطلب تنسيقًا بين عدة stores أو تستفيد من بنية منفصلة الأجزاء (decoupled).
 
 </ngrx-docs-alert>
 
-## Defining Event Creators
+## تعريف الـ event creators {#defining-event-creators}
 
-Event creators are defined using utilities provided by the Events plugin.
-The `event` function is used for declaring individual event creators, while the `eventGroup` function enables grouping multiple event creators under a common source.
+تُعرَّف الـ event creators بالأدوات التي يوفرها الـ plugin المسمى Events.
+وتُستخدم الدالة `event` لتعريف event creator منفرد، بينما تتيح الدالة `eventGroup` تجميع عدة event creators تحت مصدر مشترك.
 
-### Using `event` Function
+### استخدام الدالة `event` {#using-event-function}
 
-The simplest way to define an event creator is with the `event` function,
-which takes an event type and an optional payload schema.
-Calling the event creator produces an event object with a `type` property and, if a payload is defined, a `payload` property.
+أبسط طريقة لتعريف event creator هي الدالة `event`،
+وهي تأخذ نوع الحدث (event type) ومخطط اختياريًا للـ payload.
+وينتج عن استدعاء الـ event creator كائن (object) حدث فيه الخاصية (property) `type`، وفيه الخاصية `payload` إذا عُرِّف payload.
 
 <ngrx-code-example header="book-search-events.ts">
 
@@ -70,25 +70,25 @@ export const loadedFailure = event(
 
 <ngrx-docs-alert type="inform">
 
-It's recommended to use the "[Source] EventName" pattern when defining the event type.
+يُوصى باستخدام النمط "[Source] EventName" عند تعريف نوع الحدث.
 
 </ngrx-docs-alert>
 
-Each of these exported constants is an event creator function.
-When called, it returns a plain event object.
-For example, calling `opened()` returns an object `{ type: '[Book Search Page] Opened' }`, and calling `loadedSuccess([book1, book2])` returns an object `{ type: '[Books API] Loaded Success', payload: [book1, book2] }`.
-The `type` property serves as a unique identifier for the event, and the optional `payload` carries additional data.
+كل ثابت (constant) مُصدَّر من هذه الثوابت هو دالة (function) event creator.
+وعند استدعائها تُرجع كائن حدث عاديًا.
+فمثلًا، يُرجع استدعاء `opened()` الكائن `{ type: '[Book Search Page] Opened' }`، ويُرجع استدعاء `loadedSuccess([book1, book2])` الكائن `{ type: '[Books API] Loaded Success', payload: [book1, book2] }`.
+وتُستخدم الخاصية `type` معرّفًا فريدًا للحدث، وتحمل الخاصية الاختيارية `payload` بيانات إضافية.
 
-### Using `eventGroup` Function
+### استخدام الدالة `eventGroup` {#using-eventgroup-function}
 
-Defining many events with the same source can become repetitive.
-The `eventGroup` API is used to create a set of events with the common source.
-This function takes an object with two properties:
+قد يصبح تعريف أحداث (events) كثيرة لها المصدر نفسه عملًا متكررًا.
+وتُستخدم الدالة `eventGroup` لإنشاء مجموعة من الأحداث لها مصدر مشترك.
+تأخذ هذه الدالة (function) كائنًا (object) له خاصيتان (properties):
 
-- `source`: Identifies the origin of the event group (e.g., 'Book Search Page', 'Books API').
-- `events`: A dictionary of named event creators, where each key defines the event name and each value defines the payload type.
+- `source`: يحدد أصل مجموعة الأحداث (مثل 'Book Search Page' و'Books API').
+- `events`: قاموس (dictionary) لـ event creators مسماة، يحدد كل مفتاح فيه اسم الحدث وتحدد كل قيمة نوع الـ payload.
 
-The type of all event creators in the group are prefixed with the provided `source`.
+يُضاف `source` المُمرَّر بادئةً إلى نوع كل event creator في المجموعة.
 
 <ngrx-code-example header="book-search-events.ts">
 
@@ -126,15 +126,15 @@ export const booksApiEvents = eventGroup({
 
 </ngrx-code-example>
 
-Event types are automatically formatted as "[Source] EventName".
-For example, calling `bookSearchEvents.opened()` yields `{ type: '[Book Search Page] opened' }`, and `booksApiEvents.loadedSuccess([book1, book2])` yields `{ type: '[Books API] loadedSuccess', payload: [book1, book2] }`.
+تُنسَّق أنواع الأحداث تلقائيًا بالصيغة "[Source] EventName".
+فمثلًا، يُنتج استدعاء `bookSearchEvents.opened()` الكائن `{ type: '[Book Search Page] opened' }`، ويُنتج استدعاء `booksApiEvents.loadedSuccess([book1, book2])` الكائن `{ type: '[Books API] loadedSuccess', payload: [book1, book2] }`.
 
-## Defining State Transitions
+## تعريف انتقالات الحالة {#defining-state-transitions}
 
-To handle state transitions in response to events, the Events plugin provides the `withReducer` feature.
-Case reducers are defined using the `on` function, which maps one or more events to a case reducer handler.
-A handler is a function that receives the dispatched event as the first and the current state as the second argument.
-The return value of a case reducer handler can be a partial state object, a partial state updater, or an array of partial state objects and/or updaters.
+للتعامل مع انتقالات الحالة (state) استجابةً للأحداث، يوفّر الـ plugin المسمى Events الميزة `withReducer`.
+تُعرَّف الـ case reducers باستخدام الدالة `on`، التي تربط حدثًا (event) أو أكثر بمعالج case reducer.
+والمعالج دالة (function) تستقبل الحدث الذي عُمل له dispatch وسيطًا (argument) أول، والحالة الحالية وسيطًا ثانيًا.
+وقد تكون القيمة التي يُرجعها معالج الـ case reducer كائن (object) حالة جزئيًا، أو partial state updater، أو مصفوفة (array) من كائنات الحالة الجزئية و/أو الـ updaters.
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -166,11 +166,11 @@ export const BookSearchStore = signalStore(
 
 </ngrx-code-example>
 
-When an event is dispatched, the corresponding case reducer logic runs and the SignalStore's state is updated.
+عند عمل dispatch لحدث، يُنفَّذ منطق الـ case reducer المقابل وتُحدَّث حالة SignalStore.
 
 <ngrx-docs-alert type="help">
 
-In addition to partial state objects, it's also possible to return a partial state updater or an array of partial state objects and/or updaters as the result of a case reducer handler.
+بالإضافة إلى كائنات الحالة الجزئية، يمكن أيضًا إرجاع partial state updater أو مصفوفة من كائنات الحالة الجزئية و/أو الـ updaters نتيجةً لمعالج الـ case reducer.
 
 ```ts
 const incrementBy = event(
@@ -205,13 +205,13 @@ function incrementSecond(): PartialStateUpdater<{ count2: number }> {
 
 </ngrx-docs-alert>
 
-## Defining Event Handlers
+## تعريف معالجات الأحداث {#defining-event-handlers}
 
-Event handlers, such as those that perform asynchronous side effects, can be defined using the `withEventHandlers` feature.
-This feature accepts a function that receives the store instance as an argument and returns either a dictionary or an array of event handlers.
-Each event handler is defined as an observable that reacts to specific events using the `Events` service.
-This service provides the `on` method that returns an observable of dispatched events filtered by the specified event types.
-If an event handler returns a new event, that event is automatically dispatched.
+يمكن تعريف معالجات الأحداث (event handlers)، مثل المعالجات التي تنفّذ side effects غير متزامنة (asynchronous)، باستخدام الميزة `withEventHandlers`.
+تقبل هذه الميزة دالة (function) تستقبل نسخة الـ store وسيطًا (argument)، وتُرجع قاموسًا أو مصفوفة (array) من معالجات الأحداث.
+يُعرَّف كل معالج حدث على أنه observable يتفاعل مع أحداث محددة عبر الـ service المسمى `Events`.
+يوفّر هذا الـ service الدالة `on` التي تُرجع observable للأحداث التي عُمل لها dispatch، بعد تصفيتها بأنواع الأحداث المحددة.
+وإذا أرجع معالج الحدث حدثًا جديدًا، فيُعمل له dispatch تلقائيًا.
 
 <ngrx-code-example header="book-search-store.ts">
 
@@ -255,8 +255,8 @@ export const BookSearchStore = signalStore(
 
 <ngrx-docs-alert type="help">
 
-In addition to the `Events` service, event handlers can be defined by listening to any other observable source.
-It's also possible to return an array of handlers from the `withEventHandlers` feature.
+بالإضافة إلى الـ service المسمى `Events`، يمكن تعريف معالجات الأحداث بالاستماع إلى أي مصدر observable آخر.
+ويمكن أيضًا إرجاع مصفوفة من المعالجات من الميزة `withEventHandlers`.
 
 ```ts
 // ... other imports
@@ -290,9 +290,9 @@ export const BookSearchStore = signalStore(
 
 <ngrx-docs-alert type="inform">
 
-The `withEventHandlers` feature can also serve as a way to implement custom state transitions in cases where `withReducer` does not fully address the requirements.
-For this purpose, the `ReducerEvents` service is recommended, as it receives dispatched events before the `Events` service.
-This ensures that state transitions are applied before other event handlers react.
+يمكن أيضًا استخدام الميزة `withEventHandlers` لتنفيذ انتقالات حالة (state) مخصصة في الحالات التي لا يلبّي فيها `withReducer` المتطلبات بالكامل.
+ولهذا الغرض يُوصى بالـ service المسمى `ReducerEvents`، لأنه يستقبل الأحداث التي عُمل لها dispatch قبل الـ service المسمى `Events`.
+وهذا يضمن تطبيق انتقالات الحالة قبل أن تتفاعل معالجات الأحداث الأخرى.
 
 ```ts
 // ... other imports
@@ -328,11 +328,11 @@ export const CounterStore = signalStore(
 
 </ngrx-docs-alert>
 
-## Reading State
+## قراءة الحالة {#reading-state}
 
-The Events plugin doesn’t change how the state is exposed or consumed.
-It only changes how the state is updated (via reducers rather than direct method calls).
-Therefore, components can access state and computed signals by using the store instance.
+لا يغيّر الـ plugin المسمى Events طريقة عرض الحالة (state) أو استهلاكها.
+فهو يغيّر فقط طريقة تحديثها (عبر الـ reducers بدلًا من استدعاء الدوال (functions) مباشرةً).
+لذلك يمكن للـ components الوصول إلى الحالة والـ computed signals عبر نسخة الـ store.
 
 <ngrx-code-example header="book-search.ts">
 
@@ -368,15 +368,15 @@ export class BookSearch {
 
 </ngrx-code-example>
 
-## Dispatching Events
+## عمل dispatch للأحداث {#dispatching-events}
 
-Once events and their corresponding handlers have been defined, the remaining step is to dispatch events in response to user interactions or other triggers.
-Dispatching an event allows any matching reducers or event handlers to process it accordingly.
+بعد تعريف الأحداث (events) ومعالجاتها المقابلة، تبقى خطوة واحدة هي عمل dispatch للأحداث استجابةً لتفاعلات المستخدم أو لمحفزات أخرى.
+ويتيح عمل dispatch لحدث لأي reducers أو معالجات أحداث مطابقة أن تعالجه وفق ما يلزم.
 
-### Using `Dispatcher` Service
+### استخدام الـ service المسمى `Dispatcher` {#using-dispatcher-service}
 
-To initiate state changes or side effects, events can be dispatched using the `Dispatcher` service.
-It provides the `dispatch` method that takes an event as input.
+لبدء تغييرات الحالة (state) أو الـ side effects، يمكن عمل dispatch للأحداث (events) باستخدام الـ service المسمى `Dispatcher`.
+وهو يوفّر الدالة `dispatch` التي تستقبل حدثًا.
 
 <ngrx-code-example header="book-search.ts">
 
@@ -415,12 +415,12 @@ export class BookSearch {
 
 </ngrx-code-example>
 
-### Using `injectDispatch` Function
+### استخدام الدالة `injectDispatch` {#using-injectdispatch-function}
 
-Manually injecting the `Dispatcher` service and invoking the `dispatch` method for each event can lead to repetitive code.
-To streamline this process, the Events plugin provides the `injectDispatch` utility.
-When invoked with a dictionary of event creators, this function returns an object that reflects the structure of the event definitions.
-Each member of the returned object is a method that, when called, automatically creates and dispatches the corresponding event.
+قد يؤدي حقن الـ service المسمى `Dispatcher` يدويًا واستدعاء `dispatch` لكل حدث (event) إلى شيفرة متكررة.
+ولتبسيط ذلك، يوفّر الـ plugin المسمى Events الأداة `injectDispatch`.
+وعند استدعائها بقاموس من الـ event creators، تُرجع هذه الدالة كائنًا (object) يعكس بنية تعريفات الأحداث.
+وكل عضو في الكائن المُرجَع هو دالة تنشئ الحدث المقابل وتعمل له dispatch تلقائيًا عند استدعائها.
 
 <ngrx-code-example header="book-search.ts">
 
@@ -454,23 +454,23 @@ export class BookSearch {
 
 </ngrx-code-example>
 
-## Scoped Events
+## الأحداث ذات النطاق {#scoped-events}
 
-By default, the `Dispatcher` and `Events` services operate in a global scope where all dispatched events are handled application-wide.
-In some cases, event handling should be isolated to a particular feature or component subtree.
-Typical examples include local state management scenarios where events should stay within a specific feature, or micro-frontend architectures where each remote module needs its own isolated event scope.
-To support this, the Events plugin provides a built-in mechanism for scoped events.
+افتراضيًا، تعمل الـ services المسماة `Dispatcher` و`Events` في نطاق عام (global scope)، تُعالَج فيه جميع الأحداث (events) التي عُمل لها dispatch على مستوى التطبيق كله.
+وفي بعض الحالات ينبغي عزل معالجة الأحداث في feature معين أو في شجرة component فرعية.
+ومن الأمثلة المعتادة سيناريوهات إدارة الحالة (state) المحلية التي ينبغي أن تبقى فيها الأحداث داخل feature محدد، وبنى micro-frontend التي يحتاج فيها كل module بعيد إلى نطاق أحداث معزول خاص به.
+ولدعم ذلك، يوفّر الـ plugin المسمى Events آلية مدمجة للأحداث ذات النطاق (scoped events).
 
-### Creating Local Scope
+### إنشاء نطاق محلي {#creating-local-scope}
 
-A new event scope can be created at a feature or component level by using the `provideDispatcher()` function.
-Any events dispatched inside this boundary will belong to the local scope unless explicitly forwarded.
+يمكن إنشاء نطاق أحداث (events) جديد على مستوى feature أو component باستخدام الدالة `provideDispatcher()`.
+وأي أحداث يُعمل لها dispatch داخل هذا الحد تنتمي إلى النطاق المحلي ما لم تُمرَّر صراحةً إلى نطاق آخر.
 
-When dispatching an event, the scope can be explicitly selected using the dispatch configuration:
+وعند عمل dispatch لحدث، يمكن اختيار النطاق صراحةً باستخدام إعدادات الـ dispatch:
 
-- `self` (default): An event dispatched and handled only within the local scope.
-- `parent`: An event is forwarded to the parent dispatcher.
-- `global`: An event is forwarded to the global dispatcher.
+- `self` (الافتراضي): حدث يُعمل له dispatch ويُعالَج داخل النطاق المحلي فقط.
+- `parent`: حدث يُمرَّر إلى الـ dispatcher الأب.
+- `global`: حدث يُمرَّر إلى الـ dispatcher العام.
 
 <ngrx-code-example header="book-search.ts">
 
@@ -510,12 +510,12 @@ export class BookSearch {
 
 </ngrx-code-example>
 
-Event flow within scopes follows a hierarchical visibility rule, which means that `Events` service receives events dispatched in their own scope and events dispatched in any parent scope, including the global scope.
-On the other hand, events dispatched locally are not visible to ancestor scopes.
+يتبع تدفق الأحداث داخل النطاقات قاعدة رؤية هرمية، أي أن الـ service المسمى `Events` يستقبل الأحداث التي عُمل لها dispatch في نطاقه، والأحداث التي عُمل لها dispatch في أي نطاق أب، بما فيه النطاق العام.
+أما الأحداث التي يُعمل لها dispatch محليًا فلا تكون مرئية للنطاقات الأعلى.
 
 <ngrx-docs-alert type="help">
 
-When using `Dispatcher`, the scope can be provided as a second argument of the `dispatch` method.
+عند استخدام `Dispatcher`، يمكن تمرير النطاق وسيطًا (argument) ثانيًا للدالة `dispatch`.
 
 ```ts
 @Component({
@@ -541,12 +541,12 @@ export class Counter {
 
 </ngrx-docs-alert>
 
-### Scoped Events in Event Handlers
+### الأحداث ذات النطاق في معالجات الأحداث {#scoped-events-in-event-handlers}
 
-Scoped events can also be dispatched from event handlers. The Events plugin provides:
+يمكن أيضًا عمل dispatch للأحداث (events) ذات النطاق من معالجات الأحداث. ويوفّر الـ plugin المسمى Events ما يأتي:
 
-- `toScope`: Forwards a returned event to the specified scope.
-- `mapToScope`: RxJS operator that applies scope forwarding to all returned events within a handler.
+- `toScope`: تمرّر الحدث المُرجَع إلى النطاق المحدد.
+- `mapToScope`: operator من RxJS يطبّق تمرير النطاق على جميع الأحداث المُرجَعة داخل المعالج.
 
 <ngrx-code-example header="book-search-store.ts">
 

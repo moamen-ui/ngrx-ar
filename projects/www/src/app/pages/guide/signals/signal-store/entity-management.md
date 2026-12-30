@@ -1,12 +1,12 @@
-# Entity Management
+# إدارة الـ entities {#entity-management}
 
-The `@ngrx/signals/entities` plugin offers a simple and efficient way to manage entity collections with NgRx SignalStore.
-This plugin provides the `withEntities` feature and a set of entity updaters.
+يوفّر الـ plugin المسمى `@ngrx/signals/entities` طريقة بسيطة وفعّالة لإدارة الـ entity collections في NgRx SignalStore.
+ويقدّم هذا الـ plugin الميزة `withEntities` ومجموعة من الـ entity updaters.
 
-## `withEntities` Feature
+## ميزة `withEntities` {#withentities-feature}
 
-The `withEntities` feature integrates entity state into the store.
-By default, `withEntities` requires an entity to have an `id` property, which serves as a unique identifier and must be of type `EntityId` (either a `string` or a `number`).
+تدمج الميزة `withEntities` حالة (state) الـ entities في الـ store.
+افتراضيًا، تشترط `withEntities` أن تكون للـ entity خاصية (property) `id`، تُستخدم معرّفًا فريدًا ويجب أن يكون نوعها (type) `EntityId`، أي `string` أو `number`.
 
 <ngrx-code-example header="todos-store.ts">
 
@@ -26,18 +26,18 @@ export const TodosStore = signalStore(withEntities<Todo>());
 
 </ngrx-code-example>
 
-The `withEntities` feature adds the following signals to the `TodosStore`:
+تضيف الميزة `withEntities` الـ signals الآتية إلى `TodosStore`:
 
-- `ids: Signal&lt;EntityId[]&gt;`: An array of all entity IDs.
-- `entityMap: Signal&lt;EntityMap&lt;Todo&gt;&gt;`: A map of entities where each key is an ID.
-- `entities: Signal&lt;Todo[]&gt;`: An array of all entities.
+- `ids: Signal&lt;EntityId[]&gt;`: مصفوفة (array) بمعرّفات جميع الـ entities.
+- `entityMap: Signal&lt;EntityMap&lt;Todo&gt;&gt;`: خريطة (map) للـ entities، يكون فيها كل مفتاح معرّفًا.
+- `entities: Signal&lt;Todo[]&gt;`: مصفوفة بجميع الـ entities.
 
-The `ids` and `entityMap` are state slices, while `entities` is a computed signal.
+الخاصيتان `ids` و`entityMap` من الـ state slices، أما `entities` فهي computed signal.
 
-## Entity Updaters
+## الـ entity updaters {#entity-updaters}
 
-The `entities` plugin provides a set of standalone entity updaters.
-These functions can be used with `patchState` to facilitate entity collection updates.
+يوفّر الـ plugin المسمى `entities` مجموعة من الـ entity updaters المستقلة.
+ويمكن استخدام هذه الدوال (functions) مع `patchState` لتسهيل تحديث الـ entity collections.
 
 <ngrx-code-example header="todos-store.ts">
 
@@ -75,45 +75,45 @@ export const TodosStore = signalStore(
 
 </ngrx-code-example>
 
-### `addEntity`
+### `addEntity` {#addentity}
 
-Adds an entity to the collection.
-If the entity collection has an entity with the same ID, it is not overridden and no error is thrown.
+تضيف entity إلى الـ collection.
+وإذا كان في الـ entity collection عنصر له المعرّف نفسه، فلا يُستبدل ولا يُرمى خطأ.
 
 ```ts
 patchState(store, addEntity(todo));
 ```
 
-### `addEntities`
+### `addEntities` {#addentities}
 
-Adds multiple entities to the collection.
-If the entity collection has entities with the same IDs, they are not overridden and no error is thrown.
+تضيف عدة entities إلى الـ collection.
+وإذا كان في الـ entity collection عناصر لها المعرّفات نفسها، فلا تُستبدل ولا يُرمى خطأ.
 
 ```ts
 patchState(store, addEntities([todo1, todo2]));
 ```
 
-### `prependEntity`
+### `prependEntity` {#prependentity}
 
-Adds an entity to the beginning of the collection.
-If the entity collection has an entity with the same ID, it is not added and no error is thrown.
+تضيف entity إلى بداية الـ collection.
+وإذا كان في الـ entity collection عنصر له المعرّف نفسه، فلا تُضاف ولا يُرمى خطأ.
 
 ```ts
 patchState(store, prependEntity(todo));
 ```
 
-### `prependEntities`
+### `prependEntities` {#prependentities}
 
-Adds multiple entities to the beginning of the collection, maintaining their relative order.
-If the entity collection has entities with the same IDs, they are not added and no error is thrown.
+تضيف عدة entities إلى بداية الـ collection مع الحفاظ على ترتيبها النسبي.
+وإذا كان في الـ entity collection عناصر لها المعرّفات نفسها، فلا تُضاف ولا يُرمى خطأ.
 
 ```ts
 patchState(store, prependEntities([todo1, todo2]));
 ```
 
-### `updateEntity`
+### `updateEntity` {#updateentity}
 
-Updates an entity in the collection by ID. Supports partial updates. No error is thrown if an entity doesn't exist.
+تحدّث entity في الـ collection بحسب المعرّف، وتدعم التحديثات الجزئية. ولا يُرمى خطأ إن لم يكن الـ entity موجودًا.
 
 ```ts
 patchState(
@@ -130,9 +130,9 @@ patchState(
 );
 ```
 
-### `updateEntities`
+### `updateEntities` {#updateentities}
 
-Updates multiple entities in the collection by IDs or predicate. Supports partial updates. No error is thrown if entities don't exist.
+تحدّث عدة entities في الـ collection بحسب المعرّفات أو بحسب شرط (predicate)، وتدعم التحديثات الجزئية. ولا يُرمى خطأ إن لم تكن الـ entities موجودة.
 
 ```ts
 // update entities by IDs
@@ -167,9 +167,9 @@ patchState(
 );
 ```
 
-### `updateAllEntities`
+### `updateAllEntities` {#updateallentities}
 
-Updates all entities in the collection. Supports partial updates. No error is thrown if entities don't exist.
+تحدّث جميع الـ entities في الـ collection، وتدعم التحديثات الجزئية. ولا يُرمى خطأ إن لم تكن الـ entities موجودة.
 
 ```ts
 patchState(store, updateAllEntities({ text: '' }));
@@ -180,63 +180,63 @@ patchState(
 );
 ```
 
-### `setEntity`
+### `setEntity` {#setentity}
 
-Adds or replaces an entity in the collection.
+تضيف entity إلى الـ collection أو تستبدله.
 
 ```ts
 patchState(store, setEntity(todo));
 ```
 
-### `setEntities`
+### `setEntities` {#setentities}
 
-Adds or replaces multiple entities in the collection.
+تضيف عدة entities إلى الـ collection أو تستبدلها.
 
 ```ts
 patchState(store, setEntities([todo1, todo2]));
 ```
 
-### `setAllEntities`
+### `setAllEntities` {#setallentities}
 
-Replaces the current entity collection with the provided collection.
+تستبدل الـ entity collection الحالي بالـ collection المُمرَّر.
 
 ```ts
 patchState(store, setAllEntities([todo1, todo2, todo3]));
 ```
 
-### `upsertEntity`
+### `upsertEntity` {#upsertentity}
 
-Adds or updates an entity in the collection.
-When updating, it does not replace the existing entity but merges it with the provided one.
-Only the properties provided in the updated entity are merged with the existing entity.
-Properties not present in the updated entity remain unchanged.
+تضيف entity إلى الـ collection أو تحدّثه.
+وعند التحديث لا تستبدل الـ entity الموجود، بل تدمجه مع الـ entity المُمرَّر.
+ولا تُدمج مع الـ entity الموجود إلا الخصائص (properties) المُمرَّرة في الـ entity المحدَّث.
+أما الخصائص غير الموجودة فيها فتبقى دون تغيير.
 
 ```ts
 patchState(store, upsertEntity(todo));
 ```
 
-### `upsertEntities`
+### `upsertEntities` {#upsertentities}
 
-Adds or updates multiple entities in the collection.
-When updating, it does not replace existing entities but merges them with the provided ones.
-Only the properties provided in updated entities are merged with existing entities.
-Properties not present in updated entities remain unchanged.
+تضيف عدة entities إلى الـ collection أو تحدّثها.
+وعند التحديث لا تستبدل الـ entities الموجودة، بل تدمجها مع الـ entities المُمرَّرة.
+ولا تُدمج مع الـ entities الموجودة إلا الخصائص (properties) المُمرَّرة في الـ entities المحدَّثة.
+أما الخصائص غير الموجودة فيها فتبقى دون تغيير.
 
 ```ts
 patchState(store, upsertEntities([todo1, todo2]));
 ```
 
-### `removeEntity`
+### `removeEntity` {#removeentity}
 
-Removes an entity from the collection by ID. No error is thrown if an entity doesn't exist.
+تحذف entity من الـ collection بحسب المعرّف. ولا يُرمى خطأ إن لم يكن الـ entity موجودًا.
 
 ```ts
 patchState(store, removeEntity(1));
 ```
 
-### `removeEntities`
+### `removeEntities` {#removeentities}
 
-Removes multiple entities from the collection by IDs or predicate. No error is thrown if entities don't exist.
+تحذف عدة entities من الـ collection بحسب المعرّفات أو بحسب شرط (predicate). ولا يُرمى خطأ إن لم تكن الـ entities موجودة.
 
 ```ts
 // remove entities by IDs
@@ -249,21 +249,21 @@ patchState(
 );
 ```
 
-### `removeAllEntities`
+### `removeAllEntities` {#removeallentities}
 
-Removes all entities from the collection. No error is thrown if entities don't exist.
+تحذف جميع الـ entities من الـ collection. ولا يُرمى خطأ إن لم تكن الـ entities موجودة.
 
 ```ts
 patchState(store, removeAllEntities());
 ```
 
-## Custom Entity Identifier
+## معرّف entity مخصص {#custom-entity-identifier}
 
-If an entity doesn't have an identifier named `id`, a custom ID selector should be used.
-The selector's return type should be either `string` or `number`.
+إذا لم يكن للـ entity معرّف اسمه `id`، فيجب استخدام selector مخصص للمعرّف (ID selector).
+وينبغي أن يكون نوع القيمة التي يُرجعها الـ selector (return type) `string` أو `number`.
 
-Custom ID selectors should be provided when adding, setting, or updating entities.
-Therefore, all variations of the `add*`, `set*`, and `update*` functions include an optional second argument, which is a config object that allows specifying the `selectId` function.
+ويجب تمرير الـ ID selector المخصص عند إضافة الـ entities أو تعيينها أو تحديثها.
+لذلك تتضمن جميع صيغ الدوال `add*` و`set*` و`update*` وسيطًا (argument) ثانيًا اختياريًا، هو كائن (object) إعدادات يتيح تحديد الدالة `selectId`.
 
 <ngrx-code-example header="todos-store.ts">
 
@@ -310,11 +310,11 @@ export const TodosStore = signalStore(
 
 </ngrx-code-example>
 
-The `remove*` updaters automatically select the correct identifier, so it is not necessary to provide a custom ID selector.
+أما updaters الحذف `remove*` فتختار المعرّف الصحيح تلقائيًا، ولذلك لا حاجة إلى تمرير ID selector مخصص.
 
-## Named Entity Collections
+## الـ entity collections المسماة {#named-entity-collections}
 
-The `withEntities` feature allows specifying a custom prefix for entity properties by providing a collection name as an input argument.
+تتيح الميزة `withEntities` تحديد بادئة مخصصة لخصائص (properties) الـ entities، وذلك بتمرير اسم الـ collection وسيطًا (argument) للإدخال.
 
 <ngrx-code-example header="todos-store.ts">
 
@@ -336,9 +336,9 @@ export const TodosStore = signalStore(
 
 </ngrx-code-example>
 
-The names of the `TodosStore` properties are changed from `ids`, `entityMap`, and `entities` to `todoIds`, `todoEntityMap`, and `todoEntities`.
+تتغيّر أسماء الخصائص في `TodosStore` من `ids` و`entityMap` و`entities` إلى `todoIds` و`todoEntityMap` و`todoEntities`.
 
-All updaters that operate on named entity collections require a collection name.
+وتتطلب جميع الـ updaters التي تعمل على entity collections مسماة اسمًا للـ collection.
 
 <ngrx-code-example header="todos-store.ts">
 
@@ -376,7 +376,7 @@ export const TodosStore = signalStore(
 
 <ngrx-docs-alert type="help">
 
-Named entity collections allow managing multiple collections in a single store by using the `withEntities` feature multiple times.
+تتيح الـ entity collections المسماة إدارة عدة collections في store واحد، باستخدام الميزة `withEntities` أكثر من مرة.
 
 ```ts
 export const LibraryStore = signalStore(
@@ -400,14 +400,14 @@ export const LibraryStore = signalStore(
 );
 ```
 
-Although it is possible to manage multiple collections in one store, in most cases, it is recommended to have dedicated stores for each entity type.
+ومع أن إدارة عدة collections في store واحد ممكنة، فيُوصى في أغلب الحالات بتخصيص store مستقل لكل نوع (type) من الـ entities.
 
 </ngrx-docs-alert>
 
-## `entityConfig`
+## الدالة `entityConfig` {#entityconfig}
 
-The `entityConfig` function reduces repetitive code when defining a custom entity configuration and ensures strong typing.
-It accepts a config object where the entity type is required, and the collection name and custom ID selector are optional.
+تقلّل الدالة `entityConfig` الشيفرة المتكررة عند تعريف إعدادات entity مخصصة، وتضمن قوة الأنواع (strong typing).
+وهي تقبل كائنًا (object) للإعدادات، نوع (type) الـ entity فيه مطلوب، أما اسم الـ collection والـ ID selector المخصص فاختياريان.
 
 <ngrx-code-example header="todos-store.ts">
 
@@ -452,9 +452,9 @@ export const TodosStore = signalStore(
 
 </ngrx-code-example>
 
-## Private Entity Collections
+## الـ entity collections الخاصة {#private-entity-collections}
 
-Private entity collections are defined by using the `_` prefix for the collection name.
+تُعرَّف الـ entity collections الخاصة باستخدام البادئة `_` في اسم الـ collection.
 
 <ngrx-code-example>
 
@@ -490,6 +490,6 @@ class Todos {
 
 <ngrx-docs-alert type="help">
 
-Learn more about private store members in the [Private Store Members](/guide/signals/signal-store/private-store-members) guide.
+للمزيد عن أعضاء الـ store الخاصة، انظر دليل [أعضاء الـ store الخاصة](/guide/signals/signal-store/private-store-members).
 
 </ngrx-docs-alert>

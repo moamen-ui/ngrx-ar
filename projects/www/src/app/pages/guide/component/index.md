@@ -1,29 +1,29 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/component` package is in <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/component` في <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">وضع الصيانة</a>.
+تقتصر التغييرات عليه على إصلاح الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# @ngrx/component
+# @ngrx/component {#ngrx-component}
 
-Component is a library for building reactive Angular templates.
-It provides a set of declarables that can work with or without `zone.js`.
-They give more control over rendering and provide further reactivity for Angular applications.
+Component مكتبة لبناء templates تفاعلية (reactive) في Angular.
+توفّر مجموعة من العناصر القابلة للتصريح (declarables) التي تعمل مع `zone.js` أو بدونه.
+وتمنحك تحكمًا أكبر في العرض، وتزيد من تفاعلية تطبيقات Angular.
 
-## Key Concepts
+## المفاهيم الأساسية {#key-concepts}
 
-- Rendering observable events in a performant way.
-- Displaying different content based on the current state of an observable.
-- Combining multiple observables in the template.
-- Creating readable templates by using aliases for nested properties.
-- Building fully reactive Angular applications regardless of whether `zone.js` is present or not.
+- عرض أحداث (events) الـ observable بطريقة عالية الأداء.
+- عرض محتوى مختلف بحسب الحالة (state) الحالية لـ observable.
+- دمج عدة observables في الـ template.
+- كتابة templates مقروءة باستخدام أسماء بديلة (aliases) للخصائص (properties) المتداخلة (nested).
+- بناء تطبيقات Angular تفاعلية بالكامل، سواء وُجد `zone.js` أم لا.
 
-## Installation
+## التثبيت {#installation}
 
-Detailed installation instructions can be found on the [Installation](guide/component/install) page.
+يمكنك العثور على تعليمات التثبيت التفصيلية في صفحة [التثبيت](guide/component/install).
 
-## Available Features
+## الميزات المتاحة {#available-features}
 
-Learn more about features provided by the `@ngrx/component` package through the [`*ngrxLet` directive](guide/component/let)
-and [`ngrxPush` pipe](guide/component/push) docs.
+لمعرفة المزيد عن الميزات التي توفرها مكتبة `@ngrx/component`، انظر توثيق [الـ directive `*ngrxLet`](guide/component/let)
+و[الـ pipe `ngrxPush`](guide/component/push).

@@ -1,11 +1,11 @@
-# Testing
+# الاختبار {#testing}
 
-## Test helpers
+## دوال الاختبار المساعدة {#test-helpers}
 
-### `provideMockActions`
+### `provideMockActions` {#providemockactions}
 
-An Effect subscribes to the `Actions` Observable to perform side effects.
-`provideMockActions` provides a mock provider of the `Actions` Observable to subscribe to, for each test individually.
+يعمل الـ effect subscribe في الـ observable `Actions` لتنفيذ الـ side effects.
+توفّر `provideMockActions` provider وهميًا (mock) للـ observable `Actions` ليُعمل له subscribe، لكل اختبار على حدة.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -21,7 +21,7 @@ TestBed.configureTestingModule({
 
 </ngrx-code-example>
 
-Later in the test cases, we assign the `actions$` variable to a stream of actions.
+ثم نُسند في حالات الاختبار المتغير (variable) `actions$` إلى stream من الـ actions.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -35,13 +35,13 @@ actions$ = hot('--a-', { a: { type: 'Action One' } });
 
 </ngrx-code-example>
 
-### Effects with parameters
+### الـ effects ذات المعاملات {#effects-with-parameters}
 
-For time dependant effects, for example `debounceTime`, we must be able override the default RxJS scheduler with the `TestScheduler` during our test.
-That's why we create the effect as a function with parameters. By doing this we can assign default parameter values for the effect, and override these values later in the test cases.
+في الـ effects المعتمدة على الوقت، مثل `debounceTime`، يجب أن نتمكن من استبدال الـ scheduler الافتراضي في RxJS بـ `TestScheduler` أثناء الاختبار.
+لهذا ننشئ الـ effect على شكل دالة (function) لها معاملات (parameters). وبذلك يمكننا إعطاء الـ effect قيمًا افتراضية لمعاملاته، ثم استبدالها لاحقًا في حالات الاختبار.
 
-This practice also allows us to hide the implementation details of the effect.
-In the `debounceTime` test case, we can set the debounce time to a controlled value.
+وتتيح هذه الممارسة أيضًا إخفاء تفاصيل تنفيذ الـ effect.
+ففي اختبار `debounceTime` يمكننا ضبط مدة الـ debounce على قيمة نتحكم فيها.
 
 <ngrx-code-example header="my.effects.ts">
 
@@ -73,11 +73,11 @@ effects.search$({
 
 </ngrx-code-example>
 
-## Testing practices
+## ممارسات الاختبار {#testing-practices}
 
-### Marble diagrams
+### الـ marble diagrams {#marble-diagrams}
 
-Testing Effects via marble diagrams is particularly useful when the Effect is time sensitive or when the Effect has a lot of behavior.
+يفيد اختبار الـ effects عبر الـ marble diagrams خاصةً عندما يكون الـ effect حساسًا للوقت أو عندما يتضمن سلوكًا كثيرًا.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -112,12 +112,12 @@ expect(
 
 </ngrx-code-example>
 
-### With `TestScheduler`
+### باستخدام `TestScheduler` {#with-testscheduler}
 
-Marble tests can be run with the [RxJS `TestScheduler`](https://rxjs.dev/guide/testing/marble-testing).
+يمكن تشغيل اختبارات الـ marble باستخدام [`TestScheduler` من RxJS](https://rxjs.dev/guide/testing/marble-testing).
 
-To use the `TestScheduler` we first have to instantiate it,
-this can be done in the test case or within a `beforeEach` block.
+لاستخدام `TestScheduler` علينا أولًا إنشاء نسخة منه،
+ويمكن ذلك داخل حالة الاختبار أو داخل كتلة `beforeEach`.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -135,8 +135,8 @@ beforeEach(() => {
 
 </ngrx-code-example>
 
-The `TestScheduler` provides a `run` method which expects a callback, it's here where we write the test for an effect.
-The callback method provides helper methods to mock Observable streams, and also assertion helper methods to verify the output of a stream.
+يوفّر `TestScheduler` الدالة `run` التي تتوقع callback، وفيها نكتب اختبار الـ effect.
+ويوفّر هذا الـ callback دوال مساعدة لمحاكاة (mock) الـ observable streams، ودوال مساعدة للتحقق من ناتج الـ stream.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -159,8 +159,8 @@ testScheduler.run(({ cold, hot, expectObservable }) => {
 
 </ngrx-code-example>
 
-By using the `TestScheduler` we can also test effects dependent on a scheduler.
-Instead of creating an effect as a method to override properties in test cases, as shown in [`Effects with parameters`](#effects-with-parameters), we can rewrite the test case by using the `TestScheduler`.
+باستخدام `TestScheduler` يمكننا أيضًا اختبار الـ effects المعتمدة على scheduler.
+فبدل إنشاء الـ effect على شكل دالة لاستبدال خصائصه في حالات الاختبار، كما في [الـ effects ذات المعاملات](#effects-with-parameters)، يمكننا إعادة كتابة حالة الاختبار باستخدام `TestScheduler`.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -190,9 +190,9 @@ testScheduler.run(({ cold, hot, expectObservable }) => {
 
 </ngrx-code-example>
 
-### With Observables
+### باستخدام الـ observables {#with-observables}
 
-To test simple Effects, it might be easier to create an Observable instead of using a marble diagram.
+لاختبار الـ effects البسيطة، قد يكون إنشاء observable أسهل من استخدام marble diagram.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -215,9 +215,9 @@ effects.getAll$.subscribe(action => {
 
 </ngrx-code-example>
 
-### With `ReplaySubject`
+### باستخدام `ReplaySubject` {#with-replaysubject}
 
-As an alternative, it's also possible to use `ReplaySubject`.
+يمكن أيضًا استخدام `ReplaySubject` كبديل.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -243,15 +243,15 @@ effects.getAll$.subscribe(action => {
 
 </ngrx-code-example>
 
-## Examples
+## أمثلة {#examples}
 
-### A non-dispatching Effect
+### effect لا يعمل dispatch {#a-non-dispatching-effect}
 
-Until now, we only saw Effects that dispatch an Action and we verified the dispatched action.
-With an Effect that does not dispatch an action, we can't verify the Effects stream.
-What we can do, is verify the side-effect has been called.
+لم نرَ حتى الآن إلا effects تعمل dispatch لـ action، وتحققنا من الـ action الذي عُمل له dispatch.
+أما الـ effect الذي لا يعمل dispatch لـ action، فلا يمكننا التحقق من الـ stream الخاص به.
+لكن يمكننا التحقق من أن الـ side effect قد استُدعي.
 
-An example of this is to verify we navigate to the correct page.
+ومثال على ذلك التحقق من أننا ننتقل إلى الصفحة الصحيحة.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -275,11 +275,11 @@ it('should navigate to the customers detail page', () => {
 
 </ngrx-code-example>
 
-### Effect that uses state
+### effect يستخدم الحالة {#effect-that-uses-state}
 
-Leverage [`MockStore`](/guide/store/testing#using-a-mock-store) and [`MockSelectors`](/guide/store/testing#using-mock-selectors) to test Effects that are selecting slices of the state.
+استفد من [`MockStore`](/guide/store/testing#using-a-mock-store) و[`MockSelectors`](/guide/store/testing#using-mock-selectors) لاختبار الـ effects التي تختار الـ slices من الحالة (state).
 
-An example of this is to not fetch an entity (customer in this case) when it's already in the store state.
+ومثال على ذلك ألا نجلب entity (العميل في هذه الحالة) إذا كان موجودًا بالفعل في حالة الـ store.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -320,9 +320,9 @@ it('should not fetch if the user is already in the store', () => {
 
 </ngrx-code-example>
 
-### Setup without `TestBed`
+### الإعداد دون `TestBed` {#setup-without-testbed}
 
-Instead of using the Angular `TestBed`, we can instantiate the Effect class.
+بدل استخدام `TestBed` من Angular، يمكننا إنشاء نسخة من صنف (class) الـ effect.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -353,7 +353,7 @@ it('should get customers', () => {
 
 </ngrx-code-example>
 
-For an Effect with store interaction, use `createMockStore` to create a new instance of `MockStore`.
+وللـ effect الذي يتفاعل مع الـ store، استخدم `createMockStore` لإنشاء نسخة جديدة من `MockStore`.
 
 <ngrx-code-example header="my.effects.spec.ts">
 
@@ -393,9 +393,9 @@ it('should get customers', () => {
 
 </ngrx-code-example>
 
-### Functional Effects
+### الـ functional effects {#functional-effects}
 
-Functional effects can be tested like any other function. If we inject all dependencies as effect function arguments, `TestBed` is not required to mock dependencies. Instead, we can pass fake instances as input arguments to the functional effect.
+يمكن اختبار الـ functional effects مثل أي دالة (function) أخرى. وإذا حقنّا كل الـ dependencies وسائط (arguments) لدالة الـ effect، فلا حاجة إلى `TestBed` لمحاكاة الـ dependencies. بل يمكننا تمرير نسخ وهمية وسائطَ إدخال للـ functional effect.
 
 <ngrx-code-example header="actors.effects.spec.ts">
 
@@ -427,6 +427,6 @@ it('loads actors successfully', (done) => {
 
 <ngrx-docs-alert type="help">
 
-You can check the `loadActors` effect implementation [here](guide/effects#functional-effects).
+يمكنك الاطلاع على تنفيذ الـ effect المسمى `loadActors` [هنا](guide/effects#functional-effects).
 
 </ngrx-docs-alert>

@@ -1,14 +1,14 @@
-# Custom Store Features
+# الـ Features المخصصة للـ Store {#custom-store-features}
 
-Custom SignalStore features provide a robust mechanism for extending core functionality and encapsulating common patterns, facilitating reuse across multiple stores.
+توفّر الـ features المخصصة للـ SignalStore آلية قوية لتوسيع الوظائف الأساسية وتغليف الأنماط الشائعة، مما يسهّل إعادة استخدامها في عدة stores.
 
-## Creating a Custom Feature
+## إنشاء feature مخصص {#creating-a-custom-feature}
 
-A custom feature is created using the `signalStoreFeature` function, which accepts a sequence of base or other custom features as input arguments and merges them into a single feature.
+يُنشأ الـ feature المخصص بالدالة (function) `signalStoreFeature`، التي تقبل سلسلة من الـ features الأساسية أو المخصصة الأخرى وسائط (arguments) وتدمجها في feature واحد.
 
-### Example 1: Tracking Request Status
+### المثال 1: تتبّع حالة الطلب {#example-1-tracking-request-status}
 
-The following example demonstrates how to create a custom feature that includes the `requestStatus` state slice along with computed signals for checking the request status.
+يوضح المثال التالي كيفية إنشاء feature مخصص يتضمن الـ state slice المسمّى `requestStatus` مع computed signals للتحقق من حالة الطلب (request).
 
 <ngrx-code-example header="with-request-status.ts">
 
@@ -44,7 +44,7 @@ export function withRequestStatus() {
 
 </ngrx-code-example>
 
-In addition to the state slice and computed signals, this feature also specifies a set of state updaters for modifying the request status.
+وإضافة إلى الـ state slice والـ computed signals، يحدد هذا الـ feature أيضًا مجموعة من الـ updaters لتعديل حالة الطلب.
 
 <ngrx-code-example header="with-request-status.ts">
 
@@ -66,11 +66,11 @@ export function setError(error: string): RequestStatusState {
 
 <ngrx-docs-alert type="inform">
 
-For a custom feature, it is recommended to define state updaters as standalone functions rather than feature methods. This approach enables tree-shaking, simplifies testing, and facilitates their use alongside other updaters in a single `patchState` call.
+يُوصى في الـ feature المخصص بتعريف الـ updaters كدوال (functions) مستقلة بدلًا من تعريفها كدوال للـ feature. فهذا الأسلوب يتيح الـ tree-shaking، ويبسّط الاختبار، ويسهّل استخدامها مع updaters أخرى في استدعاء `patchState` واحد.
 
 </ngrx-docs-alert>
 
-The `withRequestStatus` feature and updaters can be used to add the `requestStatus` state slice, along with the `isPending`, `isFulfilled`, and `error` computed signals to the `BooksStore`, as follows:
+يمكن استخدام الـ feature المسمّى `withRequestStatus` والـ updaters لإضافة الـ state slice المسمّى `requestStatus`، مع الـ computed signals `isPending` و`isFulfilled` و`error`، إلى `BooksStore`، على النحو التالي:
 
 <ngrx-code-example header="books-store.ts">
 
@@ -102,32 +102,32 @@ export const BooksStore = signalStore(
 
 </ngrx-code-example>
 
-The `BooksStore` instance will contain the following properties and methods:
+ستحتوي نسخة `BooksStore` على الخصائص (properties) والدوال التالية:
 
-- State signals from `withEntities` feature:
+- State signals من الـ feature المسمّى `withEntities`:
   - `entityMap: Signal&lt;EntityMap&lt;Book&gt;&gt;`
   - `ids: Signal&lt;EntityId[]&gt;`
-- Computed signals from `withEntities` feature:
+- Computed signals من الـ feature المسمّى `withEntities`:
   - `entities: Signal&lt;Book[]&gt;`
-- State signals from `withRequestStatus` feature:
+- State signals من الـ feature المسمّى `withRequestStatus`:
   - `requestStatus: Signal&lt;RequestStatus&gt;`
-- Computed signals from `withRequestStatus` feature:
+- Computed signals من الـ feature المسمّى `withRequestStatus`:
   - `isPending: Signal&lt;boolean&gt;`
   - `isFulfilled: Signal&lt;boolean&gt;`
   - `error: Signal&lt;string | null&gt;`
-- Methods:
+- الدوال:
   - `loadAll(): Promise&lt;void&gt;`
 
 <ngrx-docs-alert type="help">
 
-In this example, the `withEntities` feature from the `entities` plugin is utilized.
-For more details, refer to the [Entity Management guide](guide/signals/signal-store/entity-management).
+يستخدم هذا المثال الـ feature المسمّى `withEntities` من الـ plugin المسمّى `entities`.
+للمزيد من التفاصيل، راجع [دليل إدارة الـ Entities](guide/signals/signal-store/entity-management).
 
 </ngrx-docs-alert>
 
-### Example 2: Logging State Changes
+### المثال 2: تسجيل تغيّرات الحالة {#example-2-logging-state-changes}
 
-The following example shows how to create a custom feature that logs SignalStore state changes to the console.
+يوضح المثال التالي كيفية إنشاء feature مخصص يسجّل تغيّرات حالة (state) الـ SignalStore في الـ console.
 
 <ngrx-code-example header="with-logger.ts">
 
@@ -155,7 +155,7 @@ export function withLogger(name: string) {
 
 </ngrx-code-example>
 
-The `withLogger` feature can be used in the `BooksStore` as follows:
+يمكن استخدام الـ feature المسمّى `withLogger` في `BooksStore` على النحو التالي:
 
 <ngrx-code-example header="books-store.ts">
 
@@ -175,24 +175,24 @@ export const BooksStore = signalStore(
 
 </ngrx-code-example>
 
-State changes will be logged to the console whenever the `BooksStore` state is updated.
+ستُسجَّل تغيّرات الحالة في الـ console كلما تحدّثت حالة `BooksStore`.
 
-## Creating a Custom Feature with Input
+## إنشاء feature مخصص بمُدخل {#creating-a-custom-feature-with-input}
 
-The `signalStoreFeature` function provides the ability to create a custom feature that requires specific state slices, properties, and/or methods to be defined in the store where it is used.
-This enables the utilization of input properties within the custom feature, even if they are not explicitly defined within the feature itself.
+تتيح الدالة `signalStoreFeature` إنشاء feature مخصص يتطلب تعريف state slices وخصائص (properties) و/أو دوال (functions) معيّنة في الـ store الذي يُستخدم فيه.
+وهذا يتيح استخدام الخصائص المُدخلة داخل الـ feature المخصص، حتى لو لم تكن معرّفة داخله صراحةً.
 
-The expected input type should be defined as the first argument of the `signalStoreFeature` function, using the `type` helper function from the `@ngrx/signals` package.
+يجب تعريف نوع (type) المُدخل المتوقع وسيطًا (argument) أول للدالة `signalStoreFeature`، باستخدام الدالة المساعدة `type` من الـ package المسمّى `@ngrx/signals`.
 
 <ngrx-docs-alert type="inform">
 
-It's recommended to define loosely-coupled/independent features whenever possible.
+يُوصى بتعريف features مستقلة وضعيفة الترابط كلما أمكن.
 
 </ngrx-docs-alert>
 
-### Example 3: Managing Selected Entity
+### المثال 3: إدارة الـ entity المحدد {#example-3-managing-selected-entity}
 
-The following example demonstrates how to create the `withSelectedEntity` feature.
+يوضح المثال التالي كيفية إنشاء الـ feature المسمّى `withSelectedEntity`.
 
 <ngrx-code-example header="with-selected-entity.ts">
 
@@ -226,9 +226,9 @@ export function withSelectedEntity<Entity>() {
 
 </ngrx-code-example>
 
-The `withSelectedEntity` feature adds the `selectedEntityId` state slice and the `selectedEntity` computed signal to the store where it is used.
-However, it expects state properties from the `EntityState` type to be defined in that store.
-These properties can be added to the store by using the `withEntities` feature from the `entities` plugin.
+يضيف الـ feature المسمّى `withSelectedEntity` الـ state slice المسمّى `selectedEntityId` والـ computed signal المسمّى `selectedEntity` إلى الـ store الذي يُستخدم فيه.
+لكنه يتوقع أن تكون خصائص (properties) الحالة (state) من النوع `EntityState` معرّفة في ذلك الـ store.
+ويمكن إضافة هذه الخصائص إلى الـ store باستخدام الـ feature المسمّى `withEntities` من الـ plugin المسمّى `entities`.
 
 <ngrx-code-example header="books-store.ts">
 
@@ -246,20 +246,20 @@ export const BooksStore = signalStore(
 
 </ngrx-code-example>
 
-The `BooksStore` instance will contain the following properties:
+ستحتوي نسخة `BooksStore` على الخصائص التالية:
 
-- State signals from `withEntities` feature:
+- State signals من الـ feature المسمّى `withEntities`:
   - `entityMap: Signal&lt;EntityMap&lt;Book&gt;&gt;`
   - `ids: Signal&lt;EntityId[]&gt;`
-- Computed signals from `withEntities` feature:
+- Computed signals من الـ feature المسمّى `withEntities`:
   - `entities: Signal&lt;Book[]&gt;`
-- State signals from `withSelectedEntity` feature:
+- State signals من الـ feature المسمّى `withSelectedEntity`:
   - `selectedEntityId: Signal&lt;EntityId | null&gt;`
-- Computed signals from `withSelectedEntity` feature:
+- Computed signals من الـ feature المسمّى `withSelectedEntity`:
   - `selectedEntity: Signal&lt;Book | null&gt;`
 
-The `@ngrx/signals` package offers high-level type safety.
-Therefore, if `BooksStore` does not contain state properties from the `EntityState` type, the compilation error will occur.
+يوفّر الـ package المسمّى `@ngrx/signals` مستوى عاليًا من أمان الأنواع (type safety).
+ولذلك، إذا لم يحتوِ `BooksStore` على خصائص الحالة من النوع `EntityState`، فسيحدث خطأ في التصريف.
 
 <ngrx-code-example header="books-store.ts">
 
@@ -277,9 +277,9 @@ export const BooksStore = signalStore(
 
 </ngrx-code-example>
 
-### Example 4: Defining Properties and Methods as Input
+### المثال 4: تعريف الخصائص والدوال مُدخلات {#example-4-defining-properties-and-methods-as-input}
 
-In addition to state, it's also possible to define expected properties and methods in the following way:
+وإضافة إلى الحالة (state)، يمكن أيضًا تعريف الخصائص (properties) والدوال (functions) المتوقعة بالطريقة التالية:
 
 <ngrx-code-example header="with-baz.ts">
 
@@ -305,11 +305,11 @@ export function withBaz<Foo extends string | number>() {
 
 </ngrx-code-example>
 
-The `withBaz` feature can only be used in a store where the property `foo` and the method `bar` are defined.
+لا يمكن استخدام الـ feature المسمّى `withBaz` إلا في store تكون فيه الخاصية `foo` والدالة `bar` معرّفتين.
 
-## Using `SignalStoreFeatureType`
+## استخدام `SignalStoreFeatureType` {#using-signalstorefeaturetype}
 
-`SignalStoreFeatureType` can extract the state and members from a custom feature factory, and reuse it as the input type of another custom feature.
+يمكن لـ `SignalStoreFeatureType` استخراج الحالة (state) والأعضاء من factory لـ feature مخصص، وإعادة استخدامها كنوع المُدخل لـ feature مخصص آخر.
 
 <ngrx-code-example header="with-request-status.ts">
 
@@ -351,12 +351,12 @@ export function withStatusMessage() {
 
 </ngrx-code-example>
 
-## Using `withFeature`
+## استخدام `withFeature` {#using-withfeature}
 
-An alternative approach to custom features with input is using the `withFeature` utility, which offers more flexibility.
+هناك أسلوب بديل للـ features المخصصة ذات المُدخل، وهو استخدام الأداة `withFeature` التي تمنح مرونة أكبر.
 
-The `withFeature` function accepts a callback that receives a store instance and returns a SignalStore feature.
-This enables using features that rely on external inputs without depending on the store’s internal structure.
+تقبل الدالة (function) `withFeature` دالة callback تستقبل نسخة من الـ store وتُرجع feature للـ SignalStore.
+وهذا يتيح استخدام features تعتمد على مُدخلات خارجية دون الاعتماد على البنية الداخلية للـ store.
 
 ```ts
 import { computed, Signal } from '@angular/core';
@@ -395,9 +395,9 @@ export const BooksStore = signalStore(
 );
 ```
 
-## Known TypeScript Issues
+## مشكلات معروفة في TypeScript {#known-typescript-issues}
 
-Combining multiple custom features with static input may cause unexpected compilation errors:
+قد يؤدي دمج عدة features مخصصة بمُدخل ثابت إلى أخطاء غير متوقعة في التصريف:
 
 ```ts
 function withZ() {
@@ -421,8 +421,8 @@ const Store = signalStore(
 ); // ❌ compilation error
 ```
 
-This issue arises specifically with custom features that accept input but do not define any generic parameters.
-To prevent this issue, it is recommended to specify an unused generic for such custom features:
+تظهر هذه المشكلة تحديدًا مع الـ features المخصصة التي تقبل مُدخلًا لكنها لا تعرّف أي generic parameters.
+ولتجنّب هذه المشكلة، يُوصى بتحديد generic غير مستخدم لهذه الـ features المخصصة:
 
 <ngrx-code-example>
 

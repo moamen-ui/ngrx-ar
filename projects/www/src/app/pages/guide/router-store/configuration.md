@@ -1,4 +1,4 @@
-# Configuration Options
+# خيارات الإعدادات {#configuration-options}
 
 <ngrx-code-example header="RouterStore Config">
 
@@ -13,21 +13,20 @@ interface StoreRouterConfig {
 
 </ngrx-code-example>
 
-- `stateKey`: The name of reducer key, defaults to `router`. It's also possible to provide a selector function.
-- `serializer`: How a router snapshot is serialized. Defaults to `MinimalRouterStateSerializer`. See [Custom Router State Serializer](#custom-router-state-serializer) for more information.
-- `navigationActionTiming`: When the `ROUTER_NAVIGATION` is dispatched. Defaults to `NavigationActionTiming.PreActivation`. See [Navigation Action Timing](#navigation-action-timing) for more information.
-- `routerState`: Set this property to decide which serializer should be used, if none is provided, and the metadata on the dispatched action.
+- `stateKey`: اسم مفتاح (key) الـ reducer، وقيمته الافتراضية `router`. ويمكن أيضًا تمرير دالة (function) selector.
+- `serializer`: طريقة عمل serialization للقطة (snapshot) الـ router. القيمة الافتراضية `MinimalRouterStateSerializer`. انظر [Serializer مخصص لحالة الـ router](#custom-router-state-serializer) لمزيد من المعلومات.
+- `navigationActionTiming`: وقت عمل dispatch للـ `ROUTER_NAVIGATION`. القيمة الافتراضية `NavigationActionTiming.PreActivation`. انظر [توقيت الـ action الخاص بالتنقل](#navigation-action-timing) لمزيد من المعلومات.
+- `routerState`: اضبط هذه الخاصية (property) لتحديد الـ serializer الذي يُستخدم عند عدم تمرير واحد، ولتحديد الـ metadata الموجودة في الـ action الذي يُعمل له dispatch.
 
-## Custom Router State Serializer
+## Serializer مخصص لحالة الـ router {#custom-router-state-serializer}
 
-During each navigation cycle, a `RouterNavigationAction` is dispatched with a snapshot of the state in its payload, the `RouterStateSnapshot`. The `RouterStateSnapshot` is a large complex structure, containing many pieces of information about the current state and what's rendered by the router. This can cause performance
-issues when used with the Store Devtools. In most cases, you may only need a piece of information from the `RouterStateSnapshot`. In order to pare down the `RouterStateSnapshot` provided during navigation, you provide a custom serializer for the snapshot to only return what you need to be added to the payload and store.
+في كل دورة تنقل، يُعمل dispatch لـ `RouterNavigationAction` ومعه لقطة (snapshot) من الحالة (state) في الـ payload الخاص به، وهي `RouterStateSnapshot`. و`RouterStateSnapshot` بنية كبيرة ومعقدة، تحتوي على معلومات كثيرة عن الحالة الحالية وعمّا يعرضه الـ router. وقد يسبب ذلك مشكلات في الأداء عند استخدامها مع Store Devtools. وفي معظم الحالات قد تحتاج إلى جزء واحد فقط من المعلومات الموجودة في `RouterStateSnapshot`. ولتقليص `RouterStateSnapshot` الذي يُمرَّر أثناء التنقل، توفّر serializer مخصصًا للقطة بحيث يُرجع فقط ما تحتاجه ليُضاف إلى الـ payload وإلى الـ store.
 
-Your custom serializer should implement the abstract class `RouterStateSerializer` and return a snapshot which should have an interface extending `BaseRouterStoreState`.
+يجب أن ينفّذ الـ serializer المخصص الصنف المجرد (abstract class) `RouterStateSerializer`، وأن يُرجع لقطة لها واجهة (interface) تمتد من `BaseRouterStoreState`.
 
-You then provide the serializer through the config.
+بعد ذلك توفّر الـ serializer عبر الإعدادات.
 
-**In a custom serializer ts file**
+**في ملف ts الخاص بالـ serializer المخصص**
 
 <ngrx-code-example header="custom-route-serializer.ts">
 
@@ -66,7 +65,7 @@ export class CustomSerializer
 
 </ngrx-code-example>
 
-**In your root reducer**
+**في الـ root reducer**
 
 <ngrx-code-example header="index.ts">
 
@@ -82,7 +81,7 @@ export const reducers: ActionReducerMap<State> = {
 
 </ngrx-code-example>
 
-**In your application config**
+**في إعدادات التطبيق**
 
 <ngrx-code-example header="app.config.ts">
 
@@ -115,9 +114,9 @@ export const appConfig: ApplicationConfig = {
 
 </ngrx-code-example>
 
-## Navigation action timing
+## توقيت الـ action الخاص بالتنقل {#navigation-action-timing}
 
-`ROUTER_NAVIGATION` is by default dispatched before any guards or resolvers run. This may not always be ideal, for example if you rely on the action to be dispatched after guards and resolvers successfully ran and the new route will be activated. You can change the dispatch timing by providing the corresponding config:
+يُعمل dispatch للـ `ROUTER_NAVIGATION` افتراضيًا قبل تشغيل أي guards أو resolvers. وقد لا يكون ذلك مناسبًا دائمًا، مثلًا إذا كنت تعتمد على عمل dispatch للـ action بعد نجاح تشغيل الـ guards والـ resolvers، وعندما سيُفعَّل الـ route الجديد. ويمكنك تغيير توقيت الـ dispatch بتمرير الإعداد المناسب:
 
 <ngrx-code-example header="app.config.ts">
 
@@ -129,15 +128,15 @@ provideRouterStore({
 
 </ngrx-code-example>
 
-## Router State Snapshot
+## لقطة حالة الـ router {#router-state-snapshot}
 
-This property decides which router serializer should be used. If there is a custom serializer provided, it will use the provided serializer. `routerState` also sets the metadata on dispatched `@ngrx/router-store` action.
+تحدد هذه الخاصية (property) الـ serializer الذي يُستخدم مع الـ router. وإذا وُفّر serializer مخصص فسيُستخدم هو. كما تحدد `routerState` الـ metadata في الـ action الصادر عن `@ngrx/router-store` عند عمل dispatch له.
 
-### RouterState.Minimal
+### RouterState.Minimal {#routerstate.minimal}
 
-`RouterState.Minimal` uses the `MinimalRouterStateSerializer` serializer to serialize the Angular Router's `RouterState` and `RouterEvent`.
+يستخدم `RouterState.Minimal` الـ serializer المسمّى `MinimalRouterStateSerializer` لعمل serialization لـ `RouterState` و`RouterEvent` الخاصين بـ Angular Router.
 
-The difference between `FullRouterStateSerializer` and the `MinimalRouterStateSerializer` is that this serializer is fully serializable. To make the state and the actions serializable, the properties `paramMap`, `queryParamMap` and `component` are ignored.
+الفرق بين `FullRouterStateSerializer` و`MinimalRouterStateSerializer` أن هذا الـ serializer serializable بالكامل. ولجعل الحالة (state) والـ actions serializable، تُتجاهل الخصائص `paramMap` و`queryParamMap` و`component`.
 
 <ngrx-code-example header="app.config.ts">
 
@@ -149,11 +148,11 @@ provideRouterStore({
 
 </ngrx-code-example>
 
-### RouterState.Full
+### RouterState.Full {#routerstate.full}
 
-When this property is set to `RouterState.Full`, `@ngrx/router-store` uses the `FullRouterStateSerializer` serializer to serialize the Angular router event.
+عندما تُضبط هذه الخاصية (property) على `RouterState.Full`، يستخدم `@ngrx/router-store` الـ serializer المسمّى `FullRouterStateSerializer` لعمل serialization لحدث (event) الـ router في Angular.
 
-The metadata on the action contains the Angular router event, e.g. `NavigationStart` and `RoutesRecognized`.
+تحتوي الـ metadata في الـ action على حدث الـ router في Angular، مثل `NavigationStart` و`RoutesRecognized`.
 
 <ngrx-code-example header="app.config.ts">
 
@@ -167,7 +166,7 @@ provideRouterStore({
 
 <ngrx-docs-alert type="inform">
 
-The `FullRouterStateSerializer` cannot be used when [serializability runtime checks](guide/store/configuration/runtime-checks) are enabled.
-With serializability runtime checks enabled, the `MinimalRouterStateSerializer` serializer **must** be used.
+لا يمكن استخدام `FullRouterStateSerializer` عند تفعيل [فحوصات serializability في runtime checks](guide/store/configuration/runtime-checks).
+وعند تفعيل هذه الفحوصات **يجب** استخدام `MinimalRouterStateSerializer`.
 
 </ngrx-docs-alert>

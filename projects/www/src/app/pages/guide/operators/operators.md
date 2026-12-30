@@ -1,24 +1,24 @@
-# Operators
+# الـ Operators {#operators}
 
-The operators library provides some useful operators that are frequently
-used when managing state and side effects.
+توفّر مكتبة operators عددًا من الـ operators المفيدة التي تُستخدم كثيرًا
+عند إدارة الحالة (state) والـ side effects.
 
-## `concatLatestFrom`
+## `concatLatestFrom` {#concatlatestfrom}
 
-The `concatLatestFrom` operator functions similarly to `withLatestFrom` with one important difference - it lazily evaluates the provided Observable factory.
+يعمل الـ operator `concatLatestFrom` بطريقة مشابهة لـ `withLatestFrom` مع فرق مهم واحد: فهو يقيّم الـ observable factory المُمرَّر إليه تقييمًا lazy.
 
-This allows you to utilize the source value when selecting additional sources to concat.
+وهذا يتيح لك استخدام قيمة المصدر عند اختيار مصادر إضافية لضمّها.
 
-Additionally, because the factory is not executed until it is needed, it also mitigates the performance impact of creating some kinds of Observables.
+وبما أن الـ factory لا يُنفَّذ إلا عند الحاجة إليه، فإنه يخفف أيضًا من أثر إنشاء بعض أنواع الـ observables على الأداء.
 
-For example, when selecting data from the store with `store.select`, `concatLatestFrom` will prevent the
-selector from being evaluated until the source emits a value.
+فمثلًا، عند اختيار بيانات من الـ store بـ `store.select`، يمنع `concatLatestFrom`
+تقييم الـ selector إلى أن يُصدر المصدر قيمة.
 
-The `concatLatestFrom` operator takes an Observable factory function that returns an array of Observables, or a single Observable.
+يأخذ الـ operator `concatLatestFrom` دالة (function) هي observable factory تُرجع مصفوفة (array) من الـ observables أو observable واحدًا.
 
 <ngrx-docs-alert type="help">
 
-The `concatLatestFrom` operator has been moved from `@ngrx/effects` to `@ngrx/operators`. If you're looking for the older documentation (prior to v18), see the [v17 documentation](https://v17.ngrx.io/guide/effects/operators#concatlatestfrom).
+نُقل الـ operator `concatLatestFrom` من `@ngrx/effects` إلى `@ngrx/operators`. وإذا كنت تبحث عن التوثيق الأقدم (قبل v18)، فانظر [توثيق v17](https://v17.ngrx.io/guide/effects/operators#concatlatestfrom).
 
 </ngrx-docs-alert>
 
@@ -58,16 +58,16 @@ export class RouterEffects {
 
 </ngrx-code-example>
 
-## tapResponse
+## tapResponse {#tapresponse}
 
-An easy way to handle the response with an Observable in a safe way, without additional boilerplate is to use the `tapResponse` operator. It enforces that the error case is handled and that the effect would still be running should an error occur. It is essentially a simple wrapper around two operators:
+من الطرق السهلة لمعالجة الاستجابة (response) من observable بأمان ودون boilerplate إضافي هي استخدام الـ operator `tapResponse`. فهو يفرض معالجة حالة الخطأ، ويضمن أن يظل الـ effect يعمل إذا حدث خطأ. وهو في جوهره غلاف بسيط حول اثنين من الـ operators:
 
-- `tap` that handles success and error cases.
-- `catchError(() => EMPTY)` that ensures that the effect continues to run after the error.
+- `tap` الذي يعالج حالتي النجاح والخطأ.
+- `catchError(() => EMPTY)` الذي يضمن استمرار عمل الـ effect بعد الخطأ.
 
 <ngrx-docs-alert type="help">
 
-The `tapResponse` operator has been moved from `@ngrx/component-store` to `@ngrx/operators`. If you're looking for the older documentation (prior to v18), see the [v17 documentation](https://v17.ngrx.io/guide/component-store/effect#tapresponse).
+نُقل الـ operator `tapResponse` من `@ngrx/component-store` إلى `@ngrx/operators`. وإذا كنت تبحث عن التوثيق الأقدم (قبل v18)، فانظر [توثيق v17](https://v17.ngrx.io/guide/component-store/effect#tapresponse).
 
 </ngrx-docs-alert>
 
@@ -101,7 +101,7 @@ export class MoviesStore {
 
 </ngrx-code-example>
 
-In addition to the `next` and `error` callbacks, `tapResponse` provides the ability to pass `complete` and/or `finalize` callbacks:
+إضافةً إلى الـ callbacks الخاصة بـ `next` و`error`، يتيح `tapResponse` تمرير callbacks لـ `complete` أو `finalize` أو لكليهما:
 
 <ngrx-code-example header="movies-store.ts">
 
@@ -133,11 +133,11 @@ export class MoviesStore {
 
 </ngrx-code-example>
 
-## mapResponse
+## mapResponse {#mapresponse}
 
-The `mapResponse` operator is particularly useful in scenarios where you need to transform data and handle potential errors with minimal boilerplate.
+يفيد الـ operator `mapResponse` خاصةً عندما تحتاج إلى تحويل البيانات ومعالجة الأخطاء المحتملة بأقل قدر من الـ boilerplate.
 
-In the example below, we use `mapResponse` within an NgRx effect to handle loading movies from an API. It demonstrates how to map successful API responses to an action indicating success, and how to handle errors by dispatching an error action.
+في المثال التالي نستخدم `mapResponse` داخل effect في NgRx لمعالجة تحميل الأفلام من API. ويوضح المثال كيف تُحوَّل استجابات (responses) الـ API الناجحة إلى action يدل على النجاح، وكيف تُعالَج الأخطاء بعمل dispatch لـ action الخطأ.
 
 <ngrx-code-example header="movies-effects.ts">
 

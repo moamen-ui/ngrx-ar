@@ -1,19 +1,19 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/component` package is in <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/component` في <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">وضع الصيانة</a>.
+تقتصر التغييرات عليه على إصلاح الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# Let Directive
+# الـ Let Directive {#let-directive}
 
-The `*ngrxLet` directive serves a convenient way of binding observables to a view context
-(DOM element's scope). It also helps with several internal processing under the hood.
+يوفّر الـ directive `*ngrxLet` طريقة مريحة لربط الـ observables بسياق العرض
+(نطاق عنصر الـ DOM)، ويتولى كذلك عدة عمليات معالجة داخلية خلف الكواليس.
 
-## Usage
+## الاستخدام {#usage}
 
-The `*ngrxLet` directive is a standalone directive.
-To use it, add the `LetDirective` to the `imports` of your standalone component or NgModule:
+الـ directive `*ngrxLet` من نوع standalone.
+لاستخدامه، أضف `LetDirective` إلى `imports` في الـ component الـ standalone أو الـ NgModule:
 
 <ngrx-code-example>
 
@@ -33,9 +33,9 @@ export class MyStandaloneComponent {}
 
 </ngrx-code-example>
 
-## Comparison with `*ngIf` and `async`
+## المقارنة مع `*ngIf` و`async` {#comparison-with-*ngif-and-async}
 
-The current way of binding an observable to the view looks like this:
+تبدو الطريقة الحالية لربط observable بالعرض هكذا:
 
 ```html
 <ng-container *ngIf="number$ | async as n">
@@ -45,11 +45,11 @@ The current way of binding an observable to the view looks like this:
 </ng-container>
 ```
 
-The problem is that `*ngIf` is interfering with rendering.
-In case of `0` (falsy value), the component would be hidden.
+المشكلة أن `*ngIf` يتدخل في عملية العرض.
+فعندما تكون القيمة `0` (قيمة falsy)، سيُخفى الـ component.
 
-The `*ngrxLet` directive takes over several things and makes it more convenient
-and safe to work with streams in the template:
+يتولى الـ directive `*ngrxLet` عدة أمور، ويجعل العمل مع الـ streams في الـ template
+أكثر راحة وأمانًا:
 
 ```html
 <ng-container *ngrxLet="number$ as n">
@@ -61,10 +61,10 @@ and safe to work with streams in the template:
 </ng-container>
 ```
 
-## Tracking Different Observable Events
+## تتبّع أحداث الـ observable المختلفة {#tracking-different-observable-events}
 
-In addition to that it provides us information from the whole observable context.
-We can track next, error, and complete events:
+يوفّر الـ directive أيضًا معلومات من سياق الـ observable كاملًا.
+فيمكننا تتبّع أحداث (events) next وerror وcomplete:
 
 ```html
 <ng-container *ngrxLet="number$ as n; error as e; complete as c">
@@ -75,10 +75,10 @@ We can track next, error, and complete events:
 </ng-container>
 ```
 
-## Combining Multiple Observables
+## دمج عدة observables {#combining-multiple-observables}
 
-The `*ngrxLet` directive can be also used with a dictionary of observables.
-This feature provides the ability to create a view model object in the template:
+يمكن استخدام الـ directive `*ngrxLet` أيضًا مع قاموس من الـ observables.
+وتتيح هذه الميزة إنشاء كائن (object) view model داخل الـ template:
 
 ```html
 <ng-container *ngrxLet="{ users: users$, query: query$ } as vm">
@@ -87,10 +87,10 @@ This feature provides the ability to create a view model object in the template:
 </ng-container>
 ```
 
-## Using Suspense Template
+## استخدام الـ suspense template {#using-suspense-template}
 
-There is an option to pass the suspense template that will be displayed
-when an observable is in a suspense state:
+يمكنك تمرير suspense template ليُعرض
+عندما يكون الـ observable في حالة (state) suspense:
 
 ```html
 <ng-container *ngrxLet="number$ as n; suspenseTpl: loading">
@@ -104,17 +104,17 @@ when an observable is in a suspense state:
 
 <ngrx-docs-alert type="help">
 
-An observable is in a suspense state until it emits the first event (next, error, or complete).
+يبقى الـ observable في حالة suspense إلى أن يُصدر أول حدث (event)، وهو next أو error أو complete.
 
 </ngrx-docs-alert>
 
-In case a new observable is passed to the `*ngrxLet` directive at runtime,
-the suspense template will be displayed again until the new observable emits the first event.
+وإذا مُرِّر observable جديد إلى الـ directive `*ngrxLet` وقت التشغيل (runtime)،
+فسيُعرض الـ suspense template مرة أخرى إلى أن يُصدر الـ observable الجديد أول حدث.
 
-## Using Aliases for Non-Observable Values
+## استخدام الأسماء البديلة للقيم غير الـ observable {#using-aliases-for-non-observable-values}
 
-The `*ngrxLet` directive can also accept static (non-observable) values as input argument.
-This feature provides the ability to create readable templates by using aliases for deeply nested properties:
+يقبل الـ directive `*ngrxLet` أيضًا قيمًا ثابتة (غير observable) كوسيط (argument) إدخال.
+وتتيح هذه الميزة كتابة templates مقروءة باستخدام أسماء بديلة (aliases) للخصائص (properties) المتداخلة (nested) بعمق:
 
 ```html
 <ng-container *ngrxLet="userForm.controls.email as email">
@@ -129,15 +129,14 @@ This feature provides the ability to create readable templates by using aliases 
 </ng-container>
 ```
 
-## Included Features
+## الميزات المتضمنة {#included-features}
 
-- Binding is present even for falsy values.
-  (See ["Comparison with `*ngIf` and `async`"](#comparison-with-ngif-and-async) section)
-- Takes away the multiple usages of the `async` or `ngrxPush` pipe.
-- Allows displaying different content based on the current state of an observable.
-- Allows combining multiple observables in the template.
-- Provides a unified/structured way of handling `null` and `undefined`.
-- Provides the ability to create readable templates by using aliases for nested properties.
-- Triggers change detection using the `RenderScheduler` that behaves differently in
-  zone-full and zone-less mode.
-- Distinct the same values in a row for better performance.
+- يعمل الربط حتى مع القيم الـ falsy.
+  (انظر قسم ["المقارنة مع `*ngIf` و`async`"](#comparison-with-*ngif-and-async))
+- يغنيك عن تكرار استخدام الـ pipe `async` أو `ngrxPush`.
+- يتيح عرض محتوى مختلف بحسب الحالة (state) الحالية للـ observable.
+- يتيح دمج عدة observables في الـ template.
+- يوفّر طريقة موحدة ومنظمة للتعامل مع `null` و`undefined`.
+- يتيح كتابة templates مقروءة باستخدام أسماء بديلة للخصائص (properties) المتداخلة (nested).
+- يُشغّل change detection عبر `RenderScheduler`، الذي يختلف سلوكه بين الوضع مع zone والوضع بلا zone.
+- يتجاهل القيم المتطابقة المتتالية لتحسين الأداء.

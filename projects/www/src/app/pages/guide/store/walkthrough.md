@@ -1,80 +1,80 @@
-# Walkthrough
+# الدليل التفصيلي {#walkthrough}
 
-The following example more extensively utilizes the key concepts of store to manage the state of book list, and how the user can add a book to and remove it from their collection within an Angular component. To build the example, follow the steps in the tutorial below.
+يستخدم المثال التالي المفاهيم الأساسية للـ store بتوسّع أكبر لإدارة الحالة (state) الخاصة بقائمة كتب، ويوضح كيف يمكن للمستخدم إضافة كتاب إلى مجموعته (collection) وإزالته منها داخل Angular component. لبناء المثال اتبع الخطوات في الشرح التالي.
 
-The full example is available on StackBlitz:
+المثال الكامل متاح على StackBlitz:
 
 <ngrx-docs-stackblitz name="store-walkthrough" embedded="true"></ngrx-docs-stackblitz>
 
-## Tutorial
+## الشرح {#tutorial}
 
-1. Generate a new project using the <ngrx-docs-stackblitz name="ngrx-start"></ngrx-docs-stackblitz> and create a folder named `book-list` inside the `src` folder. This folder is used to hold the book list component later in the tutorial. For now, let's start with adding a file named `book.ts` to reference different aspects of a book in the book list.
+1. أنشئ مشروعًا جديدًا باستخدام <ngrx-docs-stackblitz name="ngrx-start"></ngrx-docs-stackblitz> وأنشئ مجلدًا باسم `book-list` داخل المجلد `src`. سيحتوي هذا المجلد على component قائمة الكتب لاحقًا في الشرح. وفي الوقت الحالي نبدأ بإضافة ملف باسم `book.ts` يصف الجوانب المختلفة للكتاب في قائمة الكتب.
 
 <ngrx-code-example header="src/book-list/book.ts" path="store-walkthrough/src/book-list/book.ts">
 </ngrx-code-example>
 
-1. Right click on the `app` folder to create a state management folder `state`. Within the new folder, create a new file `books.actions.ts` to describe the book actions. Book actions include the book list retrieval, and the add and remove book actions.
+1. انقر بالزر الأيمن على المجلد `app` لإنشاء مجلد لإدارة الحالة باسم `state`. وداخل المجلد الجديد أنشئ ملفًا باسم `books.actions.ts` لوصف الـ actions الخاصة بالكتب. وتشمل هذه الـ actions جلب قائمة الكتب، وإضافة كتاب، وإزالة كتاب.
 
 <ngrx-code-example header="src/state/books.actions.ts" path="store-walkthrough/src/state/books.actions.ts">
 </ngrx-code-example>
 
-3. Right click on the `state` folder and create a new file labeled `books.reducer.ts`. Within this file, define a reducer function to handle the retrieval of the book list from the state and consequently, update the state.
+3. انقر بالزر الأيمن على المجلد `state` وأنشئ ملفًا جديدًا باسم `books.reducer.ts`. وداخل هذا الملف عرّف دالة (function) reducer تعالج جلب قائمة الكتب من الحالة (state) وتحدّثها تبعًا لذلك.
 
 <ngrx-code-example header="src/state/books.reducer.ts" path="store-walkthrough/src/state/books.reducer.ts">
 </ngrx-code-example>
 
-4. Create another file named `collection.reducer.ts` in the `state` folder to handle actions that alter the user's book collection. Define a reducer function that handles the add action by appending the book's ID to the collection, including a condition to avoid duplicate book IDs. Define the same reducer to handle the remove action by filtering the collection array with the book ID.
+4. أنشئ ملفًا آخر باسم `collection.reducer.ts` في المجلد `state` لمعالجة الـ actions التي تغيّر مجموعة (collection) الكتب الخاصة بالمستخدم. عرّف دالة reducer تعالج الـ action الخاص بالإضافة بإلحاق معرّف (ID) الكتاب بالمجموعة، مع شرط لتجنب تكرار معرّفات الكتب. وعرّف الـ reducer نفسه ليعالج الـ action الخاص بالإزالة بتصفية مصفوفة (array) المجموعة بحسب معرّف الكتاب.
 
 <ngrx-code-example header="src/state/collection.reducer.ts" path="store-walkthrough/src/state/collection.reducer.ts">
 </ngrx-code-example>
 
-5. Add the `provideStore` function in the `providers` array of your `app.config.ts` with an object containing the `books` and `booksReducer`, as well as the `collection` and `collectionReducer` that manage the state of the book list and the collection. The `provideStore` function registers the global providers needed to access the `Store` throughout your application.
+5. أضف الدالة `provideStore` إلى المصفوفة `providers` في `app.config.ts`، مع كائن (object) يحتوي على `books` و`booksReducer`، وكذلك `collection` و`collectionReducer`، اللذين يديران حالة قائمة الكتب والمجموعة. تسجّل الدالة `provideStore` الـ providers العامة اللازمة للوصول إلى `Store` في أنحاء تطبيقك.
 
 <ngrx-code-example header="src/app.config.ts" path="store-walkthrough/src/app.config.ts">
 </ngrx-code-example>
 
-6. Create the book list and collection selectors to ensure we get the correct information from the store. As you can see, the `selectBookCollection` selector combines two other selectors in order to build its return value.
+6. أنشئ الـ selectors الخاصة بقائمة الكتب والمجموعة لنضمن الحصول على المعلومات الصحيحة من الـ store. وكما ترى، يجمع الـ selector المسمى `selectBookCollection` بين اثنين من الـ selectors الأخرى لبناء القيمة التي يُرجعها.
 
 <ngrx-code-example header="src/state/books.selectors.ts" path="store-walkthrough/src/state/books.selectors.ts">
 </ngrx-code-example>
 
-7. In the `book-list` folder, we want to have a service that fetches the data needed for the book list from an API. Create a file in the `book-list` folder named `books.service.ts`, which will call the Google Books API and return a list of books.
+7. في المجلد `book-list` نريد service يجلب البيانات اللازمة لقائمة الكتب من API. أنشئ في المجلد `book-list` ملفًا باسم `books.service.ts` يستدعي Google Books API ويُرجع قائمة بالكتب.
 
 <ngrx-code-example header="src/book-list/books-service.ts" path="store-walkthrough/src/book-list/books-service.ts">
 </ngrx-code-example>
 
-8. Add the `HttpClient` module using the `provideHttpClient` provider in the `app.config.ts` file in order to make HTTP requests using the `HttpClient`.
+8. أضف الـ module المسمى `HttpClient` باستخدام الـ provider المسمى `provideHttpClient` في الملف `app.config.ts` لتتمكن من إرسال طلبات (requests) HTTP باستخدام `HttpClient`.
 
 <ngrx-code-example header="src/app.config.ts" path="store-walkthrough/src/app.config.ts">
 </ngrx-code-example>
 
-9. In the same folder (`book-list`), create the `BookList` with the following template. Update the `BookList` class to dispatch the `add` event.
+9. في المجلد نفسه (`book-list`) أنشئ `BookList` بالـ template التالي. وحدّث الصنف (class) `BookList` ليعمل dispatch للحدث (event) `add`.
 
 <ngrx-code-example header="src/book-list/book-list.ts" path="store-walkthrough/src/book-list/book-list.ts">
 </ngrx-code-example>
 
-10. Create a new _Component_ named `book-collection` in the `app` folder. Update the `BookCollection` template and class.
+10. أنشئ _Component_ جديدًا باسم `book-collection` في المجلد `app`. وحدّث الـ template والصنف الخاصين بـ `BookCollection`.
 
 <ngrx-code-example header="src/book-collection/book-collection.ts" path="store-walkthrough/src/book-collection/book-collection.ts">
 </ngrx-code-example>
 
-11. Add `BookList` and `BookCollection` to your `App` template, and to your imports in `app.ts` as well.
+11. أضف `BookList` و`BookCollection` إلى الـ template الخاص بـ `App`، وإلى الاستيرادات (imports) في `app.ts` أيضًا.
 
 <ngrx-code-example header="src/app.ts" path="store-walkthrough/src/app.ts">
 </ngrx-code-example>
 
-12. In the `App` class, add the selectors and corresponding actions to dispatch on `add` or `remove` method calls. Then subscribe to the Google Books API in order to update the state. (This should probably be handled by NgRx Effects, which you can read about [here](guide/effects). For the sake of this demo, NgRx Effects is not being included).
+12. في الصنف `App` أضف الـ selectors والـ actions المقابلة التي سيُعمل لها dispatch عند استدعاء `add` أو `remove`. ثم اعمل subscribe إلى Google Books API لتحديث الحالة. (يُفضَّل على الأرجح أن تتولى هذا NgRx Effects، ويمكنك القراءة عنها [هنا](guide/effects). لكن NgRx Effects غير مضمَّنة في هذا المثال التوضيحي).
 
 <ngrx-code-example header="src/app.ts" path="store-walkthrough/src/app.ts">
 </ngrx-code-example>
 
-And that's it! Click the add and remove buttons to change the state.
+وهذا كل شيء! انقر زري الإضافة والإزالة لتغيير الحالة.
 
-Let's cover what you did:
+لنراجع ما فعلته:
 
-- Defined actions to express events.
-- Defined two reducer functions to manage different parts of the state.
-- Registered the global state container that is available throughout your application.
-- Defined the state, as well as selectors that retrieve specific parts of the state.
-- Created two distinct components, as well as a service that fetches from the Google Books API.
-- Injected the `Store` and Google Books API services to dispatch actions and select the current state.
+- عرّفت actions للتعبير عن الأحداث.
+- عرّفت دالتي reducer لإدارة أجزاء مختلفة من الحالة.
+- سجّلت حاوية الحالة العامة المتاحة في أنحاء تطبيقك.
+- عرّفت الحالة، وكذلك selectors تجلب أجزاء محددة منها.
+- أنشأت اثنين من الـ components المنفصلة، وservice يجلب البيانات من Google Books API.
+- حقنت `Store` والـ service الخاص بـ Google Books API لعمل dispatch للـ actions واختيار الحالة الحالية.

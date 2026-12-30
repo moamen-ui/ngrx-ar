@@ -1,60 +1,60 @@
-# Instrumentation options
+# خيارات الـ instrumentation {#instrumentation-options}
 
-When you call the instrumentation, you can give an optional configuration object. As stated, each property in the object provided is optional.
+عند استدعاء الـ instrumentation، يمكنك تمرير كائن (object) إعدادات اختياري. وكما ذُكر، فإن كل خاصية (property) في الكائن الذي تمرره اختيارية.
 
-## Configuration Object Properties
+## خصائص كائن الإعدادات {#configuration-object-properties}
 
-### `maxAge`
+### `maxAge` {#maxage}
 
-number (>1) | `false` - maximum allowed actions to be stored in the history tree. The oldest actions are removed once maxAge is reached. It's critical for performance. Default is `false` (infinite).
+عدد (>1) | `false`: أقصى عدد من الـ actions يُسمح بحفظه في شجرة السجل. تُحذف أقدم الـ actions عند الوصول إلى `maxAge`. وهذا الخيار مهم جدًا للأداء. القيمة الافتراضية `false` (بلا حد).
 
-### `logOnly`
+### `logOnly` {#logonly}
 
-boolean - connect to the Devtools Extension in log-only mode. Default is `false` which enables all extension [features](https://github.com/zalmoxisus/redux-devtools-extension/blob/master/docs/API/Arguments.md#features).
+قيمة منطقية: تتصل بإضافة الـ Devtools في وضع التسجيل فقط. القيمة الافتراضية `false`، وهي تفعّل كل [ميزات](https://github.com/zalmoxisus/redux-devtools-extension/blob/master/docs/API/Arguments.md#features) الإضافة.
 
-### `autoPause`
+### `autoPause` {#autopause}
 
-boolean - Pauses recording actions and state changes when the extension window is not open. Default is `false`.
+قيمة منطقية: توقف تسجيل الـ actions وتغيّرات الحالة (state) عندما تكون نافذة الإضافة غير مفتوحة. القيمة الافتراضية `false`.
 
-### `name`
+### `name` {#name}
 
-string - the instance name to show on the monitor page. Default value is NgRx Store DevTools.
+سلسلة نصية (string): اسم النسخة الذي يظهر في صفحة الـ monitor. القيمة الافتراضية NgRx Store DevTools.
 
-### `monitor`
+### `monitor` {#monitor}
 
-function - the monitor function configuration that you want to hook.
+دالة (function): إعداد دالة الـ monitor التي تريد ربطها.
 
-### `actionSanitizer`
+### `actionSanitizer` {#actionsanitizer}
 
-function - takes `action` object and id number as arguments, and should return an `action` object.
+دالة (function): تأخذ كائن `action` ورقم المعرّف (id) وسيطين (arguments)، ويجب أن تُرجع كائن `action`.
 
-### `stateSanitizer`
+### `stateSanitizer` {#statesanitizer}
 
-function - takes `state` object and index as arguments, and should return a `state` object.
+دالة (function): تأخذ كائن `state` والفهرس (index) وسيطين (arguments)، ويجب أن تُرجع كائن `state`.
 
-### `serialize`
+### `serialize` {#serialize}
 
-- options
-  - `undefined` - will use regular `JSON.stringify` to send data
-  - `false` - will handle also circular references
-  - `true` - will handle also date, regex, undefined, primitives, error objects, symbols, maps, sets and functions
-  - object - which contains `date`, `regex`, `undefined`, `NaN`, `infinity`, `Error`, `Symbol`, `Map`, `Set` and `function` keys. For each of them, you can indicate if they have to be included by setting them to `true`. For function keys, you can also specify a custom function which handles serialization.
+- الخيارات
+  - `undefined`: يُستخدم `JSON.stringify` المعتاد لإرسال البيانات
+  - `false`: تُعالَج أيضًا المراجع الدائرية (circular references)
+  - `true`: تُعالَج أيضًا التواريخ والتعابير النمطية (regex) و`undefined` والأنواع الأولية (primitives) وكائنات (objects) الأخطاء والـ symbols والـ maps والـ sets والدوال (functions)
+  - كائن: يحتوي على المفاتيح `date` و`regex` و`undefined` و`NaN` و`infinity` و`Error` و`Symbol` و`Map` و`Set` و`function`. يمكنك تحديد ما يجب تضمينه منها بضبطه على `true`. وفي مفتاح `function` يمكنك أيضًا تحديد دالة مخصصة تتولى الـ serialization.
 
-For more detailed information see [Redux DevTools Serialize](https://github.com/zalmoxisus/redux-devtools-extension/blob/master/docs/API/Arguments.md#serialize)
+لمزيد من التفاصيل، انظر [Redux DevTools Serialize](https://github.com/zalmoxisus/redux-devtools-extension/blob/master/docs/API/Arguments.md#serialize)
 
-### `actionsSafelist` / `actionsBlocklist`
+### `actionsSafelist` / `actionsBlocklist` {#actionssafelist---actionsblocklist}
 
-array of strings as regex - actions types to be hidden / shown in the monitors, [more information here](https://github.com/zalmoxisus/redux-devtools-extension/blob/master/docs/API/Arguments.md#actionsblacklist--actionswhitelist).
+مصفوفة (array) من السلاسل النصية (strings) بصيغة regex: أنواع الـ actions التي تُخفى أو تُعرض في الـ monitors، [مزيد من المعلومات هنا](https://github.com/zalmoxisus/redux-devtools-extension/blob/master/docs/API/Arguments.md#actionsblacklist--actionswhitelist).
 
-### `predicate`
+### `predicate` {#predicate}
 
-function - called for every action before sending, takes state and action object, and returns `true` in case it allows sending the current data to the monitor, [more information here](https://github.com/zalmoxisus/redux-devtools-extension/blob/master/docs/API/Arguments.md#predicate).
+دالة (function): تُستدعى لكل action قبل الإرسال، وتأخذ الحالة (state) وكائن (object) الـ action، وتُرجع `true` إذا سمحت بإرسال البيانات الحالية إلى الـ monitor، [مزيد من المعلومات هنا](https://github.com/zalmoxisus/redux-devtools-extension/blob/master/docs/API/Arguments.md#predicate).
 
-### `actionCreators`
+### `actionCreators` {#actioncreators}
 
-An array or object of action creators to make available in the extension's dispatcher, so actions can be dispatched manually from the extension, [more information here](https://github.com/reduxjs/redux-devtools/blob/main/extension/docs/API/Arguments.md#actioncreators).
+مصفوفة (array) أو كائن (object) من الـ action creators تُتاح في الـ dispatcher الخاص بالإضافة، فيمكن عمل dispatch للـ actions يدويًا من الإضافة، [مزيد من المعلومات هنا](https://github.com/reduxjs/redux-devtools/blob/main/extension/docs/API/Arguments.md#actioncreators).
 
-When an array is given, the creators are listed in the dispatcher under their action type. When an object is given (for example an action group created with `createActionGroup`), the creators are listed under their keys.
+عند تمرير مصفوفة، تُدرج الـ creators في الـ dispatcher تحت نوع الـ action الخاص بها. وعند تمرير كائن (مثل action group أُنشئ بالدالة `createActionGroup`)، تُدرج الـ creators تحت مفاتيحها.
 
 ```typescript
 const bookRented = createAction(
@@ -77,13 +77,13 @@ provideStoreDevtools({
 });
 ```
 
-### `connectInZone`
+### `connectInZone` {#connectinzone}
 
-boolean - property determines whether the extension connection is established within the Angular zone or not. When `false`, the connection is established outside the Angular zone to prevent unnecessary change detection cycles. Default is `false`.
+قيمة منطقية: تحدد هذه الخاصية (property) ما إذا كان الاتصال بالإضافة يُنشأ داخل الـ zone الخاص بـ Angular أم لا. عندما تكون `false` يُنشأ الاتصال خارج الـ zone الخاص بـ Angular لتجنب دورات change detection غير الضرورية. القيمة الافتراضية `false`.
 
-### `features`
+### `features` {#features}
 
-configuration object - containing properties for features than can be enabled or disabled in the browser extension Redux DevTools. These options are passed through to the browser extension verbatim. By default, all features are enabled. For more information visit the [Redux DevTools Docs](https://github.com/zalmoxisus/redux-devtools-extension/blob/master/docs/API/Arguments.md#features)
+كائن إعدادات (object): يحتوي على خصائص (properties) للميزات التي يمكن تفعيلها أو تعطيلها في إضافة المتصفح Redux DevTools. تُمرَّر هذه الخيارات إلى إضافة المتصفح كما هي حرفيًا. وبشكل افتراضي تكون كل الميزات مفعّلة. لمزيد من المعلومات زر [توثيق Redux DevTools](https://github.com/zalmoxisus/redux-devtools-extension/blob/master/docs/API/Arguments.md#features)
 
 ```typescript
 features: {
@@ -100,7 +100,7 @@ features: {
 },
 ```
 
-## Example Object as provided in module imports
+## مثال على الكائن عند تمريره في imports الخاصة بالـ module {#example-object-as-provided-in-module-imports}
 
 <ngrx-code-example header="app.config.ts">
 
@@ -125,6 +125,6 @@ export const appConfig: ApplicationConfig = {
 
 <ngrx-docs-alert type="help">
 
-An example of the `@ngrx/store-devtools` setup in module-based applications is available at the [following link](https://v17.ngrx.io/guide/store-devtools).
+يتوفر مثال على إعداد `@ngrx/store-devtools` في التطبيقات القائمة على الـ modules عبر [الرابط التالي](https://v17.ngrx.io/guide/store-devtools).
 
 </ngrx-docs-alert>

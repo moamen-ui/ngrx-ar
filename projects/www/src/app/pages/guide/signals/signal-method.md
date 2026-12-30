@@ -1,6 +1,6 @@
-# SignalMethod
+# SignalMethod {#signalmethod}
 
-`signalMethod` is a standalone factory function used for managing side effects with Angular signals. It accepts a callback and returns a processor function that can handle either a static value, a signal, or a computation function. The input type can be specified using a generic type argument:
+`signalMethod` دالة (function) factory من نوع standalone، تُستخدم لإدارة الـ side effects مع الـ signals في Angular. تقبل callback وتُرجع دالة معالجة (processor function) يمكنها التعامل مع قيمة ثابتة أو signal أو دالة حساب (computation function). ويمكن تحديد نوع المُدخل بتمرير generic:
 
 <ngrx-code-example>
 
@@ -23,7 +23,7 @@ export class Numbers {
 
 </ngrx-code-example>
 
-`logDoubledNumber` can be called with a static value of type `number` or a `Signal&lt;number&gt;`.
+يمكن استدعاء `logDoubledNumber` بقيمة ثابتة من النوع `number` أو بـ `Signal&lt;number&gt;`.
 
 ```ts
 @Component({
@@ -49,7 +49,7 @@ export class Numbers {
 }
 ```
 
-In addition to providing a Signal, it is also possible to provide a computation function and combine multiple Signals within it.
+وإلى جانب تمرير Signal، يمكن تمرير دالة حساب ودمج عدة Signals داخلها.
 
 ```ts
 @Component({
@@ -72,12 +72,12 @@ export class Numbers {
 }
 ```
 
-## Automatic Cleanup
+## التنظيف التلقائي {#automatic-cleanup}
 
-`signalMethod` uses an `effect` internally to track the Signal changes.
-By default, the `effect` runs in the injection context of the caller. In the example above, that is the `Numbers` component. That means, that the `effect` is automatically cleaned up when the component is destroyed.
+تستخدم `signalMethod` الـ `effect` داخليًا لتتبع تغيّرات الـ Signal.
+وافتراضيًا، يعمل الـ `effect` في injection context الخاص بمن استدعى الدالة (function). وفي المثال أعلاه هو الـ component المسمّى `Numbers`. وهذا يعني أن الـ `effect` يُنظَّف تلقائيًا عند تدمير الـ component.
 
-If the call happens outside an injection context, then the injector of the `signalMethod` is used. This would be the case, if `logDoubledNumber` runs in `ngOnInit`:
+وإذا جرى الاستدعاء خارج injection context، فيُستخدم الـ injector الخاص بـ `signalMethod`. وهذا ما يحدث إذا نُفّذت `logDoubledNumber` في `ngOnInit`:
 
 ```ts
 @Component({
@@ -97,9 +97,9 @@ export class Numbers implements OnInit {
 }
 ```
 
-Even though `logDoubledNumber` is called outside an injection context, automatic cleanup occurs when the `Numbers` component is destroyed, since `logDoubledNumber` was created within the component's injection context.
+ورغم أن `logDoubledNumber` تُستدعى خارج injection context، يحدث التنظيف التلقائي عند تدمير الـ component المسمّى `Numbers`، لأن `logDoubledNumber` أُنشئت داخل injection context الخاص بالـ component.
 
-However, when creating a `signalMethod` in an ancestor injection context, the cleanup behavior is different:
+أما عند إنشاء `signalMethod` في injection context أعلى (ancestor)، فيختلف سلوك التنظيف:
 
 ```ts
 @Injectable({ providedIn: 'root' })
@@ -124,17 +124,17 @@ export class Numbers implements OnInit {
 }
 ```
 
-Here, the `effect` used internally by `signalMethod` outlives the component, which would produce a memory leak.
+هنا يعيش الـ `effect` الذي تستخدمه `signalMethod` داخليًا أطول من الـ component، مما يسبب memory leak.
 
 <ngrx-docs-alert type="warn">
 
-Calling `signalMethod` with a signal or a computation function outside of an injection context without providing an explicit injector is deprecated. In a future version, this will throw an error. Either call it within an injection context (e.g. in a constructor or field initializer) or pass an injector explicitly via the config parameter.
+استدعاء `signalMethod` بـ signal أو بدالة حساب خارج injection context دون تمرير injector صراحةً أمر مهمل (deprecated). وفي إصدار مستقبلي سيرمي هذا الاستدعاء خطأ. إما أن تستدعيها داخل injection context (مثل الـ constructor أو مُهيّئ الحقل)، وإما أن تمرّر injector صراحةً عبر معامل (parameter) الإعدادات.
 
 </ngrx-docs-alert>
 
-## Manual Cleanup
+## التنظيف اليدوي {#manual-cleanup}
 
-When a `signalMethod` is created in an ancestor injection context, it's necessary to explicitly provide the caller injector to ensure proper cleanup:
+عند إنشاء `signalMethod` في injection context أعلى، يلزم تمرير الـ injector الخاص بمن استدعى الدالة (function) صراحةً لضمان التنظيف الصحيح:
 
 ```ts
 @Component({
@@ -158,9 +158,9 @@ export class Numbers implements OnInit {
 }
 ```
 
-## Initialization Outside of Injection Context
+## التهيئة خارج injection context {#initialization-outside-of-injection-context}
 
-The `signalMethod` must be initialized within an injection context. To initialize it outside an injection context, it's necessary to provide an injector as the second argument:
+يجب تهيئة `signalMethod` داخل injection context. ولتهيئتها خارجه، يلزم تمرير injector وسيطًا (argument) ثانيًا:
 
 ```ts
 @Component({
@@ -178,9 +178,9 @@ export class Numbers implements OnInit {
 }
 ```
 
-## Advantages over Effect
+## مزايا `signalMethod` على الـ effect {#advantages-over-effect}
 
-At first sight, `signalMethod`, might be the same as `effect`:
+للوهلة الأولى، قد تبدو `signalMethod` مماثلة للـ `effect`:
 
 <ngrx-code-example>
 
@@ -205,14 +205,14 @@ export class Numbers {
 
 </ngrx-code-example>
 
-However, `signalMethod` offers three distinctive advantages over `effect`:
+لكن `signalMethod` تقدّم ثلاث مزايا مميّزة مقارنة بالـ `effect`:
 
-- **Flexible Input**: The input argument can be a static value, not just a Signal or a computation function. Additionally, the processor function can be called multiple times with different inputs.
-- **No Injection Context Required**: Unlike an `effect`, which requires an injection context or an Injector, `signalMethod`'s "processor function" can be called without an injection context.
-- **Explicit Tracking**: Only the provided Signal or Signals used inside the computation function are tracked, while Signals within the "processor function" stay untracked.
+- **مُدخل مرن**: يمكن أن يكون الوسيط (argument) قيمة ثابتة، لا Signal أو دالة (function) حساب فقط. وإضافة إلى ذلك، يمكن استدعاء دالة المعالجة عدة مرات بمُدخلات مختلفة.
+- **لا حاجة إلى injection context**: بخلاف الـ `effect` الذي يتطلب injection context أو Injector، يمكن استدعاء "دالة المعالجة" الخاصة بـ `signalMethod` دون injection context.
+- **تتبّع صريح**: لا يُتتبَّع إلا الـ Signal المُمرَّر أو الـ Signals المستخدمة داخل دالة الحساب، بينما تبقى الـ Signals داخل "دالة المعالجة" غير متتبَّعة.
 
-## `signalMethod` compared to `rxMethod`
+## مقارنة `signalMethod` بـ `rxMethod` {#signalmethod-compared-to-rxmethod}
 
-`signalMethod` is `rxMethod` without RxJS, and is therefore much smaller in terms of bundle size.
+`signalMethod` هي `rxMethod` بلا RxJS، ولذلك فهي أصغر بكثير من حيث حجم الـ bundle.
 
-Be aware that RxJS is superior to Signals in managing race conditions. Signals have a glitch-free effect, meaning that for multiple synchronous changes, only the last change is propagated. Additionally, they lack powerful operators like `switchMap` or `concatMap`.
+وانتبه إلى أن RxJS يتفوق على الـ Signals في إدارة حالات التسابق (race conditions). فالـ Signals لها effect خالٍ من الـ glitches، أي أنه عند حدوث عدة تغييرات متزامنة (synchronous) لا يُمرَّر إلا التغيير الأخير. كما أنها تفتقر إلى operators قوية مثل `switchMap` أو `concatMap`.

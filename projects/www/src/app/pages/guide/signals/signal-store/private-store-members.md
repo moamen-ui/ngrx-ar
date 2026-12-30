@@ -1,7 +1,7 @@
-# Private Store Members
+# أعضاء الـ store الخاصة {#private-store-members}
 
-SignalStore allows defining private members that cannot be accessed from outside the store by using the `_` prefix.
-This includes root-level state slices, properties, and methods.
+يتيح SignalStore تعريف أعضاء خاصة لا يمكن الوصول إليها من خارج الـ store، وذلك باستخدام البادئة `_`.
+ويشمل ذلك الـ state slices والخصائص (properties) والدوال (functions) على مستوى الـ root.
 
 <ngrx-code-tabs>
 <ngrx-code-example header="counter-store.ts">

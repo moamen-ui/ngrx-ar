@@ -1,14 +1,14 @@
-# Meta-reducers
+# Meta-reducers {#meta-reducers}
 
-`@ngrx/store` composes your map of reducers into a single reducer.
+يجمع `@ngrx/store` خريطة الـ reducers لديك في reducer واحد.
 
-Developers can think of meta-reducers as hooks into the action->reducer pipeline. Meta-reducers allow developers to pre-process actions before _normal_ reducers are invoked.
+يمكن للمطورين أن يتصوروا الـ meta-reducers كـ hooks في مسار action->reducer. وتتيح لهم الـ meta-reducers معالجة الـ actions مسبقًا قبل استدعاء الـ reducers _العادية_.
 
-Use the `metaReducers` configuration option to provide an array of meta-reducers that are composed from right to left.
+استخدم خيار الإعدادات `metaReducers` لتوفير مصفوفة (array) من الـ meta-reducers، وتُركَّب من اليمين إلى اليسار.
 
-**Note:** Meta-reducers in NgRx are similar to middleware used in Redux.
+**ملاحظة:** الـ meta-reducers في NgRx تشبه الـ middleware المستخدمة في Redux.
 
-### Using a meta-reducer to log all actions
+### استخدام meta-reducer لتسجيل كل الـ actions {#using-a-meta-reducer-to-log-all-actions}
 
 <ngrx-code-example header="app.module.ts">
 

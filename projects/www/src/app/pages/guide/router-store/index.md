@@ -1,12 +1,12 @@
-# @ngrx/router-store
+# @ngrx/router-store {#ngrx-router-store}
 
-Bindings to connect the Angular Router with [Store](guide/store). During each router navigation cycle, multiple [actions](guide/router-store/actions) are dispatched that allow you to listen for changes in the router's state. You can then select data from the state of the router to provide additional information to your application.
+ربط (bindings) لتوصيل Angular Router بـ [Store](guide/store). وفي كل دورة تنقل للـ router يُعمل dispatch لعدة [actions](guide/router-store/actions) تتيح لك الاستماع إلى التغيّرات في حالة (state) الـ router. ويمكنك بعد ذلك اختيار بيانات من حالة الـ router لتوفير معلومات إضافية لتطبيقك.
 
-## Installation
+## التثبيت {#installation}
 
-Detailed installation instructions can be found on the [Installation](guide/router-store/install) page.
+تجد تعليمات التثبيت التفصيلية في صفحة [التثبيت](guide/router-store/install).
 
-## Setup
+## الإعداد {#setup}
 
 <ngrx-code-example header="app.config.ts">
 
@@ -36,6 +36,6 @@ export const appConfig: ApplicationConfig = {
 
 <ngrx-docs-alert type="help">
 
-An example of the `@ngrx/router-store` setup in module-based applications is available at the [following link](https://v17.ngrx.io/guide/router-store#setup).
+يتوفر مثال على إعداد `@ngrx/router-store` في التطبيقات القائمة على الـ modules عبر [الرابط التالي](https://v17.ngrx.io/guide/router-store#setup).
 
 </ngrx-docs-alert>

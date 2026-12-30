@@ -1,22 +1,22 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> is the new default.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
-The NgRx team recommends using the `@ngrx/signals` library for local state management in Angular.
-While ComponentStore remains supported, we encourage using `@ngrx/signals` for new projects and considering migration for existing ones.
+يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
+ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
-# Initialization
+# التهيئة {#initialization}
 
-ComponentStore can be initialized in 2 ways:
+يمكن تهيئة الـ ComponentStore بطريقتين:
 
-- through the constructor - it would have the initial state
-- by calling `setState` and passing an object that matches the state interface.
+- عبر الـ constructor: فتكون له الحالة الابتدائية (initial state).
+- باستدعاء `setState` وتمرير كائن (object) يطابق واجهة (interface) الحالة.
 
-## Initialization through the constructor
+## التهيئة عبر الـ constructor {#initialization-through-the-constructor}
 
-Initializing through the constructor makes the state immediately available to the ComponentStore consumers.
+تجعل التهيئة عبر الـ constructor الحالة (state) متاحة فورًا لمن يستخدمون الـ ComponentStore.
 
 <ngrx-code-example header="movies.store.ts">
 
@@ -35,14 +35,13 @@ export class MoviesStore extends ComponentStore<MoviesState> {
 
 </ngrx-code-example>
 
-## Lazy initialization
+## التهيئة الكسولة {#lazy-initialization}
 
-In some cases, developers do not want selectors to return any state until there's meaningful data in the ComponentStore. The solution
-would be to initialize the state lazily by calling [`setState`](guide/component-store/write#setstate-method) and passing the full state to it. The same approach can be taken to reset the state.
+في بعض الحالات لا يريد المطورون أن تُرجع الـ selectors أي حالة (state) حتى تتوفر بيانات ذات معنى في الـ ComponentStore. والحل أن تُهيَّأ الحالة بشكل كسول (lazy) باستدعاء [`setState`](guide/component-store/write#setstate-method) وتمرير الحالة الكاملة إليه. ويمكن اتباع الطريقة نفسها لإعادة ضبط الحالة.
 
 <ngrx-docs-alert type="inform">
 
-**Note:** Initialization has to be done before updating the state, otherwise an error would be thrown.
+**ملاحظة:** يجب أن تتم التهيئة قبل تحديث الحالة، وإلا فسيُرمى خطأ.
 
 </ngrx-docs-alert>
 

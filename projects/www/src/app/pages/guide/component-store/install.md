@@ -1,29 +1,29 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> is the new default.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
-The NgRx team recommends using the `@ngrx/signals` library for local state management in Angular.
-While ComponentStore remains supported, we encourage using `@ngrx/signals` for new projects and considering migration for existing ones.
+يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
+ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can install the ComponentStore to your project with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك تثبيت الـ ComponentStore في مشروعك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/component-store@latest
 ```
 
-This command will automate the following steps:
+يؤتمت هذا الأمر الخطوات التالية:
 
-1. Update `package.json` > `dependencies` with `@ngrx/component-store`.
-2. Run the package manager to install the added dependency.
+1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/component-store`.
+2. تشغيل الـ package manager لتثبيت الـ dependency المضاف.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/component-store` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/component-store` يدويًا بأحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/component-store"></ngrx-docs-install>

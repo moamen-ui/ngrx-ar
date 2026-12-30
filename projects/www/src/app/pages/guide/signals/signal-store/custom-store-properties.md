@@ -1,12 +1,12 @@
-# Custom Store Properties
+# الخصائص المخصصة للـ Store {#custom-store-properties}
 
-The `withProps` feature can be used to add static properties, observables, dependencies, or other custom properties to a SignalStore.
-It accepts a factory function that returns an object containing additional properties for the store.
-The factory function receives an object containing state signals, previously defined properties, and methods as its input argument.
+يمكن استخدام الـ feature المسمّى `withProps` لإضافة خصائص ثابتة (static properties) أو observables أو dependencies أو أي خصائص مخصصة أخرى إلى الـ SignalStore.
+وهو يقبل دالة (function) factory تُرجع كائنًا (object) يحتوي على خصائص إضافية للـ store.
+وتستقبل دالة الـ factory كائنًا وسيطًا (argument) يحتوي على state signals والخصائص المعرّفة سابقًا والدوال.
 
-## Exposing Observables
+## إتاحة الـ observables {#exposing-observables}
 
-`withProps` can be useful for exposing observables from a SignalStore, which can serve as integration points with RxJS-based APIs:
+يفيد `withProps` في إتاحة observables من الـ SignalStore، ويمكن أن تكون نقاط تكامل مع الـ APIs المبنية على RxJS:
 
 <ngrx-code-example header="books-store.ts">
 
@@ -30,9 +30,9 @@ export const BooksStore = signalStore(
 
 </ngrx-code-example>
 
-## Grouping Dependencies
+## تجميع الـ dependencies {#grouping-dependencies}
 
-Dependencies required across multiple store features can be grouped using `withProps`:
+يمكن تجميع الـ dependencies المطلوبة في عدة features للـ store باستخدام `withProps`:
 
 <ngrx-code-example header="books-store.ts">
 

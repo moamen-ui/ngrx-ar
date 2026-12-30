@@ -1,8 +1,8 @@
-# Entity Interfaces
+# واجهات Entity {#entity-interfaces}
 
-## EntityState<T>
+## EntityState<T> {#entitystate}
 
-The Entity State is a predefined generic interface for a given entity collection with the following interface:
+الـ Entity State واجهة (interface) generic معرّفة مسبقًا لمجموعة (collection) entities معينة، وفيها ما يلي:
 
 <ngrx-code-example header="EntityState Interface">
 
@@ -15,12 +15,12 @@ interface EntityState<V> {
 
 </ngrx-code-example>
 
-- `ids`: An array of all the primary ids in the collection
-- `entities`: A dictionary of entities in the collection indexed by the primary id
+- `ids`: مصفوفة (array) بكل الـ ids الأساسية في المجموعة
+- `entities`: قاموس (dictionary) للـ entities في المجموعة مفهرس بالـ id الأساسي
 
-Extend this interface to provide any additional properties for the entity state.
+وسّع هذه الواجهة لإضافة أي خصائص (properties) إضافية إلى حالة (state) الـ entity.
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="user.reducer.ts">
 
@@ -38,11 +38,11 @@ export interface State extends EntityState<User> {
 
 </ngrx-code-example>
 
-## EntityAdapter<T>
+## EntityAdapter<T> {#entityadapter}
 
-Provides a generic type interface for the provided entity adapter. The entity adapter provides many collection methods for managing the entity state.
+توفّر واجهة (interface) نوع generic للـ entity adapter المُمرَّر. ويوفّر الـ entity adapter دوالًا (functions) كثيرة خاصة بالمجموعة لإدارة حالة (state) الـ entity.
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="user.reducer.ts">
 

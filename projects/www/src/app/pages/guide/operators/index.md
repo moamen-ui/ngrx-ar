@@ -1,7 +1,7 @@
-# @ngrx/operators
+# @ngrx/operators {#ngrx-operators}
 
-NgRx Operators is a utility library with frequently used RxJS operators for managing state and side effects.
+NgRx Operators مكتبة مساعدة تضم operators شائعة الاستخدام من RxJS لإدارة الحالة (state) والـ side effects.
 
-## Installation
+## التثبيت {#installation}
 
-Detailed installation instructions can be found on the [Installation](guide/operators/install) page.
+يمكنك العثور على تعليمات التثبيت التفصيلية في صفحة [التثبيت](guide/operators/install).

@@ -1,20 +1,20 @@
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can install the `@ngrx/signals` to your project with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك تثبيت `@ngrx/signals` في مشروعك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/signals@latest
 ```
 
-This command will automate the following steps:
+سيُنفّذ هذا الأمر الخطوات التالية تلقائيًا:
 
-1. Update `package.json` &gt; `dependencies` with `@ngrx/signals`.
-2. Run the package manager to install the added dependency.
+1. تحديث `package.json` &gt; `dependencies` بإضافة `@ngrx/signals`.
+2. تشغيل مدير الـ packages لتثبيت الـ dependency المضافة.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/signals` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/signals` يدويًا بأحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/signals"></ngrx-docs-install>

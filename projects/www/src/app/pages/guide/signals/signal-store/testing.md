@@ -1,27 +1,27 @@
-# Testing
+# الاختبار {#testing}
 
-A SignalStore is an Angular service and is tested like any other service. This guide assumes Vitest (in browser mode); the same ideas apply to other test runners.
+SignalStore هو service من Angular، ويُختبر كأي service آخر. يفترض هذا الدليل استخدام Vitest (في browser mode)، وتنطبق الأفكار نفسها على أدوات تشغيل الاختبارات الأخرى.
 
-Testing can be approached in three ways:
+يمكن تناول الاختبار بثلاث طرق:
 
-- **Testing the store in isolation** by mocking its dependencies and exercising its API. When doing so, tests should not spy on the store's methods - if a method grows complex, that logic can be extracted into a service; the method calls the service, and the test mocks or fakes the service.
-- **Including the store in a wider test**, such as a full feature where both components and store are tested together.
-- **Providing a fake or mock of the store** when testing a component or service that uses it.
+- **اختبار الـ store بمعزل عن غيره**، بعمل mock لـ dependencies الخاصة به واستدعاء الـ API الخاص به. وعند ذلك لا ينبغي أن تعمل الاختبارات spy على دوال (functions) الـ store: فإذا تعقّدت إحدى الدوال، يمكن استخراج منطقها إلى service، فتستدعي الدالة الـ service، ويعمل الاختبار mock للـ service أو يستبدل به نسخة بديلة (fake).
+- **تضمين الـ store في اختبار أوسع**، مثل feature كاملة تُختبر فيها الـ components والـ store معًا.
+- **توفير نسخة بديلة أو mock من الـ store** عند اختبار component أو service يستخدمه.
 
-## Guiding principles
+## المبادئ الإرشادية {#guiding-principles}
 
-- **Public API only.** Asserting on internal state or calling internal methods ties tests to implementation and makes them brittle.
-- **TestBed** is used when testing the store. It supplies dependency injection and the injection context that many features like `rxMethod()`, `signalMethod()`, and `inject()` require; instantiating the store with `new` won't work for those.
+- **الـ API العام فقط.** التحقق من الحالة (state) الداخلية أو استدعاء الدوال (functions) الداخلية يربط الاختبارات بالتنفيذ ويجعلها هشّة.
+- **يُستخدم `TestBed`** عند اختبار الـ store. فهو يوفّر dependency injection والـ injection context اللذين تتطلبهما ميزات كثيرة مثل `rxMethod()` و`signalMethod()` و`inject()`، ولا يصلح إنشاء الـ store بـ `new` لهذه الميزات.
 
-## Testing SignalStores with Different Scopes
+## اختبار SignalStore بنطاقات مختلفة {#testing-signalstores-with-different-scopes}
 
-A SignalStore can be provided locally or globally. In both cases, `TestBed` can inject it.
+يمكن توفير SignalStore محليًا أو عامًا. وفي الحالتين يستطيع `TestBed` حقنه.
 
-For the sake of brevity, the test examples contain both the implementation and the test.
+ولأجل الاختصار، تحتوي أمثلة الاختبار على التنفيذ والاختبار معًا.
 
-### Globally provided store
+### store مُوفَّر عامًا {#globally-provided-store}
 
-If the store is created with `{ providedIn: 'root' }`, `TestBed.inject(CounterStore)` is enough to instantiate the store.
+إذا أُنشئ الـ store بالخيار `{ providedIn: 'root' }`، فيكفي `TestBed.inject(CounterStore)` لإنشاء نسخته.
 
 <ngrx-code-example header="counter-store.spec.ts">
 
@@ -47,9 +47,9 @@ describe('CounterStore (global)', () => {
 
 </ngrx-code-example>
 
-### Locally provided store
+### store مُوفَّر محليًا {#locally-provided-store}
 
-If the store is not provided in root, the testing module provides it.
+إذا لم يكن الـ store مُوفَّرًا في الـ root، فإن testing module هو الذي يوفّره.
 
 <ngrx-code-example header="counter-store.spec.ts">
 
@@ -77,9 +77,9 @@ describe('CounterStore (local)', () => {
 
 </ngrx-code-example>
 
-## Testing SignalStore Members
+## اختبار أعضاء SignalStore {#testing-signalstore-members}
 
-A SignalStore is tested like any other Angular service by asserting on initial state, on derived values, and on the effect of calling its methods. The following example uses the same `CounterStore` as in the previous section, extended with a computed value and a method. `CounterStore` doesn't have any dependencies or async operations.
+يُختبر SignalStore كأي service آخر في Angular، بالتحقق من الحالة الابتدائية (initial state)، ومن القيم المشتقة، ومن أثر استدعاء دوال (functions) الـ store. يستخدم المثال الآتي `CounterStore` نفسه من القسم السابق، مع إضافة computed value ودالة. وليس لـ `CounterStore` أي dependencies ولا عمليات غير متزامنة (asynchronous).
 
 <ngrx-code-example header="counter-store.spec.ts">
 
@@ -131,13 +131,13 @@ describe('CounterStore', () => {
 
 </ngrx-code-example>
 
-## The `unprotected` Helper
+## الأداة المساعدة `unprotected` {#the-unprotected-helper}
 
-`patchState` cannot update a SignalStore instance whose state is protected (the default). Setting state directly is sometimes needed when the necessary public setters are not available.
+لا تستطيع `patchState` تحديث نسخة SignalStore حين تكون حالتها محمية، وهذا هو الوضع الافتراضي. وأحيانًا يلزم ضبط الحالة (state) مباشرةً حين لا تتوفر الـ setters العامة اللازمة.
 
-Wrapping the store instance with `unprotected` returns a writable view that can be updated with `patchState`.
+يُرجع تغليف نسخة الـ store بالدالة `unprotected` عرضًا قابلًا للكتابة يمكن تحديثه بـ `patchState`.
 
-To assert that the computed `doubleCount` updates when `count` changes, the state is patched via `unprotected` and the computed is read from the store.
+وللتحقق من أن الـ computed المسمى `doubleCount` يتحدّث عند تغيّر `count`، تُعدَّل الحالة عبر `unprotected` ويُقرأ الـ computed من الـ store.
 
 <ngrx-code-example header="counter-store.spec.ts">
 
@@ -175,11 +175,11 @@ describe('CounterStore', () => {
 
 </ngrx-code-example>
 
-## Mocking SignalStore Dependencies
+## عمل mock لـ dependencies الخاصة بـ SignalStore {#mocking-signalstore-dependencies}
 
-When a store injects a service (for example inside `withMethods`), a test could mock that service.
+عندما يحقن الـ store service (مثلًا داخل `withMethods`)، يمكن للاختبار أن يعمل mock لذلك الـ service.
 
-The most straightforward approach is to register the dependency with `useValue` and provide an object that implements the methods the store uses. In the following example, the `CounterStore` depends on a `StepService` to determine the increment step; the test provides a mock `StepService` returning a fixed step so that assertions are predictable.
+والطريقة الأبسط هي تسجيل الـ dependency بالخيار `useValue` وتمرير كائن (object) ينفّذ الدوال (functions) التي يستخدمها الـ store. في المثال الآتي يعتمد `CounterStore` على `StepService` لتحديد خطوة الزيادة؛ ويوفّر الاختبار mock للـ `StepService` يُرجع خطوة ثابتة، لتكون نتائج التحقق قابلة للتوقع.
 
 <ngrx-code-example header="counter-store.spec.ts">
 
@@ -235,9 +235,9 @@ describe('CounterStore with StepService', () => {
 
 </ngrx-code-example>
 
-## Testing `signalMethod` Instance
+## اختبار نسخة `signalMethod` {#testing-signalmethod-instance}
 
-When testing a store that exposes a method created with [`signalMethod`](/guide/signals/signal-method), the `TestBed` supplies the injection context. When the method is called with a Signal, the test must wait for the effect (e.g. `TestBed.tick()` or `expect.poll`) before asserting. Additionally, the call must be made within an injection context.
+عند اختبار store يعرض دالة (function) أُنشئت بـ [`signalMethod`](/guide/signals/signal-method)، يوفّر `TestBed` الـ injection context. وعند استدعاء الدالة بـ Signal، يجب على الاختبار انتظار الـ effect (مثلًا بـ `TestBed.tick()` أو `expect.poll`) قبل التحقق. وبالإضافة إلى ذلك، يجب أن يتم الاستدعاء داخل injection context.
 
 <ngrx-code-example header="counter-store.spec.ts">
 
@@ -296,9 +296,9 @@ describe('CounterStore with signalMethod', () => {
 
 </ngrx-code-example>
 
-## Testing `rxMethod` Instance
+## اختبار نسخة `rxMethod` {#testing-rxmethod-instance}
 
-Testing a store method created with [`rxMethod`](/guide/signals/rxjs-integration) follows the same ideas as testing [`signalMethod`](/guide/signals/signal-store/testing#testing-signalmethod-instance). The only difference is that `rxMethod` also supports an `Observable` as an input argument.
+يتبع اختبار دالة (function) في الـ store أُنشئت بـ [`rxMethod`](/guide/signals/rxjs-integration) الأفكار نفسها المتبعة في اختبار [`signalMethod`](/guide/signals/signal-store/testing#testing-signalmethod-instance). والفرق الوحيد أن `rxMethod` تدعم أيضًا `Observable` وسيطًا (argument) للإدخال.
 
 <ngrx-code-example header="counter-store.spec.ts">
 
@@ -347,11 +347,11 @@ describe('CounterStore with rxMethod', () => {
 
 </ngrx-code-example>
 
-## Mocking the SignalStore
+## عمل mock لـ SignalStore {#mocking-the-signalstore}
 
-When testing a component that uses a SignalStore, the store can be replaced with a plain object that exposes the same API: signals for state and computed values, and functions for methods. The component injects the store and the test provides a mock via dependency injection.
+عند اختبار component يستخدم SignalStore، يمكن استبدال الـ store بكائن (object) عادي يعرض الـ API نفسه: signals للحالة (state) وللقيم المشتقة، ودوال (functions) تمثّل دوال الـ store. يحقن الـ component الـ store، ويوفّر الاختبار الـ mock عبر dependency injection.
 
-The following example uses a minimal counter component that displays the count and has a button to increment it. Two testing styles are shown: one that verifies state change by implementing the mock's `increment`, and one that verifies the interaction by providing `increment` as a `vi.fn()` and asserting it was called.
+يستخدم المثال الآتي component بسيطًا للعداد يعرض القيمة وفيه زر لزيادتها. ويُعرض أسلوبان للاختبار: أسلوب يتحقق من تغيّر الحالة بتنفيذ `increment` في الـ mock، وأسلوب يتحقق من التفاعل بتوفير `increment` على أنها `vi.fn()` والتحقق من أنها استُدعيت.
 
 <ngrx-code-example header="counter.component.spec.ts">
 
@@ -432,13 +432,13 @@ describe('CounterComponent', () => {
 
 <ngrx-docs-alert type="help">
 
-**Note:** Asserting on state (as in the first test) is preferred over asserting that a method was called (as in the second test). See [Guiding principles](/guide/signals/signal-store/testing#guiding-principles).
+**ملاحظة:** يُفضَّل التحقق من الحالة (كما في الاختبار الأول) على التحقق من أن دالة قد استُدعيت (كما في الاختبار الثاني). انظر [المبادئ الإرشادية](/guide/signals/signal-store/testing#guiding-principles).
 
 </ngrx-docs-alert>
 
-## Testing Custom SignalStore Features
+## اختبار ميزات SignalStore المخصصة {#testing-custom-signalstore-features}
 
-Custom features built with [`signalStoreFeature`](/guide/signals/signal-store/custom-store-features) can be tested by creating a minimal store that uses the feature and asserting on that store.
+يمكن اختبار الميزات المخصصة المبنية بـ [`signalStoreFeature`](/guide/signals/signal-store/custom-store-features) بإنشاء store بسيط يستخدم الميزة والتحقق منه.
 
 <ngrx-code-example header="with-counter.spec.ts">
 

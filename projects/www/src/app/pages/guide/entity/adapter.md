@@ -1,15 +1,13 @@
-# Entity Adapter
+# Entity Adapter {#entity-adapter}
 
-## createEntityAdapter<T>
+## createEntityAdapter<T> {#createentityadapter}
 
-A method for returning a generic entity adapter for a single entity state collection. The
-returned adapter provides many adapter methods for performing operations
-against the collection type. The method takes an object with 2 properties for configuration.
+دالة (function) تُرجع entity adapter من نوع generic لمجموعة (collection) واحدة من حالة (state) الـ entity. ويوفّر الـ adapter المُرجَع دوال كثيرة لتنفيذ العمليات على نوع المجموعة. تأخذ الدالة كائنًا (object) فيه خاصيتان (properties) للإعداد.
 
-- `selectId`: A method for selecting the primary id for the collection. Optional when the entity has a primary key of `id`
-- `sortComparer`: A compare function used to [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) the collection. The comparer function is only needed if the collection needs to be sorted before being displayed. Set to `false` to leave the collection unsorted, which is more performant during CRUD operations.
+- `selectId`: دالة لاختيار الـ id الأساسي للمجموعة. وهي اختيارية عندما يكون المفتاح الأساسي للـ entity هو `id`
+- `sortComparer`: دالة مقارنة تُستخدم في [ترتيب](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) المجموعة. لا حاجة إلى دالة المقارنة إلا إذا لزم ترتيب المجموعة قبل عرضها. اضبطها على `false` لترك المجموعة بلا ترتيب، وهو أفضل أداءً في عمليات CRUD.
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="user.reducer.ts">
 
@@ -49,17 +47,16 @@ export const adapter: EntityAdapter<User> = createEntityAdapter<User>(
 
 </ngrx-code-example>
 
-## Adapter Methods
+## دوال الـ adapter {#adapter-methods}
 
-These methods are provided by the adapter object returned
-when using createEntityAdapter. The methods are used inside your reducer function to manage
-the entity collection based on your provided actions.
+يوفّر كائن (object) الـ adapter المُرجَع عند استخدام createEntityAdapter هذه الدوال (functions). وتُستخدم داخل دالة الـ reducer لإدارة
+مجموعة الـ entities بناءً على الـ actions التي توفّرها.
 
-### getInitialState
+### getInitialState {#getinitialstate}
 
-Returns the `initialState` for entity state based on the provided type. Additional state is also provided through the provided configuration object. The initialState is provided to your reducer function.
+تُرجع `initialState` الخاصة بحالة (state) الـ entity بحسب النوع (type) المُمرَّر. وتُوفَّر أيضًا حالة إضافية عبر كائن (object) الإعدادات المُمرَّر. وتُمرَّر `initialState` إلى دالة (function) الـ reducer.
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="user.reducer.ts">
 
@@ -91,28 +88,28 @@ export const userReducer = createReducer(initialState);
 
 </ngrx-code-example>
 
-## Adapter Collection Methods
+## دوال الـ adapter الخاصة بالمجموعة {#adapter-collection-methods}
 
-The entity adapter also provides methods for operations against an entity. These methods can change
-one to many records at a time. Each method returns the newly modified state if changes were made and the same
-state if no changes were made.
+يوفّر الـ entity adapter أيضًا دوال (functions) لتنفيذ العمليات على الـ entity. ويمكن لهذه الدوال تغيير
+سجل واحد أو عدة سجلات في المرة الواحدة. وتُرجع كل دالة الحالة (state) المعدّلة حديثًا إذا حدثت تغييرات، وتُرجع الحالة نفسها
+إذا لم تحدث أي تغييرات.
 
-- `addOne`: Add one entity to the collection.
-- `addMany`: Add multiple entities to the collection.
-- `setAll`: Replace current collection with provided collection.
-- `setOne`: Add or Replace one entity in the collection.
-- `setMany`: Add or Replace multiple entities in the collection.
-- `removeOne`: Remove one entity from the collection.
-- `removeMany`: Remove multiple entities from the collection, by id or by predicate.
-- `removeAll`: Clear entity collection.
-- `updateOne`: Update one entity in the collection. Supports partial updates.
-- `updateMany`: Update multiple entities in the collection. Supports partial updates.
-- `upsertOne`: Add or Update one entity in the collection.
-- `upsertMany`: Add or Update multiple entities in the collection.
-- `mapOne`: Update one entity in the collection by defining a map function.
-- `map`: Update multiple entities in the collection by defining a map function, similar to [Array.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map).
+- `addOne`: تضيف entity واحدًا إلى المجموعة.
+- `addMany`: تضيف عدة entities إلى المجموعة.
+- `setAll`: تستبدل المجموعة الحالية بالمجموعة المُمرَّرة.
+- `setOne`: تضيف entity واحدًا إلى المجموعة أو تستبدله.
+- `setMany`: تضيف عدة entities إلى المجموعة أو تستبدلها.
+- `removeOne`: تحذف entity واحدًا من المجموعة.
+- `removeMany`: تحذف عدة entities من المجموعة، بحسب الـ id أو بحسب predicate.
+- `removeAll`: تفرّغ مجموعة الـ entities.
+- `updateOne`: تحدّث entity واحدًا في المجموعة. وتدعم التحديثات الجزئية.
+- `updateMany`: تحدّث عدة entities في المجموعة. وتدعم التحديثات الجزئية.
+- `upsertOne`: تضيف entity واحدًا إلى المجموعة أو تحدّثه.
+- `upsertMany`: تضيف عدة entities إلى المجموعة أو تحدّثها.
+- `mapOne`: تحدّث entity واحدًا في المجموعة بتحديد دالة map.
+- `map`: تحدّث عدة entities في المجموعة بتحديد دالة map، على غرار [Array.map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map).
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="user.model.ts">
 
@@ -295,11 +292,11 @@ export const selectUserTotal = selectTotal;
 
 </ngrx-code-example>
 
-### Entity Updates
+### تحديثات الـ entities {#entity-updates}
 
-There are a few caveats to be aware of when updating entities using the entity adapter.
+هناك بعض المحاذير التي ينبغي معرفتها عند تحديث الـ entities باستخدام الـ entity adapter.
 
-The first is that `updateOne` and `updateMany` make use of the `Update<T>` interface shown below. This supports partial updates.
+الأول أن `updateOne` و`updateMany` تستخدمان الواجهة (interface) `Update<T>` الموضحة أدناه. وهذا يدعم التحديثات الجزئية.
 
 ```typescript
 interface UpdateStr<T> {
@@ -315,15 +312,15 @@ interface UpdateNum<T> {
 type Update<T> = UpdateStr<T> | UpdateNum<T>;
 ```
 
-Secondly, `upsertOne` and `upsertMany` will perform an insert or update. These methods do not support partial updates.
+والثاني أن `upsertOne` و`upsertMany` تنفّذان إضافة أو تحديثًا. ولا تدعم هاتان الدالتان التحديثات الجزئية.
 
-### Entity Selectors
+### الـ selectors الخاصة بالـ entity {#entity-selectors}
 
-The `getSelectors` method returned by the created entity adapter provides functions for selecting information from the entity.
+توفّر الدالة `getSelectors` التي يُرجعها الـ entity adapter المُنشأ دوالَّ (functions) لاختيار المعلومات من الـ entity.
 
-The `getSelectors` method takes a selector function as its only argument to select the piece of state for a defined entity.
+تأخذ الدالة `getSelectors` دالة selector وسيطًا (argument) وحيدًا لاختيار الجزء من الحالة (state) الخاص بـ entity محدد.
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="index.ts">
 

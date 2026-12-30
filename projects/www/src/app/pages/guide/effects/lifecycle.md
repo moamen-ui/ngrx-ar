@@ -1,9 +1,9 @@
-# Lifecycle
+# دورة الحياة {#lifecycle}
 
-### ROOT_EFFECTS_INIT
+### ROOT_EFFECTS_INIT {#root_effects_init}
 
-After all the root effects have been added, the root effect dispatches a `ROOT_EFFECTS_INIT` action.
-You can see this action as a lifecycle hook, which you can use in order to execute some code after all your root effects have been added.
+بعد إضافة كل الـ root effects، يعمل الـ root effect dispatch لـ action اسمه `ROOT_EFFECTS_INIT`.
+يمكنك اعتبار هذا الـ action بمثابة lifecycle hook، تستخدمه لتنفيذ شيفرة بعد إضافة كل الـ root effects.
 
 <ngrx-code-example header="init.effects.ts">
 
@@ -18,13 +18,13 @@ init$ = createEffect(() => {
 
 </ngrx-code-example>
 
-## Effect Metadata
+## الـ metadata الخاص بالـ effect {#effect-metadata}
 
-### Non-dispatching Effects
+### الـ effects التي لا تعمل dispatch {#non-dispatching-effects}
 
-Sometimes you don't want effects to dispatch an action, for example when you only want to log or navigate based on an incoming action. But when an effect does not dispatch another action, the browser will crash because the effect is both 'subscribing' to and 'dispatching' the exact same action, causing an infinite loop. To prevent this, add `{ dispatch: false }` to the `createEffect` function as the second argument.
+أحيانًا لا تريد أن يعمل الـ effect dispatch لـ action، كأن تريد فقط تسجيل معلومة أو الانتقال إلى صفحة بناءً على action وارد. لكن إذا لم يعمل الـ effect dispatch لـ action آخر، فسيتعطل المتصفح، لأن الـ effect يعمل subscribe إلى الـ action نفسه ويعمل له dispatch في الوقت نفسه، فتنشأ حلقة لا نهائية. ولمنع ذلك، أضف `{ dispatch: false }` وسيطًا (argument) ثانيًا للدالة `createEffect`.
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="log.effects.ts">
 
@@ -48,23 +48,23 @@ export class LogEffects {
 
 </ngrx-code-example>
 
-### Resubscribe on Error
+### إعادة الـ subscribe عند الخطأ {#resubscribe-on-error}
 
-Starting with version 8, when an error happens in the effect's main stream it is
-reported using Angular's `ErrorHandler`, and the source effect is
-**automatically** resubscribed to (instead of completing), so it continues to
-listen to all dispatched Actions. By default, effects are resubscribed up to 10
-errors.
+بدءًا من الإصدار 8، عندما يحدث خطأ في الـ stream الرئيسي للـ effect،
+يُبلَّغ عنه عبر `ErrorHandler` الخاص بـ Angular، ويعمل الـ effect المصدر
+**تلقائيًا** subscribe من جديد (بدل أن يكتمل)، فيستمر في
+الاستماع إلى كل الـ actions التي يُعمل لها dispatch. وافتراضيًا يُعاد عمل الـ subscribe للـ effects حتى
+10 أخطاء.
 
-Generally, errors should be handled by users. However, for the cases where errors were missed,
-this new behavior adds an additional safety net.
+الأصل أن يعالج المستخدمون الأخطاء بأنفسهم. لكن في الحالات التي فاتتهم فيها بعض الأخطاء،
+يوفّر هذا السلوك الجديد شبكة أمان إضافية.
 
-In some cases where particular RxJS operators are used, the new behavior might
-produce unexpected results. For example, if the `startWith` operator is within the
-effect's pipe then it will be triggered again.
+وفي بعض الحالات التي تُستخدم فيها operators معينة من RxJS، قد يعطي السلوك الجديد
+نتائج غير متوقعة. فمثلًا، إذا كان الـ operator `startWith` داخل
+الـ pipe الخاص بالـ effect، فسيُنفَّذ مرة أخرى.
 
-To disable resubscriptions add `{useEffectsErrorHandler: false}` to the `createEffect`
-metadata (second argument).
+لتعطيل إعادة الـ subscribe، أضف `{useEffectsErrorHandler: false}` إلى
+الـ metadata الخاص بـ `createEffect`، أي الوسيط (argument) الثاني.
 
 <ngrx-code-example header="disable-resubscribe.effects.ts">
 
@@ -103,14 +103,14 @@ export class AuthEffects {
 
 </ngrx-code-example>
 
-### Customizing the Effects Error Handler
+### تخصيص معالج أخطاء الـ effects {#customizing-the-effects-error-handler}
 
-The behavior of the default resubscription handler can be customized
-by providing a custom handler using the `EFFECTS_ERROR_HANDLER` injection token.
+يمكن تخصيص سلوك المعالج الافتراضي لإعادة الـ subscribe
+بتوفير معالج مخصص عبر الـ injection token `EFFECTS_ERROR_HANDLER`.
 
-This allows you to provide a custom behavior, such as only retrying on
-certain "retryable" errors, or change the maximum number of retries (it's set to
-10 by default).
+يتيح لك هذا تحديد سلوك مخصص، مثل إعادة المحاولة عند أخطاء معينة
+"قابلة لإعادة المحاولة" فقط، أو تغيير الحد الأقصى لعدد المحاولات (وهو
+10 افتراضيًا).
 
 <ngrx-code-example header="customise-error-handler.effects.ts">
 
@@ -162,14 +162,14 @@ bootstrapApplication(AppComponent, {
 
 </ngrx-code-example>
 
-## Controlling Effects
+## التحكم في الـ effects {#controlling-effects}
 
-### OnInitEffects
+### OnInitEffects {#oniniteffects}
 
-Implement this interface to dispatch a custom action after the effect has been added.
-You can listen to this action in the rest of the application to execute something after the effect is registered.
+نفّذ هذه الواجهة (interface) ليعمل الـ effect dispatch لـ action مخصص بعد إضافته.
+ويمكنك الاستماع إلى هذا الـ action في بقية التطبيق لتنفيذ شيء ما بعد تسجيل الـ effect.
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="user.effects.ts">
 
@@ -183,11 +183,11 @@ class UserEffects implements OnInitEffects {
 
 </ngrx-code-example>
 
-### OnRunEffects
+### OnRunEffects {#onruneffects}
 
-By default, effects are merged and subscribed to the store. Implement the `OnRunEffects` interface to control the lifecycle of the resolved effects.
+افتراضيًا تُدمج الـ effects ويُعمل لها subscribe في الـ store. نفّذ الواجهة `OnRunEffects` للتحكم في دورة حياة (lifecycle) الـ effects بعد تحديدها.
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="user.effects.ts">
 
@@ -234,12 +234,12 @@ export class UserEffects implements OnRunEffects {
 
 </ngrx-code-example>
 
-### Identify Effects Uniquely
+### تعريف الـ effects بمعرّف فريد {#identify-effects-uniquely}
 
-By default, each Effects class is registered once regardless of how many times the Effect class is loaded.
-By implementing this interface, you define a unique identifier to register an Effects class instance multiple times.
+افتراضيًا يُسجَّل كل صنف (class) من الـ effects مرة واحدة مهما تكرر تحميله.
+وبتنفيذ هذه الواجهة (interface) تحدد معرّفًا فريدًا يتيح تسجيل نسخة من صنف الـ effects أكثر من مرة.
 
-Usage:
+الاستخدام:
 
 <ngrx-code-example header="user.effects.ts">
 

@@ -1,18 +1,18 @@
-# Excluding Store Devtools In Production
+# استبعاد Store Devtools من بيئة الإنتاج {#excluding-store-devtools-in-production}
 
-To prevent Store Devtools from being included in your bundle, you can exclude it from the build process.
+لمنع تضمين Store Devtools في الـ bundle الخاص بك، يمكنك استبعاده من عملية البناء.
 
-## Step 1: Put Store Devtools In `environment.ts`
+## الخطوة 1: ضع Store Devtools في `environment.ts` {#step-1-put-store-devtools-in-environment.ts}
 
-To exclude the DevTools, put `@ngrx/store-devtools` into an `environment.ts` file, which is replaced with `environment.prod.ts`.
+لاستبعاد الـ DevTools، ضع `@ngrx/store-devtools` في ملف `environment.ts`، الذي يُستبدل به الملف `environment.prod.ts`.
 
 <ngrx-docs-alert type="help">
 
-If the environment files don't exist in your project you can use the `ng generate environments` command to create them.
+إذا لم تكن ملفات البيئة (environment) موجودة في مشروعك، فيمكنك إنشاؤها بالأمر `ng generate environments`.
 
 </ngrx-docs-alert>
 
-Given the below example:
+لنفترض المثال التالي:
 
 <ngrx-code-example header="environments/environment.ts">
 
@@ -27,9 +27,9 @@ export const environment = {
 
 </ngrx-code-example>
 
-## Step 2: Import Environment File
+## الخطوة 2: استورد ملف البيئة {#step-2-import-environment-file}
 
-Modify the `app.config.ts` file, where your application configuration resides, to specify `environment.providers`:
+عدّل الملف `app.config.ts`، الذي توجد فيه إعدادات التطبيق، لتحديد `environment.providers`:
 
 <ngrx-code-example header="app.config.ts">
 

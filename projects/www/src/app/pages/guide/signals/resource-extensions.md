@@ -1,23 +1,23 @@
-# Resource Extensions
+# إضافات الـ Resource {#resource-extensions}
 
 <ngrx-docs-alert type="inform">
 
-The APIs from `@ngrx/signals/resource` are currently marked as experimental. This means its APIs are subject to change, and modifications may occur in future versions without standard breaking change announcements until it is deemed stable.
+الـ APIs في `@ngrx/signals/resource` معلَّمة حاليًا بأنها تجريبية. ويعني هذا أنها عرضة للتغيير، وقد تطرأ عليها تعديلات في الإصدارات القادمة دون إعلانات التغييرات الكاسرة (breaking changes) المعتادة، إلى أن تُعدّ مستقرة.
 
 </ngrx-docs-alert>
 
-Resource extensions are a set of utilities for customizing the behavior of an Angular `Resource` in a composable, reusable way. They wrap an existing resource and patch only the parts of its behavior that should change, while fully preserving the original resource type.
+إضافات الـ resource مجموعة من الأدوات لتخصيص سلوك الـ `Resource` في Angular بطريقة قابلة للتركيب وإعادة الاستخدام. فهي تغلّف resource موجودًا وتعدّل فقط الأجزاء من سلوكه التي يجب أن تتغير، مع الحفاظ التام على النوع (type) الأصلي للـ resource.
 
-Two common requirements are not configurable at the resource level:
+هناك متطلبان شائعان لا يمكن ضبطهما على مستوى الـ resource:
 
-- **Value on loading** - when a resource reloads, `value()` resets to `undefined` until the new data arrives.
-- **Value on error** - when a resource enters the error state, reading `value()` throws.
+- **القيمة أثناء التحميل** - عندما يُعاد تحميل الـ resource، تعود `value()` إلى `undefined` إلى أن تصل البيانات الجديدة.
+- **القيمة عند الخطأ** - عندما يدخل الـ resource حالة (state) الخطأ، تؤدي قراءة `value()` إلى رمي خطأ.
 
-The `extendResource` function, together with the built-in extensions, addresses both cases without losing access to the APIs of more specific resource types, such as `WritableResource`.
+تعالج الدالة (function) `extendResource` مع الإضافات المضمّنة المتطلبين معًا، دون أن تفقد إمكانية الوصول إلى الـ APIs الخاصة بأنواع الـ resource الأكثر تحديدًا، مثل `WritableResource`.
 
-## Extending a Resource
+## توسيع الـ Resource {#extending-a-resource}
 
-The `extendResource` function applies extensions to a resource and returns it with its original type preserved. It accepts the resource as the first argument, followed by the sequence of extensions.
+تطبّق الدالة `extendResource` الإضافات على resource وتُرجعه محتفظًا بنوعه الأصلي. وهي تقبل الـ resource وسيطًا (argument) أول، تليه سلسلة الإضافات.
 
 <ngrx-code-example>
 
@@ -44,13 +44,13 @@ export class TodoList {
 
 </ngrx-code-example>
 
-## Built-in Extensions
+## الإضافات المضمّنة {#built-in-extensions}
 
-Extensions are plain objects with a `type` symbol and an `apply` function that receives the resource and patches its behavior in place. When multiple applied extensions share the same `type`, the last one takes precedence.
+الإضافات كائنات (objects) عادية فيها خاصية `type` من نوع symbol ودالة `apply` تستقبل الـ resource وتعدّل سلوكه في موضعه. وعندما تحمل عدة إضافات مطبّقة `type` نفسه، تكون الأولوية لآخرها.
 
-### `withPreviousValueOnLoading`
+### `withPreviousValueOnLoading` {#withpreviousvalueonloading}
 
-Keeps the last resolved value while the resource is reloading, instead of resetting to `undefined`.
+تحتفظ بآخر قيمة مُسترجعة أثناء إعادة تحميل الـ resource، بدلًا من إعادتها إلى `undefined`.
 
 <ngrx-code-example>
 
@@ -74,9 +74,9 @@ const todosResource = extendResource(
 
 </ngrx-code-example>
 
-### `withValueOnLoading`
+### `withValueOnLoading` {#withvalueonloading}
 
-Returns a specific fallback value while the resource is loading.
+تُرجع قيمة بديلة محددة أثناء تحميل الـ resource.
 
 <ngrx-code-example>
 
@@ -97,9 +97,9 @@ const todosResource = extendResource(
 
 </ngrx-code-example>
 
-### `withPreviousValueOnError`
+### `withPreviousValueOnError` {#withpreviousvalueonerror}
 
-Returns the last successfully resolved value when the resource enters the error state, instead of throwing.
+تُرجع آخر قيمة نجح استرجاعها عندما يدخل الـ resource حالة (state) الخطأ، بدلًا من رمي خطأ.
 
 <ngrx-code-example>
 
@@ -121,9 +121,9 @@ const todosResource = extendResource(
 
 </ngrx-code-example>
 
-### `withValueOnError`
+### `withValueOnError` {#withvalueonerror}
 
-Returns a specific fallback value when the resource enters the error state, instead of throwing.
+تُرجع قيمة بديلة محددة عندما يدخل الـ resource حالة (state) الخطأ، بدلًا من رمي خطأ.
 
 <ngrx-code-example>
 
@@ -144,9 +144,9 @@ const todosResource = extendResource(
 
 </ngrx-code-example>
 
-## Registering Global Extensions
+## تسجيل الإضافات العامة {#registering-global-extensions}
 
-The `provideResourceExtensions` function registers extensions for a given injector scope - application, route, or component. Every resource wrapped with `extendResource` within that scope automatically has the registered extensions applied.
+تسجّل الدالة `provideResourceExtensions` إضافات لنطاق injector معيّن: التطبيق أو الـ route أو الـ component. وكل resource يُغلَّف بـ `extendResource` داخل هذا النطاق تُطبَّق عليه الإضافات المسجّلة تلقائيًا.
 
 <ngrx-code-example>
 
@@ -164,7 +164,7 @@ bootstrapApplication(App, {
 
 </ngrx-code-example>
 
-With global extensions in place, passing the resource directly to `extendResource` is enough to apply them:
+مع وجود الإضافات العامة، يكفي تمرير الـ resource مباشرة إلى `extendResource` لتطبيقها:
 
 ```ts
 @Component({
@@ -178,7 +178,7 @@ export class TodoList {
 }
 ```
 
-Per-resource extensions are appended after the global ones:
+أما إضافات كل resource على حدة فتُلحَق بعد الإضافات العامة:
 
 ```ts
 @Component({
@@ -193,4 +193,4 @@ export class TodoList {
 }
 ```
 
-`provideResourceExtensions` is scope-aware and composes with extensions registered by parent injectors. Defaults can be layered at the application level and refined at the route or component level without discarding the parent configuration.
+تدرك `provideResourceExtensions` النطاق الذي تعمل فيه، وتُدمج مع الإضافات المسجّلة في الـ injectors الأعلى. فيمكن وضع الإعدادات الافتراضية على مستوى التطبيق، ثم تحسينها على مستوى الـ route أو الـ component دون التخلي عن إعدادات الـ injector الأعلى.

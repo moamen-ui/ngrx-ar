@@ -1,4 +1,4 @@
-# Feature Creators
+# Feature Creators {#feature-creators}
 
 <div class="video-container">
   <div class="video-responsive-wrapper">
@@ -11,18 +11,18 @@
   </div>
 </div>
 
-## What is an NgRx feature?
+## ما هو الـ feature في NgRx؟ {#what-is-an-ngrx-feature?}
 
-There are three main building blocks of global state management with `@ngrx/store`: actions, reducers, and selectors.
-For a particular feature state, we create a reducer for handling state transitions based on the dispatched actions
-and selectors to obtain slices of the feature state. Also, we need to define a feature name needed to register
-the feature reducer in the NgRx store. Therefore, we can consider the NgRx feature as a grouping of the feature name,
-feature reducer, and selectors for the particular feature state.
+هناك ثلاث لبنات أساسية لإدارة الحالة (state) العامة باستخدام `@ngrx/store`: الـ actions والـ reducers والـ selectors.
+فلكل feature state نُنشئ reducer يعالج انتقالات الحالة بناءً على الـ actions التي عُمل لها dispatch،
+وselectors للحصول على state slices من الـ feature state. كما نحتاج إلى تعريف اسم للـ feature لازم لتسجيل
+الـ feature reducer في الـ store الخاص بـ NgRx. ولذلك يمكننا اعتبار الـ feature في NgRx تجميعًا لاسم الـ feature
+والـ feature reducer والـ selectors الخاصة بالـ feature state المعيّن.
 
-## Using feature creator
+## استخدام feature creator {#using-feature-creator}
 
-The `createFeature` function reduces repetitive code in selector files by generating a feature selector and child selectors
-for each feature state property. It accepts an object containing a feature name and a feature reducer as the input argument:
+تقلل الدالة (function) `createFeature` الشيفرة المتكررة في ملفات الـ selectors، إذ تولّد feature selector وselectors فرعية
+لكل خاصية (property) من خصائص الـ feature state. وتستقبل كائنًا (object) يحتوي على اسم الـ feature والـ feature reducer كوسيط (argument) للإدخال:
 
 <ngrx-code-example header="books.reducer.ts">
 
@@ -70,12 +70,12 @@ export const {
 
 </ngrx-code-example>
 
-An object created with the `createFeature` function contains a feature name, a feature reducer, a feature selector,
-and a selector for each feature state property. All generated selectors have the "select" prefix, and the feature selector has
-the "State" suffix. In this example, the name of the feature selector is `selectBooksState`, where "books" is the feature name.
-The names of the child selectors are `selectBooks` and `selectLoading`, based on the property names of the books feature state.
+يحتوي الكائن المنشأ بالدالة `createFeature` على اسم الـ feature والـ feature reducer وfeature selector،
+وselector لكل خاصية من خصائص الـ feature state. تحمل كل الـ selectors المولَّدة البادئة "select"، ويحمل الـ feature selector
+اللاحقة "State". في هذا المثال اسم الـ feature selector هو `selectBooksState`، حيث "books" هو اسم الـ feature.
+وأسماء الـ selectors الفرعية هي `selectBooks` و`selectLoading`، بناءً على أسماء خصائص الـ feature state الخاصة بـ books.
 
-The generated selectors can be used independently or to create other selectors:
+يمكن استخدام الـ selectors المولَّدة بصورة مستقلة، أو لإنشاء selectors أخرى:
 
 <ngrx-code-example header="books.selectors.ts">
 
@@ -92,9 +92,9 @@ export const selectBookListPageViewModel = createSelector(
 
 </ngrx-code-example>
 
-## Providing Extra Selectors
+## توفير selectors إضافية {#providing-extra-selectors}
 
-`createFeature` also can be used to provide extra selectors for the feature state with the `extraSelectors` option:
+يمكن استخدام `createFeature` أيضًا لتوفير selectors إضافية للـ feature state بالخيار `extraSelectors`:
 
 <ngrx-code-example header="books.feature.ts">
 
@@ -136,11 +136,11 @@ export const booksFeature = createFeature({
 
 </ngrx-code-example>
 
-The `extraSelectors` option accepts a function that takes the generated selectors as input arguments and returns an object of all the extra selectors. We can use it to define as many extra selectors as we need.
+يقبل الخيار `extraSelectors` دالة (function) تأخذ الـ selectors المولَّدة كوسائط (arguments) وتُرجع كائنًا (object) بكل الـ selectors الإضافية. ويمكننا استخدامه لتعريف أي عدد نحتاجه من الـ selectors الإضافية.
 
-### Reusing Extra Selectors
+### إعادة استخدام الـ selectors الإضافية {#reusing-extra-selectors}
 
-Reusing extra selectors can be done by defining `extraSelectors` factory in the following way:
+يمكن إعادة استخدام الـ selectors الإضافية بتعريف factory للـ `extraSelectors` على النحو التالي:
 
 <ngrx-code-example header="books.feature.ts">
 
@@ -188,9 +188,9 @@ export const booksFeature = createFeature({
 
 </ngrx-code-example>
 
-## Feature registration
+## تسجيل الـ feature {#feature-registration}
 
-Registering the feature reducer in the store can be done by passing the entire feature object to the `StoreModule.forFeature` method:
+يمكن تسجيل الـ feature reducer في الـ store بتمرير كائن (object) الـ feature كاملًا إلى الدالة `StoreModule.forFeature`:
 
 <ngrx-code-example header="books.module.ts">
 
@@ -208,9 +208,9 @@ export class BooksModule {}
 
 </ngrx-code-example>
 
-### Using the Standalone API
+### استخدام الـ Standalone API {#using-the-standalone-api}
 
-Registering the feature can be done using the standalone APIs if you are bootstrapping an Angular application using standalone features.
+يمكن تسجيل الـ feature باستخدام الـ standalone APIs إذا كنت تشغّل تطبيق Angular بالاعتماد على ميزات standalone.
 
 <ngrx-code-example header="main.ts">
 
@@ -228,7 +228,7 @@ bootstrapApplication(AppComponent, {
 
 </ngrx-code-example>
 
-Feature states can also be registered in the `providers` array of the route config.
+ويمكن أيضًا تسجيل الـ feature states في المصفوفة (array) `providers` ضمن إعدادات الـ route.
 
 <ngrx-code-example header="books-routes.ts">
 
@@ -248,12 +248,12 @@ export const routes: Route[] = [
 
 </ngrx-code-example>
 
-## Restrictions
+## القيود {#restrictions}
 
-The `createFeature` function cannot be used for features whose state contains optional properties.
-In other words, all state properties have to be passed to the initial state object.
+لا يمكن استخدام الدالة (function) `createFeature` مع الـ features التي تحتوي حالتها (state) على خصائص (properties) اختيارية.
+أي يجب تمرير كل خصائص الحالة إلى كائن (object) الحالة الابتدائية.
 
-So, if the state contains optional properties:
+فإذا كانت الحالة تحتوي على خصائص اختيارية:
 
 <ngrx-code-example header="books.reducer.ts">
 
@@ -270,7 +270,7 @@ const initialState: State = {
 
 </ngrx-code-example>
 
-Each optional symbol (`?`) have to be replaced with `| null` or `| undefined`:
+فيجب استبدال كل رمز اختياري (`?`) بـ `| null` أو `| undefined`:
 
 <ngrx-code-example header="books.reducer.ts">
 

@@ -1,29 +1,29 @@
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can install the Router Store to your project with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك تثبيت Router Store في مشروعك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/router-store@latest
 ```
 
-### Optional `ng add` flags
+### خيارات `ng add` الإضافية {#optional-ng-add-flags}
 
-| flag        | description                                                                                                                                                                                        | value type | default value |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------- |
-| `--path`    | Path to the module that you wish to add the import for the `StoreRouterConnectingModule` to.                                                                                                       | `string`   |
-| `--project` | Name of the project defined in your `angular.json` to help locating the module to add the `StoreRouterConnectingModule` to.                                                                        | `string`   |
-| `--module`  | Name of file containing the module that you wish to add the import for the `StoreRouterConnectingModule` to. Can also include the relative path to the file. For example, `src/app/app.module.ts`. | `string`   | `app`         |
+| الخيار      | الوصف                                                                                                                                                                                  | نوع القيمة | القيمة الافتراضية |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------- |
+| `--path`    | مسار الـ module الذي تريد إضافة استيراد `StoreRouterConnectingModule` إليه.                                                                                                            | `string`   |
+| `--project` | اسم المشروع المعرّف في ملف `angular.json`، لمساعدة الأمر على إيجاد الـ module الذي سيُضاف إليه `StoreRouterConnectingModule`.                                                            | `string`   |
+| `--module`  | اسم الملف الذي يحتوي على الـ module الذي تريد إضافة استيراد `StoreRouterConnectingModule` إليه. ويمكن أن يتضمن أيضًا المسار النسبي إلى الملف، مثل `src/app/app.module.ts`.                | `string`   | `app`             |
 
-This command will automate the following steps:
+سينفّذ هذا الأمر الخطوات التالية تلقائيًا:
 
-1. Update `package.json` > `dependencies` with `@ngrx/router-store`.
-2. Run `npm install` to install those dependencies.
-3. By default it adds `provideRouterStore()` to the `ApplicationConfig` in the `app.config.ts` file. If you provided flags then the command will attempt to locate and update the corresponding config found by the flags.
+1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/router-store`.
+2. تشغيل `npm install` لتثبيت هذه الـ dependencies.
+3. إضافة `provideRouterStore()` افتراضيًا إلى `ApplicationConfig` في الملف `app.config.ts`. وإذا مرّرت خيارات، فسيحاول الأمر إيجاد الإعدادات المقابلة التي تحددها الخيارات وتحديثها.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/router-store` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/router-store` يدويًا بأحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/router-store"></ngrx-docs-install>

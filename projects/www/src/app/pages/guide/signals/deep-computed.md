@@ -1,7 +1,7 @@
-# DeepComputed
+# DeepComputed {#deepcomputed}
 
-The `deepComputed` function creates a `DeepSignal` when a computation result is an object literal.
-It can be used as a regular computed signal, but it also contains computed signals for each nested property.
+تُنشئ الدالة (function) `deepComputed` الكائن `DeepSignal` عندما تكون نتيجة الحساب كائنًا حرفيًا (object literal).
+ويمكن استخدامه كـ computed signal عادي، لكنه يحتوي أيضًا على computed signals لكل خاصية (property) متداخلة.
 
 <ngrx-code-example>
 
@@ -29,13 +29,13 @@ console.log(pagination.totalPages()); // logs: 4
 
 <ngrx-docs-alert type="help">
 
-For enhanced performance, deeply nested signals are generated lazily and initialized only upon first access.
+لتحسين الأداء، تُنشأ الـ signals المتداخلة بعمق بطريقة lazy، ولا تُهيَّأ إلا عند أول وصول إليها.
 
 </ngrx-docs-alert>
 
 <ngrx-docs-alert type="help">
 
-When the computation result is a union, `deepComputed` creates a `DeepSignal` for each object literal member. The remaining members (primitives, dynamic records, etc.) stay a regular `Signal`.
+عندما تكون نتيجة الحساب union، تنشئ `deepComputed` الكائن `DeepSignal` لكل عضو من نوع كائن حرفي. أما بقية الأعضاء (القيم الأولية، والسجلات الديناميكية، وغيرها) فتبقى `Signal` عاديًا.
 
 ```ts
 type ValidationResult =

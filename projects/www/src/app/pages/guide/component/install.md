@@ -1,27 +1,27 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/component` package is in <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/component` في <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">وضع الصيانة</a>.
+تقتصر التغييرات عليه على إصلاح الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can install the Component package to your project with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك تثبيت مكتبة Component في مشروعك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/component@latest
 ```
 
-This command will automate the following steps:
+يؤتمت هذا الأمر الخطوات التالية:
 
-1. Update `package.json` > `dependencies` with `@ngrx/component`.
-2. Run the package manager to install the added dependency.
+1. تحديث `dependencies` في `package.json` بإضافة `@ngrx/component`.
+2. تشغيل مدير الـ packages لتثبيت الـ dependency المضاف.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/component` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/component` يدويًا بأحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/component"></ngrx-docs-install>

@@ -198,6 +198,7 @@ export class GuideMenuService {
     ]),
     lineBreak(),
     section('Developer Resources', [
+      link('المصطلحات', '/guide/glossary'),
       section('Migrations', [
         link('V22', '/guide/migration/v22'),
         link('V21', '/guide/migration/v21'),

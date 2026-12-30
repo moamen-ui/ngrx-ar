@@ -1,11 +1,11 @@
-# State Tracking
+# تتبّع الحالة {#state-tracking}
 
-State tracking enables the implementation of custom SignalStore features such as logging, state undo/redo, and storage synchronization.
+يتيح تتبّع الحالة (state) تنفيذ ميزات SignalStore المخصصة، مثل تسجيل التغييرات (logging)، والتراجع عن تغييرات الحالة وإعادتها (undo/redo)، ومزامنة التخزين.
 
-## Using `getState` and `effect`
+## استخدام `getState` و`effect` {#using-getstate-and-effect}
 
-The `getState` function is used to get the current state value of the SignalStore.
-When used within a reactive context, state changes are automatically tracked.
+تُستخدم الدالة `getState` للحصول على القيمة الحالية لحالة (state) SignalStore.
+وعند استخدامها داخل سياق تفاعلي (reactive context) تُتتبَّع تغييرات الحالة تلقائيًا.
 
 <ngrx-code-example header="counter-store.ts">
 
@@ -43,16 +43,16 @@ export const CounterStore = signalStore(
 
 </ngrx-code-example>
 
-Due to the `effect` glitch-free behavior, if the state is changed multiple times in the same tick, the effect function will be executed only once with the final state value.
-While the asynchronous effect execution is beneficial for performance reasons, functionalities such as state undo/redo require tracking all SignalStore's state changes without coalescing state updates in the same tick.
+بسبب سلوك `effect` الخالي من الـ glitches، إذا تغيّرت الحالة عدة مرات في الـ tick نفسه، فستُنفَّذ دالة (function) الـ effect مرة واحدة فقط بالقيمة النهائية للحالة.
+ومع أن التنفيذ غير المتزامن (asynchronous) للـ effect مفيد للأداء، فإن وظائف مثل التراجع عن تغييرات الحالة وإعادتها تتطلب تتبّع جميع تغييرات حالة SignalStore دون دمج التحديثات الواقعة في الـ tick نفسه.
 
-## Using `watchState`
+## استخدام `watchState` {#using-watchstate}
 
-The `watchState` function allows for synchronous tracking of SignalStore's state changes.
-It accepts a SignalStore instance as the first argument and a watcher function as the second argument.
+تتيح الدالة `watchState` تتبّع تغييرات حالة (state) SignalStore بصورة متزامنة (synchronous).
+وهي تقبل نسخة SignalStore وسيطًا (argument) أول، ودالة مراقبة (watcher) وسيطًا ثانيًا.
 
-By default, the `watchState` function needs to be executed within an injection context.
-It is tied to its lifecycle and is automatically cleaned up when the injector is destroyed.
+افتراضيًا، يجب تنفيذ الدالة `watchState` داخل injection context.
+وهي مرتبطة بدورة حياته (lifecycle)، وتُنظَّف تلقائيًا عند إتلاف الـ injector.
 
 <ngrx-code-example header="counter-store.ts">
 
@@ -93,12 +93,12 @@ export const CounterStore = signalStore(
 
 </ngrx-code-example>
 
-In the example above, the `watchState` function will execute the provided watcher 3 times: once with the initial counter state value and two times after each increment.
-Conversely, the `effect` function will be executed only once with the final counter state value.
+في المثال أعلاه، ستنفّذ الدالة `watchState` دالة المراقبة المُمرَّرة 3 مرات: مرة بالقيمة الابتدائية لحالة العداد، ومرتين بعد كل زيادة.
+في المقابل، ستُنفَّذ الدالة `effect` مرة واحدة فقط بالقيمة النهائية لحالة العداد.
 
-### Manual Cleanup
+### التنظيف اليدوي {#manual-cleanup}
 
-If a state watcher needs to be cleaned up before the injector is destroyed, manual cleanup can be performed by calling the `destroy` method.
+إذا احتجت إلى تنظيف الـ watcher قبل إتلاف الـ injector، فيمكنك تنفيذ التنظيف يدويًا باستدعاء `destroy`.
 
 <ngrx-code-example header="counter-store.ts">
 
@@ -134,9 +134,9 @@ export const CounterStore = signalStore(
 
 </ngrx-code-example>
 
-### Usage Outside of Injection Context
+### الاستخدام خارج الـ injection context {#usage-outside-of-injection-context}
 
-The `watchState` function can be used outside an injection context by providing an injector as the second argument.
+يمكن استخدام الدالة `watchState` خارج الـ injection context بتمرير injector وسيطًا (argument) ثانيًا.
 
 <ngrx-code-example header="counter.ts">
 

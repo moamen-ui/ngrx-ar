@@ -1,30 +1,30 @@
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can install the Store Devtools to your project with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك تثبيت Store Devtools في مشروعك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/store-devtools@latest
 ```
 
-### Optional `ng add` flags
+### خيارات `ng add` الإضافية {#optional-ng-add-flags}
 
-| flag        | description                                                                                                                                                                                 | value type | default value |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------- |
-| `--path`    | Path to the module that you wish to add the import for the `StoreDevtoolsModule` to.                                                                                                        | `string`   |
-| `--project` | Name of the project defined in your `angular.json` to help locating the module to add the `StoreDevtoolsModule` to.                                                                         | `string`   |
-| `--module`  | Name of file containing the module that you wish to add the import for the `StoreDevtoolsModule` to. Can also include the relative path to the file. For example, `src/app/app.module.ts`.  | `string`   | `app`         |
-| `--maxAge`  | Maximum allowed actions to be stored in the history tree. The oldest actions are removed once maxAge is reached. It's critical for performance. 0 is infinite. Must be greater than 1 or 0. | `number`   | `25`          |
+| الخيار      | الوصف                                                                                                                                                                                                      | نوع القيمة | القيمة الافتراضية |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------- |
+| `--path`    | مسار الـ module الذي تريد إضافة استيراد `StoreDevtoolsModule` إليه.                                                                                                                                        | `string`   |
+| `--project` | اسم المشروع المعرّف في ملف `angular.json`، لمساعدة الأمر على إيجاد الـ module الذي سيُضاف إليه `StoreDevtoolsModule`.                                                                                        | `string`   |
+| `--module`  | اسم الملف الذي يحتوي على الـ module الذي تريد إضافة استيراد `StoreDevtoolsModule` إليه. ويمكن أن يتضمن أيضًا المسار النسبي إلى الملف، مثل `src/app/app.module.ts`.                                           | `string`   | `app`             |
+| `--maxAge`  | أقصى عدد من الـ actions يُسمح بحفظه في شجرة السجل. تُحذف أقدم الـ actions عند الوصول إلى maxAge. وهذا الخيار مهم جدًا للأداء. القيمة 0 تعني بلا حد. يجب أن تكون أكبر من 1 أو تساوي 0.                      | `number`   | `25`              |
 
-This command will automate the following steps:
+سينفّذ هذا الأمر الخطوات التالية تلقائيًا:
 
-1. Update `package.json` > `dependencies` with `@ngrx/store-devtools`.
-2. Run `npm install` to install those dependencies.
-3. Add the devtools to the application config provider's using `provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() })`. The `maxAge` property will be set to the flag `maxAge` if provided.
+1. تحديث `package.json` > `dependencies` بإضافة `@ngrx/store-devtools`.
+2. تشغيل `npm install` لتثبيت هذه الـ dependencies.
+3. إضافة الـ devtools إلى providers الخاصة بإعدادات التطبيق (application config) باستخدام `provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() })`. وتُضبط الخاصية (property) `maxAge` على قيمة الخيار `maxAge` إن وُجد.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/store-devtools` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/store-devtools` يدويًا بأحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/store-devtools"></ngrx-docs-install>

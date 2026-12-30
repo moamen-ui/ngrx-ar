@@ -1,20 +1,19 @@
 <ngrx-docs-alert type="error">
 
-The `@ngrx/component` package is in <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">maintenance mode</a>.
-Changes to this package are limited to critical bug fixes.
+الـ package `@ngrx/component` في <a href="https://github.com/ngrx/platform/issues/4872" target="_blank">وضع الصيانة</a>.
+والتغييرات على هذا الـ package مقتصرة على إصلاح الأخطاء الحرجة.
 
 </ngrx-docs-alert>
 
-# Push Pipe
+# الـ Push Pipe {#push-pipe}
 
-The `ngrxPush` pipe serves as a drop-in replacement for the `async` pipe.
-It contains intelligent handling of change detection to enable us
-running in zone-full as well as zone-less mode without any changes to the code.
+يُعدّ الـ pipe `ngrxPush` بديلًا مباشرًا للـ pipe `async`.
+وهو يتعامل مع الـ change detection بذكاء، فيمكننا من العمل في وضع zone-full وفي وضع zone-less دون أي تغيير في الشيفرة.
 
-## Usage
+## الاستخدام {#usage}
 
-The `ngrxPush` pipe is a standalone pipe.
-To use it, add the `PushPipe` to the `imports` of your standalone component or NgModule:
+الـ pipe `ngrxPush` هو pipe من نوع standalone.
+لاستخدامه، أضف `PushPipe` إلى `imports` في الـ component من نوع standalone أو في الـ NgModule:
 
 <ngrx-code-example>
 
@@ -34,9 +33,9 @@ export class MyStandaloneComponent {}
 
 </ngrx-code-example>
 
-## Comparison with `async` Pipe
+## المقارنة مع الـ pipe `async` {#comparison-with-async-pipe}
 
-The current way of binding an observable to the view looks like this:
+الطريقة الحالية لربط الـ observable بالواجهة (view) هي:
 
 ```html
 <p>{{ number$ | async }}</p>
@@ -46,13 +45,11 @@ The current way of binding an observable to the view looks like this:
 <app-number [number]="number$ | async"></app-number>
 ```
 
-The `async` pipe marks the component and all its ancestors as dirty, but does not trigger the change detection mechanism.
-It needs the `zone.js` microtask queue to exhaust until `ApplicationRef.tick` is called to render all dirty marked components.
-To use the `async` pipe in zone-less mode, we have to manually trigger the change detection each time an observable
-emits a new value.
+يُعلّم الـ pipe `async` الـ component وجميع الـ components الأعلى منه بأنها dirty، لكنه لا يُطلق آلية الـ change detection.
+ويحتاج إلى أن يفرغ الـ microtask queue الخاص بـ `zone.js` إلى أن يُستدعى `ApplicationRef.tick` ليعرض جميع الـ components المعلَّمة بأنها dirty.
+ولاستخدام الـ pipe `async` في وضع zone-less، علينا إطلاق الـ change detection يدويًا في كل مرة يُصدر فيها الـ observable قيمة جديدة.
 
-Fortunately, the `ngrxPush` pipe solves this problem by scheduling a new change detection cycle in zone-less mode when
-an observable emits a new value. It can be used as follows:
+لحسن الحظ، يحل الـ pipe `ngrxPush` هذه المشكلة بجدولة دورة change detection جديدة في وضع zone-less كلما أصدر الـ observable قيمة جديدة. ويمكن استخدامه على النحو التالي:
 
 ```html
 <p>{{ number$ | ngrxPush }}</p>
@@ -62,10 +59,9 @@ an observable emits a new value. It can be used as follows:
 <app-number [number]="number$ | ngrxPush"></app-number>
 ```
 
-## Combining Multiple Observables
+## دمج عدة observables {#combining-multiple-observables}
 
-The `ngrxPush` pipe can be also used with a dictionary of observables in the
-following way:
+يمكن أيضًا استخدام الـ pipe `ngrxPush` مع قاموس من الـ observables بالطريقة التالية:
 
 ```html
 <code>
@@ -73,11 +69,10 @@ following way:
 </code>
 ```
 
-## Included Features
+## الميزات المضمّنة {#included-features}
 
-- Takes observables or promises, retrieves their values, and passes the value to the template.
-- Allows combining multiple observables in the template.
-- Handles `null` and `undefined` values in a clean unified/structured way.
-- Triggers change detection using the `RenderScheduler` that behaves differently in
-  zone-full and zone-less mode.
-- Distinct the same values in a row for better performance.
+- يأخذ observables أو promises، ويستخرج قيمها، ويمرّرها إلى الـ template.
+- يتيح دمج عدة observables داخل الـ template.
+- يتعامل مع القيمتين `null` و`undefined` بطريقة موحّدة ومنظّمة.
+- يُطلق الـ change detection باستخدام `RenderScheduler`، الذي يتصرف بطريقة مختلفة في وضع zone-full ووضع zone-less.
+- يتجاهل القيم المتطابقة المتتالية لتحسين الأداء.

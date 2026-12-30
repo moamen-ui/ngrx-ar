@@ -1,11 +1,11 @@
-# SignalState
+# SignalState {#signalstate}
 
-SignalState is a lightweight utility designed for managing signal-based state in a concise and minimalistic manner.
-It's suitable for managing modest-sized states and can be used directly in components, services, or standalone functions.
+SignalState أداة خفيفة لإدارة الحالة (state) المبنية على الـ signals بطريقة موجزة وبسيطة.
+وهي مناسبة لإدارة حالات متوسطة الحجم، ويمكن استخدامها مباشرة في الـ components أو الـ services أو الدوال (functions) المستقلة.
 
-## Creating a SignalState
+## إنشاء SignalState {#creating-a-signalstate}
 
-SignalState is instantiated using the `signalState` function, which accepts an initial state as an input argument.
+يُنشأ SignalState بالدالة `signalState`، التي تقبل حالة ابتدائية (initial state) وسيطًا (argument).
 
 <ngrx-code-example>
 
@@ -23,9 +23,9 @@ const userState = signalState<UserState>({
 
 </ngrx-code-example>
 
-The state's type must be a record/object literal. Add arrays or primitive values to properties.
+يجب أن يكون نوع (type) الحالة سجلًا أو كائنًا حرفيًا (object literal). أضف المصفوفات (arrays) أو القيم الأولية إلى الخصائص (properties).
 
-`signalState` returns an extended version of a signal that possesses all the capabilities of a read-only signal.
+تُرجع `signalState` نسخة موسّعة من الـ signal، تملك جميع إمكانات الـ signal المخصص للقراءة فقط.
 
 ```ts
 import { computed, effect } from '@angular/core';
@@ -37,7 +37,7 @@ const userStateStr = computed(() => JSON.stringify(userState()));
 effect(() => console.log('userState', userState()));
 ```
 
-Additionally, the `signalState` function generates signals for each state property.
+وإضافة إلى ذلك، تُنشئ الدالة `signalState` signals لكل خاصية من خصائص الحالة.
 
 ```ts
 const user = userState.user; // type: DeepSignal<User>
@@ -47,8 +47,8 @@ console.log(user()); // logs: { firstName: 'Eric', lastName: 'Clapton' }
 console.log(isAdmin()); // logs: false
 ```
 
-When a state property holds an object as its value, the `signalState` function generates a `DeepSignal`.
-It can be used as a regular read-only signal, but it also contains signals for each property of the object it refers to.
+وعندما تحمل خاصية في الحالة كائنًا (object) قيمةً لها، تُنشئ الدالة `signalState` الكائن `DeepSignal`.
+ويمكن استخدامه كـ signal عادي للقراءة فقط، لكنه يحتوي أيضًا على signals لكل خاصية من خصائص الكائن الذي يشير إليه.
 
 ```ts
 const firstName = user.firstName; // type: Signal<string>
@@ -60,13 +60,13 @@ console.log(lastName()); // logs: 'Clapton'
 
 <ngrx-docs-alert type="help">
 
-For enhanced performance, deeply nested signals are generated lazily and initialized only upon first access.
+لتحسين الأداء، تُنشأ الـ signals المتداخلة بعمق بطريقة lazy، ولا تُهيَّأ إلا عند أول وصول إليها.
 
 </ngrx-docs-alert>
 
 <ngrx-docs-alert type="help">
 
-When a property's type is a union, `signalState` creates a `DeepSignal` for each object literal member. The remaining members (primitives, dynamic records, etc.) stay a regular `Signal`.
+عندما يكون نوع خاصية union، تنشئ `signalState` الكائن `DeepSignal` لكل عضو من نوع كائن حرفي. أما بقية الأعضاء (القيم الأولية، والسجلات الديناميكية، وغيرها) فتبقى `Signal` عاديًا.
 
 ```ts
 type User = { id: number; firstName: string };
@@ -95,10 +95,10 @@ if ('message' in state.status) {
 
 </ngrx-docs-alert>
 
-## Updating State
+## تحديث الحالة {#updating-state}
 
-The `patchState` function provides a type-safe way to perform updates on pieces of state.
-It takes a SignalState or SignalStore instance as the first argument, followed by a sequence of partial states or partial state updaters as additional arguments.
+توفّر الدالة (function) `patchState` طريقة آمنة الأنواع (type-safe) لتحديث أجزاء من الحالة (state).
+وهي تأخذ نسخة من SignalState أو SignalStore وسيطًا (argument) أول، تليه سلسلة من الحالات الجزئية أو من الـ updaters الجزئية للحالة وسائط إضافية.
 
 ```ts
 import { patchState } from '@ngrx/signals';
@@ -119,13 +119,13 @@ patchState(userState, { isAdmin: false }, (state) => ({
 
 <ngrx-docs-alert type="error">
 
-Updaters passed to the `patchState` function must perform state updates in an immutable manner.
+يجب أن تُجري الـ updaters المُمرَّرة إلى الدالة `patchState` تحديثات الحالة بطريقة immutable.
 
 </ngrx-docs-alert>
 
-### Custom State Updaters
+### Updaters مخصصة للحالة {#custom-state-updaters}
 
-Instead of providing partial states or updaters directly to the `patchState` function, it's possible to create custom state updaters.
+بدلًا من تمرير حالات (states) جزئية أو updaters مباشرة إلى الدالة `patchState`، يمكن إنشاء updaters مخصصة للحالة.
 
 ```ts
 import { PartialStateUpdater } from '@ngrx/signals';
@@ -139,7 +139,7 @@ function setFirstName(
 const setAdmin = () => ({ isAdmin: true });
 ```
 
-Custom state updaters are easy to test and can be reused across different parts of the application.
+من السهل اختبار الـ updaters المخصصة، ويمكن إعادة استخدامها في أجزاء مختلفة من التطبيق.
 
 ```ts
 // Before:
@@ -152,9 +152,9 @@ patchState(userState, (state) => ({
 patchState(userState, setFirstName('Stevie'), setAdmin());
 ```
 
-## Usage
+## الاستخدام {#usage}
 
-### Example 1: SignalState in a Component
+### المثال 1: SignalState في component {#example-1-signalstate-in-a-component}
 
 <ngrx-code-example header="counter.ts">
 
@@ -191,7 +191,7 @@ export class Counter {
 
 </ngrx-code-example>
 
-### Example 2: SignalState in a Service
+### المثال 2: SignalState في service {#example-2-signalstate-in-a-service}
 
 <ngrx-code-tabs>
 <ngrx-code-example header="book-list-store.ts">

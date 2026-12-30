@@ -1,32 +1,31 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> is the new default.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
-The NgRx team recommends using the `@ngrx/signals` library for local state management in Angular.
-While ComponentStore remains supported, we encourage using `@ngrx/signals` for new projects and considering migration for existing ones.
+يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
+ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
-# @ngrx/component-store
+# @ngrx/component-store {#ngrx-component-store}
 
-ComponentStore is a stand-alone library that helps to manage local/component state. It's an alternative to reactive push-based "Service with a Subject" approach.
+الـ ComponentStore مكتبة مستقلة (stand-alone) تساعد في إدارة الحالة المحلية، أي حالة الـ component. وهي بديل لأسلوب "الـ service مع الـ Subject" التفاعلي (reactive) القائم على الدفع (push-based).
 
-## Key Concepts
+## المفاهيم الأساسية {#key-concepts}
 
-- Local state has to be initialized, but it can be done lazily.
-- Local state is typically tied to the life-cycle of a particular component and is cleaned up when that component is destroyed.
-- Users of ComponentStore can update the state through `setState` or `updater`, either imperatively or by providing an Observable.
-- Users of ComponentStore can read the state through `select` or a top-level `state$`. Selectors are very performant.
-- Users of ComponentStore may start side-effects with `effect`, both sync and async, and feed the data both imperatively or reactively.
+- يجب تهيئة الحالة المحلية (local state)، لكن يمكن أن يتم ذلك بشكل كسول (lazily).
+- ترتبط الحالة المحلية عادةً بدورة حياة (lifecycle) component معيّن، وتُنظَّف عند تدمير ذلك الـ component.
+- يمكن لمستخدمي الـ ComponentStore تحديث الحالة عبر `setState` أو `updater`، سواء بشكل أمري (imperatively) أو بتمرير observable.
+- يمكن لمستخدمي الـ ComponentStore قراءة الحالة عبر `select` أو عبر `state$` في المستوى الأعلى. والـ selectors عالية الأداء.
+- يمكن لمستخدمي الـ ComponentStore بدء الـ side effects عبر `effect`، المتزامنة وغير المتزامنة، وتغذيتها بالبيانات بشكل أمري أو تفاعلي.
 
-The details about [initialization](guide/component-store/initialization), [writing](guide/component-store/write) and [reading](guide/component-store/read) from state,
-and [side-effects](guide/component-store/effect) management can be found in the corresponding sections of the Architecture.
+تجد تفاصيل [التهيئة](guide/component-store/initialization) و[الكتابة](guide/component-store/write) و[القراءة](guide/component-store/read) من الحالة،
+وإدارة [الـ side effects](guide/component-store/effect) في الأقسام المقابلة من البنية.
 
-## Installation
+## التثبيت {#installation}
 
-Detailed installation instructions can be found on the [Installation](guide/component-store/install) page.
+تجد تعليمات التثبيت التفصيلية في صفحة [التثبيت](guide/component-store/install).
 
-## @ngrx/store or @ngrx/component-store?
+## @ngrx/store أم @ngrx/component-store؟ {#ngrx-store-or-ngrx-component-store?}
 
-The Global Store and Component Store are designed to solve different problems and can be used independently from each other. The detailed comparison can
-be found at [Store vs ComponentStore](guide/component-store/comparison) section.
+صُمّم الـ Global Store والـ Component Store لحل مشكلات مختلفة، ويمكن استخدام كل منهما بمعزل عن الآخر. تجد المقارنة التفصيلية في قسم [الـ Store مقابل الـ ComponentStore](guide/component-store/comparison).

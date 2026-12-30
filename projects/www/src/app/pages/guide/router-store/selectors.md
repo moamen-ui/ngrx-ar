@@ -1,22 +1,22 @@
-# Router selectors
+# Router selectors {#router-selectors}
 
-The `getRouterSelectors` method supplied within `@ngrx/router-store` provides functions for selecting common information from the router state.
+توفّر الدالة `getRouterSelectors` في `@ngrx/router-store` دوال (functions) لاختيار المعلومات الشائعة من حالة (state) الـ router.
 
-The default behavior of `getRouterSelectors` selects the router state for the `router` state key.
-If the default router state config is overwritten with a different router state key, the `getRouterSelectors` method takes a selector function to select the piece of state where the router state is being stored.
-The example below shows how to provide a selector for the top level `router` key in your state object.
+السلوك الافتراضي للدالة `getRouterSelectors` أنها تختار حالة الـ router من مفتاح الحالة `router`.
+وإذا استُبدل إعداد حالة الـ router الافتراضي بمفتاح آخر، فإن `getRouterSelectors` تأخذ دالة selector لاختيار الجزء من الحالة الذي تُحفظ فيه حالة الـ router.
+يوضح المثال أدناه كيفية توفير selector للمفتاح `router` في المستوى الأعلى من كائن (object) الحالة.
 
-**Note:** The `getRouterSelectors` method works with the `routerReducer` provided by `@ngrx/router-store`. If you use a [custom serializer](guide/router-store/configuration#custom-router-state-serializer), you'll need to provide your own selectors.
+**ملاحظة:** تعمل الدالة `getRouterSelectors` مع الـ `routerReducer` الذي يوفّره `@ngrx/router-store`. وإذا كنت تستخدم [serializer مخصصًا](guide/router-store/configuration#custom-router-state-serializer)، فعليك توفير الـ selectors الخاصة بك.
 
-Usage:
+الاستخدام:
 
 <ngrx-docs-alert type="help">
 
-You can see the full example at StackBlitz: <ngrx-docs-stackblitz name="router-store-selectors"></ngrx-docs-stackblitz>
+يمكنك رؤية المثال الكامل على StackBlitz: <ngrx-docs-stackblitz name="router-store-selectors"></ngrx-docs-stackblitz>
 
 </ngrx-docs-alert>
 
-## Creating a Selector for A Single Entity With Id As Route Param
+## إنشاء selector لـ entity واحد يأتي الـ id الخاص به من معامل في الـ route {#creating-a-selector-for-a-single-entity-with-id-as-route-param}
 
 <ngrx-code-example header="router.selectors.ts" path="router-store-selectors/src/app/router.selectors.ts" region="routerSelectors">
 
@@ -34,13 +34,13 @@ You can see the full example at StackBlitz: <ngrx-docs-stackblitz name="router-s
 
 </ngrx-code-example>
 
-## Extracting all params in the current route
+## استخراج كل المعاملات في الـ route الحالي {#extracting-all-params-in-the-current-route}
 
-The `selectRouteParam{s}` selector extracts params from the **leaf child** route segment only.
+يستخرج الـ selector `selectRouteParam{s}` المعاملات (parameters) من جزء الـ route الذي هو **آخر ابن (leaf child)** فقط.
 
-It means that when using nested routes with the Angular router (use of the `children` property), only params from the leaf of the matching URL Tree will be extracted.
+ويعني ذلك أنه عند استخدام routes متداخلة (nested) مع Angular router (باستخدام الخاصية `children`)، لا تُستخرج إلا معاملات الورقة (leaf) الأخيرة في شجرة الـ URL المطابقة.
 
-If the routes are defined as:
+إذا عُرّفت الـ routes هكذا:
 
 ```typescript
 [
@@ -57,9 +57,9 @@ If the routes are defined as:
 ]
 ```
 
-Using `selectRouteParam{s}` will get the `matched` param but not the `urlPath` param, because it is not located in a leaf of the URL Tree.
+فإن استخدام `selectRouteParam{s}` سيجلب المعامل `matched` لكنه لن يجلب المعامل `urlPath`، لأنه غير موجود في ورقة من شجرة الـ URL.
 
-If all params in the URL Tree need to be extracted (both `urlPath` and `matched`), the following custom selector can be used. It accumulates params of all the segments in the matched route:
+وإذا لزم استخراج كل المعاملات في شجرة الـ URL (أي `urlPath` و`matched` معًا)، فيمكن استخدام الـ selector المخصص التالي. وهو يجمع معاملات كل الأجزاء في الـ route المطابق:
 
 <ngrx-code-example>
 
@@ -94,6 +94,6 @@ export const selectRouteNestedParam = (param: string) =>
 
 <ngrx-docs-alert type="inform">
 
-Beware of using this accumulation technique when two params with the same name exist in the route (e.g. `my/:route/:id/with/another/:id`). Only the rightmost value is accessible because leftmost values are overwritten by the rightmost one in the traversal.
+احذر من استخدام أسلوب التجميع هذا عندما يوجد معاملان بالاسم نفسه في الـ route (مثل `my/:route/:id/with/another/:id`). لا يمكن الوصول إلا إلى القيمة الموجودة في أقصى اليمين، لأن القيم الموجودة إلى يسارها تُستبدل بها أثناء اجتياز الشجرة.
 
 </ngrx-docs-alert>

@@ -1,56 +1,56 @@
-# Router Actions
+# Router Actions {#router-actions}
 
-Router Store provides five navigation actions which are dispatched in a specific order. The `routerReducer` provided by Router Store updates its state with the latest router state given by the actions. By default we recommend to use the creator functions we provide.
+يوفّر Router Store خمسة actions للتنقل يُعمل لها dispatch بترتيب محدد. ويحدّث الـ `routerReducer` الذي يوفّره Router Store حالته بأحدث حالة (state) للـ router تأتي من هذه الـ actions. ونوصي افتراضيًا باستخدام الدوال (functions) التي نوفّرها لإنشاء الـ actions.
 
-## Actions
+## الـ actions {#actions}
 
-### routerRequestAction
+### routerRequestAction {#routerrequestaction}
 
-At the start of each navigation, the router will dispatch a `ROUTER_REQUEST` action.
+عند بداية كل تنقل، يعمل الـ router dispatch لـ action من نوع `ROUTER_REQUEST`.
 
-### routerNavigationAction
+### routerNavigationAction {#routernavigationaction}
 
-During navigation, before any guards or resolvers run, the router will dispatch a `ROUTER_NAVIGATION` action.
+أثناء التنقل، وقبل تشغيل أي guards أو resolvers، يعمل الـ router dispatch لـ action من نوع `ROUTER_NAVIGATION`.
 
-If you want the `ROUTER_NAVIGATION` to be dispatched after guards or resolvers run, change the Navigation Action Timing.
+إذا أردت أن يُعمل dispatch للـ `ROUTER_NAVIGATION` بعد تشغيل الـ guards أو الـ resolvers، فغيّر توقيت الـ action الخاص بالتنقل (Navigation Action Timing).
 
-### routerNavigatedAction
+### routerNavigatedAction {#routernavigatedaction}
 
-After a successful navigation, the router will dispatch a `ROUTER_NAVIGATED` action.
+بعد نجاح التنقل، يعمل الـ router dispatch لـ action من نوع `ROUTER_NAVIGATED`.
 
-### routerCancelAction
+### routerCancelAction {#routercancelaction}
 
-When the navigation is cancelled, for example due to a guard saying that the user cannot access the requested page, the router will dispatch a `ROUTER_CANCEL` action.
+عند إلغاء التنقل، مثلًا لأن أحد الـ guards يمنع المستخدم من الوصول إلى الصفحة المطلوبة، يعمل الـ router dispatch لـ action من نوع `ROUTER_CANCEL`.
 
-The action contains the store state before the navigation. You can use it to restore the consistency of the store.
+يحتوي الـ action على حالة (state) الـ store قبل التنقل. ويمكنك استخدامها لاستعادة اتساق الـ store.
 
-### routerErrorAction
+### routerErrorAction {#routererroraction}
 
-When there is an error during navigation, the router will dispatch a `ROUTER_ERROR` action.
+عند حدوث خطأ أثناء التنقل، يعمل الـ router dispatch لـ action من نوع `ROUTER_ERROR`.
 
-The action contains the store state before the navigation. You can use it to restore the consistency of the store.
+يحتوي الـ action على حالة (state) الـ store قبل التنقل. ويمكنك استخدامها لاستعادة اتساق الـ store.
 
 <ngrx-docs-alert type="inform">
 
-**Note:** You can also still use the action type, which was the previously defined way before action creators were introduced in NgRx. If you are looking for examples of the action types, visit the documentation for [versions 7.x and prior](https://v7.ngrx.io/guide/router-store/actions).
+**ملاحظة:** يمكنك أيضًا الاستمرار في استخدام نوع الـ action (action type)، وهي الطريقة التي كانت معتمدة قبل ظهور الـ action creators في NgRx. وإذا كنت تبحث عن أمثلة على أنواع الـ actions، فزر التوثيق الخاص بـ [الإصدارات 7.x وما قبلها](https://v7.ngrx.io/guide/router-store/actions).
 
 </ngrx-docs-alert>
 
-## Order of actions
+## ترتيب الـ actions {#order-of-actions}
 
-Success case:
+عند النجاح:
 
 - `ROUTER_REQUEST`
 - `ROUTER_NAVIGATION`
 - `ROUTER_NAVIGATED`
 
-Error / Cancel case (with early Navigation Action Timing):
+عند الخطأ / الإلغاء (مع توقيت مبكر للـ action الخاص بالتنقل):
 
 - `ROUTER_REQUEST`
 - `ROUTER_NAVIGATION`
 - `ROUTER_CANCEL` / `ROUTER_ERROR`
 
-Error / Cancel case (with late Navigation Action Timing):
+عند الخطأ / الإلغاء (مع توقيت متأخر للـ action الخاص بالتنقل):
 
 - `ROUTER_REQUEST`
 - `ROUTER_CANCEL` / `ROUTER_ERROR`

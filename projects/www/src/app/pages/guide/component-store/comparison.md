@@ -1,117 +1,83 @@
 <ngrx-docs-alert type="help">
 
-**<a href="/guide/signals"><b>NgRx Signals</b></a> is the new default.**
+**<a href="/guide/signals"><b>NgRx Signals</b></a> هو الخيار الافتراضي الجديد.**
 
-The NgRx team recommends using the `@ngrx/signals` library for local state management in Angular.
-While ComponentStore remains supported, we encourage using `@ngrx/signals` for new projects and considering migration for existing ones.
+يوصي فريق NgRx باستخدام مكتبة `@ngrx/signals` لإدارة الحالة المحلية في Angular.
+ومع أن الـ ComponentStore لا يزال مدعومًا، فإننا نشجّع على استخدام `@ngrx/signals` في المشاريع الجديدة، والتفكير في الـ migration في المشاريع القائمة.
 
 </ngrx-docs-alert>
 
-# Comparison of ComponentStore and Store
+# مقارنة بين الـ ComponentStore والـ Store {#comparison-of-componentstore-and-store}
 
-Both ComponentStore and Store are designed to manage the state in an Angular application, however
-they are addressing different problems. These libraries are independent of each other, and,
-depending on many factors, one or the other or even both in tandem would be recommended.
+صُمّم كلٌّ من الـ ComponentStore والـ Store لإدارة الحالة (state) في تطبيق Angular، لكنهما يعالجان مشكلات مختلفة. المكتبتان مستقلتان إحداهما عن الأخرى، وبحسب عوامل كثيرة يُوصى باستخدام إحداهما أو الأخرى، أو حتى الاثنتين معًا.
 
-Among the factors that would influence which of the libraries (or both) should be used are the following:
+من العوامل التي تؤثر في اختيار المكتبة (أو المكتبتين) ما يلي:
 
-- **Size of the application**. How many components does it have?
-- **Interconnection of the app**. Are these components tied together, or are they independent
-  groups of components sub-trees?
-- **Depth of component tree**. How many levels of depth does the component tree have?
-- **State ownership**. Could there be a clear separation of state ownership at different
-  nodes of the components tree?
-- **State lifespan**. Is the state needed throughout the lifespan of the application, or only when
-  some pages are displayed and we want to automatically clean it up when the user navigates somewhere
-  else?
-- **Business Requirements**. How well are all of the business requirements understood and finalized before the
-  implementation of the app starts? Would it be changing frequently?
-- **Lifespan of the app**. Is this a short-lived Minimum Viable Product (MVP) that would be discarded, a solution that won't need much support or changes once it's released, or is it a long-term product
-  that would be constantly changing, based on changing business needs?
-- **Backend APIs**. Does the team have influence over backend(s) and the APIs that they provide?
+- **حجم التطبيق**. كم عدد الـ components فيه؟
+- **ترابط التطبيق**. هل هذه الـ components مرتبطة بعضها ببعض، أم أنها مجموعات مستقلة من الأشجار الفرعية للـ components؟
+- **عمق شجرة الـ components**. كم مستوى عمق تضم شجرة الـ components؟
+- **ملكية الحالة**. هل يمكن فصل ملكية الحالة بوضوح عند عُقد مختلفة من شجرة الـ components؟
+- **عمر الحالة**. هل الحالة مطلوبة طوال عمر التطبيق، أم عند عرض بعض الصفحات فقط، ونريد تنظيفها تلقائيًا حين ينتقل المستخدم إلى مكان آخر؟
+- **متطلبات العمل**. إلى أي مدى تكون كل متطلبات العمل مفهومة ونهائية قبل أن يبدأ تنفيذ التطبيق؟ وهل ستتغير باستمرار؟
+- **عمر التطبيق**. هل هو منتج أدنى قابل للتطبيق (MVP) قصير العمر سيُستغنى عنه، أم حل لن يحتاج إلى كثير من الدعم أو التغيير بعد إصداره، أم منتج طويل الأمد سيتغير باستمرار تبعًا لتغيّر احتياجات العمل؟
+- **الـ APIs في الـ backend**. هل للفريق تأثير في الـ backend أو الـ backends والـ APIs التي توفّرها؟
 
-The longer the lifespan of the app and the larger it is, the greater the need to separate how the
-data is retrieved and how components are displaying it. That drives earlier separation of
-_"Data Transfer Objects"_ (aka _"Network Models"_) - the models used to communicate with backend(s) - and _"View Models"_ - the models
-used by components in the templates.
+وكلما طال عمر التطبيق وكبر حجمه، زادت الحاجة إلى الفصل بين طريقة جلب البيانات وطريقة عرض الـ components لها. وهذا يدفع إلى الفصل المبكر بين _"Data Transfer Objects"_ (وتُعرف أيضًا باسم _"Network Models"_)، وهي النماذج المستخدمة للتواصل مع الـ backend، و_"View Models"_، وهي النماذج التي تستخدمها الـ components في الـ templates.
 
-ComponentStore is responsible for managing smaller, more local state. While it's possible to have
-multiple ComponentStores, one has to have a clear understanding of state ownership of each one of
-them.
+الـ ComponentStore مسؤول عن إدارة حالة أصغر وأكثر محلية. ومع أنه يمكن وجود عدة ComponentStores، فلا بد من فهم واضح لملكية الحالة في كل واحد منها.
 
-## Benefits and Trade-offs
+## الفوائد والمقايضات {#benefits-and-trade-offs}
 
-ComponentStore and Global Store have many benefits, some of which are listed in the [introduction](guide/store/why#why-use-ngrx-store-for-state-management). They help organize state, make migrations to new APIs easier,
-encapsulate changes and side-effects, make our components smaller, easier to test and more
-performant, but they are also introducing code complexity with **indirections**.
+للـ ComponentStore والـ Global Store فوائد كثيرة، ذُكر بعضها في [المقدمة](guide/store/why#why-use-ngrx-store-for-state-management?). فهما يساعدان على تنظيم الحالة (state)، ويسهّلان الـ migration إلى APIs جديدة، ويحصران التغييرات والـ side effects في مكان واحد، ويجعلان الـ components أصغر وأسهل في الاختبار وأفضل أداءً، لكنهما يضيفان في المقابل تعقيدًا إلى الشيفرة بسبب **الوساطة** (indirection).
 
 <ngrx-docs-alert type="inform">
 
-**Note:** It's important to understand what the cost is and why we are adding it.
+**ملاحظة:** من المهم أن نفهم ما التكلفة ولماذا نضيفها.
 
 </ngrx-docs-alert>
 
-Both of them bring [push-based architecture](https://medium.com/@thomasburlesonIA/push-based-architectures-with-rxjs-81b327d7c32d), which is the first indirection. The developer can no longer
-get the result of a service method call, instead they would be listening for Observable values
-exposed by that service. The benefit, on the other side, is that the developer no longer has to worry what
-is changing the state - all the component needs to know is that something has changed it. If the
-component wants to change the state itself, it sends the message about it (either dispatches an
-Action in Store, or calls ComponentStore's `updater` or `effect`).
+كلاهما يجلب [بنية قائمة على الدفع (push-based)](https://medium.com/@thomasburlesonIA/push-based-architectures-with-rxjs-81b327d7c32d)، وهذه أول وساطة. فلم يعد بإمكان المطور أن يحصل على نتيجة استدعاء دالة (function) في الـ service، بل سيستمع إلى قيم الـ observables التي يعرضها ذلك الـ service. وفي المقابل لم يعد المطور بحاجة إلى الانشغال بما يغيّر الحالة، فكل ما يحتاج الـ component إلى معرفته أن شيئًا ما غيّرها. وإذا أراد الـ component تغيير الحالة بنفسه، فإنه يرسل رسالة بذلك (إما بعمل dispatch لـ action في الـ Store، أو باستدعاء `updater` أو `effect` في الـ ComponentStore).
 
-Actions are the second indirection. They are present in the Global Store only. There are many benefits
-of this indirection, such as:
+الـ actions هي الوساطة الثانية، وهي موجودة في الـ Global Store فقط. ولهذه الوساطة فوائد كثيرة، مثل:
 
-- ability to trigger multiple effects/reducers at the same time
-- greater scalability
-- useful DevTools
+- القدرة على تشغيل عدة effects/reducers في الوقت نفسه
+- قابلية أكبر للتوسع
+- أدوات DevTools مفيدة
 
-ComponentStore doesn't have that indirection, however it also loses the above-mentioned benefits.
+لا توجد هذه الوساطة في الـ ComponentStore، لكنه يفقد بذلك الفوائد المذكورة أعلاه.
 
-The scale of state that it works with has to be smaller, which brings another set of benefits, such as:
+ويجب أن يكون حجم الحالة التي يعمل بها أصغر، وهذا يجلب مجموعة أخرى من الفوائد، مثل:
 
-- ComponentStore that is tied to the specific node in the components tree, will be automatically cleaned up when that node is destroyed
-- state is fully self-contained with each ComponentStore, and thus allows to have multiple
-  independent instances of the same component
-- provides simpler state management to small/medium sized apps
+- الـ ComponentStore المرتبط بعقدة محددة في شجرة الـ components يُنظَّف تلقائيًا عند تدمير تلك العقدة
+- الحالة مكتفية بذاتها تمامًا في كل ComponentStore، مما يتيح وجود عدة نسخ مستقلة من الـ component نفسه
+- يوفّر إدارة حالة أبسط للتطبيقات الصغيرة والمتوسطة الحجم
 
 <ngrx-docs-alert type="help">
 
-The difference between the benefits and trade-offs of Stores make Global Store better suited for
-managing global shared state, where ComponentStore shines managing more local, encapsulated state,
-as well as component UI state.
+الفرق بين فوائد الـ Stores ومقايضاتها يجعل الـ Global Store أنسب لإدارة الحالة العامة المشتركة، بينما يتفوق الـ ComponentStore في إدارة الحالة المحلية المعزولة، وكذلك حالة واجهة المستخدم الخاصة بالـ component.
 
 </ngrx-docs-alert>
 
-Depending on the needs of the application, the developer might choose Store or ComponentStore, or,
-in cases of the larger apps, both Store **and** ComponentStore.
+بحسب احتياجات التطبيق، قد يختار المطور الـ Store أو الـ ComponentStore، وفي التطبيقات الأكبر قد يختار الاثنين معًا: الـ Store **و**الـ ComponentStore.
 
-## State ownership
+## ملكية الحالة {#state-ownership}
 
-The Global Store works with the **single** immutable object, that contains all of the shared state throughout
-the application. There are multiple reducers, each one responsible for a particular **slice** of
-state.
+يعمل الـ Global Store مع كائن (object) immutable **واحد** يضم كل الحالة (state) المشتركة في التطبيق. وفيه عدة reducers، يتولى كل واحد منها **state slice** معينًا.
 
-Each ComponentStore is fully responsible for its own state. There could be **many** different
-ComponentStores, but each one should store its own distinct state.
+كل ComponentStore مسؤول مسؤولية كاملة عن حالته الخاصة. وقد يوجد **عدد كبير** من الـ ComponentStores المختلفة، لكن على كل واحد منها أن يخزّن حالته المنفصلة الخاصة به.
 
 <figure>
-  <img src="images/guide/component-store/state-structure.png" alt="Comparison of NgRx Store and Component Store state ownership or placement" width="100%" height="100%" />
+  <img src="images/guide/component-store/state-structure.png" alt="مقارنة بين موضع ملكية الحالة في NgRx Store وفي Component Store" width="100%" height="100%" />
 </figure>
 
-## File structure
+## بنية الملفات {#file-structure}
 
-ComponentStore is focused on a smaller part of the state, and thus should contain not only the state
-itself, but also every "prescription" of how it could be changed. All "`updater`s" and "`effect`s"
-should be part of the ComponentStore, responsible for the specific state.
+يركّز الـ ComponentStore على جزء أصغر من الحالة (state)، ولذلك ينبغي أن يضم الحالة نفسها وكذلك كل "وصفة" لكيفية تغييرها. فكل الـ `updater`s والـ `effect`s يجب أن تكون جزءًا من الـ ComponentStore المسؤول عن تلك الحالة.
 
-It makes ComponentStore less scalable - if there are too many updaters and effects in a single class,
-then it quickly becomes unreadable.
+وهذا يجعل الـ ComponentStore أقل قابلية للتوسع: فإذا كان في صنف (class) واحد updaters وeffects كثيرة جدًا، فسرعان ما يصبح غير مقروء.
 
-Shared `select`ors should also be part of the ComponentStore, however downstream components might
-have their component-specific details, such as aggregating all the info needed for their _"View Model"_.
-In such cases, it's acceptable to create `ComponentStore<object>` that won't be managing state
-and would contain a number of selectors.
+وينبغي أن تكون الـ `select`ors المشتركة جزءًا من الـ ComponentStore أيضًا، لكن الـ components التي تستهلكه قد تكون لها تفاصيلها الخاصة، مثل تجميع كل المعلومات التي يحتاج إليها _"View Model"_ الخاص بها. وفي هذه الحالات لا بأس بإنشاء `ComponentStore<object>` لا يدير حالة، ويضم عددًا من الـ selectors.
 
 <figure>
-  <img src="images/guide/component-store/file-structure.png" alt="Comparison of NgRx Store and Component Store file structures" width="100%" height="100%" />
+  <img src="images/guide/component-store/file-structure.png" alt="مقارنة بين بنية الملفات في NgRx Store وفي Component Store" width="100%" height="100%" />
 </figure>

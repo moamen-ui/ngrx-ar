@@ -1,18 +1,18 @@
-# @ngrx/store-devtools
+# @ngrx/store-devtools {#ngrx-store-devtools}
 
-Store Devtools provides developer tools and instrumentation for [Store](guide/store).
+يوفّر Store Devtools أدوات للمطوّرين والـ instrumentation الخاصة بـ [Store](guide/store).
 
-## Installation
+## التثبيت {#installation}
 
-Detailed installation instructions can be found on the [Installation](guide/store-devtools/install) page.
+تجد تعليمات التثبيت التفصيلية في صفحة [التثبيت](guide/store-devtools/install).
 
-## Setup
+## الإعداد {#setup}
 
-Instrumentation with the Chrome / Firefox Extension
+الـ instrumentation مع إضافة Chrome / Firefox
 
-1.  Download the [Redux Devtools Extension](https://github.com/reduxjs/redux-devtools/)
+1.  نزّل [إضافة Redux Devtools](https://github.com/reduxjs/redux-devtools/)
 
-2.  Provide the `provideStoreDevtools` to the application config:
+2.  مرّر `provideStoreDevtools` إلى إعدادات التطبيق (application config):
 
 <ngrx-code-example header="main.ts">
 
@@ -41,4 +41,4 @@ bootstrapApplication(AppComponent, {
 
 </ngrx-code-example>
 
-> More extension options and explanation, refer to [Redux Devtools Documentation](https://github.com/reduxjs/redux-devtools#documentation)
+> لمزيد من خيارات الإضافة وشرحها، راجع [توثيق Redux Devtools](https://github.com/reduxjs/redux-devtools#documentation)

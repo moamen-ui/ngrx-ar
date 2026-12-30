@@ -1,34 +1,34 @@
-# Installation
+# التثبيت {#installation}
 
-## Installing with `ng add`
+## التثبيت بالأمر `ng add` {#installing-with-ng-add}
 
-You can install the Effects to your project with the following `ng add` command <a href="https://angular.dev/cli/add" target="_blank">(details here)</a>:
+يمكنك تثبيت Effects في مشروعك بالأمر `ng add` التالي <a href="https://angular.dev/cli/add" target="_blank">(التفاصيل هنا)</a>:
 
 ```sh
 ng add @ngrx/effects@latest
 ```
 
-### Optional `ng add` flags
+### خيارات `ng add` الإضافية {#optional-ng-add-flags}
 
-| flag          | description                                                                                                                                                                         | value type | default value |
+| الخيار        | الوصف                                                                                                                                                                               | نوع القيمة | القيمة الافتراضية |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------- |
-| `--path`      | Path to the module that you wish to add the import for the `EffectsModule` to.                                                                                                      | `string`   |
-| `--flat`      | Indicate if a directory is to be created to hold your effects file.                                                                                                                 | `boolean`  | `true`        |
-| `--skipTests` | When true, does not create test files.                                                                                                                                              | `boolean`  | `false`       |
-| `--project`   | Name of the project defined in your `angular.json` to help locating the module to add the `EffectsModule` to.                                                                       | `string`   |
-| `--module`    | Name of file containing the module that you wish to add the import for the `EffectsModule` to. Can also include the relative path to the file. For example, `src/app/app.module.ts` | `string`   | `app`         |
-| `--minimal`   | When true, only provide minimal setup for the root effects setup. Only registers `EffectsModule.forRoot()` in the provided `module` with an empty array.                            | `boolean`  | `true`        |
-| `--group`     | Group effects file within `effects` folder.                                                                                                                                         | `boolean`  | `false`       |
+| `--path`      | مسار الـ module الذي تريد إضافة استيراد `EffectsModule` إليه.                                                                                                                       | `string`   |
+| `--flat`      | يحدد ما إذا كان سيُنشأ مجلد لحفظ ملف الـ effects.                                                                                                                                   | `boolean`  | `true`        |
+| `--skipTests` | عند ضبطه على `true` لا تُنشأ ملفات الاختبار.                                                                                                                                        | `boolean`  | `false`       |
+| `--project`   | اسم المشروع المعرَّف في `angular.json`، ويساعد على تحديد الـ module الذي ستُضاف إليه `EffectsModule`.                                                                                | `string`   |
+| `--module`    | اسم الملف الذي يحتوي على الـ module الذي تريد إضافة استيراد `EffectsModule` إليه. ويمكن أن يتضمن أيضًا المسار النسبي إلى الملف، مثل `src/app/app.module.ts`                           | `string`   | `app`         |
+| `--minimal`   | عند ضبطه على `true` يوفّر الإعداد الأدنى فقط لـ root effects، إذ يسجّل `EffectsModule.forRoot()` في الـ `module` المحدد بمصفوفة فارغة.                                                | `boolean`  | `true`        |
+| `--group`     | يجمّع ملف الـ effects داخل مجلد `effects`.                                                                                                                                          | `boolean`  | `false`       |
 
-This command will automate the following steps:
+يؤتمت هذا الأمر الخطوات التالية:
 
-1. Update `package.json` > `dependencies` with `@ngrx/effects`.
-2. Run `npm install` to install those dependencies.
-3. Update your `src/app/app.module.ts` > `imports` array with `EffectsModule.forRoot([AppEffects])`. If you provided flags then the command will attempt to locate and update module found by the flags.
-4. If the project is using a `standalone bootstrap`, it adds `provideEffects()` into the application config.
+1. تحديث `dependencies` في `package.json` بإضافة `@ngrx/effects`.
+2. تشغيل `npm install` لتثبيت هذه الـ dependencies.
+3. تحديث المصفوفة `imports` في `src/app/app.module.ts` بإضافة `EffectsModule.forRoot([AppEffects])`. وإذا مرّرت خيارات فسيحاول الأمر تحديد الـ module الذي تشير إليه وتحديثه.
+4. إذا كان المشروع يستخدم `standalone bootstrap`، فيضيف `provideEffects()` إلى إعدادات التطبيق.
 
-## Manual Installation
+## التثبيت اليدوي {#manual-installation}
 
-You can also install `@ngrx/effects` manually using one of the following commands:
+يمكنك أيضًا تثبيت `@ngrx/effects` يدويًا بأحد الأوامر التالية:
 
 <ngrx-docs-install package-name="@ngrx/effects"></ngrx-docs-install>

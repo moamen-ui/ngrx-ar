@@ -1,12 +1,12 @@
-# Additional Entity State Properties Update
+# تحديث خصائص الحالة الإضافية في الـ entity {#additional-entity-state-properties-update}
 
-It's possible to add extra properties to a `State` extending from `EntityState`. These properties must be updated manually. Just like in a non-entity state, we can update the added properties in the reducer. This can be done with or without using the `@ngrx/entity` helper functions.
+يمكن إضافة خصائص (properties) إضافية إلى `State` الذي يمتد من `EntityState`. ويجب تحديث هذه الخصائص يدويًا. وكما في الحالة (state) غير الخاصة بالـ entities، يمكننا تحديث الخصائص المضافة داخل الـ reducer. ويمكن فعل ذلك مع استخدام الدوال (functions) المساعدة في `@ngrx/entity` أو بدونها.
 
-The steps below show you how to extend the [Entity Adapter](guide/entity/adapter) example.
+توضح الخطوات أدناه كيفية توسيع مثال [Entity Adapter](guide/entity/adapter).
 
-Usage:
+الاستخدام:
 
-Declare the `selectedUserId` as an additional property in the interface.
+صرّح عن `selectedUserId` خاصية إضافية في الواجهة (interface).
 
 <ngrx-code-example header="user.reducer.ts">
 
@@ -33,7 +33,7 @@ export const adapter: EntityAdapter<User> =
 
 </ngrx-code-example>
 
-Then create an action to update the `selectedUserId`
+ثم أنشئ action لتحديث `selectedUserId`
 
 <ngrx-code-example header="user.actions.ts">
 
@@ -55,7 +55,7 @@ export const loadUsers = createAction(
 
 </ngrx-code-example>
 
-The entity adapter is only used to update the `EntityState` properties. The additional state properties should be updated same as normal state properties, as the example below.
+يُستخدم الـ entity adapter لتحديث خصائص `EntityState` فقط. أما خصائص الحالة الإضافية فتُحدَّث مثل خصائص الحالة العادية، كما في المثال أدناه.
 
 <ngrx-code-example header="user.reducer.ts">
 
